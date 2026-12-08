@@ -135,7 +135,9 @@ def graph(lang, page, name, desc, faq=None):
         "inLanguage": ["ar", "en"],
         "publisher": {"@id": BASE + "/#organization"},
     }
-    nodes = [person, org, website, web_page(lang, page, name, desc), breadcrumb(lang, page, name)]
+    nodes = [person, org, website, web_page(lang, page, name, desc)]
+    if page != "home":
+        nodes.append(breadcrumb(lang, page, name))
     if page == "books":
         nodes.append(books_list(lang))
     if faq:

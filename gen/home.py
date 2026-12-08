@@ -110,7 +110,7 @@ AR = {
       <a class="door" href="{WA}" target="_blank" rel="noopener">
         <span class="door-ico">{brand_icon('whatsapp')}</span>
         <h2>كلّمني على واتساب</h2>
-        <p>احجز حصتك أو اسأل عن الكتب والمواعيد. الرد على واتساب 01156176205.</p>
+        <p>احجز حصتك أو اسأل عن الكتب والمواعيد. الرد على واتساب <a href="tel:+201156176205" dir="ltr">01156176205</a>.</p>
         <span class="door-link">افتح واتساب</span>
       </a>
     </div>
@@ -269,7 +269,7 @@ EN = {
       <a class="door" href="{WA}" target="_blank" rel="noopener">
         <span class="door-ico">{brand_icon('whatsapp')}</span>
         <h2>Message me on WhatsApp</h2>
-        <p>Book a lesson, or ask about the books and the times. Replies on WhatsApp 01156176205.</p>
+        <p>Book a lesson, or ask about the books and the times. Replies on WhatsApp <a href="tel:+201156176205" dir="ltr">01156176205</a>.</p>
         <span class="door-link">Open WhatsApp</span>
       </a>
     </div>

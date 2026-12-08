@@ -5,7 +5,7 @@ BASE = "https://basemhreaz-cloud.github.io"
 PLATFORM = BASE + "/english-savant/"
 BOOKS = BASE + "/foundation-books/"
 WA = "https://wa.me/201156176205"
-WA_GROUP = "https://chat.whatsapp.com/D1CvIcqPdeSCn4QCreC4QY?s=cl&amp;p=a&amp;iam=2"
+WA_GROUP = "https://chat.whatsapp.com/D1CvIcqPdeSCn4QCreC4QY"
 FB = "https://www.facebook.com/mrbasemhreaz"
 IG = "https://www.instagram.com/mr.basemhreaz/"
 TT = "https://www.tiktok.com/@mr.basemhreaz"
@@ -43,7 +43,7 @@ INTRO_JS = """<script>
 (function(){
   var d=document,b=d.body;
   if(!b) return;
-  try{ if(sessionStorage.getItem('es-intro-seen')) return; sessionStorage.setItem('es-intro-seen','1'); }catch(e){}
+  try{ if(sessionStorage.getItem('es-intro-seen')) return; sessionStorage.setItem('es-intro-seen','1'); }catch(e){ return; }
   if(!window.matchMedia||window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var el=d.createElement('div');
   el.className='intro'; el.setAttribute('aria-hidden','true');
@@ -168,13 +168,15 @@ def head(lang, page, title, desc, jsonld):
 <meta property="og:image" content="{BASE}/assets/og-cover.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{'مستر باسم حريز — ENGLISH SAVANT' if lang == 'ar' else 'Mr. Basem Hreaz — ENGLISH SAVANT'}">
 <meta property="og:locale" content="{og_locale}">
 <meta property="og:locale:alternate" content="{'en_US' if lang == 'ar' else 'ar_EG'}">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon-96.png" sizes="96x96">
 <link rel="icon" href="/favicon-64.png" sizes="64x64">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/es-ibm-plex-sans-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/bricolage-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/es-ibm-plex-sans-arabic-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{css}">
 <script type="application/ld+json">
 {jsonld}
@@ -219,7 +221,7 @@ def header(lang, page):
   </div>
   <div class="menu-scrim" id="menu-scrim" hidden></div>
   <div class="menu-panel" id="site-menu" role="dialog" aria-modal="true" aria-label="{nav_label}" hidden>
-    <p class="menu-head">{nav_label}</p>
+    <p class="menu-head">{nav_label}<button type="button" class="menu-close" id="menu-close" aria-label="{'إغلاق' if lang == 'ar' else 'Close'}"><span aria-hidden="true">✕</span></button></p>
     <ul class="menu-list">{''.join(items)}</ul>
   </div>
 </header>
@@ -230,7 +232,10 @@ def cta_band(lang, heading, text, button):
     return f"""  <section class="sec">
     <div class="wrap">
       <div class="cta-band">
-        <img class="mark" src="/assets/logo-ar-white.png" alt="" width="78" height="80" loading="lazy" decoding="async">
+        <div class="cta-marks">
+          <img class="mark" src="/assets/logo-ar-white.png" alt="" width="78" height="80" loading="lazy" decoding="async">
+          <img class="badge" src="/assets/mark.png" alt="ENGLISH SAVANT" width="120" height="59" loading="lazy" decoding="async">
+        </div>
         <div>
           <h2>{heading}</h2>
           <p>{text}</p>
@@ -329,7 +334,7 @@ def footer(lang, page):
       lastFocus=document.activeElement;
       scrim.hidden=false; panel.hidden=false;
       requestAnimationFrame(function(){{ if(!open) return; scrim.classList.add('is-on'); panel.classList.add('is-on'); }});
-      var first=panel.querySelector('a');
+      var first=panel.querySelector('a,button');
       if(first) setTimeout(function(){{ first.focus(); }}, 70);
     }} else {{
       scrim.classList.remove('is-on'); panel.classList.remove('is-on');
@@ -338,14 +343,17 @@ def footer(lang, page):
     }}
   }}
   btn.addEventListener('click', function(){{ setOpen(!open); }});
+  var closeBtn=document.getElementById('menu-close');
+  if(closeBtn) closeBtn.addEventListener('click', function(){{ setOpen(false); }});
   scrim.addEventListener('click', function(){{ setOpen(false); }});
   panel.addEventListener('click', function(e){{ if(e.target.closest('a')) setOpen(false); }});
   document.addEventListener('keydown', function(e){{
     if(!open) return;
     if(e.key==='Escape'||e.key==='Esc'){{ e.preventDefault(); setOpen(false); return; }}
     if(e.key==='Tab'){{
-      var f=panel.querySelectorAll('a'); if(!f.length) return;
+      var f=panel.querySelectorAll('a,button'); if(!f.length) return;
       var first=f[0], last=f[f.length-1];
+      if(!panel.contains(document.activeElement)){{ e.preventDefault(); first.focus(); return; }}
       if(e.shiftKey && document.activeElement===first){{ e.preventDefault(); last.focus(); }}
       else if(!e.shiftKey && document.activeElement===last){{ e.preventDefault(); first.focus(); }}
     }}
@@ -367,14 +375,14 @@ def person_org():
         "@type": "Person",
         "@id": BASE + "/#person",
         "name": "باسم حريز",
-        "alternateName": ["مستر باسم حريز", "Mr. Basem Hreaz", "MR. BASEM HREAZ", "مستر باسم حرز"],
+        "alternateName": ["مستر باسم حريز", "Mr. Basem Hreaz", "مستر باسم حرز"],
         "jobTitle": "English teacher",
         "description": "مدرس لغة إنجليزية مصري وصاحب ENGLISH SAVANT: تأسيس وابتدائي وإعدادي على المناهج المصرية، وكمان كبار المبتدئين.",
         "url": BASE + "/",
         "image": BASE + "/assets/portrait-4x5-760.webp",
         "worksFor": {"@id": BASE + "/#organization"},
         "knowsLanguage": ["ar", "en"],
-        "address": {"@type": "PostalAddress", "addressLocality": "قراجة، كفر صقر",
+        "address": {"@type": "PostalAddress", "addressLocality": "كفر صقر",
                     "addressRegion": "الشرقية", "addressCountry": "EG"},
         "sameAs": [FB, IG, TT, YT],
     }
@@ -390,10 +398,10 @@ def person_org():
         "image": BASE + "/assets/og-cover.png",
         "description": "منصة تعليمية وكتب تأسيس لغة إنجليزية من إعداد مستر باسم حريز.",
         "founder": {"@id": BASE + "/#person"},
-        "address": {"@type": "PostalAddress", "addressLocality": "قراجة، كفر صقر",
+        "address": {"@type": "PostalAddress", "addressLocality": "كفر صقر",
                     "addressRegion": "الشرقية", "addressCountry": "EG"},
         "areaServed": {"@type": "Country", "name": "Egypt"},
-        "sameAs": [FB, IG, TT, YT],
+        "sameAs": [FB, IG, TT, YT] + [v[0] for v in BOOKS_SOCIAL.values()],
     }
     return person, org
 
