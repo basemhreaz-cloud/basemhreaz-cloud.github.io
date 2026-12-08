@@ -21,8 +21,8 @@ GROUP_TILE = {
 
 # The books brand name stays in Latin inside the Arabic label.
 BOOKS_LABELS = {
-    "ar": {"facebook": "English Savant Books<br>على فيسبوك",
-           "instagram": "English Savant Books<br>على إنستجرام"},
+    "ar": {"facebook": "<span lang=\"en\" dir=\"ltr\">English Savant Books</span><br>على فيسبوك",
+           "instagram": "<span lang=\"en\" dir=\"ltr\">English Savant Books</span><br>على إنستجرام"},
     "en": {"facebook": "English Savant Books<br>on Facebook",
            "instagram": "English Savant Books<br>on Instagram"},
 }
@@ -38,10 +38,11 @@ def tiles(lang):
     out = []
     for name, url, label, handle in rows:
         handle_html = f'<span class="tile-handle" lang="en" dir="ltr">{handle}</span>' if handle else ""
+        lang_attr = "" if any(0x600 <= ord(ch) <= 0x6FF for ch in label) else ' lang="en" dir="ltr"'
         out.append(
             f'<a class="tile" href="{url}" target="_blank" rel="noopener">'
             f'<span class="tile-ico">{brand_icon(name)}</span>'
-            f'<span class="tile-name">{label}</span>'
+            f'<span class="tile-name"{lang_attr}>{label}</span>'
             f'{handle_html}</a>')
     return "\n      ".join(out)
 
