@@ -37,7 +37,7 @@ NAV = {
 
 ASSETS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets")
 
-HEAD_JS = """<script>document.documentElement.className+=' js';window.__rvT=setTimeout(function(){document.documentElement.classList.add('reveal-fallback');},3200);</script>"""
+HEAD_JS = """<script>document.documentElement.className+=' js';window.__rvT=setTimeout(function(){document.documentElement.classList.add('reveal-fallback');},1200);</script>"""
 
 INTRO_JS = """<script>
 (function(){
@@ -92,6 +92,7 @@ MOTION_JS = """<script>
   }
   var frame=document.querySelector('.hero-frame');
   if(frame&&!reduce&&window.matchMedia&&window.matchMedia('(min-width:861px)').matches){
+    root.setAttribute('data-parallax','on');
     var pic=frame.querySelector('picture'), vid=frame.querySelector('.hero-video'), tick=false;
     var upd=function(){
       tick=false;
@@ -204,12 +205,12 @@ def header(lang, page):
     <div class="bar">
       <a class="brand" href="{PAGES['home'][lang]}" aria-label="ENGLISH SAVANT — {'مستر باسم حريز' if lang == 'ar' else 'Mr. Basem Hreaz'}">
         <img class="badge" src="/assets/mark.png" alt="ENGLISH SAVANT" width="240" height="118">
-        <span class="brand-txt"><span class="brand-name">ENGLISH SAVANT</span><span class="brand-sub">{sub}</span></span>
+        <span class="brand-txt" lang="en" dir="ltr"><span class="brand-name">ENGLISH SAVANT</span><span class="brand-sub">{sub}</span></span>
         <img class="mark" src="/assets/logo-ar-black.png" alt="{'مستر باسم حريز' if lang == 'ar' else 'Mr. Basem Hreaz'}" width="39" height="40">
       </a>
       <nav class="topnav" aria-label="{nav_aria}">
         <a class="lang-btn" href="{other}" hreflang="{other_lang}" lang="{other_lang}" aria-label="{aria}">{label}</a>
-        <button class="menu-btn" type="button" id="menu-btn" aria-expanded="false" aria-controls="site-menu" aria-haspopup="dialog">
+        <button class="menu-btn" type="button" id="menu-btn" aria-label="{'القائمة' if lang == 'ar' else 'Menu'}" aria-expanded="false" aria-controls="site-menu" aria-haspopup="dialog">
           <span class="menu-ico" aria-hidden="true"><span></span><span></span><span></span></span>
           <span class="menu-txt">{menu_word}</span>
         </button>
@@ -269,7 +270,7 @@ def footer(lang, page):
       <div>
         <div class="foot-brand">
           <img src="/assets/logo-ar-black.png" alt="{'مستر باسم حريز' if lang == 'ar' else 'Mr. Basem Hreaz'}" width="43" height="44" loading="lazy" decoding="async">
-          <span><strong>ENGLISH SAVANT</strong><span>{tag}</span></span>
+          <span lang="en" dir="ltr"><strong>ENGLISH SAVANT</strong><span>{tag}</span></span>
         </div>
         <p>{made}</p>
       </div>
@@ -305,6 +306,7 @@ def footer(lang, page):
   var webm=t.canPlayType('video/webm; codecs="vp9"');
   var mp4=t.canPlayType('video/mp4; codecs="avc1.4d401e"');
   if(!webm&&!mp4) return;
+  v.setAttribute('poster','/assets/portrait-motion-poster.webp');
   v.setAttribute('src', webm?v.dataset.webm:v.dataset.mp4);
   v.load();
   v.addEventListener('playing',function(){{v.classList.add('is-playing');}});
@@ -317,14 +319,16 @@ def footer(lang, page):
   var btn=document.getElementById('menu-btn'), panel=document.getElementById('site-menu'), scrim=document.getElementById('menu-scrim');
   if(!btn||!panel||!scrim) return;
   var open=false, lastFocus=null;
+  var bg=[document.querySelector('main'),document.querySelector('footer'),document.querySelector('.brand'),document.querySelector('.lang-btn')].filter(Boolean);
   function setOpen(v){{
     open=v;
     btn.setAttribute('aria-expanded', v?'true':'false');
     document.documentElement.classList.toggle('menu-open', v);
+    bg.forEach(function(el){{ el.inert=v; }});
     if(v){{
       lastFocus=document.activeElement;
       scrim.hidden=false; panel.hidden=false;
-      requestAnimationFrame(function(){{ scrim.classList.add('is-on'); panel.classList.add('is-on'); }});
+      requestAnimationFrame(function(){{ if(!open) return; scrim.classList.add('is-on'); panel.classList.add('is-on'); }});
       var first=panel.querySelector('a');
       if(first) setTimeout(function(){{ first.focus(); }}, 70);
     }} else {{
@@ -372,7 +376,7 @@ def person_org():
         "knowsLanguage": ["ar", "en"],
         "address": {"@type": "PostalAddress", "addressLocality": "قراجة، كفر صقر",
                     "addressRegion": "الشرقية", "addressCountry": "EG"},
-        "sameAs": [FB, IG, TT, YT, WA, PLATFORM, BOOKS],
+        "sameAs": [FB, IG, TT, YT],
     }
     org = {
         "@type": "EducationalOrganization",
@@ -389,7 +393,7 @@ def person_org():
         "address": {"@type": "PostalAddress", "addressLocality": "قراجة، كفر صقر",
                     "addressRegion": "الشرقية", "addressCountry": "EG"},
         "areaServed": {"@type": "Country", "name": "Egypt"},
-        "sameAs": [PLATFORM, BOOKS, FB, IG, TT, YT],
+        "sameAs": [FB, IG, TT, YT],
     }
     return person, org
 

@@ -66,10 +66,10 @@ AR = {
     <div class="hero-media">
       <div class="hero-frame">
         <picture>
-          <source media="(max-width:860px)" srcset="/assets/portrait-4x5-520.webp 520w, /assets/portrait-4x5-760.webp 760w" sizes="92vw">
-          <img class="portrait" src="/assets/portrait-4x5-760.webp" srcset="/assets/portrait-4x5-520.webp 520w, /assets/portrait-4x5-760.webp 760w" sizes="(max-width:860px) 92vw, 430px" width="760" height="950" alt="مستر باسم حريز، مدرس لغة إنجليزية وصاحب ENGLISH SAVANT" fetchpriority="high" decoding="async">
+          <source media="(max-width:860px)" srcset="/assets/portrait-4x5-520.webp 520w, /assets/portrait-4x5-760.webp 760w" sizes="(max-width:560px) calc(100vw - 58px), 434px">
+          <img class="portrait" src="/assets/portrait-4x5-760.webp" srcset="/assets/portrait-4x5-520.webp 520w, /assets/portrait-4x5-760.webp 760w" sizes="(max-width:560px) calc(100vw - 58px), 434px" width="760" height="950" alt="مستر باسم حريز، مدرس لغة إنجليزية وصاحب ENGLISH SAVANT" fetchpriority="high" decoding="async">
         </picture>
-        <video class="hero-video" muted loop playsinline autoplay preload="none" poster="/assets/portrait-motion-poster.webp" aria-hidden="true" tabindex="-1" data-mp4="/assets/portrait-motion-720.mp4" data-webm="/assets/portrait-motion-720.webm"></video>
+        <video class="hero-video" muted loop playsinline autoplay preload="none" aria-hidden="true" tabindex="-1" data-mp4="/assets/portrait-motion-720.mp4" data-webm="/assets/portrait-motion-720.webm"></video>
       </div>
       <div class="hero-media-foot">
         <img class="badge" src="/assets/mark.png" alt="ENGLISH SAVANT" width="240" height="118">

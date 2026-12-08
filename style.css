@@ -46,8 +46,8 @@ html[lang="en"] body{font-family:var(--font-head);font-weight:600;font-size:16px
 p{margin:0}
 ul,ol{margin:0;padding:0;list-style:none}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
-.skip{position:absolute;inset-inline-start:-9999px;top:0;background:var(--indigo);color:#fff;padding:10px 16px;border-radius:0 0 var(--r-1) var(--r-1);z-index:99}
-.skip:focus{inset-inline-start:0}
+.skip{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.skip:focus{position:fixed;inset-inline-start:12px;top:12px;width:auto;height:auto;margin:0;overflow:visible;clip-path:none;white-space:normal;background:var(--indigo);color:#fff;padding:10px 16px;border-radius:0 0 var(--r-1) var(--r-1);z-index:99}
 :focus-visible{outline:2px solid var(--violet);outline-offset:3px;border-radius:6px}
 .ltr{direction:ltr;unicode-bidi:isolate}
 
@@ -221,6 +221,7 @@ html[dir="ltr"] .door-link::after{content:"→"}
 
 /* ---------- contact tiles ---------- */
 .contact-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:28px}
+.doors>*,.paths>*,.books>*,.features>*,.contact-grid>*,.hero-inner>*,.foot>*{min-width:0}
 .tile{
   background:var(--paper);border:1px solid var(--line);border-radius:var(--r-2);
   padding:18px 12px;display:flex;flex-direction:column;align-items:center;gap:9px;
@@ -359,7 +360,8 @@ html[dir="ltr"] .link:hover::after{transform:translateX(3px)}
 a:active,.menu-list a:active{opacity:.9}
 
 /* ---------- hero parallax ---------- */
-.hero-frame picture,.hero-video{transform-origin:50% 50%;will-change:transform}
+.hero-frame picture,.hero-video{transform-origin:50% 50%}
+html[data-parallax="on"] .hero-frame picture,html[data-parallax="on"] .hero-video{will-change:transform}
 
 /* ---------- motion + responsive ---------- */
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}html.js .rv,html.js .faq details{opacity:1!important;translate:none!important}}

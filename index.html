@@ -63,10 +63,7 @@
     "https://www.facebook.com/mrbasemhreaz",
     "https://www.instagram.com/mr.basemhreaz/",
     "https://www.tiktok.com/@mr.basemhreaz",
-    "https://www.youtube.com/@EnglishSavantEG",
-    "https://wa.me/201156176205",
-    "https://basemhreaz-cloud.github.io/english-savant/",
-    "https://basemhreaz-cloud.github.io/foundation-books/"
+    "https://www.youtube.com/@EnglishSavantEG"
    ]
   },
   {
@@ -96,8 +93,6 @@
     "name": "Egypt"
    },
    "sameAs": [
-    "https://basemhreaz-cloud.github.io/english-savant/",
-    "https://basemhreaz-cloud.github.io/foundation-books/",
     "https://www.facebook.com/mrbasemhreaz",
     "https://www.instagram.com/mr.basemhreaz/",
     "https://www.tiktok.com/@mr.basemhreaz",
@@ -182,7 +177,7 @@
  ]
 }
 </script>
-<script>document.documentElement.className+=' js';window.__rvT=setTimeout(function(){document.documentElement.classList.add('reveal-fallback');},3200);</script>
+<script>document.documentElement.className+=' js';window.__rvT=setTimeout(function(){document.documentElement.classList.add('reveal-fallback');},1200);</script>
 </head>
 <body>
 <script>
@@ -215,12 +210,12 @@
     <div class="bar">
       <a class="brand" href="/" aria-label="ENGLISH SAVANT — مستر باسم حريز">
         <img class="badge" src="/assets/mark.png" alt="ENGLISH SAVANT" width="240" height="118">
-        <span class="brand-txt"><span class="brand-name">ENGLISH SAVANT</span><span class="brand-sub">English with a Genius Mindset</span></span>
+        <span class="brand-txt" lang="en" dir="ltr"><span class="brand-name">ENGLISH SAVANT</span><span class="brand-sub">English with a Genius Mindset</span></span>
         <img class="mark" src="/assets/logo-ar-black.png" alt="مستر باسم حريز" width="39" height="40">
       </a>
       <nav class="topnav" aria-label="التنقل">
         <a class="lang-btn" href="/en/" hreflang="en" lang="en" aria-label="Switch to English">EN</a>
-        <button class="menu-btn" type="button" id="menu-btn" aria-expanded="false" aria-controls="site-menu" aria-haspopup="dialog">
+        <button class="menu-btn" type="button" id="menu-btn" aria-label="القائمة" aria-expanded="false" aria-controls="site-menu" aria-haspopup="dialog">
           <span class="menu-ico" aria-hidden="true"><span></span><span></span><span></span></span>
           <span class="menu-txt">القائمة</span>
         </button>
@@ -239,10 +234,10 @@
     <div class="hero-media">
       <div class="hero-frame">
         <picture>
-          <source media="(max-width:860px)" srcset="/assets/portrait-4x5-520.webp 520w, /assets/portrait-4x5-760.webp 760w" sizes="92vw">
-          <img class="portrait" src="/assets/portrait-4x5-760.webp" srcset="/assets/portrait-4x5-520.webp 520w, /assets/portrait-4x5-760.webp 760w" sizes="(max-width:860px) 92vw, 430px" width="760" height="950" alt="مستر باسم حريز، مدرس لغة إنجليزية وصاحب ENGLISH SAVANT" fetchpriority="high" decoding="async">
+          <source media="(max-width:860px)" srcset="/assets/portrait-4x5-520.webp 520w, /assets/portrait-4x5-760.webp 760w" sizes="(max-width:560px) calc(100vw - 58px), 434px">
+          <img class="portrait" src="/assets/portrait-4x5-760.webp" srcset="/assets/portrait-4x5-520.webp 520w, /assets/portrait-4x5-760.webp 760w" sizes="(max-width:560px) calc(100vw - 58px), 434px" width="760" height="950" alt="مستر باسم حريز، مدرس لغة إنجليزية وصاحب ENGLISH SAVANT" fetchpriority="high" decoding="async">
         </picture>
-        <video class="hero-video" muted loop playsinline autoplay preload="none" poster="/assets/portrait-motion-poster.webp" aria-hidden="true" tabindex="-1" data-mp4="/assets/portrait-motion-720.mp4" data-webm="/assets/portrait-motion-720.webm"></video>
+        <video class="hero-video" muted loop playsinline autoplay preload="none" aria-hidden="true" tabindex="-1" data-mp4="/assets/portrait-motion-720.mp4" data-webm="/assets/portrait-motion-720.webm"></video>
       </div>
       <div class="hero-media-foot">
         <img class="badge" src="/assets/mark.png" alt="ENGLISH SAVANT" width="240" height="118">
@@ -401,7 +396,7 @@
       <div>
         <div class="foot-brand">
           <img src="/assets/logo-ar-black.png" alt="مستر باسم حريز" width="43" height="44" loading="lazy" decoding="async">
-          <span><strong>ENGLISH SAVANT</strong><span>English with a Genius Mindset.</span></span>
+          <span lang="en" dir="ltr"><strong>ENGLISH SAVANT</strong><span>English with a Genius Mindset.</span></span>
         </div>
         <p>مستر باسم حريز — مدرس لغة إنجليزية</p>
       </div>
@@ -437,6 +432,7 @@
   var webm=t.canPlayType('video/webm; codecs="vp9"');
   var mp4=t.canPlayType('video/mp4; codecs="avc1.4d401e"');
   if(!webm&&!mp4) return;
+  v.setAttribute('poster','/assets/portrait-motion-poster.webp');
   v.setAttribute('src', webm?v.dataset.webm:v.dataset.mp4);
   v.load();
   v.addEventListener('playing',function(){v.classList.add('is-playing');});
@@ -449,14 +445,16 @@
   var btn=document.getElementById('menu-btn'), panel=document.getElementById('site-menu'), scrim=document.getElementById('menu-scrim');
   if(!btn||!panel||!scrim) return;
   var open=false, lastFocus=null;
+  var bg=[document.querySelector('main'),document.querySelector('footer'),document.querySelector('.brand'),document.querySelector('.lang-btn')].filter(Boolean);
   function setOpen(v){
     open=v;
     btn.setAttribute('aria-expanded', v?'true':'false');
     document.documentElement.classList.toggle('menu-open', v);
+    bg.forEach(function(el){ el.inert=v; });
     if(v){
       lastFocus=document.activeElement;
       scrim.hidden=false; panel.hidden=false;
-      requestAnimationFrame(function(){ scrim.classList.add('is-on'); panel.classList.add('is-on'); });
+      requestAnimationFrame(function(){ if(!open) return; scrim.classList.add('is-on'); panel.classList.add('is-on'); });
       var first=panel.querySelector('a');
       if(first) setTimeout(function(){ first.focus(); }, 70);
     } else {
@@ -508,6 +506,7 @@
   }
   var frame=document.querySelector('.hero-frame');
   if(frame&&!reduce&&window.matchMedia&&window.matchMedia('(min-width:861px)').matches){
+    root.setAttribute('data-parallax','on');
     var pic=frame.querySelector('picture'), vid=frame.querySelector('.hero-video'), tick=false;
     var upd=function(){
       tick=false;
