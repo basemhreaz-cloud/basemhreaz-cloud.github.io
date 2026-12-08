@@ -204,10 +204,13 @@
 <section class="hero">
   <div class="wrap hero-inner">
     <div class="hero-media">
-      <picture>
-        <source media="(max-width:860px)" srcset="/assets/portrait-square-520.webp 520w, /assets/portrait-square-760.webp 760w" sizes="92vw">
-        <img class="portrait" src="/assets/portrait-4x5-760.webp" srcset="/assets/portrait-4x5-520.webp 520w, /assets/portrait-4x5-760.webp 760w" sizes="(max-width:860px) 92vw, 430px" width="760" height="950" alt="مستر باسم حريز، مدرس لغة إنجليزية وصاحب ENGLISH SAVANT" fetchpriority="high" decoding="async">
-      </picture>
+      <div class="hero-frame">
+        <picture>
+          <source media="(max-width:860px)" srcset="/assets/portrait-4x5-520.webp 520w, /assets/portrait-4x5-760.webp 760w" sizes="92vw">
+          <img class="portrait" src="/assets/portrait-4x5-760.webp" srcset="/assets/portrait-4x5-520.webp 520w, /assets/portrait-4x5-760.webp 760w" sizes="(max-width:860px) 92vw, 430px" width="760" height="950" alt="مستر باسم حريز، مدرس لغة إنجليزية وصاحب ENGLISH SAVANT" fetchpriority="high" decoding="async">
+        </picture>
+        <video class="hero-video" muted loop playsinline autoplay preload="none" poster="/assets/portrait-motion-poster.webp" aria-hidden="true" tabindex="-1" data-mp4="/assets/portrait-motion-720.mp4" data-webm="/assets/portrait-motion-720.webm"></video>
+      </div>
       <div class="hero-media-foot">
         <img class="badge" src="/assets/mark.png" alt="ENGLISH SAVANT" width="240" height="118">
         <img class="mark" src="/assets/logo-ar-black.png" alt="مستر باسم حريز" width="127" height="130">
@@ -377,5 +380,27 @@
     <div class="foot-copy"><span>© ٢٠٢٦ ENGLISH SAVANT · كل الحقوق محفوظة</span><span>English with a Genius Mindset.</span></div>
   </div>
 </footer>
+<script>
+(function(){
+  var v=document.querySelector('.hero-video');
+  if(!v||!window.matchMedia) return;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var c=navigator.connection||navigator.mozConnection||{};
+  if(c.saveData) return;
+  if(c.effectiveType&&c.effectiveType!=='4g') return;
+  if(navigator.deviceMemory&&navigator.deviceMemory<4) return;
+  if(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<4) return;
+  var t=document.createElement('video');
+  if(!t.canPlayType) return;
+  var webm=t.canPlayType('video/webm; codecs="vp9"');
+  var mp4=t.canPlayType('video/mp4; codecs="avc1.4d401e"');
+  if(!webm&&!mp4) return;
+  v.setAttribute('src', webm?v.dataset.webm:v.dataset.mp4);
+  v.load();
+  v.addEventListener('playing',function(){v.classList.add('is-playing');});
+  v.addEventListener('error',function(){v.classList.remove('is-playing');});
+  var p=v.play(); if(p&&p.catch) p.catch(function(){});
+})();
+</script>
 </body>
 </html>

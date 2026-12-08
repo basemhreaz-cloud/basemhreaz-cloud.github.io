@@ -44,10 +44,13 @@ AR = {
 <section class="hero">
   <div class="wrap hero-inner">
     <div class="hero-media">
-      <picture>
-        <source media="(max-width:860px)" srcset="/assets/portrait-square-520.webp 520w, /assets/portrait-square-760.webp 760w" sizes="92vw">
-        <img class="portrait" src="/assets/portrait-4x5-760.webp" srcset="/assets/portrait-4x5-520.webp 520w, /assets/portrait-4x5-760.webp 760w" sizes="(max-width:860px) 92vw, 430px" width="760" height="950" alt="مستر باسم حريز، مدرس لغة إنجليزية وصاحب ENGLISH SAVANT" fetchpriority="high" decoding="async">
-      </picture>
+      <div class="hero-frame">
+        <picture>
+          <source media="(max-width:860px)" srcset="/assets/portrait-4x5-520.webp 520w, /assets/portrait-4x5-760.webp 760w" sizes="92vw">
+          <img class="portrait" src="/assets/portrait-4x5-760.webp" srcset="/assets/portrait-4x5-520.webp 520w, /assets/portrait-4x5-760.webp 760w" sizes="(max-width:860px) 92vw, 430px" width="760" height="950" alt="مستر باسم حريز، مدرس لغة إنجليزية وصاحب ENGLISH SAVANT" fetchpriority="high" decoding="async">
+        </picture>
+        <video class="hero-video" muted loop playsinline autoplay preload="none" poster="/assets/portrait-motion-poster.webp" aria-hidden="true" tabindex="-1" data-mp4="/assets/portrait-motion-720.mp4" data-webm="/assets/portrait-motion-720.webm"></video>
+      </div>
       <div class="hero-media-foot">
         <img class="badge" src="/assets/mark.png" alt="ENGLISH SAVANT" width="240" height="118">
         <img class="mark" src="/assets/logo-ar-black.png" alt="مستر باسم حريز" width="127" height="130">
@@ -195,10 +198,13 @@ EN = {
 <section class="hero">
   <div class="wrap hero-inner">
     <div class="hero-media">
-      <picture>
-        <source media="(max-width:860px)" srcset="/assets/portrait-square-520.webp 520w, /assets/portrait-square-760.webp 760w" sizes="92vw">
-        <img class="portrait" src="/assets/portrait-4x5-760.webp" srcset="/assets/portrait-4x5-520.webp 520w, /assets/portrait-4x5-760.webp 760w" sizes="(max-width:860px) 92vw, 430px" width="760" height="950" alt="Mr. Basem Hreaz, English teacher and founder of ENGLISH SAVANT" fetchpriority="high" decoding="async">
-      </picture>
+      <div class="hero-frame">
+        <picture>
+          <source media="(max-width:860px)" srcset="/assets/portrait-4x5-520.webp 520w, /assets/portrait-4x5-760.webp 760w" sizes="92vw">
+          <img class="portrait" src="/assets/portrait-4x5-760.webp" srcset="/assets/portrait-4x5-520.webp 520w, /assets/portrait-4x5-760.webp 760w" sizes="(max-width:860px) 92vw, 430px" width="760" height="950" alt="Mr. Basem Hreaz, English teacher and founder of ENGLISH SAVANT" fetchpriority="high" decoding="async">
+        </picture>
+        <video class="hero-video" muted loop playsinline autoplay preload="none" poster="/assets/portrait-motion-poster.webp" aria-hidden="true" tabindex="-1" data-mp4="/assets/portrait-motion-720.mp4" data-webm="/assets/portrait-motion-720.webm"></video>
+      </div>
       <div class="hero-media-foot">
         <img class="badge" src="/assets/mark.png" alt="ENGLISH SAVANT" width="240" height="118">
         <img class="mark" src="/assets/logo-ar-black.png" alt="Mr. Basem Hreaz" width="127" height="130">
