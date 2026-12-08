@@ -64,7 +64,10 @@
     "https://www.facebook.com/mrbasemhreaz",
     "https://www.instagram.com/mr.basemhreaz/",
     "https://www.tiktok.com/@mr.basemhreaz",
-    "https://www.youtube.com/@EnglishSavantEG"
+    "https://www.youtube.com/@EnglishSavantEG",
+    "https://wa.me/201156176205",
+    "https://basemhreaz-cloud.github.io/english-savant/",
+    "https://basemhreaz-cloud.github.io/foundation-books/"
    ]
   },
   {
@@ -94,6 +97,8 @@
     "name": "Egypt"
    },
    "sameAs": [
+    "https://basemhreaz-cloud.github.io/english-savant/",
+    "https://basemhreaz-cloud.github.io/foundation-books/",
     "https://www.facebook.com/mrbasemhreaz",
     "https://www.instagram.com/mr.basemhreaz/",
     "https://www.tiktok.com/@mr.basemhreaz",
@@ -178,7 +183,7 @@
  ]
 }
 </script>
-<script>document.documentElement.className+=' js';window.__rvT=setTimeout(function(){document.documentElement.classList.add('reveal-fallback');},1200);</script>
+<script>document.documentElement.className+=' js';window.__rvT=setTimeout(function(){document.documentElement.classList.add('reveal-fallback');},3200);</script>
 </head>
 <body>
 <script>
@@ -211,12 +216,12 @@
     <div class="bar">
       <a class="brand" href="/en/" aria-label="ENGLISH SAVANT — Mr. Basem Hreaz">
         <img class="badge" src="/assets/mark.png" alt="ENGLISH SAVANT" width="240" height="118">
-        <span class="brand-txt" lang="en" dir="ltr"><span class="brand-name">ENGLISH SAVANT</span><span class="brand-sub">English with a Genius Mindset</span></span>
+        <span class="brand-txt"><span class="brand-name">ENGLISH SAVANT</span><span class="brand-sub">English with a Genius Mindset</span></span>
         <img class="mark" src="/assets/logo-ar-black.png" alt="Mr. Basem Hreaz" width="39" height="40">
       </a>
       <nav class="topnav" aria-label="Navigation">
         <a class="lang-btn" href="/" hreflang="ar" lang="ar" aria-label="التبديل إلى العربية">ع</a>
-        <button class="menu-btn" type="button" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="site-menu" aria-haspopup="dialog">
+        <button class="menu-btn" type="button" id="menu-btn" aria-expanded="false" aria-controls="site-menu" aria-haspopup="dialog">
           <span class="menu-ico" aria-hidden="true"><span></span><span></span><span></span></span>
           <span class="menu-txt">Menu</span>
         </button>
@@ -378,6 +383,15 @@
     </div>
   </div>
 </section>
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="kicker">Keep going</span><h2>More on the English foundation</h2></div>
+    <ul>
+      <li><a href="/en/books.html">Foundation books</a> — Three printed levels: letters, then sounds, then sentences.</li>
+      <li><a href="/en/platform.html">The platform</a> — Lessons, practice and tests online, marked as you go.</li>
+    </ul>
+  </div>
+</section>
   <section class="sec">
     <div class="wrap">
       <div class="cta-band rv">
@@ -397,7 +411,7 @@
       <div>
         <div class="foot-brand">
           <img src="/assets/logo-ar-black.png" alt="Mr. Basem Hreaz" width="43" height="44" loading="lazy" decoding="async">
-          <span lang="en" dir="ltr"><strong>ENGLISH SAVANT</strong><span>English with a Genius Mindset.</span></span>
+          <span><strong>ENGLISH SAVANT</strong><span>English with a Genius Mindset.</span></span>
         </div>
         <p>Mr. Basem Hreaz — English teacher</p>
       </div>
@@ -433,7 +447,6 @@
   var webm=t.canPlayType('video/webm; codecs="vp9"');
   var mp4=t.canPlayType('video/mp4; codecs="avc1.4d401e"');
   if(!webm&&!mp4) return;
-  v.setAttribute('poster','/assets/portrait-motion-poster.webp');
   v.setAttribute('src', webm?v.dataset.webm:v.dataset.mp4);
   v.load();
   v.addEventListener('playing',function(){v.classList.add('is-playing');});
@@ -446,16 +459,14 @@
   var btn=document.getElementById('menu-btn'), panel=document.getElementById('site-menu'), scrim=document.getElementById('menu-scrim');
   if(!btn||!panel||!scrim) return;
   var open=false, lastFocus=null;
-  var bg=[document.querySelector('main'),document.querySelector('footer'),document.querySelector('.brand'),document.querySelector('.lang-btn')].filter(Boolean);
   function setOpen(v){
     open=v;
     btn.setAttribute('aria-expanded', v?'true':'false');
     document.documentElement.classList.toggle('menu-open', v);
-    bg.forEach(function(el){ el.inert=v; });
     if(v){
       lastFocus=document.activeElement;
       scrim.hidden=false; panel.hidden=false;
-      requestAnimationFrame(function(){ if(!open) return; scrim.classList.add('is-on'); panel.classList.add('is-on'); });
+      requestAnimationFrame(function(){ scrim.classList.add('is-on'); panel.classList.add('is-on'); });
       var first=panel.querySelector('a');
       if(first) setTimeout(function(){ first.focus(); }, 70);
     } else {
@@ -507,7 +518,6 @@
   }
   var frame=document.querySelector('.hero-frame');
   if(frame&&!reduce&&window.matchMedia&&window.matchMedia('(min-width:861px)').matches){
-    root.setAttribute('data-parallax','on');
     var pic=frame.querySelector('picture'), vid=frame.querySelector('.hero-video'), tick=false;
     var upd=function(){
       tick=false;

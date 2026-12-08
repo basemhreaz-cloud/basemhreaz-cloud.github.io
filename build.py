@@ -2,9 +2,9 @@
 import os, sys, re, datetime
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)) + "/gen")
 
-from shared import BASE, PAGES, ld, person_org, web_page, breadcrumb, head, header, footer, cta_band
+from shared import BASE, PAGES, ld, person_org, web_page, breadcrumb, head, header, footer, cta_band, BOOKS
 from home import HOME
-from books import BOOKS_PAGE
+from books import BOOKS_PAGE, BOOKS_AR, BOOKS_EN
 from platform import PLATFORM_PAGE
 from notes import NOTES, EXPLAIN, KG
 
@@ -41,6 +41,79 @@ ORG = {
 }
 
 
+DIGITS = str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789")
+
+
+def pages_in(spec):
+    m = re.search(r"(\d+)\s*(?:صفحة|pages)", spec.translate(DIGITS))
+    return int(m.group(1)) if m else None
+
+
+def books_list(lang):
+    rows = BOOKS_AR if lang == "ar" else BOOKS_EN
+    items = []
+    for i, r in enumerate(rows, 1):
+        book = {
+            "@type": "Book",
+            "name": r[1],
+            "alternateName": r[2],
+            "url": BOOKS + r[5],
+            "bookFormat": "https://schema.org/Paperback",
+            "inLanguage": "ar" if lang == "ar" else "en",
+            "author": {"@id": BASE + "/#person"},
+            "publisher": {"@id": BASE + "/#organization"},
+        }
+        n = pages_in(r[4])
+        if n:
+            book["numberOfPages"] = n
+        items.append({"@type": "ListItem", "position": i, "item": book})
+    return {"@type": "ItemList",
+            "@id": BASE + PAGES["books"][lang] + "#books",
+            "numberOfItems": len(items),
+            "itemListElement": items}
+
+
+REL_TEXT = {
+    "ar": {
+        "head": "كمّل من هنا",
+        "title": "صفحات تخص تأسيس الإنجليزي",
+        "items": [
+            ("/books.html", "كتب التأسيس", "ثلاثة مستويات مطبوعة: الحروف، بعدها الأصوات، بعدها الجمل."),
+            ("/notes.html", "مذكرة تأسيس إنجليزي", "الترتيب الكامل من أول حرف لحد الجملة."),
+            ("/explanation.html", "شرح إنجليزي للأطفال", "طريقة الشرح خطوة بخطوة بالعربي."),
+            ("/kg.html", "إنجليزي كي جي", "KG1 وKG2: الحروف وأصواتها وكلمات بسيطة."),
+            ("/platform.html", "المنصة", "شرح وتدريب واختبارات أونلاين بتصحيح فوري."),
+            ("/", "الرئيسية", "مستر باسم حريز وكل حاجة عن التعلّم معاه."),
+        ],
+    },
+    "en": {
+        "head": "Keep going",
+        "title": "More on the English foundation",
+        "items": [
+            ("/en/books.html", "Foundation books", "Three printed levels: letters, then sounds, then sentences."),
+            ("/en/platform.html", "The platform", "Lessons, practice and tests online, marked as you go."),
+            ("/en/", "Home", "Mr. Basem Hreaz and everything about learning with him."),
+        ],
+    },
+}
+
+
+def related(lang, page):
+    t = REL_TEXT[lang]
+    own = PAGES[page].get(lang)
+    lis = "".join(
+        f'\n      <li><a href="{href}">{name}</a> — {desc}</li>'
+        for href, name, desc in t["items"] if href != own)
+    return f"""<section class="sec">
+  <div class="wrap">
+    <div class="sec-head"><span class="kicker">{t['head']}</span><h2>{t['title']}</h2></div>
+    <ul>{lis}
+    </ul>
+  </div>
+</section>
+"""
+
+
 def graph(lang, page, name, desc, faq=None):
     person, org = person_org()
     if lang == "en":
@@ -63,6 +136,8 @@ def graph(lang, page, name, desc, faq=None):
         "publisher": {"@id": BASE + "/#organization"},
     }
     nodes = [person, org, website, web_page(lang, page, name, desc), breadcrumb(lang, page, name)]
+    if page == "books":
+        nodes.append(books_list(lang))
     if faq:
         nodes.append({
             "@type": "FAQPage",
@@ -76,7 +151,7 @@ def graph(lang, page, name, desc, faq=None):
 
 def build_page(lang, page):
     c = CONTENT[page][lang]
-    body = c["body"] + cta_band(lang, *CTA[lang]) + "</main>\n"
+    body = c["body"] + related(lang, page) + cta_band(lang, *CTA[lang]) + "</main>\n"
     html = (head(lang, page, c["title"], c["desc"], graph(lang, page, c["h1"], c["desc"], c.get("faq")))
             + header(lang, page) + body + footer(lang, page))
     html = add_reveals(html)
