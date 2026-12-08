@@ -69,9 +69,9 @@ AR = {
     "h1": "كتب مستر باسم حريز",
     "body": f"""<main id="main">
 <div class="wrap">
-  <nav class="crumbs" aria-label="مسار الصفحة"><a href="/">الرئيسية</a><span class="sep">/</span><span>كتب مستر باسم حريز</span></nav>
+  <nav class="crumbs" aria-label="مسار الصفحة"><a href="/">الرئيسية</a><span class="sep">/</span><span>سلسلة كتب التأسيس</span></nav>
   <div class="page-head">
-    <h1>كتب مستر باسم حريز</h1>
+    <h1>سلسلة كتب التأسيس</h1>
     <p class="lead">كتب مستر باسم: تلات كتب مطبوعة بتوصل الطالب من أول حرف لأول جملة، بالترتيب: الحروف، بعدها الأصوات، بعدها الجمل. كل كتاب بيبني على اللي قبله من غير ما يعيد نفس الحاجة.</p>
     <div class="page-actions">
       <a class="btn btn-primary" href="{BOOKS}" target="_blank" rel="noopener">افتح متجر الكتب</a>
