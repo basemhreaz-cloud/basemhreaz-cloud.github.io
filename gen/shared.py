@@ -56,7 +56,7 @@ INTRO_JS = """<script>
   if(!window.matchMedia||window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var el=d.createElement('div');
   el.className='intro'; el.setAttribute('aria-hidden','true');
-  el.innerHTML='<div class="intro-in"><img class="intro-badge" src="/assets/mark.webp" alt="" width="240" height="118" decoding="async"><img class="intro-mark" src="/assets/logo-ar-black.webp" alt="" width="127" height="130" decoding="async"><span class="intro-bar"><i></i></span></div>';
+  el.innerHTML='<div class="intro-in"><img class="intro-badge" src="/assets/mark.webp" alt="" width="240" height="118" decoding="async"><img class="intro-mark" src="/assets/logo-ar-black.webp" alt="" width="470" height="480" decoding="async"><span class="intro-bar"><i></i></span></div>';
   b.appendChild(el);
   var t0=Date.now(),done=false;
   function go(){
@@ -233,7 +233,7 @@ def header(lang, page):
       <a class="brand" href="{PAGES['home'][lang]}" aria-label="ENGLISH SAVANT — {'مستر باسم حريز' if lang == 'ar' else 'Mr. Basem Hreaz'}">
         <img class="badge" src="/assets/mark.webp" alt="ENGLISH SAVANT" width="240" height="118">
         <span class="brand-txt" lang="en" dir="ltr"><span class="brand-name">ENGLISH SAVANT</span><span class="brand-sub">{sub}</span></span>
-        <img class="mark" src="/assets/logo-ar-black.webp" alt="{'مستر باسم حريز' if lang == 'ar' else 'Mr. Basem Hreaz'}" width="39" height="40">
+        <img class="mark" src="/assets/logo-ar-black.webp" alt="{'مستر باسم حريز' if lang == 'ar' else 'Mr. Basem Hreaz'}" width="470" height="480">
       </a>
       <nav class="topnav" aria-label="{nav_aria}">
         <a class="lang-btn" href="{other}" hreflang="{other_lang}" lang="{other_lang}" aria-label="{aria}">{label}</a>
@@ -258,7 +258,7 @@ def cta_band(lang, heading, text, button):
     <div class="wrap">
       <div class="cta-band">
         <div class="cta-marks">
-          <img class="mark" src="/assets/logo-ar-white.webp" alt="" width="78" height="80" loading="lazy" decoding="async">
+          <img class="mark" src="/assets/logo-ar-white.webp" alt="" width="470" height="480" loading="lazy" decoding="async">
           <img class="badge" src="/assets/mark.webp" alt="ENGLISH SAVANT" width="120" height="59" loading="lazy" decoding="async">
         </div>
         <div>
@@ -280,7 +280,7 @@ def footer(lang, page):
         addr = "قراجة، كفر صقر، الشرقية، مصر"
         copy = "© ٢٠٢٦ ENGLISH SAVANT · كل الحقوق محفوظة"
         made = "مستر باسم حريز — مدرس لغة إنجليزية"
-        wa_txt = "واتساب · ٠١١٥٦١٧٦٢٠٥"
+        wa_txt = 'واتساب · <span dir="ltr">01156176205</span>'
         group_label = "انضم لجروب الواتساب"
     else:
         tag = "English with a Genius Mindset."
@@ -289,7 +289,7 @@ def footer(lang, page):
         addr = "Qaraga, Kafr Saqr, Sharqia, Egypt"
         copy = "© 2026 ENGLISH SAVANT · All rights reserved"
         made = "Mr. Basem Hreaz — English teacher"
-        wa_txt = "WhatsApp · 01156176205"
+        wa_txt = 'WhatsApp · <span dir="ltr">01156176205</span>'
         group_label = "Join the WhatsApp group"
     links = "".join(f'<a href="{PAGES[k][lang]}">{t}</a>' for k, t in NAV[lang])
     LBL = {"whatsapp": "WhatsApp", "facebook": "Facebook", "instagram": "Instagram", "tiktok": "TikTok", "youtube": "YouTube"}
@@ -300,7 +300,7 @@ def footer(lang, page):
     <div class="foot">
       <div>
         <div class="foot-brand">
-          <img src="/assets/logo-ar-black.webp" alt="{'مستر باسم حريز' if lang == 'ar' else 'Mr. Basem Hreaz'}" width="43" height="44" loading="lazy" decoding="async">
+          <img src="/assets/logo-ar-black.webp" alt="{'مستر باسم حريز' if lang == 'ar' else 'Mr. Basem Hreaz'}" width="470" height="480" loading="lazy" decoding="async">
           <span lang="en" dir="ltr"><strong lang="en" dir="ltr">ENGLISH SAVANT</strong><span lang="en" dir="ltr">{tag}</span></span>
         </div>
         <p>{made}</p>

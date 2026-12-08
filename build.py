@@ -92,7 +92,9 @@ def finalize(html, lang="ar"):
     cue = ' (يفتح في تبويب جديد)' if lang == "ar" else ' (opens in a new tab)'
     def add(m):
         inner = m.group(2)
-        if 'sr-only' in inner:
+        # Only real external links get the cue: a nested <a> would make the
+        # outer anchor swallow the inner one and break the card.
+        if 'sr-only' in inner or '<a' in inner or 'href="http' not in m.group(1):
             return m.group(0)
         return m.group(1) + inner + '<span class="sr-only">%s</span></a>' % cue
     html = re.sub(r'(<a\b[^>]*target="_blank"[^>]*>)(.*?)</a>', add, html, flags=re.S)

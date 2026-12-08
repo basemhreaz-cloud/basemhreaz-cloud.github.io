@@ -85,7 +85,7 @@ AR = {
       </div>
       <div class="hero-media-foot">
         <img class="badge" src="/assets/mark.webp" alt="ENGLISH SAVANT" width="240" height="118">
-        <img class="mark" src="/assets/logo-ar-black.webp" alt="مستر باسم حريز" width="127" height="130">
+        <img class="mark" src="/assets/logo-ar-black.webp" alt="مستر باسم حريز" width="470" height="480">
       </div>
       <p class="cap">مدرس لغة إنجليزية · تأسيس وابتدائي وإعدادي</p>
     </div>
@@ -122,7 +122,7 @@ AR = {
       <a class="door" href="{WA}" target="_blank" rel="noopener">
         <span class="door-ico">{brand_icon('whatsapp')}</span>
         <h2>كلّمني على واتساب</h2>
-        <p>احجز حصتك أو اسأل عن الكتب والمواعيد. الرد على واتساب <a href="tel:+201156176205" dir="ltr">01156176205</a>.</p>
+        <p>احجز حصتك أو اسأل عن الكتب والمواعيد. الرد على واتساب <span dir="ltr">01156176205</span>.</p>
         <span class="door-link">افتح واتساب</span>
       </a>
     </div>
@@ -225,7 +225,7 @@ AR = {
 
 EN = {
     "title": "Mr. Basem Hreaz | English teacher in Egypt and foundation English",
-    "desc": "Mr. Basem Hreaz is an English teacher in Egypt and the founder of ENGLISH SAVANT: foundation English from the first letter, school English from KG to prep, and printed books.",
+    "desc": "Mr. Basem Hreaz, English teacher in Egypt and founder of ENGLISH SAVANT: foundation English from the first letter, school English from KG to prep, printed books.",
     "h1": "Mr. Basem Hreaz",
     "faq": [
         ("Who is Mr. Basem Hreaz?",
@@ -261,7 +261,7 @@ EN = {
       </div>
       <div class="hero-media-foot">
         <img class="badge" src="/assets/mark.webp" alt="ENGLISH SAVANT" width="240" height="118">
-        <img class="mark" src="/assets/logo-ar-black.webp" alt="Mr. Basem Hreaz" width="127" height="130">
+        <img class="mark" src="/assets/logo-ar-black.webp" alt="Mr. Basem Hreaz" width="470" height="480">
       </div>
       <p class="cap">English teacher · foundation, primary and preparatory</p>
     </div>
@@ -298,7 +298,7 @@ EN = {
       <a class="door" href="{WA}" target="_blank" rel="noopener">
         <span class="door-ico">{brand_icon('whatsapp')}</span>
         <h2>Message me on WhatsApp</h2>
-        <p>Book a lesson, or ask about the books and the times. Replies on WhatsApp <a href="tel:+201156176205" dir="ltr">01156176205</a>.</p>
+        <p>Book a lesson, or ask about the books and the times. Replies on WhatsApp <span dir="ltr">01156176205</span>.</p>
         <span class="door-link">Open WhatsApp</span>
       </a>
     </div>
