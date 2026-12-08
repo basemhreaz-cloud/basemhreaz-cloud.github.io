@@ -1,0 +1,206 @@
+"""Platform page content."""
+from shared import WA, PLATFORM, stroke_icon
+
+FEATURES = {
+    "ar": [
+        ("monitor", "مناهج مصر والسعودية",
+         "شرح ومراجعة واختبار لكل وحدة، من KG١ لإعدادي على المنهج المصري، وقسم لمناهج السعودية."),
+        ("book", "تأسيس من الصفر",
+         "من أول حرف وصوته لحد أول جملة، بنفس ترتيب كتب التأسيس، خطوة بخطوة."),
+        ("test", "اختبارات وتدريبات",
+         "أسئلة جاهزة بتصحيح في وقتها، وشرح للإجابة الصح عشان تعرف ليه هي صح."),
+        ("chat", "مساعد التعلّم",
+         "اكتب سؤالك وخد شرح على مقاس مستواك، في أي وقت."),
+        ("library", "المكتبة",
+         "المذكرات وورق التدريب مترتبين حسب المرحلة، وتوصلهم من مكان واحد."),
+        ("video", "مكتبة الفيديو",
+         "شرح الوحدات على فيديو، تشوفه وقت ما تحب وترجع له تاني."),
+    ],
+    "en": [
+        ("monitor", "Egypt and Saudi curricula",
+         "A lesson, revision and a test for every unit, KG1 to prep 3 on the Egyptian curriculum, plus a Saudi curriculum section."),
+        ("book", "A start from zero",
+         "From the first letter and its sound to the first sentence, in the same order as the foundation books."),
+        ("test", "Tests and practice",
+         "Ready questions marked as you go, with an explanation of the right answer so you know why it is right."),
+        ("chat", "Learning assistant",
+         "Type your question and get an explanation at your level, any time."),
+        ("library", "The library",
+         "Notes and practice sheets arranged by stage, all reachable from one place."),
+        ("video", "Video library",
+         "Every unit explained on video, to watch when it suits you and come back to."),
+    ],
+}
+
+STEPS = {
+    "ar": [("١", "اختار مرحلتك", "من KG١ لإعدادي، أو التأسيس من الصفر، أو مسار الكبار."),
+           ("٢", "ذاكر واتدرّب", "شرح الوحدة، وبعده تدريب بتصحيح فوري وشرح للإجابة."),
+           ("٣", "راجع نتيجتك", "شوف اللي اتحسن واللي محتاج مراجعة. ولوحة الشرف بتظهر بعد اعتماد النتائج.")],
+    "en": [("1", "Pick your stage", "KG1 to prep 3, the foundation path from zero, or the adults path."),
+           ("2", "Study and practise", "The unit explained, then practice marked as you go, with the answer explained."),
+           ("3", "Check your result", "See what improved and what needs another pass. The honour board shows results once they are approved.")],
+}
+
+
+def features(lang):
+    out = []
+    for icon, title, text in FEATURES[lang]:
+        out.append(f'<article class="feature"><span class="feature-ico">{stroke_icon(icon)}</span>'
+                   f'<h3>{title}</h3><p>{text}</p></article>')
+    return "\n      ".join(out)
+
+
+def steps(lang):
+    out = []
+    for n, title, text in STEPS[lang]:
+        out.append(f'<article class="step"><span class="n">{n}</span><h3>{title}</h3><p>{text}</p></article>')
+    return "\n      ".join(out)
+
+
+AR = {
+    "title": "المنصة التعليمية | تعلّم إنجليزي مع مستر باسم حريز",
+    "desc": "منصة ENGLISH SAVANT التعليمية: شرح ومراجعة لمناهج مصر والسعودية، تأسيس من الصفر، اختبارات بتصحيح فوري، مساعد تعلّم، ومكتبة فيديو — من إعداد مستر باسم حريز.",
+    "h1": "المنصة التعليمية",
+    "body": f"""<main id="main">
+<div class="wrap">
+  <nav class="crumbs" aria-label="مسار الصفحة"><a href="/">الرئيسية</a><span class="sep">/</span><span>المنصة التعليمية</span></nav>
+  <div class="page-head">
+    <h1>المنصة التعليمية</h1>
+    <p class="lead">تعلّم إنجليزي أونلاين مع مستر باسم حريز: من KG١ لإعدادي على المنهج المصري، تأسيس من الصفر، ومسار للكبار. شرح واضح، تدريب بتصحيح فوري، واختبارات تعرف منها مستواك.</p>
+    <div class="page-actions">
+      <a class="btn btn-primary" href="{PLATFORM}" target="_blank" rel="noopener">افتح المنصة</a>
+      <a class="btn btn-ghost" href="/books.html">كتب التأسيس</a>
+    </div>
+  </div>
+</div>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">جوه المنصة</span>
+      <h2>إيه اللي هتلاقيه؟</h2>
+    </div>
+    <div class="features">
+      {features('ar')}
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--paper">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">طريقة الشغل</span>
+      <h2>بتشتغل إزاي؟</h2>
+      <p class="lead">تلات خطوات، وكل خطوة بتكمّل اللي قبلها.</p>
+    </div>
+    <div class="steps">
+      {steps('ar')}
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap about-grid">
+    <div class="about-copy">
+      <span class="kicker">قبل ما تبدأ</span>
+      <h2>المنصة على موبايلك</h2>
+      <p>المنصة بتفتح من المتصفح على أي موبايل أو تابلت، من غير ما تنزّل حاجة، ومحتاجة نت. الفيديوهات بتحتاج نت أحسن، فخليها على واي فاي لو تقدر.</p>
+      <p>ولو حابب تبدأ من الكتاب المطبوع بدل الشاشة، سلسلة التأسيس موجودة في صفحة الكتب، والاتنين بيمشوا بنفس الترتيب.</p>
+    </div>
+    <div class="panel">
+      <h3>تبدأ منين؟</h3>
+      <ul class="facts">
+        <li><span>تأسيس</span><strong>ابدأ بكتاب الحروف، وبعده الأصوات، وبعده الجمل.</strong></li>
+        <li><span>ابتدائي</span><strong>اختار صفك من KG١ لـ ٦، وامشي على وحدات المنهج.</strong></li>
+        <li><span>إعدادي</span><strong>قواعد وقراءة وكتابة، وأسئلة على شكل الامتحان.</strong></li>
+        <li><span>كبار</span><strong>مسار بيبدأ من الأساس وبسرعة تناسبك.</strong></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--tight">
+  <div class="wrap">
+    <div class="next-link">
+      <a class="btn btn-primary" href="{PLATFORM}" target="_blank" rel="noopener">افتح المنصة التعليمية</a>
+      <a class="btn btn-ghost" href="{WA}" target="_blank" rel="noopener">مش عارف تبدأ منين؟ كلّمني</a>
+    </div>
+  </div>
+</section>
+""",
+}
+
+EN = {
+    "title": "The learning platform | Learn English with Mr. Basem Hreaz",
+    "desc": "The ENGLISH SAVANT learning platform: lessons and revision for the Egyptian and Saudi curricula, a start-from-zero foundation, practice tests marked as you go, a learning assistant and a video library.",
+    "h1": "The learning platform",
+    "body": f"""<main id="main">
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/en/">Home</a><span class="sep">/</span><span>Platform</span></nav>
+  <div class="page-head">
+    <h1>The learning platform</h1>
+    <p class="lead">Learn English online with Mr. Basem Hreaz: KG1 to prep 3 on the Egyptian curriculum, a foundation path from zero, and a path for adults. Clear lessons, practice marked as you go, and tests that tell you where you stand.</p>
+    <div class="page-actions">
+      <a class="btn btn-primary" href="{PLATFORM}" target="_blank" rel="noopener">Open the platform</a>
+      <a class="btn btn-ghost" href="/en/books.html">Foundation books</a>
+    </div>
+  </div>
+</div>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Inside</span>
+      <h2>What you will find</h2>
+    </div>
+    <div class="features">
+      {features('en')}
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--paper">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">How it works</span>
+      <h2>Three steps</h2>
+      <p class="lead">Each step builds on the one before it.</p>
+    </div>
+    <div class="steps">
+      {steps('en')}
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap about-grid">
+    <div class="about-copy">
+      <span class="kicker">Before you start</span>
+      <h2>On your phone</h2>
+      <p>The platform opens in the browser on any phone or tablet, with nothing to install, and needs an internet connection. Videos need a better connection, so use Wi-Fi where you can.</p>
+      <p>If you would rather start from a printed book than a screen, the foundation series is on the books page, and both follow the same order.</p>
+    </div>
+    <div class="panel">
+      <h3>Where to begin</h3>
+      <ul class="facts">
+        <li><span>Foundation</span><strong>Start with the letters book, then sounds, then sentences.</strong></li>
+        <li><span>Primary</span><strong>Pick your class, KG1 to 6, and follow the units of your curriculum.</strong></li>
+        <li><span>Preparatory</span><strong>Grammar, reading and writing, with questions in the exam style.</strong></li>
+        <li><span>Adults</span><strong>A path that starts at the base, at a speed that suits you.</strong></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--tight">
+  <div class="wrap">
+    <div class="next-link">
+      <a class="btn btn-primary" href="{PLATFORM}" target="_blank" rel="noopener">Open the learning platform</a>
+      <a class="btn btn-ghost" href="{WA}" target="_blank" rel="noopener">Not sure where to start? Message me</a>
+    </div>
+  </div>
+</section>
+""",
+}
+
+PLATFORM_PAGE = {"ar": AR, "en": EN}

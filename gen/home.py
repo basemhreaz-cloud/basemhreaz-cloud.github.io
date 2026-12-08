@@ -1,0 +1,319 @@
+"""Home page content, Arabic and English."""
+from shared import WA, FB, IG, TT, YT, PLATFORM, BOOKS, brand_icon, stroke_icon
+
+TILES = {
+    "ar": [("whatsapp", WA, "واتساب", "٠١١٥٦١٧٦٢٠٥"),
+           ("facebook", FB, "فيسبوك", "@mrbasemhreaz"),
+           ("instagram", IG, "إنستجرام", "@mr.basemhreaz"),
+           ("tiktok", TT, "تيك توك", "@mr.basemhreaz"),
+           ("youtube", YT, "يوتيوب", "@EnglishSavantEG")],
+    "en": [("whatsapp", WA, "WhatsApp", "01156176205"),
+           ("facebook", FB, "Facebook", "@mrbasemhreaz"),
+           ("instagram", IG, "Instagram", "@mr.basemhreaz"),
+           ("tiktok", TT, "TikTok", "@mr.basemhreaz"),
+           ("youtube", YT, "YouTube", "@EnglishSavantEG")],
+}
+
+
+def tiles(lang):
+    out = []
+    for name, url, label, handle in TILES[lang]:
+        out.append(
+            f'<a class="tile" href="{url}" target="_blank" rel="noopener">'
+            f'<span class="tile-ico">{brand_icon(name)}</span>'
+            f'<span class="tile-name">{label}</span>'
+            f'<span class="tile-handle">{handle}</span></a>')
+    return "\n      ".join(out)
+
+
+AR = {
+    "title": "مستر باسم حريز | تعلّم إنجليزي مع ENGLISH SAVANT",
+    "desc": "مستر باسم حريز، مدرس لغة إنجليزية وصاحب ENGLISH SAVANT. تعلّم إنجليزي من التأسيس لحد الإعدادي: منصة شرح واختبارات، وكتب تأسيس مطبوعة، وحجز على واتساب.",
+    "h1": "مستر باسم حريز",
+    "faq": [
+        ("مين مستر باسم حريز؟",
+         "مستر باسم حريز مدرس لغة إنجليزية وصاحب ENGLISH SAVANT. بيشرح تأسيس وابتدائي وإعدادي على المنهج المصري، وكمان للكبار اللي بيبدأوا من الصفر. الاسم بيتكتب كمان «مستر باسم حرز»."),
+        ("أبدأ إنجليزي من الصفر إزاي؟",
+         "ابدأ بكتاب تأسيس الحروف، وبعده الأصوات، وبعده الجمل. ولو عايز شرح مع مدرس، افتح المنصة أو كلّمني على واتساب وأنا أقولك تبدأ منين."),
+        ("أجيب الكتب إزاي؟",
+         "الكتب مطبوعة وسلسلة من ٣ مستويات. السعر والشحن بيتبعتوا على واتساب قبل تأكيد الطلب، والتفاصيل كلها في صفحة الكتب."),
+        ("المنصة بتشتغل على الموبايل؟",
+         "أيوه، المنصة بتفتح على أي موبايل أو تابلت من المتصفح، ومحتاجة نت."),
+    ],
+    "body": f"""<main id="main">
+<section class="hero">
+  <div class="wrap hero-inner">
+    <div class="hero-copy">
+      <span class="eyebrow">ENGLISH SAVANT · من ٢٠٢٢</span>
+      <h1>مستر باسم حريز</h1>
+      <p class="hero-role">مدرس لغة إنجليزية · صاحب ENGLISH SAVANT</p>
+      <p class="lead">تعلّم إنجليزي بفهم وثقة: تأسيس من أول حرف، شرح لمناهج المدرسة، وكتب مطبوعة تعلّم الطالب ليه الإجابة صح.</p>
+      <div class="hero-actions">
+        <a class="btn btn-peach" href="/platform.html">ابدأ التعلّم</a>
+        <a class="btn btn-ghost" href="/books.html">كتب التأسيس</a>
+      </div>
+      <p class="hero-note">حصص ومجموعات في الشرقية · ومحتوى أونلاين من أي مكان</p>
+    </div>
+    <div class="brand-card">
+      <img class="badge" src="/assets/mark.png" alt="شعار ENGLISH SAVANT" width="147" height="72">
+      <div class="rule"></div>
+      <img class="mark" src="/assets/logo-ar-black.png" alt="مستر باسم حريز" width="127" height="130">
+      <p class="cap">مدرس لغة إنجليزية · تأسيس وابتدائي وإعدادي</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="start">
+  <div class="wrap">
+    <div class="doors">
+      <a class="door door--lead" href="/platform.html">
+        <span class="door-ico">{stroke_icon('monitor')}</span>
+        <h2>اتعلّم معايا</h2>
+        <p>المنصة التعليمية: شرح ومراجعة للمناهج المصرية، تأسيس من الصفر، اختبارات تفاعلية ومكتبة فيديو.</p>
+        <span class="door-link">افتح المنصة</span>
+      </a>
+      <a class="door" href="/books.html">
+        <span class="door-ico">{stroke_icon('book')}</span>
+        <h2>كتب التأسيس</h2>
+        <p>سلسلة مطبوعة من ٣ كتب: الحروف، بعدها الأصوات، بعدها الجمل. الطلب على واتساب.</p>
+        <span class="door-link">شوف الكتب</span>
+      </a>
+      <a class="door" href="{WA}" target="_blank" rel="noopener">
+        <span class="door-ico">{brand_icon('whatsapp')}</span>
+        <h2>كلّمني على واتساب</h2>
+        <p>احجز حصتك أو اسأل عن الكتب والمواعيد. الرد على واتساب ٠١١٥٦١٧٦٢٠٥.</p>
+        <span class="door-link">افتح واتساب</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--paper" id="about">
+  <div class="wrap about-grid">
+    <div class="about-copy">
+      <span class="kicker">نبذة</span>
+      <h2>مين مستر باسم حريز؟</h2>
+      <p>أنا باسم حريز، مدرس لغة إنجليزية. بدأت ENGLISH SAVANT سنة ٢٠٢٢ بفكرة واحدة: الطالب يستحق حصة تبني الفهم من الأساس، وتخليه يستخدم اللغة بنفسه بدل ما يحفظها.</p>
+      <p>بدرّس التأسيس والمرحلة الابتدائية والإعدادية على المنهج المصري، وكمان الكبار اللي بيبدأوا من الصفر. هدف الحصة إن الطالب يفهم ليه الإجابة صح، ويقدر يوصلها لوحده بعد كده.</p>
+      <p>وعشان التعلّم ميقفش عند الحصة، الشرح والتدريبات موجودين على منصة أونلاين، والتأسيس بقى سلسلة كتب مطبوعة.</p>
+    </div>
+    <div class="panel">
+      <h3>باختصار</h3>
+      <ul class="facts">
+        <li><span>الاسم</span><strong>مستر باسم حريز · Mr. Basem Hreaz</strong></li>
+        <li><span>الشغل</span><strong>مدرس لغة إنجليزية</strong></li>
+        <li><span>المراحل</span><strong>تأسيس · ابتدائي · إعدادي · كبار</strong></li>
+        <li><span>المنهج</span><strong>المناهج المصرية</strong></li>
+        <li><span>المكان</span><strong>القراجة، كفر صقر، الشرقية</strong></li>
+        <li><span>البراند</span><strong>ENGLISH SAVANT — من ٢٠٢٢</strong></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="paths">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">البداية</span>
+      <h2>تعلّم إنجليزي: تبدأ إزاي؟</h2>
+      <p class="lead">اختار الطريق اللي يشبه مستواك، وكل طريق بيوديك للمكان الصح.</p>
+    </div>
+    <div class="paths">
+      <article class="path">
+        <span class="path-n">١</span>
+        <h3>من الصفر: تأسيس</h3>
+        <p>لو لسه في أول الطريق: الحروف وصوتها وأول كلمات، وبعدها الأصوات، وبعدها الجمل — بالترتيب ده.</p>
+        <a class="link" href="/books.html">كتب التأسيس</a>
+      </article>
+      <article class="path">
+        <span class="path-n">٢</span>
+        <h3>منهج المدرسة</h3>
+        <p>لو معاك منهج وعايز تثبته: شرح ومراجعة واختبار لكل وحدة، من KG١ لإعدادي، على المنصة.</p>
+        <a class="link" href="/platform.html">افتح المنصة</a>
+      </article>
+      <article class="path">
+        <span class="path-n">٣</span>
+        <h3>كبار ومبتدئين</h3>
+        <p>لو بتبدأ إنجليزي لأول مرة أو بعد سنين، فيه مسار بيبدأ من الأساس وبسرعة تناسبك.</p>
+        <a class="link" href="/platform.html">مسار الكبار</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--paper" id="contact">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">تواصل</span>
+      <h2>كلّمني أو تابعني</h2>
+      <p class="lead">كل الحسابات دي رسمية وباسم مستر باسم حريز.</p>
+    </div>
+    <div class="contact-grid">
+      {tiles('ar')}
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">أسئلة سريعة</span>
+      <h2>أسئلة بتتكرر</h2>
+    </div>
+    <div class="faq">
+      <details><summary>مين مستر باسم حريز؟</summary><p>مستر باسم حريز مدرس لغة إنجليزية وصاحب ENGLISH SAVANT. بيشرح تأسيس وابتدائي وإعدادي على المنهج المصري، وكمان للكبار اللي بيبدأوا من الصفر. الاسم بيتكتب كمان «مستر باسم حرز».</p></details>
+      <details><summary>أبدأ إنجليزي من الصفر إزاي؟</summary><p>ابدأ بكتاب تأسيس الحروف، وبعده الأصوات، وبعده الجمل. ولو عايز شرح مع مدرس، افتح المنصة أو كلّمني على واتساب وأنا أقولك تبدأ منين.</p></details>
+      <details><summary>أجيب الكتب إزاي؟</summary><p>الكتب مطبوعة وسلسلة من ٣ مستويات. السعر والشحن بيتبعتوا على واتساب قبل تأكيد الطلب، والتفاصيل كلها في صفحة الكتب.</p></details>
+      <details><summary>المنصة بتشتغل على الموبايل؟</summary><p>أيوه، المنصة بتفتح على أي موبايل أو تابلت من المتصفح، ومحتاجة نت.</p></details>
+    </div>
+  </div>
+</section>
+""",
+}
+
+EN = {
+    "title": "Mr. Basem Hreaz | Learn English with ENGLISH SAVANT",
+    "desc": "Mr. Basem Hreaz is an English teacher in Egypt and the founder of ENGLISH SAVANT. Learn English from the first letter through school grades: lessons, practice tests and printed foundation books.",
+    "h1": "Mr. Basem Hreaz",
+    "faq": [
+        ("Who is Mr. Basem Hreaz?",
+         "Mr. Basem Hreaz is an English teacher in Egypt and the founder of ENGLISH SAVANT. He teaches foundation, primary and preparatory English on the Egyptian curriculum, and adults starting from zero."),
+        ("How do I start learning English from zero?",
+         "Start with the letters book, then sounds, then sentences. If you want a teacher alongside, open the platform or message me on WhatsApp and I will tell you where to begin."),
+        ("How do I get the books?",
+         "The books are printed, in three levels. Price and shipping are sent on WhatsApp before you confirm an order, and the books page has the full details."),
+        ("Does the platform work on a phone?",
+         "Yes. The platform opens in any phone or tablet browser and needs an internet connection."),
+    ],
+    "body": f"""<main id="main">
+<section class="hero">
+  <div class="wrap hero-inner">
+    <div class="hero-copy">
+      <span class="eyebrow">ENGLISH SAVANT · SINCE 2022</span>
+      <h1>Mr. Basem Hreaz</h1>
+      <p class="hero-role">English teacher · founder of ENGLISH SAVANT</p>
+      <p class="lead">Learn English with understanding and confidence: a real foundation from the first letter, the school curriculum explained, and printed books that teach why an answer is right.</p>
+      <div class="hero-actions">
+        <a class="btn btn-peach" href="/en/platform.html">Start learning</a>
+        <a class="btn btn-ghost" href="/en/books.html">Foundation books</a>
+      </div>
+      <p class="hero-note">Lessons and groups in Sharqia, Egypt · and online from anywhere</p>
+    </div>
+    <div class="brand-card">
+      <img class="badge" src="/assets/mark.png" alt="ENGLISH SAVANT" width="147" height="72">
+      <div class="rule"></div>
+      <img class="mark" src="/assets/logo-ar-black.png" alt="Mr. Basem Hreaz" width="127" height="130">
+      <p class="cap">English teacher · foundation, primary and preparatory</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="start">
+  <div class="wrap">
+    <div class="doors">
+      <a class="door door--lead" href="/en/platform.html">
+        <span class="door-ico">{stroke_icon('monitor')}</span>
+        <h2>Learn with me</h2>
+        <p>The learning platform: lessons and revision for the Egyptian curriculum, a start-from-zero path, practice tests and a video library.</p>
+        <span class="door-link">Open the platform</span>
+      </a>
+      <a class="door" href="/en/books.html">
+        <span class="door-ico">{stroke_icon('book')}</span>
+        <h2>Foundation books</h2>
+        <p>A printed series in three books: letters, then sounds, then sentences. Ordered on WhatsApp.</p>
+        <span class="door-link">See the books</span>
+      </a>
+      <a class="door" href="{WA}" target="_blank" rel="noopener">
+        <span class="door-ico">{brand_icon('whatsapp')}</span>
+        <h2>Message me on WhatsApp</h2>
+        <p>Book a lesson, or ask about the books and the times. Replies on WhatsApp 01156176205.</p>
+        <span class="door-link">Open WhatsApp</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--paper" id="about">
+  <div class="wrap about-grid">
+    <div class="about-copy">
+      <span class="kicker">About</span>
+      <h2>Who is Mr. Basem Hreaz?</h2>
+      <p>I am Basem Hreaz, an English teacher. I started ENGLISH SAVANT in 2022 around one idea: a student deserves a lesson that builds understanding from the base and gets them using the language themselves, instead of memorising it.</p>
+      <p>I teach foundation, primary and preparatory English on the Egyptian curriculum, and adults who are starting from zero. The goal of a lesson is that a student understands why an answer is right, and can reach it alone next time.</p>
+      <p>Learning should not stop at the lesson, so the explanations and practice also live on an online platform, and the foundation path became a printed series of books.</p>
+    </div>
+    <div class="panel">
+      <h3>At a glance</h3>
+      <ul class="facts">
+        <li><span>Name</span><strong>Mr. Basem Hreaz</strong></li>
+        <li><span>Role</span><strong>English teacher</strong></li>
+        <li><span>Stages</span><strong>Foundation · primary · preparatory · adults</strong></li>
+        <li><span>Curriculum</span><strong>Egyptian national curriculum</strong></li>
+        <li><span>Based in</span><strong>Qaraga, Kafr Saqr, Sharqia, Egypt</strong></li>
+        <li><span>Brand</span><strong>ENGLISH SAVANT — since 2022</strong></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="paths">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Starting out</span>
+      <h2>Learn English: where do you start?</h2>
+      <p class="lead">Pick the path that matches your level. Each one takes you straight to the right place.</p>
+    </div>
+    <div class="paths">
+      <article class="path">
+        <span class="path-n">1</span>
+        <h3>From zero: foundation</h3>
+        <p>If you are at the very beginning: the letters, their sounds and your first words, then sounds, then sentences, in that order.</p>
+        <a class="link" href="/en/books.html">Foundation books</a>
+      </article>
+      <article class="path">
+        <span class="path-n">2</span>
+        <h3>Your school curriculum</h3>
+        <p>If you have a school book to keep up with: a lesson, revision and a test for every unit, KG1 to prep 3, on the platform.</p>
+        <a class="link" href="/en/platform.html">Open the platform</a>
+      </article>
+      <article class="path">
+        <span class="path-n">3</span>
+        <h3>Adults and beginners</h3>
+        <p>Starting English for the first time, or after years away: a path that begins at the base, at a speed that suits you.</p>
+        <a class="link" href="/en/platform.html">The adults path</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--paper" id="contact">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Contact</span>
+      <h2>Message me or follow</h2>
+      <p class="lead">All of these accounts are official and run by Mr. Basem Hreaz.</p>
+    </div>
+    <div class="contact-grid">
+      {tiles('en')}
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Quick answers</span>
+      <h2>Common questions</h2>
+    </div>
+    <div class="faq">
+      <details><summary>Who is Mr. Basem Hreaz?</summary><p>Mr. Basem Hreaz is an English teacher in Egypt and the founder of ENGLISH SAVANT. He teaches foundation, primary and preparatory English on the Egyptian curriculum, and adults starting from zero.</p></details>
+      <details><summary>How do I start learning English from zero?</summary><p>Start with the letters book, then sounds, then sentences. If you want a teacher alongside, open the platform or message me on WhatsApp and I will tell you where to begin.</p></details>
+      <details><summary>How do I get the books?</summary><p>The books are printed, in three levels. Price and shipping are sent on WhatsApp before you confirm an order, and the books page has the full details.</p></details>
+      <details><summary>Does the platform work on a phone?</summary><p>Yes. The platform opens in any phone or tablet browser and needs an internet connection.</p></details>
+    </div>
+  </div>
+</section>
+""",
+}
+
+HOME = {"ar": AR, "en": EN}

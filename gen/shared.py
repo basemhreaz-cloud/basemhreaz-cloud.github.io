@@ -1,0 +1,249 @@
+"""Shared shell for the Mr. Basem Hreaz hub site."""
+import json, os, re
+
+BASE = "https://basemhreaz-cloud.github.io"
+PLATFORM = BASE + "/english-savant/"
+BOOKS = BASE + "/foundation-books/"
+WA = "https://wa.me/201156176205"
+FB = "https://www.facebook.com/mrbasemhreaz"
+IG = "https://www.instagram.com/mr.basemhreaz/"
+TT = "https://www.tiktok.com/@mr.basemhreaz"
+YT = "https://www.youtube.com/@EnglishSavantEG"
+SOCIAL = [("whatsapp", WA), ("facebook", FB), ("instagram", IG), ("tiktok", TT), ("youtube", YT)]
+
+PAGES = {
+    "home":     {"ar": "/",               "en": "/en/",                "file_ar": "index.html",    "file_en": "en/index.html"},
+    "books":    {"ar": "/books.html",     "en": "/en/books.html",      "file_ar": "books.html",    "file_en": "en/books.html"},
+    "platform": {"ar": "/platform.html",  "en": "/en/platform.html",   "file_ar": "platform.html", "file_en": "en/platform.html"},
+}
+
+NAV = {
+    "ar": [("home", "الرئيسية"), ("platform", "المنصة"), ("books", "الكتب")],
+    "en": [("home", "Home"), ("platform", "Platform"), ("books", "Books")],
+}
+
+ASSETS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets")
+
+STROKE = {
+    "monitor": '<rect x="2.8" y="4.2" width="18.4" height="12" rx="2.6"/><path d="M8.5 20h7M12 16.4V20"/>',
+    "book": '<path d="M4.9 4.7c0-1.2 1-2.2 2.2-2.2h12v17.7H7.1c-1.2 0-2.2 1-2.2 2.2z"/><path d="M4.9 4.7v17.7"/>',
+    "chat": '<path d="M20.4 12.3c0 3.9-3.8 7-8.4 7-1 0-2-.15-2.9-.42L4.2 20.4l1.6-3.7a6.6 6.6 0 0 1-2-4.4c0-3.9 3.7-7 8.3-7s8.3 3.1 8.3 7z"/>',
+    "test": '<rect x="4.6" y="3.4" width="14.8" height="17.2" rx="2.4"/><path d="M8.4 9h7.2M8.4 13h7.2M8.4 17h4.2"/>',
+    "library": '<rect x="3.4" y="4.6" width="5.2" height="14.8" rx="1.4"/><rect x="10.1" y="4.6" width="5.2" height="14.8" rx="1.4"/><rect x="16.8" y="4.6" width="3.8" height="14.8" rx="1.4"/>',
+    "trophy": '<path d="M8 4h8v4.4a4 4 0 0 1-8 0z"/><path d="M8 5.5H5.4V7a3.4 3.4 0 0 0 3 3.3M16 5.5h2.6V7a3.4 3.4 0 0 1-3 3.3"/><path d="M12 12.6v4.4M8.6 20.2h6.8"/>',
+    "video": '<rect x="2.8" y="4.6" width="18.4" height="14.8" rx="2.6"/><path d="M10.2 9.4l4.6 2.6-4.6 2.6z"/>',
+    "arrow": '<path d="M4.6 12h14M12.4 6.2l6 5.8-6 5.8"/>',
+}
+
+
+def brand_icon(name):
+    """Inline the official brand glyph from the simple-icons file, coloured by CSS."""
+    p = os.path.join(ASSETS, name + ".svg")
+    d = re.search(r'<path d="([^"]+)"', open(p, encoding="utf-8").read()).group(1)
+    return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="%s"/></svg>' % d
+
+
+def stroke_icon(name):
+    return ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" '
+            'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">%s</svg>' % STROKE[name])
+
+
+def head(lang, page, title, desc, jsonld):
+    p = PAGES[page]
+    canon = BASE + p[lang]
+    ar_url, en_url = BASE + p["ar"], BASE + p["en"]
+    css = "/style.css" if lang == "ar" else "/style.css"
+    og_locale = "ar_EG" if lang == "ar" else "en_US"
+    alt = "العربية" if lang == "en" else "English"
+    return f"""<!doctype html>
+<html lang="{lang}" dir="{'rtl' if lang == 'ar' else 'ltr'}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="Mr. Basem Hreaz">
+<meta name="theme-color" content="#fff3e8">
+<link rel="canonical" href="{canon}">
+<link rel="alternate" hreflang="ar" href="{ar_url}">
+<link rel="alternate" hreflang="en" href="{en_url}">
+<link rel="alternate" hreflang="x-default" href="{ar_url}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ENGLISH SAVANT">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:url" content="{canon}">
+<meta property="og:image" content="{BASE}/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="{og_locale}">
+<meta property="og:locale:alternate" content="{'en_US' if lang == 'ar' else 'ar_EG'}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon-64.png" sizes="64x64">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/es-ibm-plex-sans-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/bricolage-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{css}">
+<script type="application/ld+json">
+{jsonld}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">{'تخطَّ إلى المحتوى' if lang == 'ar' else 'Skip to content'}</a>
+"""
+
+
+def header(lang, page):
+    other = PAGES[page]["en" if lang == "ar" else "ar"]
+    other_lang = "en" if lang == "ar" else "ar"
+    label = "EN" if lang == "ar" else "ع"
+    aria = "Switch to English" if lang == "ar" else "التبديل إلى العربية"
+    sub = "English with a Genius Mindset" if lang == "ar" else "English with a Genius Mindset"
+    items = []
+    for key, text in NAV[lang]:
+        cur = ' aria-current="page"' if key == page else ""
+        items.append(f'<a href="{PAGES[key][lang]}"{cur}>{text}</a>')
+    return f"""<header class="topbar">
+  <div class="wrap">
+    <div class="bar">
+      <a class="brand" href="{PAGES['home'][lang]}" aria-label="ENGLISH SAVANT — {'مستر باسم حريز' if lang == 'ar' else 'Mr. Basem Hreaz'}">
+        <img src="/assets/logo-ar-black.png" alt="{'مستر باسم حريز' if lang == 'ar' else 'Mr. Basem Hreaz'}" width="39" height="40">
+        <span class="brand-txt"><span class="brand-name">ENGLISH SAVANT</span><span class="brand-sub">{sub}</span></span>
+      </a>
+      <nav class="topnav" aria-label="{'التنقل' if lang == 'ar' else 'Navigation'}">
+        {''.join(items)}
+        <a class="lang-btn" href="{other}" hreflang="{other_lang}" lang="{other_lang}" aria-label="{aria}">{label}</a>
+      </nav>
+    </div>
+  </div>
+</header>
+"""
+
+
+def cta_band(lang, heading, text, button):
+    return f"""  <section class="sec">
+    <div class="wrap">
+      <div class="cta-band">
+        <img class="mark" src="/assets/logo-ar-white.png" alt="" width="78" height="80" loading="lazy" decoding="async">
+        <div>
+          <h2>{heading}</h2>
+          <p>{text}</p>
+        </div>
+        <a class="btn btn-peach" href="{WA}" target="_blank" rel="noopener">{button}</a>
+      </div>
+    </div>
+  </section>
+"""
+
+
+def footer(lang, page):
+    if lang == "ar":
+        tag = "English with a Genius Mindset."
+        pages_h = "الصفحات"
+        contact_h = "التواصل"
+        addr = "القراجة، كفر صقر، الشرقية، مصر"
+        copy = "© ٢٠٢٦ ENGLISH SAVANT · كل الحقوق محفوظة"
+        made = "مستر باسم حريز — مدرس لغة إنجليزية"
+        wa_txt = "واتساب · ٠١١٥٦١٧٦٢٠٥"
+    else:
+        tag = "English with a Genius Mindset."
+        pages_h = "Pages"
+        contact_h = "Contact"
+        addr = "Qaraga, Kafr Saqr, Sharqia, Egypt"
+        copy = "© 2026 ENGLISH SAVANT · All rights reserved"
+        made = "Mr. Basem Hreaz — English teacher"
+        wa_txt = "WhatsApp · 01156176205"
+    links = "".join(f'<a href="{PAGES[k][lang]}">{t}</a>' for k, t in NAV[lang])
+    soc = "".join(f'<a href="{u}" target="_blank" rel="noopener">{n.title()}</a>'
+                  for n, u in SOCIAL if n != "whatsapp")
+    return f"""<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <div class="foot-brand">
+          <img src="/assets/logo-ar-black.png" alt="{'مستر باسم حريز' if lang == 'ar' else 'Mr. Basem Hreaz'}" width="43" height="44" loading="lazy" decoding="async">
+          <span><strong>ENGLISH SAVANT</strong><span>{tag}</span></span>
+        </div>
+        <p>{made}</p>
+      </div>
+      <div>
+        <h4>{pages_h}</h4>
+        <div class="foot-links">{links}</div>
+      </div>
+      <div>
+        <h4>{contact_h}</h4>
+        <div class="foot-links">
+          <a href="{WA}" target="_blank" rel="noopener">{wa_txt}</a>
+          {soc}
+          <span style="font-size:14px;color:var(--ink-2)">{addr}</span>
+        </div>
+      </div>
+    </div>
+    <div class="foot-copy"><span>{copy}</span><span>{tag}</span></div>
+  </div>
+</footer>
+</body>
+</html>
+"""
+
+
+def ld(data):
+    return json.dumps(data, ensure_ascii=False, indent=1)
+
+
+def person_org():
+    person = {
+        "@type": "Person",
+        "@id": BASE + "/#person",
+        "name": "باسم حريز",
+        "alternateName": ["مستر باسم حريز", "Mr. Basem Hreaz", "MR. BASEM HREAZ", "مستر باسم حرز"],
+        "jobTitle": "English teacher",
+        "description": "مدرس لغة إنجليزية مصري وصاحب ENGLISH SAVANT: تأسيس وابتدائي وإعدادي على المناهج المصرية، وكمان كبار المبتدئين.",
+        "url": BASE + "/",
+        "image": BASE + "/assets/og-cover.png",
+        "worksFor": {"@id": BASE + "/#organization"},
+        "knowsLanguage": ["ar", "en"],
+        "address": {"@type": "PostalAddress", "addressLocality": "القراجة، كفر صقر",
+                    "addressRegion": "الشرقية", "addressCountry": "EG"},
+        "sameAs": [FB, IG, TT, YT, WA, PLATFORM, BOOKS],
+    }
+    org = {
+        "@type": "EducationalOrganization",
+        "@id": BASE + "/#organization",
+        "name": "ENGLISH SAVANT",
+        "alternateName": ["English Savant", "انجلش سافانت"],
+        "slogan": "English with a Genius Mindset",
+        "foundingDate": "2022",
+        "url": BASE + "/",
+        "logo": BASE + "/assets/mark.png",
+        "image": BASE + "/assets/og-cover.png",
+        "description": "منصة تعليمية وكتب تأسيس لغة إنجليزية من إعداد مستر باسم حريز.",
+        "founder": {"@id": BASE + "/#person"},
+        "address": {"@type": "PostalAddress", "addressLocality": "القراجة، كفر صقر",
+                    "addressRegion": "الشرقية", "addressCountry": "EG"},
+        "areaServed": {"@type": "Country", "name": "Egypt"},
+        "sameAs": [PLATFORM, BOOKS, FB, IG, TT, YT],
+    }
+    return person, org
+
+
+def web_page(lang, page, name, desc):
+    return {
+        "@type": "WebPage",
+        "@id": BASE + PAGES[page][lang] + "#webpage",
+        "url": BASE + PAGES[page][lang],
+        "name": name,
+        "description": desc,
+        "inLanguage": "ar" if lang == "ar" else "en",
+        "isPartOf": {"@id": BASE + "/#website"},
+    }
+
+
+def breadcrumb(lang, page, name):
+    items = [{"@type": "ListItem", "position": 1,
+              "name": "الرئيسية" if lang == "ar" else "Home", "item": BASE + PAGES["home"][lang]}]
+    if page != "home":
+        items.append({"@type": "ListItem", "position": 2, "name": name,
+                      "item": BASE + PAGES[page][lang]})
+    return {"@type": "BreadcrumbList", "itemListElement": items}
