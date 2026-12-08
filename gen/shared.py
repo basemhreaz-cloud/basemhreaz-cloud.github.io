@@ -5,6 +5,7 @@ BASE = "https://basemhreaz-cloud.github.io"
 PLATFORM = BASE + "/english-savant/"
 BOOKS = BASE + "/foundation-books/"
 WA = "https://wa.me/201156176205"
+WA_GROUP = "https://chat.whatsapp.com/D1CvIcqPdeSCn4QCreC4QY?s=cl&amp;p=a&amp;iam=2"
 FB = "https://www.facebook.com/mrbasemhreaz"
 IG = "https://www.instagram.com/mr.basemhreaz/"
 TT = "https://www.tiktok.com/@mr.basemhreaz"
@@ -103,7 +104,10 @@ def header(lang, page):
     items = []
     for key, text in NAV[lang]:
         cur = ' aria-current="page"' if key == page else ""
-        items.append(f'<a href="{PAGES[key][lang]}"{cur}>{text}</a>')
+        items.append(f'<li><a href="{PAGES[key][lang]}"{cur}><span>{text}</span><svg class="menu-arrow" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>')
+    nav_label = "قائمة الموقع" if lang == "ar" else "Site menu"
+    menu_word = "القائمة" if lang == "ar" else "Menu"
+    nav_aria = "التنقل" if lang == "ar" else "Navigation"
     return f"""<header class="topbar">
   <div class="wrap">
     <div class="bar">
@@ -112,11 +116,19 @@ def header(lang, page):
         <span class="brand-txt"><span class="brand-name">ENGLISH SAVANT</span><span class="brand-sub">{sub}</span></span>
         <img class="mark" src="/assets/logo-ar-black.png" alt="{'مستر باسم حريز' if lang == 'ar' else 'Mr. Basem Hreaz'}" width="39" height="40">
       </a>
-      <nav class="topnav" aria-label="{'التنقل' if lang == 'ar' else 'Navigation'}">
-        {''.join(items)}
+      <nav class="topnav" aria-label="{nav_aria}">
         <a class="lang-btn" href="{other}" hreflang="{other_lang}" lang="{other_lang}" aria-label="{aria}">{label}</a>
+        <button class="menu-btn" type="button" id="menu-btn" aria-expanded="false" aria-controls="site-menu" aria-haspopup="dialog">
+          <span class="menu-ico" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span class="menu-txt">{menu_word}</span>
+        </button>
       </nav>
     </div>
+  </div>
+  <div class="menu-scrim" id="menu-scrim" hidden></div>
+  <div class="menu-panel" id="site-menu" role="dialog" aria-modal="true" aria-label="{nav_label}" hidden>
+    <p class="menu-head">{nav_label}</p>
+    <ul class="menu-list">{''.join(items)}</ul>
   </div>
 </header>
 """
@@ -147,6 +159,7 @@ def footer(lang, page):
         copy = "© ٢٠٢٦ ENGLISH SAVANT · كل الحقوق محفوظة"
         made = "مستر باسم حريز — مدرس لغة إنجليزية"
         wa_txt = "واتساب · ٠١١٥٦١٧٦٢٠٥"
+        group_label = "انضم لجروب الواتساب"
     else:
         tag = "English with a Genius Mindset."
         pages_h = "Pages"
@@ -155,6 +168,7 @@ def footer(lang, page):
         copy = "© 2026 ENGLISH SAVANT · All rights reserved"
         made = "Mr. Basem Hreaz — English teacher"
         wa_txt = "WhatsApp · 01156176205"
+        group_label = "Join the WhatsApp group"
     links = "".join(f'<a href="{PAGES[k][lang]}">{t}</a>' for k, t in NAV[lang])
     soc = "".join(f'<a href="{u}" target="_blank" rel="noopener">{n.title()}</a>'
                   for n, u in SOCIAL if n != "whatsapp")
@@ -175,6 +189,7 @@ def footer(lang, page):
       <div>
         <h4>{contact_h}</h4>
         <div class="foot-links">
+          <a class="foot-group" href="{WA_GROUP}" target="_blank" rel="noopener"><span class="foot-group-ico">{brand_icon('whatsapp')}</span>{group_label}</a>
           <a href="{WA}" target="_blank" rel="noopener">{wa_txt}</a>
           {soc}
           <span style="font-size:14px;color:var(--ink-2)">{addr}</span>
@@ -204,6 +219,42 @@ def footer(lang, page):
   v.addEventListener('playing',function(){{v.classList.add('is-playing');}});
   v.addEventListener('error',function(){{v.classList.remove('is-playing');}});
   var p=v.play(); if(p&&p.catch) p.catch(function(){{}});
+}})();
+</script>
+<script>
+(function(){{
+  var btn=document.getElementById('menu-btn'), panel=document.getElementById('site-menu'), scrim=document.getElementById('menu-scrim');
+  if(!btn||!panel||!scrim) return;
+  var open=false, lastFocus=null;
+  function setOpen(v){{
+    open=v;
+    btn.setAttribute('aria-expanded', v?'true':'false');
+    document.documentElement.classList.toggle('menu-open', v);
+    if(v){{
+      lastFocus=document.activeElement;
+      scrim.hidden=false; panel.hidden=false;
+      requestAnimationFrame(function(){{ scrim.classList.add('is-on'); panel.classList.add('is-on'); }});
+      var first=panel.querySelector('a');
+      if(first) setTimeout(function(){{ first.focus(); }}, 70);
+    }} else {{
+      scrim.classList.remove('is-on'); panel.classList.remove('is-on');
+      setTimeout(function(){{ if(!open){{ scrim.hidden=true; panel.hidden=true; }} }}, 280);
+      if(lastFocus&&lastFocus.focus) lastFocus.focus();
+    }}
+  }}
+  btn.addEventListener('click', function(){{ setOpen(!open); }});
+  scrim.addEventListener('click', function(){{ setOpen(false); }});
+  panel.addEventListener('click', function(e){{ if(e.target.closest('a')) setOpen(false); }});
+  document.addEventListener('keydown', function(e){{
+    if(!open) return;
+    if(e.key==='Escape'||e.key==='Esc'){{ e.preventDefault(); setOpen(false); return; }}
+    if(e.key==='Tab'){{
+      var f=panel.querySelectorAll('a'); if(!f.length) return;
+      var first=f[0], last=f[f.length-1];
+      if(e.shiftKey && document.activeElement===first){{ e.preventDefault(); last.focus(); }}
+      else if(!e.shiftKey && document.activeElement===last){{ e.preventDefault(); first.focus(); }}
+    }}
+  }});
 }})();
 </script>
 </body>

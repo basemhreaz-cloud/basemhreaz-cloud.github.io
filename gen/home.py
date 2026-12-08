@@ -1,5 +1,5 @@
 """Home page content, Arabic and English."""
-from shared import WA, FB, IG, TT, YT, PLATFORM, BOOKS, brand_icon, stroke_icon
+from shared import WA, WA_GROUP, FB, IG, TT, YT, PLATFORM, BOOKS, brand_icon, stroke_icon
 
 TILES = {
     "ar": [("whatsapp", WA, "واتساب", "٠١١٥٦١٧٦٢٠٥"),
@@ -160,6 +160,11 @@ AR = {
     <div class="contact-grid">
       {tiles('ar')}
     </div>
+    <a class="group-cta" href="{WA_GROUP}" target="_blank" rel="noopener">
+      <span class="group-ico">{brand_icon('whatsapp')}</span>
+      <span class="group-txt"><strong>انضم لجروب الواتساب</strong><span>تحديثات الحصص والكتب والمواعيد بتوصل على الجروب.</span></span>
+      <span class="group-go">افتح الجروب</span>
+    </a>
   </div>
 </section>
 
@@ -314,6 +319,11 @@ EN = {
     <div class="contact-grid">
       {tiles('en')}
     </div>
+    <a class="group-cta" href="{WA_GROUP}" target="_blank" rel="noopener">
+      <span class="group-ico">{brand_icon('whatsapp')}</span>
+      <span class="group-txt"><strong>Join the WhatsApp group</strong><span>Lesson updates, new books and dates land in the group.</span></span>
+      <span class="group-go">Open the group</span>
+    </a>
   </div>
 </section>
 
