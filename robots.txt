@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://basemhreaz-cloud.github.io/sitemap.xml
+Sitemap: https://basemhreaz-cloud.github.io/image-sitemap.xml

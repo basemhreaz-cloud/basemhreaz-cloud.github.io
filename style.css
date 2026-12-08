@@ -452,3 +452,13 @@ html[dir="rtl"] .menu-head,html[dir="rtl"] .foot h4,html[dir="rtl"] .panel h3,ht
   a{color:#000!important;text-decoration:underline}
   .hero-video,video{display:none!important}
 }
+
+/* ---------- intent pages: portrait beside the page head ---------- */
+.page-head.has-portrait{display:grid;grid-template-columns:minmax(0,1fr) 232px;gap:32px;align-items:start;max-width:none}
+.page-head.has-portrait .ph-txt{max-width:62ch}
+.page-portrait{background:var(--cream-2);border:1px solid var(--line);border-radius:var(--r-3);padding:8px;box-shadow:var(--sh-1)}
+.page-portrait img{width:100%;height:auto;border-radius:var(--r-2);display:block}
+@media (max-width:760px){
+  .page-head.has-portrait{grid-template-columns:1fr;gap:22px}
+  .page-portrait{max-width:250px}
+}

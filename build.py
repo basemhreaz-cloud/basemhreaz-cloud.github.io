@@ -7,9 +7,11 @@ from home import HOME
 from books import BOOKS_PAGE, BOOKS_AR, BOOKS_EN
 from platform import PLATFORM_PAGE
 from notes import NOTES, EXPLAIN, KG
+from guides import GUIDES
 
 CONTENT = {"home": HOME, "books": BOOKS_PAGE, "platform": PLATFORM_PAGE,
            "notes": NOTES, "explain": EXPLAIN, "kg": KG}
+CONTENT.update(GUIDES)
 OUT = os.path.dirname(os.path.abspath(__file__))
 TODAY = "2026-12-08"
 
@@ -186,6 +188,7 @@ def build_page(lang, page):
 
 
 def sitemap():
+    """URL sitemap: every page, no images (those live in image-sitemap.xml)."""
     rows = []
     for page in ("home", "books", "platform"):
         for lang in ("ar", "en"):
@@ -200,6 +203,9 @@ def sitemap():
     for page in ("notes", "explain", "kg"):
         rows.append(f'  <url>\n    <loc>{BASE + PAGES[page]["ar"]}</loc>\n    <lastmod>{TODAY}</lastmod>'
                     f'\n    <changefreq>monthly</changefreq>\n    <priority>0.7</priority>\n  </url>')
+    for page in GUIDES:
+        rows.append(f'  <url>\n    <loc>{BASE + PAGES[page]["ar"]}</loc>\n    <lastmod>{TODAY}</lastmod>'
+                    f'\n    <changefreq>monthly</changefreq>\n    <priority>0.6</priority>\n  </url>')
     xml = ('<?xml version="1.0" encoding="UTF-8"?>\n'
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
            'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "\n".join(rows) + "\n</urlset>\n")
@@ -207,9 +213,46 @@ def sitemap():
         f.write(xml)
 
 
+def image_sitemap():
+    """Image sitemap: his portrait on every page, the hero stills and the book covers."""
+    OG = BASE + "/assets/og-portrait-1200x630.jpg"
+
+    def entry(loc, title, caption):
+        return (f"\n    <image:image>\n      <image:loc>{loc}</image:loc>"
+                f"\n      <image:title>{title}</image:title>"
+                f"\n      <image:caption>{caption}</image:caption>\n    </image:image>")
+
+    portrait = entry(OG, "مستر باسم حريز، مدرس إنجليزي",
+                     "صورة مستر باسم حريز، مدرس لغة إنجليزية وصاحب ENGLISH SAVANT")
+    hero = (entry(BASE + "/assets/portrait-4x5-760.webp", "مستر باسم حريز",
+                  "مستر باسم حريز، الصورة الرسمية على موقع ENGLISH SAVANT")
+            + entry(BASE + "/assets/portrait-square-760.webp", "مستر باسم حريز",
+                    "صورة مربعة لمستر باسم حريز، مدرس إنجليزي"))
+    covers = (entry(BASE + "/assets/cover-l1-420.webp", "كتاب تأسيس الحروف",
+                    "المستوى الأول: الحروف من A لـ Z")
+              + entry(BASE + "/assets/cover-l2-420.webp", "كتاب تأسيس الأصوات",
+                      "المستوى الثاني: الأصوات والكلمات")
+              + entry(BASE + "/assets/cover-l3-420.webp", "كتاب تأسيس الجمل",
+                      "المستوى الثالث: من الكلمة للجملة"))
+    pages = [("/", portrait + hero), ("/en/", portrait + hero),
+             ("/books.html", covers), ("/en/books.html", covers),
+             ("/platform.html", portrait), ("/en/platform.html", portrait),
+             ("/notes.html", portrait), ("/explanation.html", portrait), ("/kg.html", portrait)]
+    for page in GUIDES:
+        pages.append((PAGES[page]["ar"], portrait))
+    rows = "".join(f'  <url>\n    <loc>{BASE + u}</loc>{imgs}\n  </url>' for u, imgs in pages)
+    xml = ('<?xml version="1.0" encoding="UTF-8"?>\n'
+           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+           'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'
+           + rows + "\n</urlset>\n")
+    with open(os.path.join(OUT, "image-sitemap.xml"), "w", encoding="utf-8") as f:
+        f.write(xml)
+
+
 def robots():
     txt = ("User-agent: *\nAllow: /\n\n"
-           f"Sitemap: {BASE}/sitemap.xml\n")
+           f"Sitemap: {BASE}/sitemap.xml\n"
+           f"Sitemap: {BASE}/image-sitemap.xml\n")
     with open(os.path.join(OUT, "robots.txt"), "w", encoding="utf-8") as f:
         f.write(txt)
 
@@ -248,8 +291,12 @@ if __name__ == "__main__":
     for page in ("notes", "explain", "kg"):
         p, n = build_page("ar", page)
         print(f"{p.replace(OUT + '/', ''):24} {n:>7} bytes")
+    for page in GUIDES:
+        p, n = build_page("ar", page)
+        print(f"{p.replace(OUT + '/', ''):24} {n:>7} bytes")
     sitemap()
+    image_sitemap()
     robots()
     notfound()
     open(os.path.join(OUT, ".nojekyll"), "w").close()
-    print("sitemap.xml, robots.txt, 404.html, .nojekyll written")
+    print("sitemap.xml, image-sitemap.xml, robots.txt, 404.html, .nojekyll written")

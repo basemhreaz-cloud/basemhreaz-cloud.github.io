@@ -28,6 +28,15 @@ PAGES = {
     "notes":    {"ar": "/notes.html",                                            "file_ar": "notes.html"},
     "explain":  {"ar": "/explanation.html",                                      "file_ar": "explanation.html"},
     "kg":       {"ar": "/kg.html",                                               "file_ar": "kg.html"},
+    # intent pages: search-entry only, never linked from the site itself
+    "who":       {"ar": "/mister-basem.html",          "file_ar": "mister-basem.html"},
+    "who_full":  {"ar": "/mister-basem-hreaz.html",    "file_ar": "mister-basem-hreaz.html"},
+    "teacher":   {"ar": "/english-teacher.html",       "file_ar": "english-teacher.html"},
+    "explainer": {"ar": "/english-explanation.html",   "file_ar": "english-explanation.html"},
+    "foundation":{"ar": "/foundation-english.html",    "file_ar": "foundation-english.html"},
+    "primary":   {"ar": "/primary-english.html",       "file_ar": "primary-english.html"},
+    "practice":  {"ar": "/primary-practice.html",      "file_ar": "primary-practice.html"},
+    "lesson":    {"ar": "/lesson-explanation.html",    "file_ar": "lesson-explanation.html"},
 }
 
 NAV = {
@@ -164,10 +173,15 @@ def head(lang, page, title, desc, jsonld):
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{canon}">
-<meta property="og:image" content="{BASE}/assets/og-cover.png">
+<meta property="og:image" content="{BASE}/assets/og-portrait-1200x630.jpg">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="{'مستر باسم حريز — ENGLISH SAVANT' if lang == 'ar' else 'Mr. Basem Hreaz — ENGLISH SAVANT'}">
+<meta property="og:image:alt" content="{'مستر باسم حريز، مدرس إنجليزي' if lang == 'ar' else 'Mr. Basem Hreaz, English teacher'}">
+<meta name="twitter:image" content="{BASE}/assets/og-portrait-1200x630.jpg">
+<meta name="twitter:image:alt" content="{'مستر باسم حريز، مدرس إنجليزي' if lang == 'ar' else 'Mr. Basem Hreaz, English teacher'}">
+<meta name="twitter:title" content="{title}">
+<meta name="twitter:description" content="{desc}">
 <meta property="og:locale" content="{og_locale}">
 <meta property="og:locale:alternate" content="{'en_US' if lang == 'ar' else 'ar_EG'}">
 <meta name="twitter:card" content="summary_large_image">
@@ -356,7 +370,11 @@ def person_org():
         "jobTitle": "English teacher",
         "description": "مدرس لغة إنجليزية مصري وصاحب ENGLISH SAVANT: تأسيس وابتدائي وإعدادي على المناهج المصرية، وكمان كبار المبتدئين.",
         "url": BASE + "/",
-        "image": BASE + "/assets/portrait-4x5-760.webp",
+        "image": {"@type": "ImageObject", "url": BASE + "/assets/og-portrait-1200x630.jpg",
+                  "width": 1200, "height": 630,
+                  "caption": "مستر باسم حريز، مدرس إنجليزي"},
+        "thumbnailUrl": BASE + "/assets/portrait-square-760.webp",
+        "areaServed": {"@type": "Country", "name": "Egypt"},
         "worksFor": {"@id": BASE + "/#organization"},
         "knowsLanguage": ["ar", "en"],
         "address": {"@type": "PostalAddress", "addressLocality": "كفر صقر",
@@ -372,7 +390,7 @@ def person_org():
         "foundingDate": "2022",
         "url": BASE + "/",
         "logo": BASE + "/assets/mark.png",
-        "image": BASE + "/assets/og-cover.png",
+        "image": BASE + "/assets/og-portrait-1200x630.jpg",
         "description": "منصة تعليمية وكتب تأسيس لغة إنجليزية من إعداد مستر باسم حريز.",
         "founder": {"@id": BASE + "/#person"},
         "address": {"@type": "PostalAddress", "addressLocality": "كفر صقر",
