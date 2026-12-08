@@ -1,5 +1,5 @@
 """Home page content, Arabic and English."""
-from shared import wa, WA, WA_GROUP, FB, IG, TT, YT, PLATFORM, BOOKS, BOOKS_SOCIAL, brand_icon, stroke_icon
+from shared import wa, WA, WA_GROUP, FB, IG, TT, YT, BOOKS, BOOKS_SOCIAL, brand_icon, stroke_icon
 
 PERSONAL = {
     "ar": [("whatsapp", WA, "مستر باسم على واتساب", "01156176205"),

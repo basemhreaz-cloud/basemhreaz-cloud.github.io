@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """Intent pages. Reached from search only: nothing on the site links to them."""
-from shared import wa, PLATFORM, WA, BOOKS
+from shared import wa, WA, BOOKS
 
 PORTRAIT = ('<div class="page-portrait"><img src="/assets/portrait-4x5-520.webp" '
             'alt="مستر باسم حريز، مدرس إنجليزي" width="520" height="650" '
@@ -20,7 +20,6 @@ def _body(h1, lead, blocks, faq):
       <h1>{h1}</h1>
       <p class="lead">{lead}</p>
       <div class="page-actions">
-        <a class="btn btn-primary" href="{PLATFORM}" target="_blank" rel="noopener">افتح المنصة</a>
         <a class="btn btn-ghost" href="{wa('عايز أسأل عن تأسيس الإنجليزي.')}" target="_blank" rel="noopener">اسأل على واتساب</a>
       </div>
     </div>

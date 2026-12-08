@@ -2,7 +2,6 @@
 import json, os, re
 
 BASE = "https://basemhreaz-cloud.github.io"
-PLATFORM = BASE + "/english-savant/sage/index.html"
 
 def wa(text=""):
     """WhatsApp link with a prefilled message, so the chat never opens empty."""
