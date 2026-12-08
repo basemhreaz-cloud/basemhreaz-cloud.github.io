@@ -322,7 +322,7 @@ def footer(lang, page):
       <div>
         <div class="foot-brand">
           <img src="/assets/logo-ar-black.webp" alt="{'مستر باسم حريز' if lang == 'ar' else 'Mr. Basem Hreaz'}" width="470" height="480" loading="lazy" decoding="async">
-          <span lang="en"><strong lang="en">ENGLISH SAVANT</strong><span lang="en">{tag}</span></span>
+          <span lang="en"><strong lang="en">ENGLISH SAVANT</strong><span lang="en"><bdi dir="ltr">{tag}</bdi></span></span>
         </div>
         <p>{made}</p>
       </div>
