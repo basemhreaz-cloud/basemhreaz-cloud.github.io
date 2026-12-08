@@ -227,7 +227,7 @@ html[dir="ltr"] .door-link::after{content:"→"}
 .doors>*,.paths>*,.books>*,.features>*,.contact-grid>*,.hero-inner>*,.foot>*{min-width:0}
 .tile{
   background:var(--paper);border:1px solid var(--line);border-radius:var(--r-2);
-  padding:18px 12px;display:flex;flex-direction:column;align-items:center;gap:9px;
+  padding:18px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;min-height:162px;
   text-align:center;box-shadow:var(--sh-1);transition:border-color .15s,box-shadow .15s,transform .15s;
 }
 .tile:hover{border-color:var(--peach);box-shadow:var(--sh-2);transform:translateY(-2px)}

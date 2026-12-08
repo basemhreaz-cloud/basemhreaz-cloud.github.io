@@ -1,5 +1,5 @@
 """Platform page content."""
-from shared import wa, WA, PLATFORM, stroke_icon
+from shared import wa, WA, stroke_icon
 
 FEATURES = {
     "ar": [
@@ -69,7 +69,6 @@ AR = {
     <p class="lead">المنصة بتتبني من جديد. لحد ما تخلص، تقدر تشوف الكتب <a href="/foundation-books/">من هنا</a>، أو تكلّمني على <a href="https://wa.me/201156176205" target="_blank" rel="noopener">واتساب</a>.</p>
     <p class="lead">تعلّم إنجليزي أونلاين مع مستر باسم حريز: من KG١ لإعدادي على المنهج المصري، تأسيس من الصفر، ومسار للكبار. شرح واضح، تدريب بتصحيح فوري، واختبارات تعرف منها مستواك.</p>
     <div class="page-actions">
-      <a class="btn btn-primary" href="{PLATFORM}" target="_blank" rel="noopener">افتح المنصة</a>
       <a class="btn btn-ghost" href="/books.html">كتب التأسيس</a>
     </div>
   </div>
@@ -123,8 +122,7 @@ AR = {
 <section class="sec sec--tight">
   <div class="wrap">
     <div class="next-link">
-      <a class="btn btn-primary" href="{PLATFORM}" target="_blank" rel="noopener">افتح المنصة التعليمية</a>
-      <a class="btn btn-ghost" href="{wa('عايز أعرف أكتر عن المنصة، ومش عارف أبدأ منين.')}" target="_blank" rel="noopener">مش عارف تبدأ منين؟ كلّمني</a>
+      <a class="btn btn-ghost" href="{wa('عايز أعرف أكتر عن المنصة، ومش عارف أبدأ منين.')}" target="_blank" rel="noopener">مش عارف تبدأ منين؟ كلّمني<span class="sr-only"> (يفتح في تبويب جديد)</span></a>
     </div>
   </div>
 </section>
@@ -143,7 +141,6 @@ EN = {
     <p class="lead">The platform is being rebuilt. Until it is ready, you can browse <a href="/foundation-books/">the books</a> or <a href="https://wa.me/201156176205" target="_blank" rel="noopener">message me on WhatsApp</a>.</p>
     <p class="lead">Learn English online with Mr. Basem Hreaz: KG1 to prep 3 on the Egyptian curriculum, a foundation path from zero, and a path for adults. Clear lessons, practice marked as you go, and tests that tell you where you stand.</p>
     <div class="page-actions">
-      <a class="btn btn-primary" href="{PLATFORM}" target="_blank" rel="noopener">Open the platform</a>
       <a class="btn btn-ghost" href="/en/books.html">Foundation books</a>
     </div>
   </div>
@@ -197,8 +194,7 @@ EN = {
 <section class="sec sec--tight">
   <div class="wrap">
     <div class="next-link">
-      <a class="btn btn-primary" href="{PLATFORM}" target="_blank" rel="noopener">Open the learning platform</a>
-      <a class="btn btn-ghost" href="{wa('I would like to know more about the platform, and I am not sure where to start.')}" target="_blank" rel="noopener">Not sure where to start? Message me</a>
+      <a class="btn btn-ghost" href="{wa('I would like to know more about the platform, and I am not sure where to start.')}" target="_blank" rel="noopener">Not sure where to start? Message me<span class="sr-only"> (opens in a new tab)</span></a>
     </div>
   </div>
 </section>
