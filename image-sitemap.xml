@@ -159,5 +159,12 @@
       <image:title>مستر باسم حريز، مدرس إنجليزي</image:title>
       <image:caption>صورة مستر باسم حريز، مدرس لغة إنجليزية وصاحب ENGLISH SAVANT</image:caption>
     </image:image>
+  </url>  <url>
+    <loc>https://basemhreaz-cloud.github.io/mr-basem-books.html</loc>
+    <image:image>
+      <image:loc>https://basemhreaz-cloud.github.io/assets/og-portrait-1200x630.jpg</image:loc>
+      <image:title>مستر باسم حريز، مدرس إنجليزي</image:title>
+      <image:caption>صورة مستر باسم حريز، مدرس لغة إنجليزية وصاحب ENGLISH SAVANT</image:caption>
+    </image:image>
   </url>
 </urlset>
