@@ -6,8 +6,10 @@ from shared import BASE, PAGES, ld, person_org, web_page, breadcrumb, head, head
 from home import HOME
 from books import BOOKS_PAGE
 from platform import PLATFORM_PAGE
+from notes import NOTES, EXPLAIN, KG
 
-CONTENT = {"home": HOME, "books": BOOKS_PAGE, "platform": PLATFORM_PAGE}
+CONTENT = {"home": HOME, "books": BOOKS_PAGE, "platform": PLATFORM_PAGE,
+           "notes": NOTES, "explain": EXPLAIN, "kg": KG}
 OUT = os.path.dirname(os.path.abspath(__file__))
 TODAY = "2026-12-08"
 
@@ -97,6 +99,9 @@ def sitemap():
             pri = "1.0" if page == "home" and lang == "ar" else ("0.8" if page != "home" else "0.9")
             rows.append(f'  <url>\n    <loc>{url}</loc>\n    <lastmod>{TODAY}</lastmod>{alts}'
                         f'\n    <changefreq>monthly</changefreq>\n    <priority>{pri}</priority>\n  </url>')
+    for page in ("notes", "explain", "kg"):
+        rows.append(f'  <url>\n    <loc>{BASE + PAGES[page]["ar"]}</loc>\n    <lastmod>{TODAY}</lastmod>'
+                    f'\n    <changefreq>monthly</changefreq>\n    <priority>0.7</priority>\n  </url>')
     xml = ('<?xml version="1.0" encoding="UTF-8"?>\n'
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
            'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "\n".join(rows) + "\n</urlset>\n")
@@ -141,6 +146,9 @@ if __name__ == "__main__":
         for lang in ("ar", "en"):
             p, n = build_page(lang, page)
             print(f"{p.replace(OUT + '/', ''):24} {n:>7} bytes")
+    for page in ("notes", "explain", "kg"):
+        p, n = build_page("ar", page)
+        print(f"{p.replace(OUT + '/', ''):24} {n:>7} bytes")
     sitemap()
     robots()
     notfound()

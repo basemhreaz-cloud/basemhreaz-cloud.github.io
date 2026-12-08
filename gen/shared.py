@@ -25,6 +25,9 @@ PAGES = {
     "home":     {"ar": "/",               "en": "/en/",                "file_ar": "index.html",    "file_en": "en/index.html"},
     "books":    {"ar": "/books.html",     "en": "/en/books.html",      "file_ar": "books.html",    "file_en": "en/books.html"},
     "platform": {"ar": "/platform.html",  "en": "/en/platform.html",   "file_ar": "platform.html", "file_en": "en/platform.html"},
+    "notes":    {"ar": "/notes.html",                                            "file_ar": "notes.html"},
+    "explain":  {"ar": "/explanation.html",                                      "file_ar": "explanation.html"},
+    "kg":       {"ar": "/kg.html",                                               "file_ar": "kg.html"},
 }
 
 NAV = {
@@ -135,7 +138,12 @@ def stroke_icon(name):
 def head(lang, page, title, desc, jsonld):
     p = PAGES[page]
     canon = BASE + p[lang]
-    ar_url, en_url = BASE + p["ar"], BASE + p["en"]
+    ar_url = BASE + p["ar"]
+    en_url = (BASE + p["en"]) if "en" in p else None
+    alts = f'<link rel="alternate" hreflang="ar" href="{ar_url}">\n'
+    if en_url:
+        alts += f'<link rel="alternate" hreflang="en" href="{en_url}">\n'
+    alts += f'<link rel="alternate" hreflang="x-default" href="{ar_url}">\n' 
     css = "/style.css" if lang == "ar" else "/style.css"
     og_locale = "ar_EG" if lang == "ar" else "en_US"
     alt = "العربية" if lang == "en" else "English"
@@ -150,9 +158,7 @@ def head(lang, page, title, desc, jsonld):
 <meta name="author" content="Mr. Basem Hreaz">
 <meta name="theme-color" content="#fff3e8">
 <link rel="canonical" href="{canon}">
-<link rel="alternate" hreflang="ar" href="{ar_url}">
-<link rel="alternate" hreflang="en" href="{en_url}">
-<link rel="alternate" hreflang="x-default" href="{ar_url}">
+{alts}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ENGLISH SAVANT">
 <meta property="og:title" content="{title}">
@@ -181,7 +187,7 @@ def head(lang, page, title, desc, jsonld):
 
 
 def header(lang, page):
-    other = PAGES[page]["en" if lang == "ar" else "ar"]
+    other = PAGES[page].get("en" if lang == "ar" else "ar") or PAGES["home"]["en" if lang == "ar" else "ar"]
     other_lang = "en" if lang == "ar" else "ar"
     label = "EN" if lang == "ar" else "ع"
     aria = "Switch to English" if lang == "ar" else "التبديل إلى العربية"
@@ -243,7 +249,7 @@ def footer(lang, page):
         addr = "قراجة، كفر صقر، الشرقية، مصر"
         copy = "© ٢٠٢٦ ENGLISH SAVANT · كل الحقوق محفوظة"
         made = "مستر باسم حريز — مدرس لغة إنجليزية"
-        wa_txt = "واتساب · 01156176205"
+        wa_txt = "واتساب · ٠١١٥٦١٧٦٢٠٥"
         group_label = "انضم لجروب الواتساب"
     else:
         tag = "English with a Genius Mindset."
