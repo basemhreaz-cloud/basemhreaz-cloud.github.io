@@ -2,7 +2,7 @@
 from shared import WA, WA_GROUP, FB, IG, TT, YT, PLATFORM, BOOKS, BOOKS_SOCIAL, brand_icon, stroke_icon
 
 PERSONAL = {
-    "ar": [("whatsapp", WA, "مستر باسم على واتساب", "٠١١٥٦١٧٦٢٠٥"),
+    "ar": [("whatsapp", WA, "مستر باسم على واتساب", "01156176205"),
            ("facebook", FB, "مستر باسم على فيسبوك", "@mrbasemhreaz"),
            ("instagram", IG, "مستر باسم على إنستجرام", "@mr.basemhreaz"),
            ("tiktok", TT, "مستر باسم على تيك توك", "@mr.basemhreaz"),
@@ -110,7 +110,7 @@ AR = {
       <a class="door" href="{WA}" target="_blank" rel="noopener">
         <span class="door-ico">{brand_icon('whatsapp')}</span>
         <h2>كلّمني على واتساب</h2>
-        <p>احجز حصتك أو اسأل عن الكتب والمواعيد. الرد على واتساب ٠١١٥٦١٧٦٢٠٥.</p>
+        <p>احجز حصتك أو اسأل عن الكتب والمواعيد. الرد على واتساب 01156176205.</p>
         <span class="door-link">افتح واتساب</span>
       </a>
     </div>

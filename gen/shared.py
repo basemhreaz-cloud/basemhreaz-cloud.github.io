@@ -243,7 +243,7 @@ def footer(lang, page):
         addr = "قراجة، كفر صقر، الشرقية، مصر"
         copy = "© ٢٠٢٦ ENGLISH SAVANT · كل الحقوق محفوظة"
         made = "مستر باسم حريز — مدرس لغة إنجليزية"
-        wa_txt = "واتساب · ٠١١٥٦١٧٦٢٠٥"
+        wa_txt = "واتساب · 01156176205"
         group_label = "انضم لجروب الواتساب"
     else:
         tag = "English with a Genius Mindset."
