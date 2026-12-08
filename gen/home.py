@@ -43,6 +43,17 @@ AR = {
     "body": f"""<main id="main">
 <section class="hero">
   <div class="wrap hero-inner">
+    <div class="hero-media">
+      <picture>
+        <source media="(max-width:860px)" srcset="/assets/portrait-square-520.webp 520w, /assets/portrait-square-760.webp 760w" sizes="92vw">
+        <img class="portrait" src="/assets/portrait-4x5-760.webp" srcset="/assets/portrait-4x5-520.webp 520w, /assets/portrait-4x5-760.webp 760w" sizes="(max-width:860px) 92vw, 430px" width="760" height="950" alt="مستر باسم حريز، مدرس لغة إنجليزية وصاحب ENGLISH SAVANT" fetchpriority="high" decoding="async">
+      </picture>
+      <div class="hero-media-foot">
+        <img class="mark" src="/assets/logo-ar-black.png" alt="مستر باسم حريز" width="127" height="130">
+      </div>
+      <p class="cap">مدرس لغة إنجليزية · تأسيس وابتدائي وإعدادي</p>
+    </div>
+    
     <div class="hero-copy">
       <span class="eyebrow">ENGLISH SAVANT · منذ ٢٠٢٢</span>
       <h1>مستر باسم حريز</h1>
@@ -53,12 +64,6 @@ AR = {
         <a class="btn btn-ghost" href="/books.html">كتب التأسيس</a>
       </div>
       <p class="hero-note">حصص ومجموعات في الشرقية · ومحتوى أونلاين من أي مكان</p>
-    </div>
-    <div class="brand-card">
-      <img class="badge" src="/assets/mark.png" alt="شعار ENGLISH SAVANT" width="147" height="72">
-      <div class="rule"></div>
-      <img class="mark" src="/assets/logo-ar-black.png" alt="مستر باسم حريز" width="127" height="130">
-      <p class="cap">مدرس لغة إنجليزية · تأسيس وابتدائي وإعدادي</p>
     </div>
   </div>
 </section>
@@ -188,6 +193,17 @@ EN = {
     "body": f"""<main id="main">
 <section class="hero">
   <div class="wrap hero-inner">
+    <div class="hero-media">
+      <picture>
+        <source media="(max-width:860px)" srcset="/assets/portrait-square-520.webp 520w, /assets/portrait-square-760.webp 760w" sizes="92vw">
+        <img class="portrait" src="/assets/portrait-4x5-760.webp" srcset="/assets/portrait-4x5-520.webp 520w, /assets/portrait-4x5-760.webp 760w" sizes="(max-width:860px) 92vw, 430px" width="760" height="950" alt="Mr. Basem Hreaz, English teacher and founder of ENGLISH SAVANT" fetchpriority="high" decoding="async">
+      </picture>
+      <div class="hero-media-foot">
+        <img class="mark" src="/assets/logo-ar-black.png" alt="Mr. Basem Hreaz" width="127" height="130">
+      </div>
+      <p class="cap">English teacher · foundation, primary and preparatory</p>
+    </div>
+    
     <div class="hero-copy">
       <span class="eyebrow">ENGLISH SAVANT · EST 2022</span>
       <h1>Mr. Basem Hreaz</h1>
@@ -198,12 +214,6 @@ EN = {
         <a class="btn btn-ghost" href="/en/books.html">Foundation books</a>
       </div>
       <p class="hero-note">Lessons and groups in Sharqia, Egypt · and online from anywhere</p>
-    </div>
-    <div class="brand-card">
-      <img class="badge" src="/assets/mark.png" alt="ENGLISH SAVANT" width="147" height="72">
-      <div class="rule"></div>
-      <img class="mark" src="/assets/logo-ar-black.png" alt="Mr. Basem Hreaz" width="127" height="130">
-      <p class="cap">English teacher · foundation, primary and preparatory</p>
     </div>
   </div>
 </section>

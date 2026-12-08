@@ -201,7 +201,7 @@ def person_org():
         "jobTitle": "English teacher",
         "description": "مدرس لغة إنجليزية مصري وصاحب ENGLISH SAVANT: تأسيس وابتدائي وإعدادي على المناهج المصرية، وكمان كبار المبتدئين.",
         "url": BASE + "/",
-        "image": BASE + "/assets/og-cover.png",
+        "image": BASE + "/assets/portrait-4x5-760.webp",
         "worksFor": {"@id": BASE + "/#organization"},
         "knowsLanguage": ["ar", "en"],
         "address": {"@type": "PostalAddress", "addressLocality": "قراجة، كفر صقر",
