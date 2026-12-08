@@ -102,7 +102,7 @@ def related(lang, page):
     t = REL_TEXT[lang]
     own = PAGES[page].get(lang)
     lis = "".join(
-        f'\n      <li><a href="{href}">{name}</a> — {desc}</li>'
+        f'\n      <li><a class="link" href="{href}">{name}</a> — {desc}</li>'
         for href, name, desc in t["items"] if href != own)
     return f"""<section class="sec">
   <div class="wrap">
