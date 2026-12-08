@@ -1,5 +1,5 @@
 """Home page content, Arabic and English."""
-from shared import WA, WA_GROUP, FB, IG, TT, YT, PLATFORM, BOOKS, BOOKS_SOCIAL, brand_icon, stroke_icon
+from shared import wa, WA, WA_GROUP, FB, IG, TT, YT, PLATFORM, BOOKS, BOOKS_SOCIAL, brand_icon, stroke_icon
 
 PERSONAL = {
     "ar": [("whatsapp", WA, "مستر باسم على واتساب", "01156176205"),
@@ -119,7 +119,7 @@ AR = {
         <p>سلسلة مطبوعة من ٣ كتب: الحروف، بعدها الأصوات، بعدها الجمل. الطلب على واتساب.</p>
         <span class="door-link">شوف الكتب</span>
       </a>
-      <a class="door" href="{WA}" target="_blank" rel="noopener">
+      <a class="door" href="{wa('السلام عليكم مستر باسم، عايز أسأل عن الحصص أو الكتب.')}" target="_blank" rel="noopener">
         <span class="door-ico">{brand_icon('whatsapp')}</span>
         <h2>كلّمني على واتساب</h2>
         <p>احجز حصتك أو اسأل عن الكتب والمواعيد. الرد على واتساب <span dir="ltr">01156176205</span>.</p>
@@ -295,7 +295,7 @@ EN = {
         <p>A printed series in three books: letters, then sounds, then sentences. Ordered on WhatsApp.</p>
         <span class="door-link">See the books</span>
       </a>
-      <a class="door" href="{WA}" target="_blank" rel="noopener">
+      <a class="door" href="{wa('السلام عليكم مستر باسم، عايز أسأل عن الحصص أو الكتب.')}" target="_blank" rel="noopener">
         <span class="door-ico">{brand_icon('whatsapp')}</span>
         <h2>Message me on WhatsApp</h2>
         <p>Book a lesson, or ask about the books and the times. Replies on WhatsApp <span dir="ltr">01156176205</span>.</p>

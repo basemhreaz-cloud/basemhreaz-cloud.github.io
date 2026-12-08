@@ -389,10 +389,6 @@ html[data-parallax="on"] .hero-frame picture{will-change:transform}
   .brand-sub{display:none}
   .topnav a{font-size:13.5px;padding:8px 10px}
 }
-@media (min-width:860px){
-  .nav-inline{display:flex;align-items:center;gap:2px;margin-inline-end:6px}
-  .menu-btn{display:none}
-}
 @media (max-width:640px){
   .paths,.steps,.features,.books{grid-template-columns:1fr}
   .contact-grid{grid-template-columns:1fr 1fr}
@@ -479,3 +475,9 @@ html[dir="rtl"] .menu-head,html[dir="rtl"] .foot h2,html[dir="rtl"] .panel h3,ht
 .nf h1{font-size:clamp(24px,3vw,34px)}
 .nf .lead{margin-top:14px;color:var(--ink-2)}
 .nf .page-actions{justify-content:center}
+
+/* desktop: the three main items sit in the bar, the menu button is for phones */
+@media (min-width:860px){
+  .nav-inline{display:flex;align-items:center;gap:2px;margin-inline-end:6px}
+  .menu-btn{display:none}
+}

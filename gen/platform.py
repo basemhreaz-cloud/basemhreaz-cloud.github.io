@@ -1,5 +1,5 @@
 """Platform page content."""
-from shared import WA, PLATFORM, stroke_icon
+from shared import wa, WA, PLATFORM, stroke_icon
 
 FEATURES = {
     "ar": [
@@ -111,7 +111,7 @@ AR = {
       <h3>تبدأ منين؟</h3>
       <ul class="facts">
         <li><span>تأسيس</span><strong>ابدأ بكتاب الحروف، وبعده الأصوات، وبعده الجمل.</strong></li>
-        <li><span>ابتدائي</span><strong>اختار صفك من KG١ لـ ٦، وامشي على وحدات المنهج.</strong></li>
+        <li><span>ابتدائي</span><strong>اختار صفك من أولى لـ سادسة ابتدائي، وامشي على وحدات المنهج.</strong></li>
         <li><span>إعدادي</span><strong>قواعد وقراءة وكتابة، وأسئلة على شكل الامتحان.</strong></li>
         <li><span>كبار</span><strong>مسار بيبدأ من الأساس وبسرعة تناسبك.</strong></li>
       </ul>
@@ -123,7 +123,7 @@ AR = {
   <div class="wrap">
     <div class="next-link">
       <a class="btn btn-primary" href="{PLATFORM}" target="_blank" rel="noopener">افتح المنصة التعليمية</a>
-      <a class="btn btn-ghost" href="{WA}" target="_blank" rel="noopener">مش عارف تبدأ منين؟ كلّمني</a>
+      <a class="btn btn-ghost" href="{wa('عايز أعرف أكتر عن المنصة، ومش عارف أبدأ منين.')}" target="_blank" rel="noopener">مش عارف تبدأ منين؟ كلّمني</a>
     </div>
   </div>
 </section>
@@ -196,7 +196,7 @@ EN = {
   <div class="wrap">
     <div class="next-link">
       <a class="btn btn-primary" href="{PLATFORM}" target="_blank" rel="noopener">Open the learning platform</a>
-      <a class="btn btn-ghost" href="{WA}" target="_blank" rel="noopener">Not sure where to start? Message me</a>
+      <a class="btn btn-ghost" href="{wa('I would like to know more about the platform, and I am not sure where to start.')}" target="_blank" rel="noopener">Not sure where to start? Message me</a>
     </div>
   </div>
 </section>

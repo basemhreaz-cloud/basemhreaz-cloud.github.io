@@ -3,6 +3,20 @@ import json, os, re
 
 BASE = "https://basemhreaz-cloud.github.io"
 PLATFORM = BASE + "/english-savant/sage/index.html"
+
+def wa(text=""):
+    """WhatsApp link with a prefilled message, so the chat never opens empty."""
+    from urllib.parse import quote
+    return WA + ("?text=" + quote(text) if text else "")
+
+CTA_WA = {
+    "ar": "السلام عليكم مستر باسم، عايز أعرف تفاصيل الحصص والكتب.",
+    "en": "Hello Mr. Basem, I would like to know about the lessons and the books.",
+}
+FOOT_WA = {
+    "ar": "السلام عليكم مستر باسم، جايب من موقع ENGLISH SAVANT.",
+    "en": "Hello Mr. Basem, I am coming from the ENGLISH SAVANT website.",
+}
 BOOKS = BASE + "/foundation-books/"
 WA = "https://wa.me/201156176205"
 WA_GROUP = "https://chat.whatsapp.com/D1CvIcqPdeSCn4QCreC4QY"
@@ -271,7 +285,7 @@ def cta_band(lang, heading, text, button):
           <h2>{heading}</h2>
           <p>{text}</p>
         </div>
-        <a class="btn btn-peach" href="{WA}" target="_blank" rel="noopener">{button}</a>
+        <a class="btn btn-peach" href="{wa(CTA_WA[lang])}" target="_blank" rel="noopener">{button}</a>
       </div>
     </div>
   </section>
@@ -319,7 +333,7 @@ def footer(lang, page):
         <h2>{contact_h}</h2>
         <div class="foot-links">
           <a class="foot-group" href="{WA_GROUP}" target="_blank" rel="noopener"><span class="foot-group-ico">{brand_icon('whatsapp')}</span>{group_label}</a>
-          <a href="{WA}" target="_blank" rel="noopener">{wa_txt}</a>
+          <a href="{wa(FOOT_WA[lang])}" target="_blank" rel="noopener">{wa_txt}</a>
           {soc}
           <span class="foot-addr">{addr}</span>
         </div>

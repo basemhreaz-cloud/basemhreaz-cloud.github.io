@@ -1,5 +1,5 @@
 """Books page content."""
-from shared import WA, BOOKS
+from shared import wa, WA, BOOKS
 
 BOOKS_AR = [
     ("LEVEL 1", "تأسيس الحروف", "Letters · الحروف من A لـ Z",
@@ -75,7 +75,7 @@ AR = {
     <p class="lead">تلات كتب مطبوعة بتوصل الطالب من أول حرف لأول جملة، بالترتيب: الحروف، بعدها الأصوات، بعدها الجمل. كل كتاب بيبني على اللي قبله من غير ما يعيد نفس الحاجة.</p>
     <div class="page-actions">
       <a class="btn btn-primary" href="{BOOKS}" target="_blank" rel="noopener">افتح متجر الكتب</a>
-      <a class="btn btn-ghost" href="{WA}" target="_blank" rel="noopener">اطلب على واتساب</a>
+      <a class="btn btn-ghost" href="{wa('عايز أطلب كتب التأسيس (الحروف / الأصوات / الجمل). ممكن السعر وتفاصيل التوصيل؟')}" target="_blank" rel="noopener">اطلب على واتساب</a>
     </div>
   </div>
 </div>
@@ -100,7 +100,7 @@ AR = {
       <h3>إزاي تطلب</h3>
       <ul class="facts">
         <li><span>١</span><strong>اختار الكتاب اللي عايزه من التلاتة.</strong></li>
-        <li><span>٢</span><strong>دوس «اطلب على واتساب» وهتفتح رسالة فيها اسم الكتاب.</strong></li>
+        <li><span>٢</span><strong>دوس «اطلب على واتساب» وهتفتح رسالة مكتوبة فيها اسم السلسلة، زوّد اسم الكتاب اللي عايزه وابعت.</strong></li>
         <li><span>٣</span><strong>بنرد عليك بالسعر وتفاصيل التوصيل، وبعد موافقتك بنأكد الطلب.</strong></li>
         <li><span>٤</span><strong>مش عارف تبدأ بأنهي مستوى؟ ابعت سن الطفل وهو بيعرف إيه، ونقولك الكتاب المناسب.</strong></li>
       </ul>
@@ -136,7 +136,7 @@ EN = {
     <p class="lead">Three printed books that take a student from the first letter to the first sentence, in order: letters, then sounds, then sentences. Each book starts where the last one ended, without repeating the same ground.</p>
     <div class="page-actions">
       <a class="btn btn-primary" href="{BOOKS}" target="_blank" rel="noopener">Open the books store</a>
-      <a class="btn btn-ghost" href="{WA}" target="_blank" rel="noopener">Order on WhatsApp</a>
+      <a class="btn btn-ghost" href="{wa('I would like to order the foundation books (letters / sounds / sentences). Could you send the price and the delivery details?')}" target="_blank" rel="noopener">Order on WhatsApp</a>
     </div>
   </div>
 </div>

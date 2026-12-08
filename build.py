@@ -2,7 +2,7 @@
 import os, sys, re, datetime, glob, json, html, hashlib, subprocess
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)) + "/gen")
 
-from shared import BASE, PAGES, ld, person_org, web_page, breadcrumb, head, header, footer, cta_band, BOOKS
+from shared import BASE, PAGES, ld, person_org, web_page, breadcrumb, head, header, footer, cta_band, BOOKS, wa
 from home import HOME
 from books import BOOKS_PAGE, BOOKS_AR, BOOKS_EN
 from platform import PLATFORM_PAGE
@@ -159,7 +159,7 @@ def books_list(lang):
 
 REL_TEXT = {
     "ar": {
-        "head": "كمّل من هنا",
+        "head": "اقرأ كمان",
         "title": "صفحات تخص تأسيس الإنجليزي",
         "items": [
             ("/books.html", "كتب التأسيس", "ثلاثة مستويات مطبوعة: الحروف، بعدها الأصوات، بعدها الجمل."),
@@ -167,7 +167,6 @@ REL_TEXT = {
             ("/explanation.html", "شرح إنجليزي للأطفال", "طريقة الشرح خطوة بخطوة بالعربي."),
             ("/kg.html", "إنجليزي كي جي", "KG1 وKG2: الحروف وأصواتها وكلمات بسيطة."),
             ("/platform.html", "المنصة", "شرح وتدريب واختبارات أونلاين بتصحيح فوري."),
-            ("/", "الرئيسية", "مستر باسم حريز وكل حاجة عن التعلّم معاه."),
         ],
     },
     "en": {
@@ -176,7 +175,7 @@ REL_TEXT = {
         "items": [
             ("/en/books.html", "Foundation books", "Three printed levels: letters, then sounds, then sentences."),
             ("/en/platform.html", "The platform", "Lessons, practice and tests online, marked as you go."),
-            ("/en/", "Home", "Mr. Basem Hreaz and everything about learning with him."),
+
         ],
     },
 }
@@ -336,11 +335,14 @@ def notfound():
       <a class="btn btn-primary" href="/">الرئيسية</a>
       <a class="btn btn-ghost" href="/platform.html">المنصة</a>
       <a class="btn btn-ghost" href="/books.html">الكتب</a>
+      <a class="btn btn-ghost" href="WALINK" target="_blank" rel="noopener">كلّم مستر على واتساب</a>
     </div>
+    <p class="nf-more">أو ابدأ من: <a href="/notes.html">مذكرة تأسيس إنجليزي</a> · <a href="/explanation.html">شرح إنجليزي للأطفال</a> · <a href="/kg.html">إنجليزي كي جي</a></p>
   </div>
 </section>
 </main>
 """
+    body = body.replace("WALINK", wa("السلام عليكم مستر باسم، وصلت لصفحة مش موجودة وعايز أسأل."))
     page404 = finalize(h + header("ar", "home") + body + footer("ar", "home"), "ar")
     with open(os.path.join(OUT, "404.html"), "w", encoding="utf-8") as f:
         f.write(page404)

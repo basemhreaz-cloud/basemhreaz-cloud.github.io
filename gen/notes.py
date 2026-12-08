@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-from shared import PLATFORM, WA
+from shared import wa, PLATFORM, WA
 
 _LINKS = ('<p class="lead">كمّل من هنا: <a href="/books.html">كتب التأسيس</a> · '
           '<a href="/platform.html">المنصة</a> · <a href="/kg.html">إنجليزي كي جي</a> · '
@@ -17,7 +17,7 @@ NOTES = {"ar": {
     <p class="lead">مذكرة التأسيس هي نقطة البداية: من أول حرف إنجليزي لحد ما الطالب يقرأ ويكتب جملة كاملة بنفسه. الترتيب ثابت، وكل خطوة بتبني على اللي قبلها من غير ما تعيد نفس الحاجة.</p>
     <div class="page-actions">
       <a class="btn btn-primary" href="{PLATFORM}" target="_blank" rel="noopener">افتح المنصة</a>
-      <a class="btn btn-ghost" href="{WA}" target="_blank" rel="noopener">اسأل على واتساب</a>
+      <a class="btn btn-ghost" href="{wa('عايز أعرف تفاصيل مذكرة تأسيس الإنجليزي.')}" target="_blank" rel="noopener">اسأل على واتساب</a>
     </div>
   </div>
 </div>
@@ -51,7 +51,7 @@ EXPLAIN = {"ar": {
     <p class="lead">الطفل مبيتعلمش إنجليزي بالحفظ. بنشرح بالعربي، بخطوات صغيرة، وبنسيبه يجرّب بنفسه بعد كل خطوة، لحد ما يقرأ لوحده.</p>
     <div class="page-actions">
       <a class="btn btn-primary" href="{PLATFORM}" target="_blank" rel="noopener">افتح المنصة</a>
-      <a class="btn btn-ghost" href="{WA}" target="_blank" rel="noopener">اسأل على واتساب</a>
+      <a class="btn btn-ghost" href="{wa('عايز أعرف تفاصيل مذكرة تأسيس الإنجليزي.')}" target="_blank" rel="noopener">اسأل على واتساب</a>
     </div>
   </div>
 </div>
@@ -85,7 +85,7 @@ KG = {"ar": {
     <p class="lead">كي جي مش وقت قواعد. الوقت ده للحروف وأصواتها وكلمات قليلة الطفل يقدر يستخدمها، ولإنه يحب الإنجليزي قبل ما يتعلمه.</p>
     <div class="page-actions">
       <a class="btn btn-primary" href="{PLATFORM}" target="_blank" rel="noopener">افتح المنصة</a>
-      <a class="btn btn-ghost" href="{WA}" target="_blank" rel="noopener">اسأل على واتساب</a>
+      <a class="btn btn-ghost" href="{wa('عايز أعرف تفاصيل مذكرة تأسيس الإنجليزي.')}" target="_blank" rel="noopener">اسأل على واتساب</a>
     </div>
   </div>
 </div>

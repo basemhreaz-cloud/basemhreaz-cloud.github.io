@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """Intent pages. Reached from search only: nothing on the site links to them."""
-from shared import PLATFORM, WA, BOOKS
+from shared import wa, PLATFORM, WA, BOOKS
 
 PORTRAIT = ('<div class="page-portrait"><img src="/assets/portrait-4x5-520.webp" '
             'alt="مستر باسم حريز، مدرس إنجليزي" width="520" height="650" '
@@ -21,7 +21,7 @@ def _body(h1, lead, blocks, faq):
       <p class="lead">{lead}</p>
       <div class="page-actions">
         <a class="btn btn-primary" href="{PLATFORM}" target="_blank" rel="noopener">افتح المنصة</a>
-        <a class="btn btn-ghost" href="{WA}" target="_blank" rel="noopener">اسأل على واتساب</a>
+        <a class="btn btn-ghost" href="{wa('عايز أسأل عن تأسيس الإنجليزي.')}" target="_blank" rel="noopener">اسأل على واتساب</a>
       </div>
     </div>
     {PORTRAIT}
@@ -84,7 +84,7 @@ FOUNDATION_FAQ = [
 
 PRIMARY_FAQ = [
     ("شرح ابتدائي من كام لـ كام؟",
-     "من KG١ لـ ٦ على المنهج المصري، وبعدها المرحلة الإعدادية."),
+     "من أولى ابتدائي لـ سادسة ابتدائي على المنهج المصري، وبعدها المرحلة الإعدادية."),
     ("الطالب في رابعة ومش عارف الحروف؟",
      "بنبدأ من الحروف والأصوات، وبعدها نرجع لمنهج صفه. الأساس الأول، والمنهج بيلحقه."),
     ("فيه امتحانات؟",
@@ -192,7 +192,7 @@ TEACHER = {"ar": {
     "faq": TEACHER_FAQ,
     "body": _body(
         "مدرس انجليزي",
-        "لو بتدور على مدرس انجليزي يبني الأساس بدل ما يحفظ، الشغل هنا بيمشي بالترتيب: شرح بالعربي، "
+        "لو بتدور على مدرس إنجليزي يبني الأساس بدل ما يحفظ، الشغل هنا بيمشي بالترتيب: شرح بالعربي، "
         "تدريب بعد كل خطوة، ومراجعة توريك الطالب وقف فين.",
         """<div class="sec-head"><span class="kicker">الشغل</span><h2>بيشتغل على إيه؟</h2></div>
     <ul>
@@ -337,7 +337,7 @@ PRACTICE = {"ar": {
       <li>تدريب على نفس الخطوة اللي اتشرحت للتو، مش على حاجة لسه ما اتغطتش.</li>
       <li>تصحيح في وقته، والشرح بيوضح ليه الإجابة صح.</li>
       <li>مراجعة بتوريك اللي اتحسن واللي محتاج مراجعة.</li>
-      <li>اختبار في آخر كل وحدة، وشهادة في آخر الكتاب.</li>
+      <li>اختبار في آخر كل وحدة على المنصة، بتصحيح فوري.</li>
     </ul>
 
     <div class="sec-head"><span class="kicker">في البيت</span><h2>تدريب في البيت إزاي؟</h2></div>
