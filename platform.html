@@ -149,8 +149,33 @@
  ]
 }
 </script>
+<script>document.documentElement.className+=' js';window.__rvT=setTimeout(function(){document.documentElement.classList.add('reveal-fallback');},3200);</script>
 </head>
 <body>
+<script>
+(function(){
+  var d=document,b=d.body;
+  if(!b) return;
+  try{ if(sessionStorage.getItem('es-intro-seen')) return; sessionStorage.setItem('es-intro-seen','1'); }catch(e){}
+  if(!window.matchMedia||window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var el=d.createElement('div');
+  el.className='intro'; el.setAttribute('aria-hidden','true');
+  el.innerHTML='<div class="intro-in"><img class="intro-badge" src="/assets/mark.png" alt="" width="240" height="118" decoding="async"><img class="intro-mark" src="/assets/logo-ar-black.png" alt="" width="127" height="130" decoding="async"><span class="intro-bar"><i></i></span></div>';
+  b.appendChild(el);
+  var t0=Date.now(),done=false;
+  function go(){
+    if(done) return; done=true;
+    var wait=Math.max(0,430-(Date.now()-t0));
+    setTimeout(function(){
+      el.classList.add('is-done');
+      setTimeout(function(){ if(el.parentNode) el.parentNode.removeChild(el); },520);
+    },wait);
+  }
+  if(d.readyState==='complete') go();
+  else window.addEventListener('load',go,{once:true});
+  setTimeout(go,1200);
+})();
+</script>
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
 <header class="topbar">
   <div class="wrap">
@@ -190,32 +215,32 @@
 
 <section class="sec">
   <div class="wrap">
-    <div class="sec-head">
+    <div class="sec-head rv">
       <span class="kicker">جوه المنصة</span>
       <h2>إيه اللي هتلاقيه؟</h2>
     </div>
     <div class="features">
-      <article class="feature"><span class="feature-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.8" y="4.2" width="18.4" height="12" rx="2.6"/><path d="M8.5 20h7M12 16.4V20"/></svg></span><h3>مناهج مصر والسعودية</h3><p>شرح ومراجعة واختبار لكل وحدة، من KG١ لإعدادي على المنهج المصري، وقسم لمناهج السعودية.</p></article>
-      <article class="feature"><span class="feature-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.9 4.7c0-1.2 1-2.2 2.2-2.2h12v17.7H7.1c-1.2 0-2.2 1-2.2 2.2z"/><path d="M4.9 4.7v17.7"/></svg></span><h3>تأسيس من الصفر</h3><p>من أول حرف وصوته لحد أول جملة، بنفس ترتيب كتب التأسيس، خطوة بخطوة.</p></article>
-      <article class="feature"><span class="feature-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.6" y="3.4" width="14.8" height="17.2" rx="2.4"/><path d="M8.4 9h7.2M8.4 13h7.2M8.4 17h4.2"/></svg></span><h3>اختبارات وتدريبات</h3><p>أسئلة جاهزة بتصحيح في وقتها، وشرح للإجابة الصح عشان تعرف ليه هي صح.</p></article>
-      <article class="feature"><span class="feature-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.4 12.3c0 3.9-3.8 7-8.4 7-1 0-2-.15-2.9-.42L4.2 20.4l1.6-3.7a6.6 6.6 0 0 1-2-4.4c0-3.9 3.7-7 8.3-7s8.3 3.1 8.3 7z"/></svg></span><h3>مساعد التعلّم</h3><p>اكتب سؤالك وخد شرح على مقاس مستواك، في أي وقت.</p></article>
-      <article class="feature"><span class="feature-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.4" y="4.6" width="5.2" height="14.8" rx="1.4"/><rect x="10.1" y="4.6" width="5.2" height="14.8" rx="1.4"/><rect x="16.8" y="4.6" width="3.8" height="14.8" rx="1.4"/></svg></span><h3>المكتبة</h3><p>المذكرات وورق التدريب مترتبين حسب المرحلة، وتوصلهم من مكان واحد.</p></article>
-      <article class="feature"><span class="feature-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.8" y="4.6" width="18.4" height="14.8" rx="2.6"/><path d="M10.2 9.4l4.6 2.6-4.6 2.6z"/></svg></span><h3>مكتبة الفيديو</h3><p>شرح الوحدات على فيديو، تشوفه وقت ما تحب وترجع له تاني.</p></article>
+      <article class="feature rv"><span class="feature-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.8" y="4.2" width="18.4" height="12" rx="2.6"/><path d="M8.5 20h7M12 16.4V20"/></svg></span><h3>مناهج مصر والسعودية</h3><p>شرح ومراجعة واختبار لكل وحدة، من KG١ لإعدادي على المنهج المصري، وقسم لمناهج السعودية.</p></article>
+      <article class="feature rv"><span class="feature-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.9 4.7c0-1.2 1-2.2 2.2-2.2h12v17.7H7.1c-1.2 0-2.2 1-2.2 2.2z"/><path d="M4.9 4.7v17.7"/></svg></span><h3>تأسيس من الصفر</h3><p>من أول حرف وصوته لحد أول جملة، بنفس ترتيب كتب التأسيس، خطوة بخطوة.</p></article>
+      <article class="feature rv"><span class="feature-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.6" y="3.4" width="14.8" height="17.2" rx="2.4"/><path d="M8.4 9h7.2M8.4 13h7.2M8.4 17h4.2"/></svg></span><h3>اختبارات وتدريبات</h3><p>أسئلة جاهزة بتصحيح في وقتها، وشرح للإجابة الصح عشان تعرف ليه هي صح.</p></article>
+      <article class="feature rv"><span class="feature-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.4 12.3c0 3.9-3.8 7-8.4 7-1 0-2-.15-2.9-.42L4.2 20.4l1.6-3.7a6.6 6.6 0 0 1-2-4.4c0-3.9 3.7-7 8.3-7s8.3 3.1 8.3 7z"/></svg></span><h3>مساعد التعلّم</h3><p>اكتب سؤالك وخد شرح على مقاس مستواك، في أي وقت.</p></article>
+      <article class="feature rv"><span class="feature-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.4" y="4.6" width="5.2" height="14.8" rx="1.4"/><rect x="10.1" y="4.6" width="5.2" height="14.8" rx="1.4"/><rect x="16.8" y="4.6" width="3.8" height="14.8" rx="1.4"/></svg></span><h3>المكتبة</h3><p>المذكرات وورق التدريب مترتبين حسب المرحلة، وتوصلهم من مكان واحد.</p></article>
+      <article class="feature rv"><span class="feature-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.8" y="4.6" width="18.4" height="14.8" rx="2.6"/><path d="M10.2 9.4l4.6 2.6-4.6 2.6z"/></svg></span><h3>مكتبة الفيديو</h3><p>شرح الوحدات على فيديو، تشوفه وقت ما تحب وترجع له تاني.</p></article>
     </div>
   </div>
 </section>
 
 <section class="sec sec--paper">
   <div class="wrap">
-    <div class="sec-head">
+    <div class="sec-head rv">
       <span class="kicker">طريقة الشغل</span>
       <h2>بتشتغل إزاي؟</h2>
       <p class="lead">تلات خطوات، وكل خطوة بتكمّل اللي قبلها.</p>
     </div>
     <div class="steps">
-      <article class="step"><span class="n">١</span><h3>اختار مرحلتك</h3><p>من KG١ لإعدادي، أو التأسيس من الصفر، أو مسار الكبار.</p></article>
-      <article class="step"><span class="n">٢</span><h3>ذاكر واتدرّب</h3><p>شرح الوحدة، وبعده تدريب بتصحيح فوري وشرح للإجابة.</p></article>
-      <article class="step"><span class="n">٣</span><h3>راجع نتيجتك</h3><p>شوف اللي اتحسن واللي محتاج مراجعة. ولوحة الشرف بتظهر بعد اعتماد النتائج.</p></article>
+      <article class="step rv"><span class="n">١</span><h3>اختار مرحلتك</h3><p>من KG١ لإعدادي، أو التأسيس من الصفر، أو مسار الكبار.</p></article>
+      <article class="step rv"><span class="n">٢</span><h3>ذاكر واتدرّب</h3><p>شرح الوحدة، وبعده تدريب بتصحيح فوري وشرح للإجابة.</p></article>
+      <article class="step rv"><span class="n">٣</span><h3>راجع نتيجتك</h3><p>شوف اللي اتحسن واللي محتاج مراجعة. ولوحة الشرف بتظهر بعد اعتماد النتائج.</p></article>
     </div>
   </div>
 </section>
@@ -228,7 +253,7 @@
       <p>المنصة بتفتح من المتصفح على أي موبايل أو تابلت، من غير ما تنزّل حاجة، ومحتاجة نت. الفيديوهات بتحتاج نت أحسن، فخليها على واي فاي لو تقدر.</p>
       <p>ولو حابب تبدأ من الكتاب المطبوع بدل الشاشة، سلسلة التأسيس موجودة في صفحة الكتب، والاتنين بيمشوا بنفس الترتيب.</p>
     </div>
-    <div class="panel">
+    <div class="panel rv">
       <h3>تبدأ منين؟</h3>
       <ul class="facts">
         <li><span>تأسيس</span><strong>ابدأ بكتاب الحروف، وبعده الأصوات، وبعده الجمل.</strong></li>
@@ -250,7 +275,7 @@
 </section>
   <section class="sec">
     <div class="wrap">
-      <div class="cta-band">
+      <div class="cta-band rv">
         <img class="mark" src="/assets/logo-ar-white.png" alt="" width="78" height="80" loading="lazy" decoding="async">
         <div>
           <h2>جاهز تبدأ؟</h2>
@@ -344,6 +369,52 @@
       else if(!e.shiftKey && document.activeElement===last){ e.preventDefault(); first.focus(); }
     }
   });
+})();
+</script>
+<script>
+(function(){
+  var root=document.documentElement;
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(window.__rvT) clearTimeout(window.__rvT);
+  var items=[].slice.call(document.querySelectorAll('.rv, .faq details'));
+  var fired=false;
+  if(reduce||!('IntersectionObserver' in window)){
+    root.classList.add('reveal-fallback');
+  } else {
+    items.forEach(function(el){
+      var p=el.parentNode;
+      if(p&&p.children&&p.children.length>1){
+        var i=[].indexOf.call(p.children,el);
+        if(i>0) el.style.setProperty('--d',Math.min(i,6)*70+'ms');
+      }
+    });
+    var io=new IntersectionObserver(function(list){
+      for(var i=0;i<list.length;i++){
+        fired=true;
+        if(list[i].isIntersecting){ list[i].target.classList.add('is-in'); io.unobserve(list[i].target); }
+      }
+    },{rootMargin:'0px 0px -6% 0px',threshold:0.06});
+    items.forEach(function(el){ io.observe(el); });
+    setTimeout(function(){ if(!fired) root.classList.add('reveal-fallback'); },2500);
+  }
+  var frame=document.querySelector('.hero-frame');
+  if(frame&&!reduce&&window.matchMedia&&window.matchMedia('(min-width:861px)').matches){
+    var pic=frame.querySelector('picture'), vid=frame.querySelector('.hero-video'), tick=false;
+    var upd=function(){
+      tick=false;
+      var r=frame.getBoundingClientRect();
+      if(r.bottom<-200||r.top>window.innerHeight+200) return;
+      var p=(r.top+r.height/2-window.innerHeight/2)/Math.max(1,window.innerHeight);
+      var y=Math.max(-13,Math.min(13,-p*20)).toFixed(1);
+      var tr='translate3d(0,'+y+'px,0) scale(1.035)';
+      if(pic) pic.style.transform=tr;
+      if(vid) vid.style.transform=tr;
+    };
+    var onScroll=function(){ if(!tick){ tick=true; requestAnimationFrame(upd); } };
+    window.addEventListener('scroll',onScroll,{passive:true});
+    window.addEventListener('resize',onScroll,{passive:true});
+    upd();
+  }
 })();
 </script>
 </body>

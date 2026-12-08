@@ -149,8 +149,33 @@
  ]
 }
 </script>
+<script>document.documentElement.className+=' js';window.__rvT=setTimeout(function(){document.documentElement.classList.add('reveal-fallback');},3200);</script>
 </head>
 <body>
+<script>
+(function(){
+  var d=document,b=d.body;
+  if(!b) return;
+  try{ if(sessionStorage.getItem('es-intro-seen')) return; sessionStorage.setItem('es-intro-seen','1'); }catch(e){}
+  if(!window.matchMedia||window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var el=d.createElement('div');
+  el.className='intro'; el.setAttribute('aria-hidden','true');
+  el.innerHTML='<div class="intro-in"><img class="intro-badge" src="/assets/mark.png" alt="" width="240" height="118" decoding="async"><img class="intro-mark" src="/assets/logo-ar-black.png" alt="" width="127" height="130" decoding="async"><span class="intro-bar"><i></i></span></div>';
+  b.appendChild(el);
+  var t0=Date.now(),done=false;
+  function go(){
+    if(done) return; done=true;
+    var wait=Math.max(0,430-(Date.now()-t0));
+    setTimeout(function(){
+      el.classList.add('is-done');
+      setTimeout(function(){ if(el.parentNode) el.parentNode.removeChild(el); },520);
+    },wait);
+  }
+  if(d.readyState==='complete') go();
+  else window.addEventListener('load',go,{once:true});
+  setTimeout(go,1200);
+})();
+</script>
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
 <header class="topbar">
   <div class="wrap">
@@ -191,7 +216,7 @@
 <section class="sec">
   <div class="wrap">
     <div class="books">
-      <article class="book">
+      <article class="book rv">
         <div class="book-media"><img src="/assets/cover-l1-420.webp" alt="تأسيس الحروف" width="186" height="264" loading="lazy" decoding="async"></div>
         <div class="book-body">
           <span class="book-label">LEVEL 1</span>
@@ -202,7 +227,7 @@
           <a class="link" href="https://basemhreaz-cloud.github.io/foundation-books/book-l1.html">تفاصيل الكتاب</a>
         </div>
       </article>
-      <article class="book">
+      <article class="book rv">
         <div class="book-media"><img src="/assets/cover-l2-420.webp" alt="تأسيس الأصوات" width="186" height="264" loading="lazy" decoding="async"></div>
         <div class="book-body">
           <span class="book-label">LEVEL 2</span>
@@ -213,7 +238,7 @@
           <a class="link" href="https://basemhreaz-cloud.github.io/foundation-books/book-l2.html">تفاصيل الكتاب</a>
         </div>
       </article>
-      <article class="book">
+      <article class="book rv">
         <div class="book-media"><img src="/assets/cover-l3-420.webp" alt="تأسيس الجمل" width="186" height="264" loading="lazy" decoding="async"></div>
         <div class="book-body">
           <span class="book-label">LEVEL 3</span>
@@ -236,7 +261,7 @@
       <p>للأطفال اللي بيبدأوا الحروف من ٣ لـ ٥ سنين، ولأي طالب محتاج تأسيس قبل منهج المدرسة. الكتاب بيمشي خطوة صغيرة في كل صفحة، عشان الطفل ما يتلخبطش، وينفع للمدرسة في البيت.</p>
       <p>ولو الطالب عنده كلمات كتير ومش قادر يوصّلهم في جملة صح، كتاب الجمل بيبدأ من النقطة دي بالظبط.</p>
     </div>
-    <div class="panel">
+    <div class="panel rv">
       <h3>إزاي تطلب</h3>
       <ul class="facts">
         <li><span>١</span><strong>اختار الكتاب اللي عايزه من التلاتة.</strong></li>
@@ -250,7 +275,7 @@
 
 <section class="sec">
   <div class="wrap">
-    <div class="sec-head">
+    <div class="sec-head rv">
       <span class="kicker">بعد الكتاب</span>
       <h2>وبعد التأسيس؟</h2>
       <p class="lead">المنصة فيها شرح ومراجعة واختبارات لكل وحدة على المنهج المصري، من KG١ لإعدادي، وكمان مسار للكبار.</p>
@@ -263,7 +288,7 @@
 </section>
   <section class="sec">
     <div class="wrap">
-      <div class="cta-band">
+      <div class="cta-band rv">
         <img class="mark" src="/assets/logo-ar-white.png" alt="" width="78" height="80" loading="lazy" decoding="async">
         <div>
           <h2>جاهز تبدأ؟</h2>
@@ -357,6 +382,52 @@
       else if(!e.shiftKey && document.activeElement===last){ e.preventDefault(); first.focus(); }
     }
   });
+})();
+</script>
+<script>
+(function(){
+  var root=document.documentElement;
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(window.__rvT) clearTimeout(window.__rvT);
+  var items=[].slice.call(document.querySelectorAll('.rv, .faq details'));
+  var fired=false;
+  if(reduce||!('IntersectionObserver' in window)){
+    root.classList.add('reveal-fallback');
+  } else {
+    items.forEach(function(el){
+      var p=el.parentNode;
+      if(p&&p.children&&p.children.length>1){
+        var i=[].indexOf.call(p.children,el);
+        if(i>0) el.style.setProperty('--d',Math.min(i,6)*70+'ms');
+      }
+    });
+    var io=new IntersectionObserver(function(list){
+      for(var i=0;i<list.length;i++){
+        fired=true;
+        if(list[i].isIntersecting){ list[i].target.classList.add('is-in'); io.unobserve(list[i].target); }
+      }
+    },{rootMargin:'0px 0px -6% 0px',threshold:0.06});
+    items.forEach(function(el){ io.observe(el); });
+    setTimeout(function(){ if(!fired) root.classList.add('reveal-fallback'); },2500);
+  }
+  var frame=document.querySelector('.hero-frame');
+  if(frame&&!reduce&&window.matchMedia&&window.matchMedia('(min-width:861px)').matches){
+    var pic=frame.querySelector('picture'), vid=frame.querySelector('.hero-video'), tick=false;
+    var upd=function(){
+      tick=false;
+      var r=frame.getBoundingClientRect();
+      if(r.bottom<-200||r.top>window.innerHeight+200) return;
+      var p=(r.top+r.height/2-window.innerHeight/2)/Math.max(1,window.innerHeight);
+      var y=Math.max(-13,Math.min(13,-p*20)).toFixed(1);
+      var tr='translate3d(0,'+y+'px,0) scale(1.035)';
+      if(pic) pic.style.transform=tr;
+      if(vid) vid.style.transform=tr;
+    };
+    var onScroll=function(){ if(!tick){ tick=true; requestAnimationFrame(upd); } };
+    window.addEventListener('scroll',onScroll,{passive:true});
+    window.addEventListener('resize',onScroll,{passive:true});
+    upd();
+  }
 })();
 </script>
 </body>

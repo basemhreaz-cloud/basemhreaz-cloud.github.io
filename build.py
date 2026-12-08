@@ -1,5 +1,5 @@
 """Build the Mr. Basem Hreaz hub site."""
-import os, sys, datetime
+import os, sys, re, datetime
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)) + "/gen")
 
 from shared import BASE, PAGES, ld, person_org, web_page, breadcrumb, head, header, footer, cta_band
@@ -10,6 +10,19 @@ from platform import PLATFORM_PAGE
 CONTENT = {"home": HOME, "books": BOOKS_PAGE, "platform": PLATFORM_PAGE}
 OUT = os.path.dirname(os.path.abspath(__file__))
 TODAY = "2026-12-08"
+
+# cards and section heads that fade/slide in on scroll (see style.css)
+RV_TOKENS = {"sec-head", "door", "tile", "path", "panel", "book", "feature", "step", "cta-band", "group-cta"}
+
+
+def add_reveals(html):
+    def fix(m):
+        cls = m.group(1)
+        toks = cls.split()
+        if "rv" not in toks and any(t in RV_TOKENS for t in toks):
+            return 'class="%s rv"' % cls
+        return m.group(0)
+    return re.sub(r'class="([^"]*)"', fix, html)
 
 CTA = {
     "ar": ("جاهز تبدأ؟",
@@ -64,6 +77,7 @@ def build_page(lang, page):
     body = c["body"] + cta_band(lang, *CTA[lang]) + "</main>\n"
     html = (head(lang, page, c["title"], c["desc"], graph(lang, page, c["h1"], c["desc"], c.get("faq")))
             + header(lang, page) + body + footer(lang, page))
+    html = add_reveals(html)
     path = os.path.join(OUT, PAGES[page]["file_" + lang])
     os.makedirs(os.path.dirname(path), exist_ok=True) if os.path.dirname(path) else None
     with open(path, "w", encoding="utf-8") as f:

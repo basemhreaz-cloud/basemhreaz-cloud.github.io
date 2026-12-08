@@ -305,8 +305,63 @@ footer{background:var(--paper);border-top:1px solid var(--line)}
 .step p{font-size:14.5px;color:var(--ink-2);line-height:1.75;margin-top:6px}
 .next-link{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
 
+/* ---------- intro (branded loading state) ---------- */
+.intro{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:var(--cream);pointer-events:none;opacity:1;transition:opacity .42s ease,visibility .42s ease}
+.intro-in{display:grid;justify-items:center;gap:18px}
+.intro-badge{height:44px;width:auto}
+.intro-mark{height:66px;width:auto}
+.intro-bar{width:168px;height:3px;border-radius:2px;background:rgba(26,18,69,.12);overflow:hidden}
+@media (max-width:560px){.intro-in{gap:14px}.intro-badge{height:34px}.intro-mark{height:52px}.intro-bar{width:132px}}
+.intro-bar i{display:block;height:100%;width:6%;border-radius:2px;background:linear-gradient(90deg,var(--violet),var(--peach));animation:introBar 1.05s cubic-bezier(.3,.7,.3,1) forwards}
+@keyframes introBar{from{width:6%}to{width:100%}}
+.intro.is-done{opacity:0;visibility:hidden}
+
+/* ---------- page enter ---------- */
+@keyframes pageIn{from{opacity:.4}to{opacity:1}}
+main{animation:pageIn .24s ease-out both}
+
+/* ---------- scroll reveals ---------- */
+html.js .rv,html.js .faq details{
+  opacity:0;translate:0 18px;
+  transition:opacity .6s cubic-bezier(.22,.68,.24,1),translate .6s cubic-bezier(.22,.68,.24,1);
+  transition-delay:var(--d,0ms);
+}
+html.js .rv.is-in,html.js .faq details.is-in{opacity:1;translate:0 0}
+html.reveal-fallback .rv,html.reveal-fallback .faq details{opacity:1!important;translate:none!important;transition:none!important}
+
+/* ---------- press + focus states ---------- */
+a,button{-webkit-tap-highlight-color:rgba(75,42,140,.10)}
+.btn:active{transform:translateY(1px);box-shadow:none}
+.btn-primary:active{background:#150e38}
+.btn-peach:active{background:#dd7350}
+.btn-ghost:active{background:var(--violet-soft);transform:translateY(1px)}
+.btn:focus-visible{outline:2px solid var(--violet);outline-offset:3px}
+.btn-primary:focus-visible,.btn-peach:focus-visible,.group-cta:focus-visible,.cta-band .btn:focus-visible{outline-color:var(--peach)}
+.door:active,.tile:active,.book:active{transform:translateY(0) scale(.995);box-shadow:var(--sh-1)}
+.door:focus-visible,.tile:focus-visible,.book:focus-visible,.group-cta:focus-visible{outline:2px solid var(--violet);outline-offset:3px}
+.group-cta:active{transform:translateY(0);box-shadow:var(--sh-1)}
+.foot-group:hover{background:#e6ddf6}
+.foot-group:active{transform:translateY(1px)}
+.foot-links a{transition:color .15s ease,padding-inline-start .15s ease}
+.foot-links a:hover{padding-inline-start:3px}
+.link::after{transition:transform .18s ease}
+html[dir="rtl"] .link:hover::after{transform:translateX(-3px)}
+html[dir="ltr"] .link:hover::after{transform:translateX(3px)}
+.menu-list a:active{background:var(--violet-soft);transform:scale(.995)}
+.menu-btn:active,.lang-btn:active{transform:translateY(1px)}
+.topnav a:active{background:var(--violet-soft);transform:scale(.985)}
+.brand:active{opacity:.8}
+.crumbs a:hover{color:var(--indigo)}
+.faq summary:hover{background:var(--violet-soft)}
+.faq summary:active{background:var(--violet-soft)}
+.faq summary:focus-visible{outline:2px solid var(--violet);outline-offset:-2px}
+a:active,.menu-list a:active{opacity:.9}
+
+/* ---------- hero parallax ---------- */
+.hero-frame picture,.hero-video{transform-origin:50% 50%;will-change:transform}
+
 /* ---------- motion + responsive ---------- */
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}html.js .rv,html.js .faq details{opacity:1!important;translate:none!important}}
 @media (max-width:980px){
   .doors{grid-template-columns:1fr;gap:12px}
   .paths,.steps,.features,.books{grid-template-columns:1fr 1fr;gap:18px}
