@@ -37,7 +37,7 @@ def tiles(lang):
             rows.append((name, url, BOOKS_LABELS[lang][name], handle))
     out = []
     for name, url, label, handle in rows:
-        handle_html = f'<span class="tile-handle">{handle}</span>' if handle else ""
+        handle_html = f'<span class="tile-handle" lang="en" dir="ltr">{handle}</span>' if handle else ""
         out.append(
             f'<a class="tile" href="{url}" target="_blank" rel="noopener">'
             f'<span class="tile-ico">{brand_icon(name)}</span>'
@@ -52,13 +52,25 @@ AR = {
     "h1": "مستر باسم حريز",
     "faq": [
         ("مين مستر باسم حريز؟",
-         "مستر باسم حريز مدرس لغة إنجليزية وصاحب ENGLISH SAVANT. بيشرح تأسيس وابتدائي وإعدادي على المنهج المصري، وكمان للكبار اللي بيبدأوا من الصفر. الاسم بيتكتب كمان «مستر باسم حرز»."),
+         "مدرس لغة إنجليزية وصاحب ENGLISH SAVANT. بيشرح تأسيس وابتدائي وإعدادي على المنهج المصري، وكمان للكبار اللي بيبدأوا من الصفر."),
+        ("من أي سن يبدأ الطفل؟",
+         "من ٣ سنين يبدأ بكتاب الحروف. ولو الطفل أكبر ومش عارف الحروف، بيبدأ من نفس الكتاب برضه."),
+        ("إيه الفرق بين المستويات التلاتة؟",
+         "الحروف: من A لـ Z خطوة خطوة. الأصوات: الطفل يقرأ الكلمة لوحده. الجمل: يحوّل الكلمات لجمل صح."),
         ("أبدأ إنجليزي من الصفر إزاي؟",
-         "ابدأ بكتاب تأسيس الحروف، وبعده الأصوات، وبعده الجمل. ولو عايز شرح مع مدرس، افتح المنصة أو كلّمني على واتساب وأنا أقولك تبدأ منين."),
-        ("أجيب الكتب إزاي؟",
-         "الكتب مطبوعة وسلسلة من ٣ مستويات. السعر والشحن بيتبعتوا على واتساب قبل تأكيد الطلب، والتفاصيل كلها في صفحة الكتب."),
+         "ابدأ بكتاب الحروف، وبعده الأصوات، وبعده الجمل. ولو عايز شرح مع مدرس، افتح المنصة أو كلّمني على واتساب."),
+        ("الكتب بتوصل فين؟",
+         "السعر وتفاصيل التوصيل بتبعتلك على واتساب قبل ما نأكد الطلب."),
+        ("الحصص بتبقى فين وامتى؟",
+         "الحصص والمجموعات في الشرقية. المواعيد بتتظبط على واتساب حسب المجموعة."),
+        ("فيه أونلاين ولا لأ؟",
+         "أيوه، المنصة فيها شرح ومراجعة واختبار لكل وحدة، وبتفتح من المتصفح على أي موبايل."),
+        ("الامتحانات والشهادة؟",
+         "في آخر كل وحدة امتحان، وفي آخر الكتاب شهادة. وعلى المنصة اختبارات بتصحيح فوري."),
+        ("إزاي أطلب أو أسأل؟",
+         "كلّمني على واتساب وقول لي سن الطالب وهدفه، وأنا أقولك تبدأ منين."),
         ("المنصة بتشتغل على الموبايل؟",
-         "أيوه، المنصة بتفتح على أي موبايل أو تابلت من المتصفح، ومحتاجة نت."),
+         "أيوه، من المتصفح على أي موبايل أو تابلت، ومحتاجة نت."),
     ],
     "body": f"""<main id="main">
 <section class="hero">
@@ -133,7 +145,7 @@ AR = {
         <li><span>المراحل</span><strong>تأسيس · ابتدائي · إعدادي · كبار</strong></li>
         <li><span>المنهج</span><strong>المناهج المصرية</strong></li>
         <li><span>المكان</span><strong>قراجة، كفر صقر، الشرقية</strong></li>
-        <li><span>البراند</span><strong>ENGLISH SAVANT</strong></li>
+        <li><span>البراند</span><strong lang="en" dir="ltr">ENGLISH SAVANT</strong></li>
       </ul>
     </div>
   </div>
@@ -194,10 +206,16 @@ AR = {
       <h2>أسئلة بتتكرر</h2>
     </div>
     <div class="faq">
-      <details><summary>مين مستر باسم حريز؟</summary><p>مستر باسم حريز مدرس لغة إنجليزية وصاحب ENGLISH SAVANT. بيشرح تأسيس وابتدائي وإعدادي على المنهج المصري، وكمان للكبار اللي بيبدأوا من الصفر. الاسم بيتكتب كمان «مستر باسم حرز».</p></details>
-      <details><summary>أبدأ إنجليزي من الصفر إزاي؟</summary><p>ابدأ بكتاب تأسيس الحروف، وبعده الأصوات، وبعده الجمل. ولو عايز شرح مع مدرس، افتح المنصة أو كلّمني على واتساب وأنا أقولك تبدأ منين.</p></details>
-      <details><summary>أجيب الكتب إزاي؟</summary><p>الكتب مطبوعة وسلسلة من ٣ مستويات. السعر والشحن بيتبعتوا على واتساب قبل تأكيد الطلب، والتفاصيل كلها في صفحة الكتب.</p></details>
-      <details><summary>المنصة بتشتغل على الموبايل؟</summary><p>أيوه، المنصة بتفتح على أي موبايل أو تابلت من المتصفح، ومحتاجة نت.</p></details>
+      <details><summary>مين مستر باسم حريز؟</summary><p>مدرس لغة إنجليزية وصاحب ENGLISH SAVANT. بيشرح تأسيس وابتدائي وإعدادي على المنهج المصري، وكمان للكبار اللي بيبدأوا من الصفر.</p></details>
+      <details><summary>من أي سن يبدأ الطفل؟</summary><p>من ٣ سنين يبدأ بكتاب الحروف. ولو الطفل أكبر ومش عارف الحروف، بيبدأ من نفس الكتاب برضه.</p></details>
+      <details><summary>إيه الفرق بين المستويات التلاتة؟</summary><p>الحروف: من A لـ Z خطوة خطوة. الأصوات: الطفل يقرأ الكلمة لوحده. الجمل: يحوّل الكلمات لجمل صح.</p></details>
+      <details><summary>أبدأ إنجليزي من الصفر إزاي؟</summary><p>ابدأ بكتاب الحروف، وبعده الأصوات، وبعده الجمل. ولو عايز شرح مع مدرس، افتح المنصة أو كلّمني على واتساب.</p></details>
+      <details><summary>الكتب بتوصل فين؟</summary><p>السعر وتفاصيل التوصيل بتبعتلك على واتساب قبل ما نأكد الطلب.</p></details>
+      <details><summary>الحصص بتبقى فين وامتى؟</summary><p>الحصص والمجموعات في الشرقية. المواعيد بتتظبط على واتساب حسب المجموعة.</p></details>
+      <details><summary>فيه أونلاين ولا لأ؟</summary><p>أيوه، المنصة فيها شرح ومراجعة واختبار لكل وحدة، وبتفتح من المتصفح على أي موبايل.</p></details>
+      <details><summary>الامتحانات والشهادة؟</summary><p>في آخر كل وحدة امتحان، وفي آخر الكتاب شهادة. وعلى المنصة اختبارات بتصحيح فوري.</p></details>
+      <details><summary>إزاي أطلب أو أسأل؟</summary><p>كلّمني على واتساب وقول لي سن الطالب وهدفه، وأنا أقولك تبدأ منين.</p></details>
+      <details><summary>المنصة بتشتغل على الموبايل؟</summary><p>أيوه، من المتصفح على أي موبايل أو تابلت، ومحتاجة نت.</p></details>
     </div>
   </div>
 </section>
@@ -210,13 +228,25 @@ EN = {
     "h1": "Mr. Basem Hreaz",
     "faq": [
         ("Who is Mr. Basem Hreaz?",
-         "Mr. Basem Hreaz is an English teacher in Egypt and the founder of ENGLISH SAVANT. He teaches foundation, primary and preparatory English on the Egyptian curriculum, and adults starting from zero."),
-        ("How do I start learning English from zero?",
-         "Start with the letters book, then sounds, then sentences. If you want a teacher alongside, open the platform or message me on WhatsApp and I will tell you where to begin."),
-        ("How do I get the books?",
-         "The books are printed, in three levels. Price and shipping are sent on WhatsApp before you confirm an order, and the books page has the full details."),
+         "An English teacher and the founder of ENGLISH SAVANT. He teaches foundation, primary and preparatory English on the Egyptian curriculum, and adults starting from zero."),
+        ("What age can a child start?",
+         "From 3 years old with the Letters book. An older child who does not know the letters starts from the same book."),
+        ("What is the difference between the three levels?",
+         "Letters takes A to Z step by step. Sounds gets the child reading words alone. Sentences turns words into correct sentences."),
+        ("How do I start English from zero?",
+         "Start with the Letters book, then Sounds, then Sentences. If you want a teacher alongside, open the platform or message me on WhatsApp."),
+        ("Where do the books ship?",
+         "Price and delivery details come to you on WhatsApp before the order is confirmed."),
+        ("Where and when are the lessons?",
+         "Lessons and groups are in Sharqia. Times are arranged on WhatsApp depending on the group."),
+        ("Is there anything online?",
+         "Yes. The platform has lessons, revision and a test for every unit, and opens in the browser on any phone."),
+        ("Exams and certificates?",
+         "Every unit ends with a test, and each book ends with a certificate. The platform marks tests instantly."),
+        ("How do I order or ask?",
+         "Message me on WhatsApp with the student's age and goal, and I will tell you where to start."),
         ("Does the platform work on a phone?",
-         "Yes. The platform opens in any phone or tablet browser and needs an internet connection."),
+         "Yes. It opens in the browser on any phone or tablet, and needs internet."),
     ],
     "body": f"""<main id="main">
 <section class="hero">
@@ -352,10 +382,16 @@ EN = {
       <h2>Common questions</h2>
     </div>
     <div class="faq">
-      <details><summary>Who is Mr. Basem Hreaz?</summary><p>Mr. Basem Hreaz is an English teacher in Egypt and the founder of ENGLISH SAVANT. He teaches foundation, primary and preparatory English on the Egyptian curriculum, and adults starting from zero.</p></details>
-      <details><summary>How do I start learning English from zero?</summary><p>Start with the letters book, then sounds, then sentences. If you want a teacher alongside, open the platform or message me on WhatsApp and I will tell you where to begin.</p></details>
-      <details><summary>How do I get the books?</summary><p>The books are printed, in three levels. Price and shipping are sent on WhatsApp before you confirm an order, and the books page has the full details.</p></details>
-      <details><summary>Does the platform work on a phone?</summary><p>Yes. The platform opens in any phone or tablet browser and needs an internet connection.</p></details>
+      <details><summary>Who is Mr. Basem Hreaz?</summary><p>An English teacher and the founder of ENGLISH SAVANT. He teaches foundation, primary and preparatory English on the Egyptian curriculum, and adults starting from zero.</p></details>
+      <details><summary>What age can a child start?</summary><p>From 3 years old with the Letters book. An older child who does not know the letters starts from the same book.</p></details>
+      <details><summary>What is the difference between the three levels?</summary><p>Letters takes A to Z step by step. Sounds gets the child reading words alone. Sentences turns words into correct sentences.</p></details>
+      <details><summary>How do I start English from zero?</summary><p>Start with the Letters book, then Sounds, then Sentences. If you want a teacher alongside, open the platform or message me on WhatsApp.</p></details>
+      <details><summary>Where do the books ship?</summary><p>Price and delivery details come to you on WhatsApp before the order is confirmed.</p></details>
+      <details><summary>Where and when are the lessons?</summary><p>Lessons and groups are in Sharqia. Times are arranged on WhatsApp depending on the group.</p></details>
+      <details><summary>Is there anything online?</summary><p>Yes. The platform has lessons, revision and a test for every unit, and opens in the browser on any phone.</p></details>
+      <details><summary>Exams and certificates?</summary><p>Every unit ends with a test, and each book ends with a certificate. The platform marks tests instantly.</p></details>
+      <details><summary>How do I order or ask?</summary><p>Message me on WhatsApp with the student's age and goal, and I will tell you where to start.</p></details>
+      <details><summary>Does the platform work on a phone?</summary><p>Yes. It opens in the browser on any phone or tablet, and needs internet.</p></details>
     </div>
   </div>
 </section>

@@ -17,6 +17,26 @@ TODAY = "2026-12-08"
 RV_TOKENS = {"sec-head", "door", "tile", "path", "panel", "book", "feature", "step", "cta-band", "group-cta"}
 
 
+def _css_version():
+    import hashlib
+    with open(os.path.join(OUT, "style.css"), "rb") as f:
+        return hashlib.md5(f.read()).hexdigest()[:8]
+
+
+def finalize(html, lang="ar"):
+    """Versioned asset URLs and a screen-reader cue on new-tab links."""
+    v = _css_version()
+    html = html.replace('href="/style.css"', 'href="/style.css?v=%s"' % v)
+    cue = ' (يفتح في تبويب جديد)' if lang == "ar" else ' (opens in a new tab)'
+    def add(m):
+        inner = m.group(2)
+        if 'sr-only' in inner:
+            return m.group(0)
+        return m.group(1) + inner + '<span class="sr-only">%s</span></a>' % cue
+    html = re.sub(r'(<a\b[^>]*target="_blank"[^>]*>)(.*?)</a>', add, html, flags=re.S)
+    return html
+
+
 def add_reveals(html):
     def fix(m):
         cls = m.group(1)
@@ -159,6 +179,7 @@ def build_page(lang, page):
     html = add_reveals(html)
     path = os.path.join(OUT, PAGES[page]["file_" + lang])
     os.makedirs(os.path.dirname(path), exist_ok=True) if os.path.dirname(path) else None
+    html = finalize(html, "ar" if "/en/" not in path else "en")
     with open(path, "w", encoding="utf-8") as f:
         f.write(html)
     return path, len(html.encode())
@@ -214,8 +235,9 @@ def notfound():
 </section>
 </main>
 """
+    page404 = finalize(h + header("ar", "home") + body + footer("ar", "home"), "ar")
     with open(os.path.join(OUT, "404.html"), "w", encoding="utf-8") as f:
-        f.write(h + header("ar", "home") + body + footer("ar", "home"))
+        f.write(page404)
 
 
 if __name__ == "__main__":

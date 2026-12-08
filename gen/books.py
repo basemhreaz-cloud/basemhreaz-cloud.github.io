@@ -52,7 +52,7 @@ def cards(rows, lang):
         out.append(f"""<article class="book">
         <div class="book-media"><img src="/assets/{cover}" alt="{title}" width="186" height="264" loading="lazy" decoding="async"></div>
         <div class="book-body">
-          <span class="book-label">{label}</span>
+          <span class="book-label" lang="en" dir="ltr">{label}</span>
           <h2>{title}</h2>
           <p class="sub">{sub}</p>
           <ul>{lis}</ul>

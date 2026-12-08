@@ -266,7 +266,8 @@ def footer(lang, page):
         wa_txt = "WhatsApp · 01156176205"
         group_label = "Join the WhatsApp group"
     links = "".join(f'<a href="{PAGES[k][lang]}">{t}</a>' for k, t in NAV[lang])
-    soc = "".join(f'<a href="{u}" target="_blank" rel="noopener">{n.title()}</a>'
+    LBL = {"whatsapp": "WhatsApp", "facebook": "Facebook", "instagram": "Instagram", "tiktok": "TikTok", "youtube": "YouTube"}
+    soc = "".join(f'<a href="{u}" target="_blank" rel="noopener" lang="en" dir="ltr">{LBL[n]}</a>'
                   for n, u in SOCIAL if n != "whatsapp")
     return f"""<footer>
   <div class="wrap">
@@ -274,7 +275,7 @@ def footer(lang, page):
       <div>
         <div class="foot-brand">
           <img src="/assets/logo-ar-black.png" alt="{'مستر باسم حريز' if lang == 'ar' else 'Mr. Basem Hreaz'}" width="43" height="44" loading="lazy" decoding="async">
-          <span lang="en" dir="ltr"><strong>ENGLISH SAVANT</strong><span>{tag}</span></span>
+          <span lang="en" dir="ltr"><strong lang="en" dir="ltr">ENGLISH SAVANT</strong><span lang="en" dir="ltr">{tag}</span></span>
         </div>
         <p>{made}</p>
       </div>
@@ -292,7 +293,7 @@ def footer(lang, page):
         </div>
       </div>
     </div>
-    <div class="foot-copy"><span>{copy}</span><span>{tag}</span></div>
+    <div class="foot-copy"><span>{copy}</span><span lang="en" dir="ltr">{tag}</span></div>
   </div>
 </footer>
 <script>
