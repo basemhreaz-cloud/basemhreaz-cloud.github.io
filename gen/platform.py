@@ -66,6 +66,7 @@ AR = {
   <nav class="crumbs" aria-label="مسار الصفحة"><a href="/">الرئيسية</a><span class="sep">/</span><span>المنصة التعليمية</span></nav>
   <div class="page-head">
     <h1>المنصة التعليمية</h1>
+    <p class="lead">المنصة بتتبني من جديد. لحد ما تخلص، تقدر تشوف الكتب <a href="/foundation-books/">من هنا</a>، أو تكلّمني على <a href="https://wa.me/201156176205" target="_blank" rel="noopener">واتساب</a>.</p>
     <p class="lead">تعلّم إنجليزي أونلاين مع مستر باسم حريز: من KG١ لإعدادي على المنهج المصري، تأسيس من الصفر، ومسار للكبار. شرح واضح، تدريب بتصحيح فوري، واختبارات تعرف منها مستواك.</p>
     <div class="page-actions">
       <a class="btn btn-primary" href="{PLATFORM}" target="_blank" rel="noopener">افتح المنصة</a>
@@ -139,6 +140,7 @@ EN = {
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/en/">Home</a><span class="sep">/</span><span>Platform</span></nav>
   <div class="page-head">
     <h1>The learning platform</h1>
+    <p class="lead">The platform is being rebuilt. Until it is ready, you can browse <a href="/foundation-books/">the books</a> or <a href="https://wa.me/201156176205" target="_blank" rel="noopener">message me on WhatsApp</a>.</p>
     <p class="lead">Learn English online with Mr. Basem Hreaz: KG1 to prep 3 on the Egyptian curriculum, a foundation path from zero, and a path for adults. Clear lessons, practice marked as you go, and tests that tell you where you stand.</p>
     <div class="page-actions">
       <a class="btn btn-primary" href="{PLATFORM}" target="_blank" rel="noopener">Open the platform</a>
