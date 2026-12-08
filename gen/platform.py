@@ -58,8 +58,8 @@ def steps(lang):
 
 
 AR = {
-    "title": "المنصة التعليمية | تعلّم إنجليزي مع مستر باسم حريز",
-    "desc": "منصة ENGLISH SAVANT التعليمية: شرح ومراجعة لمناهج مصر والسعودية، تأسيس من الصفر، اختبارات بتصحيح فوري، مساعد تعلّم، ومكتبة فيديو — من إعداد مستر باسم حريز.",
+    "title": "شرح إنجليزي للأطفال وإنجليزي كي جي | منصة مستر باسم حريز",
+    "desc": "شرح إنجليزي للأطفال على منصة مستر باسم حريز: إنجليزي كي جي والابتدائي والإعدادي على المنهج المصري، تأسيس من الصفر، تدريب واختبارات بتصحيح فوري، ومكتبة فيديو.",
     "h1": "المنصة التعليمية",
     "body": f"""<main id="main">
 <div class="wrap">
@@ -131,8 +131,8 @@ AR = {
 }
 
 EN = {
-    "title": "The learning platform | Learn English with Mr. Basem Hreaz",
-    "desc": "The ENGLISH SAVANT learning platform: lessons and revision for the Egyptian and Saudi curricula, a start-from-zero foundation, practice tests marked as you go, a learning assistant and a video library.",
+    "title": "English for kids online: KG and primary lessons | Mr. Basem Hreaz",
+    "desc": "English for kids online with Mr. Basem Hreaz: KG to prep on the Egyptian curriculum, a start-from-zero foundation, practice marked as you go, and a video library.",
     "h1": "The learning platform",
     "body": f"""<main id="main">
 <div class="wrap">

@@ -47,8 +47,8 @@ def tiles(lang):
 
 
 AR = {
-    "title": "مستر باسم حريز | تعلّم إنجليزي مع ENGLISH SAVANT",
-    "desc": "مستر باسم حريز، مدرس لغة إنجليزية وصاحب ENGLISH SAVANT. تعلّم إنجليزي من التأسيس لحد الإعدادي: منصة شرح واختبارات، وكتب تأسيس مطبوعة، وحجز على واتساب.",
+    "title": "مستر باسم حريز | مدرس إنجليزي وتأسيس من الصفر — ENGLISH SAVANT",
+    "desc": "مستر باسم حريز مدرس لغة إنجليزية وصاحب ENGLISH SAVANT. تأسيس إنجليزي من أول حرف، شرح مناهج المدرسة من KG لإعدادي، وكتب تأسيس مطبوعة — والحجز على واتساب.",
     "h1": "مستر باسم حريز",
     "faq": [
         ("مين مستر باسم حريز؟",
@@ -206,8 +206,8 @@ AR = {
 }
 
 EN = {
-    "title": "Mr. Basem Hreaz | Learn English with ENGLISH SAVANT",
-    "desc": "Mr. Basem Hreaz is an English teacher in Egypt and the founder of ENGLISH SAVANT. Learn English from the first letter through school grades: lessons, practice tests and printed foundation books.",
+    "title": "Mr. Basem Hreaz | English teacher in Egypt and foundation English",
+    "desc": "Mr. Basem Hreaz is an English teacher in Egypt and the founder of ENGLISH SAVANT: foundation English from the first letter, school English from KG to prep, and printed foundation books. Lessons booked on WhatsApp.",
     "h1": "Mr. Basem Hreaz",
     "faq": [
         ("Who is Mr. Basem Hreaz?",

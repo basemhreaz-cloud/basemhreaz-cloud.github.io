@@ -64,8 +64,8 @@ def cards(rows, lang):
 
 
 AR = {
-    "title": "كتب مستر باسم حريز | سلسلة تأسيس الإنجليزية — ENGLISH SAVANT",
-    "desc": "سلسلة تأسيس اللغة الإنجليزية من مستر باسم حريز: الحروف، بعدها الأصوات، بعدها الجمل. ٣ كتب مطبوعة للأطفال والمبتدئين، والطلب على واتساب.",
+    "title": "كتب تأسيس إنجليزي للأطفال | سلسلة مستر باسم حريز — ENGLISH SAVANT",
+    "desc": "كتب تأسيس إنجليزي للأطفال من مستر باسم حريز: ٣ كتب مطبوعة بالترتيب — الحروف، بعدها الأصوات، بعدها الجمل — من KG لحد الابتدائي. الطلب على واتساب.",
     "h1": "كتب مستر باسم حريز",
     "body": f"""<main id="main">
 <div class="wrap">
@@ -125,8 +125,8 @@ AR = {
 }
 
 EN = {
-    "title": "Books by Mr. Basem Hreaz | English foundation series — ENGLISH SAVANT",
-    "desc": "The printed foundation series by Mr. Basem Hreaz: letters, then sounds, then sentences. Three graded English books for children and beginners, ordered on WhatsApp.",
+    "title": "Foundation English books for kids | Mr. Basem Hreaz — ENGLISH SAVANT",
+    "desc": "Foundation English books for children by Mr. Basem Hreaz: three printed books in order, letters, then sounds, then sentences, from KG through primary. Ordered on WhatsApp.",
     "h1": "Books by Mr. Basem Hreaz",
     "body": f"""<main id="main">
 <div class="wrap">
