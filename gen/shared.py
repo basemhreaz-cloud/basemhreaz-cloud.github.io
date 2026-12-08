@@ -108,8 +108,9 @@ def header(lang, page):
   <div class="wrap">
     <div class="bar">
       <a class="brand" href="{PAGES['home'][lang]}" aria-label="ENGLISH SAVANT — {'مستر باسم حريز' if lang == 'ar' else 'Mr. Basem Hreaz'}">
-        <img src="/assets/logo-ar-black.png" alt="{'مستر باسم حريز' if lang == 'ar' else 'Mr. Basem Hreaz'}" width="39" height="40">
+        <img class="badge" src="/assets/mark.png" alt="ENGLISH SAVANT" width="240" height="118">
         <span class="brand-txt"><span class="brand-name">ENGLISH SAVANT</span><span class="brand-sub">{sub}</span></span>
+        <img class="mark" src="/assets/logo-ar-black.png" alt="{'مستر باسم حريز' if lang == 'ar' else 'Mr. Basem Hreaz'}" width="39" height="40">
       </a>
       <nav class="topnav" aria-label="{'التنقل' if lang == 'ar' else 'Navigation'}">
         {''.join(items)}

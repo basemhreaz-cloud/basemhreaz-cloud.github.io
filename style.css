@@ -75,7 +75,9 @@ html[dir="ltr"] .link::after{content:"→"}
 .topbar{position:sticky;top:0;z-index:40;background:var(--cream);border-bottom:1px solid var(--line)}
 .bar{display:flex;align-items:center;gap:14px;height:66px}
 .brand{display:flex;align-items:center;gap:11px;min-width:0}
-.brand img{height:40px;width:auto;flex:none}
+.brand img{width:auto;flex:none}
+.brand .badge{height:34px}
+.brand .mark{height:40px}
 .brand-txt{display:flex;flex-direction:column;min-width:0}
 .brand-name{font-family:var(--font-head);font-weight:700;font-size:12.5px;letter-spacing:.14em;line-height:1.1;white-space:nowrap}
 .brand-sub{font-size:10.5px;color:var(--ink-2);line-height:1.2;margin-top:2px;white-space:nowrap}
@@ -123,12 +125,12 @@ html[lang="en"] .hero h1{font-size:clamp(31px,4.2vw,48px)}
 .hero-media{position:relative;display:grid;gap:clamp(12px,1.4vw,16px);background:var(--paper);border:1px solid var(--line);border-radius:var(--r-4);box-shadow:var(--sh-2);padding:clamp(12px,1.5vw,16px)}
 .hero-media picture{display:block}
 .hero-media .portrait{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r-3);background:#efe9e0}
-.hero-media-foot{display:flex;align-items:center;justify-content:center;gap:clamp(14px,2vw,22px)}
-.hero-media-foot .badge{height:clamp(42px,4.2vw,54px);width:auto}
-.hero-media-foot .mark{height:clamp(58px,6.4vw,86px);width:auto}
+.hero-media-foot{display:flex;align-items:center;justify-content:space-between;gap:clamp(12px,2vw,20px);padding-inline:clamp(4px,1vw,10px)}
+.hero-media-foot .badge{height:clamp(38px,4vw,52px);width:auto}
+.hero-media-foot .mark{height:clamp(54px,6vw,80px);width:auto}
 .hero-media .cap{margin:0;text-align:center;font-size:12.5px;color:var(--ink-2);line-height:1.6}
 @media (max-width:860px){.hero-media .portrait{aspect-ratio:1/1}.hero-media{max-width:460px;margin:0 auto;justify-self:center;width:100%}}
-@media (max-width:560px){.hero-media-foot .mark{height:60px}}
+@media (max-width:560px){.hero-media-foot .mark{height:56px}.hero-media-foot .badge{height:36px}}
 
 /* ---------- sections ---------- */
 .sec{padding:clamp(44px,4.8vw,66px) 0}
@@ -293,7 +295,8 @@ footer{background:var(--paper);border-top:1px solid var(--line)}
 @media (max-width:560px){
   body{font-size:16px;line-height:1.78}
   .wrap{padding:0 16px}
-  .brand img{height:34px}
+  .brand .badge{height:28px}
+  .brand .mark{height:32px}
   .brand-txt{display:none}
   .topnav{gap:0}
   .topnav a{font-size:13px;padding:8px 9px}

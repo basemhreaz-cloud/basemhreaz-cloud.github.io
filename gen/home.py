@@ -49,6 +49,7 @@ AR = {
         <img class="portrait" src="/assets/portrait-4x5-760.webp" srcset="/assets/portrait-4x5-520.webp 520w, /assets/portrait-4x5-760.webp 760w" sizes="(max-width:860px) 92vw, 430px" width="760" height="950" alt="مستر باسم حريز، مدرس لغة إنجليزية وصاحب ENGLISH SAVANT" fetchpriority="high" decoding="async">
       </picture>
       <div class="hero-media-foot">
+        <img class="badge" src="/assets/mark.png" alt="ENGLISH SAVANT" width="240" height="118">
         <img class="mark" src="/assets/logo-ar-black.png" alt="مستر باسم حريز" width="127" height="130">
       </div>
       <p class="cap">مدرس لغة إنجليزية · تأسيس وابتدائي وإعدادي</p>
@@ -199,6 +200,7 @@ EN = {
         <img class="portrait" src="/assets/portrait-4x5-760.webp" srcset="/assets/portrait-4x5-520.webp 520w, /assets/portrait-4x5-760.webp 760w" sizes="(max-width:860px) 92vw, 430px" width="760" height="950" alt="Mr. Basem Hreaz, English teacher and founder of ENGLISH SAVANT" fetchpriority="high" decoding="async">
       </picture>
       <div class="hero-media-foot">
+        <img class="badge" src="/assets/mark.png" alt="ENGLISH SAVANT" width="240" height="118">
         <img class="mark" src="/assets/logo-ar-black.png" alt="Mr. Basem Hreaz" width="127" height="130">
       </div>
       <p class="cap">English teacher · foundation, primary and preparatory</p>
