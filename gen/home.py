@@ -104,7 +104,7 @@ AR = {
         <li><span>الشغل</span><strong>مدرس لغة إنجليزية</strong></li>
         <li><span>المراحل</span><strong>تأسيس · ابتدائي · إعدادي · كبار</strong></li>
         <li><span>المنهج</span><strong>المناهج المصرية</strong></li>
-        <li><span>المكان</span><strong>القراجة، كفر صقر، الشرقية</strong></li>
+        <li><span>المكان</span><strong>قراجة، كفر صقر، الشرقية</strong></li>
         <li><span>البراند</span><strong>ENGLISH SAVANT — من ٢٠٢٢</strong></li>
       </ul>
     </div>

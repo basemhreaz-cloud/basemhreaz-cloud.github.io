@@ -142,7 +142,7 @@ def footer(lang, page):
         tag = "English with a Genius Mindset."
         pages_h = "الصفحات"
         contact_h = "التواصل"
-        addr = "القراجة، كفر صقر، الشرقية، مصر"
+        addr = "قراجة، كفر صقر، الشرقية، مصر"
         copy = "© ٢٠٢٦ ENGLISH SAVANT · كل الحقوق محفوظة"
         made = "مستر باسم حريز — مدرس لغة إنجليزية"
         wa_txt = "واتساب · ٠١١٥٦١٧٦٢٠٥"
@@ -204,7 +204,7 @@ def person_org():
         "image": BASE + "/assets/og-cover.png",
         "worksFor": {"@id": BASE + "/#organization"},
         "knowsLanguage": ["ar", "en"],
-        "address": {"@type": "PostalAddress", "addressLocality": "القراجة، كفر صقر",
+        "address": {"@type": "PostalAddress", "addressLocality": "قراجة، كفر صقر",
                     "addressRegion": "الشرقية", "addressCountry": "EG"},
         "sameAs": [FB, IG, TT, YT, WA, PLATFORM, BOOKS],
     }
@@ -212,7 +212,7 @@ def person_org():
         "@type": "EducationalOrganization",
         "@id": BASE + "/#organization",
         "name": "ENGLISH SAVANT",
-        "alternateName": ["English Savant", "انجلش سافانت"],
+        "alternateName": ["English Savant"],
         "slogan": "English with a Genius Mindset",
         "foundingDate": "2022",
         "url": BASE + "/",
@@ -220,7 +220,7 @@ def person_org():
         "image": BASE + "/assets/og-cover.png",
         "description": "منصة تعليمية وكتب تأسيس لغة إنجليزية من إعداد مستر باسم حريز.",
         "founder": {"@id": BASE + "/#person"},
-        "address": {"@type": "PostalAddress", "addressLocality": "القراجة، كفر صقر",
+        "address": {"@type": "PostalAddress", "addressLocality": "قراجة، كفر صقر",
                     "addressRegion": "الشرقية", "addressCountry": "EG"},
         "areaServed": {"@type": "Country", "name": "Egypt"},
         "sameAs": [PLATFORM, BOOKS, FB, IG, TT, YT],
