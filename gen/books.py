@@ -125,7 +125,7 @@ AR = {
 }
 
 EN = {
-    "title": "Foundation English books for kids | Mr. Basem Hreaz — ENGLISH SAVANT",
+    "title": "Foundation English books for kids | Mr. Basem Hreaz",
     "desc": "Foundation English books by Mr. Basem Hreaz: three printed books in order, letters, then sounds, then sentences, from KG through primary. Order on WhatsApp.",
     "h1": "Books by Mr. Basem Hreaz",
     "body": f"""<main id="main">

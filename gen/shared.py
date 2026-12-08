@@ -2,7 +2,7 @@
 import json, os, re
 
 BASE = "https://basemhreaz-cloud.github.io"
-PLATFORM = BASE + "/english-savant/"
+PLATFORM = BASE + "/english-savant/sage/index.html"
 BOOKS = BASE + "/foundation-books/"
 WA = "https://wa.me/201156176205"
 WA_GROUP = "https://chat.whatsapp.com/D1CvIcqPdeSCn4QCreC4QY"
@@ -224,6 +224,11 @@ def header(lang, page):
     for key, text in NAV[lang]:
         cur = ' aria-current="page"' if key == page else ""
         items.append(f'<li><a href="{PAGES[key][lang]}"{cur}><span>{text}</span><svg class="menu-arrow" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>')
+    inline_items = []
+    for key, text in NAV[lang]:
+        cur = ' aria-current="page"' if key == page else ""
+        inline_items.append('<li><a href="%s"%s>%s</a></li>' % (PAGES[key][lang], cur, text))
+    inline_items = "".join(inline_items)
     nav_label = "قائمة الموقع" if lang == "ar" else "Site menu"
     menu_word = "القائمة" if lang == "ar" else "Menu"
     nav_aria = "التنقل" if lang == "ar" else "Navigation"
@@ -236,6 +241,7 @@ def header(lang, page):
         <img class="mark" src="/assets/logo-ar-black.webp" alt="{'مستر باسم حريز' if lang == 'ar' else 'Mr. Basem Hreaz'}" width="470" height="480">
       </a>
       <nav class="topnav" aria-label="{nav_aria}">
+        <ul class="nav-inline">{inline_items}</ul>
         <a class="lang-btn" href="{other}" hreflang="{other_lang}" lang="{other_lang}" aria-label="{aria}">{label}</a>
         <button class="menu-btn" type="button" id="menu-btn" aria-label="{'القائمة' if lang == 'ar' else 'Menu'}" aria-expanded="false" aria-controls="site-menu" aria-haspopup="dialog">
           <span class="menu-ico" aria-hidden="true"><span></span><span></span><span></span></span>

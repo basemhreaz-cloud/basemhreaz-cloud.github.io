@@ -224,7 +224,7 @@ AR = {
 }
 
 EN = {
-    "title": "Mr. Basem Hreaz | English teacher in Egypt and foundation English",
+    "title": "Mr. Basem Hreaz | English teacher and foundation English",
     "desc": "Mr. Basem Hreaz, English teacher in Egypt and founder of ENGLISH SAVANT: foundation English from the first letter, school English from KG to prep, printed books.",
     "h1": "Mr. Basem Hreaz",
     "faq": [

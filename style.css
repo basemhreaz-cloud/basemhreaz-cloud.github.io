@@ -83,6 +83,7 @@ html[dir="ltr"] .link::after{content:"→"}
 .brand-name{font-family:var(--font-head);font-weight:700;font-size:12.5px;letter-spacing:.14em;line-height:1.1;white-space:nowrap}
 .brand-sub{font-size:11px;color:var(--ink-2);line-height:1.2;margin-top:2px;white-space:nowrap}
 .topnav{display:flex;align-items:center;gap:2px;margin-inline-start:auto}
+.nav-inline{display:none}
 .topnav a{font-size:14px;padding:9px 12px;border-radius:var(--r-1);color:var(--ink-2)}
 .topnav a:hover{background:var(--violet-soft);color:var(--indigo)}
 .topnav a[aria-current="page"]{color:var(--indigo);font-weight:600}
@@ -136,7 +137,7 @@ html[lang="en"] .hero h1{font-size:clamp(31px,4.2vw,48px)}
 
 /* ---------- header menu ---------- */
 .bar{position:relative;z-index:3}
-.menu-btn{display:inline-flex;align-items:center;gap:9px;height:38px;padding:0 14px;border-radius:var(--r-1);border:1px solid var(--line-2);background:transparent;color:var(--indigo);font-family:var(--font-head);font-weight:700;font-size:13.5px;cursor:pointer;transition:background .15s,border-color .15s}
+.menu-btn{display:inline-flex;align-items:center;gap:9px;height:44px;padding:0 14px;border-radius:var(--r-1);border:1px solid var(--line-2);background:transparent;color:var(--indigo);font-family:var(--font-head);font-weight:700;font-size:13.5px;cursor:pointer;transition:background .15s,border-color .15s}
 .menu-btn:hover{background:var(--violet-soft);border-color:var(--violet)}
 .menu-ico{display:grid;gap:4px;width:16px}
 .menu-ico span{display:block;height:2px;border-radius:2px;background:currentColor;transition:transform .22s ease,opacity .22s ease}
@@ -388,6 +389,10 @@ html[data-parallax="on"] .hero-frame picture{will-change:transform}
   .brand-sub{display:none}
   .topnav a{font-size:13.5px;padding:8px 10px}
 }
+@media (min-width:860px){
+  .nav-inline{display:flex;align-items:center;gap:2px;margin-inline-end:6px}
+  .menu-btn{display:none}
+}
 @media (max-width:640px){
   .paths,.steps,.features,.books{grid-template-columns:1fr}
   .contact-grid{grid-template-columns:1fr 1fr}
@@ -399,8 +404,9 @@ html[data-parallax="on"] .hero-frame picture{will-change:transform}
 @media (max-width:560px){
   body{font-size:16px;line-height:1.78}
   .wrap{padding:0 16px}
-  .brand .badge{height:28px}
-  .brand .mark{height:32px}
+  .brand{gap:10px}
+  .brand .badge{height:34px}
+  .brand .mark{height:40px}
   .brand-txt{display:none}
   .topnav{gap:0}
   .topnav a{font-size:13px;padding:8px 9px}
@@ -421,7 +427,7 @@ html[data-parallax="on"] .hero-frame picture{will-change:transform}
   .foot{padding:34px 0 24px}
   .foot-links{gap:2px}
   .foot-links a{display:flex;align-items:center;min-height:44px}
-  .foot-copy{font-size:12px}
+  .foot-copy{font-size:12.5px}
 }
 
 /* narrow phones: keep the longer card labels off a third line */
