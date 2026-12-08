@@ -21,10 +21,10 @@ GROUP_TILE = {
 
 # The books brand name stays in Latin inside the Arabic label.
 BOOKS_LABELS = {
-    "ar": {"facebook": "English Savant Books على&nbsp;فيسبوك",
-           "instagram": "English Savant Books على&nbsp;إنستجرام"},
-    "en": {"facebook": "English Savant Books on Facebook",
-           "instagram": "English Savant Books on Instagram"},
+    "ar": {"facebook": "English Savant Books<br>على فيسبوك",
+           "instagram": "English Savant Books<br>على إنستجرام"},
+    "en": {"facebook": "English Savant Books<br>on Facebook",
+           "instagram": "English Savant Books<br>on Instagram"},
 }
 
 

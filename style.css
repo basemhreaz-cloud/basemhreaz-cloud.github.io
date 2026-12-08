@@ -384,6 +384,8 @@ a:active,.menu-list a:active{opacity:.9}
 @media (max-width:640px){
   .paths,.steps,.features,.books{grid-template-columns:1fr}
   .contact-grid{grid-template-columns:1fr 1fr}
+  .tile{padding:16px 10px}
+  .tile-name{font-size:13.5px}
   .foot{grid-template-columns:1fr 1fr;gap:26px}
   .foot > div:first-child{grid-column:1 / -1}
 }
