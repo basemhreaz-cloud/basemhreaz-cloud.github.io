@@ -314,7 +314,7 @@ def footer(lang, page):
         group_label = "Join the WhatsApp group"
     links = "".join(f'<a href="{PAGES[k][lang]}">{t}</a>' for k, t in NAV[lang])
     LBL = {"whatsapp": "WhatsApp", "facebook": "Facebook", "instagram": "Instagram", "tiktok": "TikTok", "youtube": "YouTube"}
-    soc = "".join(f'<a href="{u}" target="_blank" rel="noopener" lang="en" dir="ltr">{LBL[n]}</a>'
+    soc = "".join(f'<a href="{u}" target="_blank" rel="noopener" lang="en">{LBL[n]}</a>'
                   for n, u in SOCIAL if n != "whatsapp")
     return f"""<footer>
   <div class="wrap">
@@ -322,7 +322,7 @@ def footer(lang, page):
       <div>
         <div class="foot-brand">
           <img src="/assets/logo-ar-black.webp" alt="{'مستر باسم حريز' if lang == 'ar' else 'Mr. Basem Hreaz'}" width="470" height="480" loading="lazy" decoding="async">
-          <span lang="en" dir="ltr"><strong lang="en" dir="ltr">ENGLISH SAVANT</strong><span lang="en" dir="ltr">{tag}</span></span>
+          <span lang="en"><strong lang="en">ENGLISH SAVANT</strong><span lang="en">{tag}</span></span>
         </div>
         <p>{made}</p>
       </div>
