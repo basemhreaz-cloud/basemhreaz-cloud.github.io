@@ -318,7 +318,7 @@
       lastFocus=document.activeElement;
       scrim.hidden=false; panel.hidden=false;
       requestAnimationFrame(function(){ if(!open) return; scrim.classList.add('is-on'); panel.classList.add('is-on'); });
-      var first=panel.querySelector('a,button');
+      var first=panel.querySelector('a')||panel.querySelector('button');
       if(first) setTimeout(function(){ first.focus(); }, 70);
     } else {
       scrim.classList.remove('is-on'); panel.classList.remove('is-on');
