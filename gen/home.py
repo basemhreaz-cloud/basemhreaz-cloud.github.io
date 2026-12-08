@@ -1,28 +1,48 @@
 """Home page content, Arabic and English."""
-from shared import WA, WA_GROUP, FB, IG, TT, YT, PLATFORM, BOOKS, brand_icon, stroke_icon
+from shared import WA, WA_GROUP, FB, IG, TT, YT, PLATFORM, BOOKS, BOOKS_SOCIAL, brand_icon, stroke_icon
 
-TILES = {
-    "ar": [("whatsapp", WA, "واتساب", "٠١١٥٦١٧٦٢٠٥"),
-           ("facebook", FB, "فيسبوك", "@mrbasemhreaz"),
-           ("instagram", IG, "إنستجرام", "@mr.basemhreaz"),
-           ("tiktok", TT, "تيك توك", "@mr.basemhreaz"),
-           ("youtube", YT, "يوتيوب", "@EnglishSavantEG")],
-    "en": [("whatsapp", WA, "WhatsApp", "01156176205"),
-           ("facebook", FB, "Facebook", "@mrbasemhreaz"),
-           ("instagram", IG, "Instagram", "@mr.basemhreaz"),
-           ("tiktok", TT, "TikTok", "@mr.basemhreaz"),
-           ("youtube", YT, "YouTube", "@EnglishSavantEG")],
+PERSONAL = {
+    "ar": [("whatsapp", WA, "مستر باسم على واتساب", "٠١١٥٦١٧٦٢٠٥"),
+           ("facebook", FB, "مستر باسم على فيسبوك", "@mrbasemhreaz"),
+           ("instagram", IG, "مستر باسم على إنستجرام", "@mr.basemhreaz"),
+           ("tiktok", TT, "مستر باسم على تيك توك", "@mr.basemhreaz"),
+           ("youtube", YT, "مستر باسم على يوتيوب", "@EnglishSavantEG")],
+    "en": [("whatsapp", WA, "Mr. Basem on WhatsApp", "01156176205"),
+           ("facebook", FB, "Mr. Basem on Facebook", "@mrbasemhreaz"),
+           ("instagram", IG, "Mr. Basem on Instagram", "@mr.basemhreaz"),
+           ("tiktok", TT, "Mr. Basem on TikTok", "@mrbasemhreaz"),
+           ("youtube", YT, "Mr. Basem on YouTube", "@EnglishSavantEG")],
+}
+
+GROUP_TILE = {
+    "ar": ("whatsapp", WA_GROUP, "جروب الواتساب", "تحديثات الحصص والكتب"),
+    "en": ("whatsapp", WA_GROUP, "WhatsApp group", "Lesson and book updates"),
+}
+
+# The books brand name stays in Latin inside the Arabic label.
+BOOKS_LABELS = {
+    "ar": {"facebook": "English Savant Books على&nbsp;فيسبوك",
+           "instagram": "English Savant Books على&nbsp;إنستجرام"},
+    "en": {"facebook": "English Savant Books on Facebook",
+           "instagram": "English Savant Books on Instagram"},
 }
 
 
 def tiles(lang):
+    """One contact row: his own accounts, the WhatsApp group, then the books
+    brand's accounts. A books tile appears only once it has a link."""
+    rows = list(PERSONAL[lang]) + [GROUP_TILE[lang]]
+    for name, (url, handle) in BOOKS_SOCIAL.items():
+        if url:
+            rows.append((name, url, BOOKS_LABELS[lang][name], handle))
     out = []
-    for name, url, label, handle in TILES[lang]:
+    for name, url, label, handle in rows:
+        handle_html = f'<span class="tile-handle">{handle}</span>' if handle else ""
         out.append(
             f'<a class="tile" href="{url}" target="_blank" rel="noopener">'
             f'<span class="tile-ico">{brand_icon(name)}</span>'
             f'<span class="tile-name">{label}</span>'
-            f'<span class="tile-handle">{handle}</span></a>')
+            f'{handle_html}</a>')
     return "\n      ".join(out)
 
 
@@ -155,7 +175,7 @@ AR = {
     <div class="sec-head">
       <span class="kicker">تواصل</span>
       <h2>كلّمني أو تابعني</h2>
-      <p class="lead">كل الحسابات دي رسمية وباسم مستر باسم حريز.</p>
+      <p class="lead">كل الحسابات دي رسمية: حسابات مستر باسم، وحسابات كتب English Savant Books.</p>
     </div>
     <div class="contact-grid">
       {tiles('ar')}
@@ -314,7 +334,7 @@ EN = {
     <div class="sec-head">
       <span class="kicker">Contact</span>
       <h2>Message me or follow</h2>
-      <p class="lead">All of these accounts are official and run by Mr. Basem Hreaz.</p>
+      <p class="lead">All of these accounts are official: Mr. Basem's own, and the English Savant Books accounts.</p>
     </div>
     <div class="contact-grid">
       {tiles('en')}

@@ -12,6 +12,15 @@ TT = "https://www.tiktok.com/@mr.basemhreaz"
 YT = "https://www.youtube.com/@EnglishSavantEG"
 SOCIAL = [("whatsapp", WA), ("facebook", FB), ("instagram", IG), ("tiktok", TT), ("youtube", YT)]
 
+# Social accounts for the books brand, shown as tiles in the contact row next
+# to his own. Each entry is (profile url, handle under the icon). A tile only
+# appears once its url is filled in.
+BOOKS_SOCIAL = {
+    # the Page has no username yet, so its tile shows no handle line
+    "facebook": ("https://www.facebook.com/profile.php?id=61597220315074", ""),
+    "instagram": ("https://www.instagram.com/englishsavantbooks/", "@englishsavantbooks"),
+}
+
 PAGES = {
     "home":     {"ar": "/",               "en": "/en/",                "file_ar": "index.html",    "file_en": "en/index.html"},
     "books":    {"ar": "/books.html",     "en": "/en/books.html",      "file_ar": "books.html",    "file_en": "en/books.html"},
