@@ -414,3 +414,6 @@ a:active,.menu-list a:active{opacity:.9}
   .foot{padding:34px 0 24px}
   .foot-copy{font-size:12px}
 }
+
+/* narrow phones: keep the longer card labels off a third line */
+@media (max-width:400px){.tile-name{font-size:12.5px}}
