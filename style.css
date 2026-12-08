@@ -481,3 +481,4 @@ html[dir="rtl"] .menu-head,html[dir="rtl"] .foot h2,html[dir="rtl"] .panel h3,ht
   .nav-inline{display:flex;align-items:center;gap:2px;margin-inline-end:6px}
   .menu-btn{display:none}
 }
+.nf-more a{display:inline-block;padding-block:10px;margin-block:-10px}

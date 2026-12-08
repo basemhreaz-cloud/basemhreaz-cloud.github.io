@@ -232,7 +232,7 @@ def head(lang, page, title, desc, jsonld):
 def header(lang, page):
     other = PAGES[page].get("en" if lang == "ar" else "ar") or PAGES["home"]["en" if lang == "ar" else "ar"]
     other_lang = "en" if lang == "ar" else "ar"
-    label = "EN" if lang == "ar" else "ع"
+    label = "EN" if lang == "ar" else "العربية"
     aria = "Switch to English" if lang == "ar" else "التبديل إلى العربية"
     sub = "English with a Genius Mindset" if lang == "ar" else "English with a Genius Mindset"
     items = []
