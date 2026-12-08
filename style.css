@@ -129,8 +129,6 @@ html[lang="en"] .hero h1{font-size:clamp(31px,4.2vw,48px)}
 .hero-media-foot .badge{height:clamp(38px,4vw,52px);width:auto}
 .hero-media-foot .mark{height:clamp(54px,6vw,80px);width:auto}
 .hero-frame{position:relative;border-radius:var(--r-3);overflow:hidden;background:#efe9e0}
-.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s ease;pointer-events:none}
-.hero-video.is-playing{opacity:1}
 .hero-media .cap{margin:0;text-align:center;font-size:12.5px;color:var(--ink-2);line-height:1.6}
 @media (max-width:860px){.hero-media{max-width:460px;margin:0 auto;justify-self:center;width:100%}}
 @media (max-width:560px){.hero-media-foot .mark{height:56px}.hero-media-foot .badge{height:36px}.menu-txt{display:none}.menu-panel{inset-inline:12px;width:auto}.group-cta{flex-wrap:wrap}.group-go{margin-inline-start:0;width:100%}}
@@ -365,8 +363,8 @@ html[dir="ltr"] .link:hover::after{transform:translateX(3px)}
 a:active,.menu-list a:active{opacity:.9}
 
 /* ---------- hero parallax ---------- */
-.hero-frame picture,.hero-video{transform-origin:50% 50%}
-html[data-parallax="on"] .hero-frame picture,html[data-parallax="on"] .hero-video{will-change:transform}
+.hero-frame picture{transform-origin:50% 50%}
+html[data-parallax="on"] .hero-frame picture{will-change:transform}
 
 /* ---------- motion + responsive ---------- */
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}html.js .rv,html.js .faq details{opacity:1!important;translate:none!important}}

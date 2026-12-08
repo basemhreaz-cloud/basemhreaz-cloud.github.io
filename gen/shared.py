@@ -93,7 +93,7 @@ MOTION_JS = """<script>
   var frame=document.querySelector('.hero-frame');
   if(frame&&!reduce&&window.matchMedia&&window.matchMedia('(min-width:861px)').matches){
     root.setAttribute('data-parallax','on');
-    var pic=frame.querySelector('picture'), vid=frame.querySelector('.hero-video'), tick=false;
+    var pic=frame.querySelector('picture'), tick=false;
     var upd=function(){
       tick=false;
       var r=frame.getBoundingClientRect();
@@ -102,7 +102,6 @@ MOTION_JS = """<script>
       var y=Math.max(-13,Math.min(13,-p*20)).toFixed(1);
       var tr='translate3d(0,'+y+'px,0) scale(1.035)';
       if(pic) pic.style.transform=tr;
-      if(vid) vid.style.transform=tr;
     };
     var onScroll=function(){ if(!tick){ tick=true; requestAnimationFrame(upd); } };
     window.addEventListener('scroll',onScroll,{passive:true});
@@ -296,29 +295,6 @@ def footer(lang, page):
     <div class="foot-copy"><span>{copy}</span><span>{tag}</span></div>
   </div>
 </footer>
-<script>
-(function(){{
-  var v=document.querySelector('.hero-video');
-  if(!v||!window.matchMedia) return;
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var c=navigator.connection||navigator.mozConnection||{{}};
-  if(c.saveData) return;
-  if(c.effectiveType&&c.effectiveType!=='4g') return;
-  if(navigator.deviceMemory&&navigator.deviceMemory<4) return;
-  if(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<4) return;
-  var t=document.createElement('video');
-  if(!t.canPlayType) return;
-  var webm=t.canPlayType('video/webm; codecs="vp9"');
-  var mp4=t.canPlayType('video/mp4; codecs="avc1.4d401e"');
-  if(!webm&&!mp4) return;
-  v.setAttribute('poster','/assets/portrait-motion-poster.webp');
-  v.setAttribute('src', webm?v.dataset.webm:v.dataset.mp4);
-  v.load();
-  v.addEventListener('playing',function(){{v.classList.add('is-playing');}});
-  v.addEventListener('error',function(){{v.classList.remove('is-playing');}});
-  var p=v.play(); if(p&&p.catch) p.catch(function(){{}});
-}})();
-</script>
 <script>
 (function(){{
   var btn=document.getElementById('menu-btn'), panel=document.getElementById('site-menu'), scrim=document.getElementById('menu-scrim');
