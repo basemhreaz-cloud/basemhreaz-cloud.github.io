@@ -56,7 +56,7 @@ INTRO_JS = """<script>
   if(!window.matchMedia||window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var el=d.createElement('div');
   el.className='intro'; el.setAttribute('aria-hidden','true');
-  el.innerHTML='<div class="intro-in"><img class="intro-badge" src="/assets/mark.png" alt="" width="240" height="118" decoding="async"><img class="intro-mark" src="/assets/logo-ar-black.png" alt="" width="127" height="130" decoding="async"><span class="intro-bar"><i></i></span></div>';
+  el.innerHTML='<div class="intro-in"><img class="intro-badge" src="/assets/mark.webp" alt="" width="240" height="118" decoding="async"><img class="intro-mark" src="/assets/logo-ar-black.webp" alt="" width="127" height="130" decoding="async"><span class="intro-bar"><i></i></span></div>';
   b.appendChild(el);
   var t0=Date.now(),done=false;
   function go(){
@@ -144,6 +144,18 @@ def stroke_icon(name):
             'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">%s</svg>' % STROKE[name])
 
 
+def font_url(name):
+    """Preload URL for a font file, cache-busted with its content hash."""
+    import json as _json
+    root = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+    try:
+        with open(os.path.join(root, "fonts", "versions.json"), encoding="utf-8") as f:
+            v = _json.load(f).get(name)
+    except Exception:
+        v = None
+    return "/fonts/" + name + (("?v=" + v) if v else "")
+
+
 def head(lang, page, title, desc, jsonld):
     p = PAGES[page]
     canon = BASE + p[lang]
@@ -188,8 +200,8 @@ def head(lang, page, title, desc, jsonld):
 <link rel="icon" href="/favicon-96.png" sizes="96x96">
 <link rel="icon" href="/favicon-64.png" sizes="64x64">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="/fonts/es-ibm-plex-sans-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/es-ibm-plex-sans-arabic-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{font_url('es-ibm-plex-sans-arabic-400.woff2')}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{font_url('es-ibm-plex-sans-arabic-700.woff2')}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{css}">
 <script type="application/ld+json">
 {jsonld}
@@ -219,9 +231,9 @@ def header(lang, page):
   <div class="wrap">
     <div class="bar">
       <a class="brand" href="{PAGES['home'][lang]}" aria-label="ENGLISH SAVANT — {'مستر باسم حريز' if lang == 'ar' else 'Mr. Basem Hreaz'}">
-        <img class="badge" src="/assets/mark.png" alt="ENGLISH SAVANT" width="240" height="118">
+        <img class="badge" src="/assets/mark.webp" alt="ENGLISH SAVANT" width="240" height="118">
         <span class="brand-txt" lang="en" dir="ltr"><span class="brand-name">ENGLISH SAVANT</span><span class="brand-sub">{sub}</span></span>
-        <img class="mark" src="/assets/logo-ar-black.png" alt="{'مستر باسم حريز' if lang == 'ar' else 'Mr. Basem Hreaz'}" width="39" height="40">
+        <img class="mark" src="/assets/logo-ar-black.webp" alt="{'مستر باسم حريز' if lang == 'ar' else 'Mr. Basem Hreaz'}" width="39" height="40">
       </a>
       <nav class="topnav" aria-label="{nav_aria}">
         <a class="lang-btn" href="{other}" hreflang="{other_lang}" lang="{other_lang}" aria-label="{aria}">{label}</a>
@@ -246,8 +258,8 @@ def cta_band(lang, heading, text, button):
     <div class="wrap">
       <div class="cta-band">
         <div class="cta-marks">
-          <img class="mark" src="/assets/logo-ar-white.png" alt="" width="78" height="80" loading="lazy" decoding="async">
-          <img class="badge" src="/assets/mark.png" alt="ENGLISH SAVANT" width="120" height="59" loading="lazy" decoding="async">
+          <img class="mark" src="/assets/logo-ar-white.webp" alt="" width="78" height="80" loading="lazy" decoding="async">
+          <img class="badge" src="/assets/mark.webp" alt="ENGLISH SAVANT" width="120" height="59" loading="lazy" decoding="async">
         </div>
         <div>
           <h2>{heading}</h2>
@@ -288,22 +300,22 @@ def footer(lang, page):
     <div class="foot">
       <div>
         <div class="foot-brand">
-          <img src="/assets/logo-ar-black.png" alt="{'مستر باسم حريز' if lang == 'ar' else 'Mr. Basem Hreaz'}" width="43" height="44" loading="lazy" decoding="async">
+          <img src="/assets/logo-ar-black.webp" alt="{'مستر باسم حريز' if lang == 'ar' else 'Mr. Basem Hreaz'}" width="43" height="44" loading="lazy" decoding="async">
           <span lang="en" dir="ltr"><strong lang="en" dir="ltr">ENGLISH SAVANT</strong><span lang="en" dir="ltr">{tag}</span></span>
         </div>
         <p>{made}</p>
       </div>
       <div>
-        <h4>{pages_h}</h4>
+        <h2>{pages_h}</h2>
         <div class="foot-links">{links}</div>
       </div>
       <div>
-        <h4>{contact_h}</h4>
+        <h2>{contact_h}</h2>
         <div class="foot-links">
           <a class="foot-group" href="{WA_GROUP}" target="_blank" rel="noopener"><span class="foot-group-ico">{brand_icon('whatsapp')}</span>{group_label}</a>
           <a href="{WA}" target="_blank" rel="noopener">{wa_txt}</a>
           {soc}
-          <span style="font-size:14px;color:var(--ink-2)">{addr}</span>
+          <span class="foot-addr">{addr}</span>
         </div>
       </div>
     </div>
@@ -389,7 +401,7 @@ def person_org():
         "slogan": "English with a Genius Mindset",
         "foundingDate": "2022",
         "url": BASE + "/",
-        "logo": BASE + "/assets/mark.png",
+        "logo": BASE + "/assets/mark.webp",
         "image": BASE + "/assets/og-portrait-1200x630.jpg",
         "description": "منصة تعليمية وكتب تأسيس لغة إنجليزية من إعداد مستر باسم حريز.",
         "founder": {"@id": BASE + "/#person"},

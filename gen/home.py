@@ -49,7 +49,7 @@ def tiles(lang):
 
 AR = {
     "title": "مستر باسم حريز | مدرس إنجليزي وتأسيس من الصفر — ENGLISH SAVANT",
-    "desc": "مستر باسم حريز مدرس لغة إنجليزية وصاحب ENGLISH SAVANT. تأسيس إنجليزي من أول حرف، شرح مناهج المدرسة من KG لإعدادي، وكتب تأسيس مطبوعة — والحجز على واتساب.",
+    "desc": "مستر باسم حريز مدرس لغة إنجليزية وصاحب ENGLISH SAVANT. تأسيس إنجليزي من أول حرف، شرح مناهج المدرسة من KG لإعدادي، وكتب تأسيس مطبوعة، والحجز على واتساب.",
     "h1": "مستر باسم حريز",
     "faq": [
         ("مين مستر باسم حريز؟",
@@ -84,8 +84,8 @@ AR = {
         </picture>
       </div>
       <div class="hero-media-foot">
-        <img class="badge" src="/assets/mark.png" alt="ENGLISH SAVANT" width="240" height="118">
-        <img class="mark" src="/assets/logo-ar-black.png" alt="مستر باسم حريز" width="127" height="130">
+        <img class="badge" src="/assets/mark.webp" alt="ENGLISH SAVANT" width="240" height="118">
+        <img class="mark" src="/assets/logo-ar-black.webp" alt="مستر باسم حريز" width="127" height="130">
       </div>
       <p class="cap">مدرس لغة إنجليزية · تأسيس وابتدائي وإعدادي</p>
     </div>
@@ -225,7 +225,7 @@ AR = {
 
 EN = {
     "title": "Mr. Basem Hreaz | English teacher in Egypt and foundation English",
-    "desc": "Mr. Basem Hreaz is an English teacher in Egypt and the founder of ENGLISH SAVANT: foundation English from the first letter, school English from KG to prep, and printed foundation books. Lessons booked on WhatsApp.",
+    "desc": "Mr. Basem Hreaz is an English teacher in Egypt and the founder of ENGLISH SAVANT: foundation English from the first letter, school English from KG to prep, and printed books.",
     "h1": "Mr. Basem Hreaz",
     "faq": [
         ("Who is Mr. Basem Hreaz?",
@@ -260,8 +260,8 @@ EN = {
         </picture>
       </div>
       <div class="hero-media-foot">
-        <img class="badge" src="/assets/mark.png" alt="ENGLISH SAVANT" width="240" height="118">
-        <img class="mark" src="/assets/logo-ar-black.png" alt="Mr. Basem Hreaz" width="127" height="130">
+        <img class="badge" src="/assets/mark.webp" alt="ENGLISH SAVANT" width="240" height="118">
+        <img class="mark" src="/assets/logo-ar-black.webp" alt="Mr. Basem Hreaz" width="127" height="130">
       </div>
       <p class="cap">English teacher · foundation, primary and preparatory</p>
     </div>

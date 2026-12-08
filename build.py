@@ -1,5 +1,5 @@
 """Build the Mr. Basem Hreaz hub site."""
-import os, sys, re, datetime
+import os, sys, re, datetime, glob, json, html, hashlib, subprocess
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)) + "/gen")
 
 from shared import BASE, PAGES, ld, person_org, web_page, breadcrumb, head, header, footer, cta_band, BOOKS
@@ -17,6 +17,66 @@ TODAY = "2026-12-08"
 
 # cards and section heads that fade/slide in on scroll (see style.css)
 RV_TOKENS = {"sec-head", "door", "tile", "path", "panel", "book", "feature", "step", "cta-band", "group-cta"}
+
+
+
+def _charset():
+    """Every character the site can render: built pages plus the copy sources."""
+    chars = set()
+    for pat in ("*.html", "en/*.html", "gen/*.py", "build.py"):
+        for f in glob.glob(os.path.join(OUT, pat)):
+            txt = open(f, encoding="utf-8").read()
+            txt = re.sub(r"<script.*?</script>", " ", txt, flags=re.S)
+            txt = re.sub(r"<style.*?</style>", " ", txt, flags=re.S)
+            txt = re.sub(r"<[^>]+>", " ", txt)
+            chars |= set(html.unescape(txt))
+    chars = {c for c in chars if ord(c) > 31}
+    chars |= {chr(i) for i in range(32, 127)}
+    return "".join(sorted(chars))
+
+
+def subset_fonts():
+    """Subset the webfonts to the characters the site uses, and cache-bust their URLs."""
+    src, dst = os.path.join(OUT, "fonts-src"), os.path.join(OUT, "fonts")
+    if not os.path.isdir(src):
+        print("no fonts-src, fonts left alone")
+        return
+    try:
+        import fontTools.subset  # noqa: F401
+    except Exception:
+        print("fontTools missing, fonts left alone")
+        return
+    tfile = os.path.join(OUT, ".charset.txt")
+    with open(tfile, "w", encoding="utf-8") as f:
+        f.write(_charset())
+    versions = {}
+    for name in sorted(os.listdir(src)):
+        if not name.endswith(".woff2"):
+            continue
+        out = os.path.join(dst, name)
+        r = subprocess.run([sys.executable, "-m", "fontTools.subset", os.path.join(src, name),
+                            "--output-file=" + out, "--flavor=woff2", "--layout-features=*",
+                            "--text-file=" + tfile], capture_output=True)
+        if r.returncode:
+            print("subset failed", name, r.stderr.decode()[:200])
+            continue
+        with open(out, "rb") as f:
+            versions[name] = hashlib.md5(f.read()).hexdigest()[:8]
+    with open(os.path.join(dst, "versions.json"), "w", encoding="utf-8") as f:
+        json.dump(versions, f, indent=1)
+
+    def fix(m):
+        name = m.group(1)
+        v = versions.get(name)
+        return "url('fonts/%s%s')" % (name, ("?v=" + v) if v else "")
+
+    css_path = os.path.join(OUT, "style.css")
+    css = open(css_path, encoding="utf-8").read()
+    css = re.sub(r"url\('fonts/([^'?]+\.woff2)(?:\?v=[0-9a-f]+)?'\)", fix, css)
+    with open(css_path, "w", encoding="utf-8") as f:
+        f.write(css)
+    total = sum(os.path.getsize(os.path.join(dst, k)) for k in versions)
+    print("fonts subset: %d faces, %d KB total" % (len(versions), total // 1024))
 
 
 def _css_version():
@@ -259,17 +319,18 @@ def robots():
 
 def notfound():
     h = head("ar", "home", "الصفحة مش موجودة | مستر باسم حريز",
-             "الصفحة اللي بتدور عليها مش موجودة.", ld({"@context": "https://schema.org",
+             "الصفحة اللي بتدور عليها مش موجودة على موقع مستر باسم حريز. من هنا توصل للرئيسية، والمنصة التعليمية، وكتب التأسيس، أو كلّم مستر على واتساب.",
+             ld({"@context": "https://schema.org",
                                                     "@type": "WebPage", "name": "404"}))
     h = h.replace('<meta name="robots" content="index,follow,max-image-preview:large">',
                   '<meta name="robots" content="noindex,follow">')
     body = """<main id="main">
 <section class="sec">
-  <div class="wrap" style="max-width:620px;text-align:center;padding:60px 0">
-    <img src="/assets/logo-ar-black.png" alt="مستر باسم حريز" width="98" height="100" style="margin:0 auto 24px">
-    <h1 style="font-size:clamp(24px,3vw,34px)">الصفحة مش موجودة</h1>
-    <p class="lead" style="margin-top:14px;color:var(--ink-2)">يمكن اللينك قديم أو فيه غلطة. من هنا توصل لكل حاجة:</p>
-    <div class="page-actions" style="justify-content:center">
+  <div class="wrap nf">
+    <img src="/assets/logo-ar-black.webp" alt="مستر باسم حريز" width="98" height="100">
+    <h1>الصفحة مش موجودة</h1>
+    <p class="lead">يمكن اللينك قديم أو فيه غلطة. من هنا توصل لكل حاجة:</p>
+    <div class="page-actions">
       <a class="btn btn-primary" href="/">الرئيسية</a>
       <a class="btn btn-ghost" href="/platform.html">المنصة</a>
       <a class="btn btn-ghost" href="/books.html">الكتب</a>
@@ -284,6 +345,7 @@ def notfound():
 
 
 if __name__ == "__main__":
+    subset_fonts()
     for page in ("home", "books", "platform"):
         for lang in ("ar", "en"):
             p, n = build_page(lang, page)
