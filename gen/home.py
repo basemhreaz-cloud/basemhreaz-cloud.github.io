@@ -44,7 +44,7 @@ AR = {
 <section class="hero">
   <div class="wrap hero-inner">
     <div class="hero-copy">
-      <span class="eyebrow">ENGLISH SAVANT · من ٢٠٢٢</span>
+      <span class="eyebrow">ENGLISH SAVANT · منذ ٢٠٢٢</span>
       <h1>مستر باسم حريز</h1>
       <p class="hero-role">مدرس لغة إنجليزية · صاحب ENGLISH SAVANT</p>
       <p class="lead">تعلّم إنجليزي بفهم وثقة: تأسيس من أول حرف، شرح لمناهج المدرسة، وكتب مطبوعة تعلّم الطالب ليه الإجابة صح.</p>
@@ -105,7 +105,7 @@ AR = {
         <li><span>المراحل</span><strong>تأسيس · ابتدائي · إعدادي · كبار</strong></li>
         <li><span>المنهج</span><strong>المناهج المصرية</strong></li>
         <li><span>المكان</span><strong>قراجة، كفر صقر، الشرقية</strong></li>
-        <li><span>البراند</span><strong>ENGLISH SAVANT — من ٢٠٢٢</strong></li>
+        <li><span>البراند</span><strong>ENGLISH SAVANT</strong></li>
       </ul>
     </div>
   </div>
@@ -189,7 +189,7 @@ EN = {
 <section class="hero">
   <div class="wrap hero-inner">
     <div class="hero-copy">
-      <span class="eyebrow">ENGLISH SAVANT · SINCE 2022</span>
+      <span class="eyebrow">ENGLISH SAVANT · EST 2022</span>
       <h1>Mr. Basem Hreaz</h1>
       <p class="hero-role">English teacher · founder of ENGLISH SAVANT</p>
       <p class="lead">Learn English with understanding and confidence: a real foundation from the first letter, the school curriculum explained, and printed books that teach why an answer is right.</p>
@@ -250,7 +250,7 @@ EN = {
         <li><span>Stages</span><strong>Foundation · primary · preparatory · adults</strong></li>
         <li><span>Curriculum</span><strong>Egyptian national curriculum</strong></li>
         <li><span>Based in</span><strong>Qaraga, Kafr Saqr, Sharqia, Egypt</strong></li>
-        <li><span>Brand</span><strong>ENGLISH SAVANT — since 2022</strong></li>
+        <li><span>Brand</span><strong>ENGLISH SAVANT</strong></li>
       </ul>
     </div>
   </div>
