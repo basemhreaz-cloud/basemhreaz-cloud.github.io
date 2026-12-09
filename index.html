@@ -2190,6 +2190,9 @@ window.cntTxt=function(i,pool,label){
 </script>
 
 <script src="img/manifest.js"></script>
+<script>/* free-tier lock available to the router (defined again later for the UI) */
+window.savantFreeLocked=window.savantFreeLocked||function(u,i){try{if(localStorage.getItem("savant.paid")==="1")return false;}catch(e){}return i>=4;};</script>
+
 <script src="qdata.js"></script>
 <script>(function(){
 /* unit questions come from the server; this runs before the quiz code so a direct ?u= link has its questions */
@@ -2206,6 +2209,10 @@ try{
   x.send(JSON.stringify({p_unit:u}));
   var l=JSON.parse(x.responseText||"[]");
   if(Array.isArray(l))window.SAVANT_Q.questions=(window.SAVANT_Q.questions||[]).concat(l);
+  var _i=parseInt(new URLSearchParams(location.search).get("i")||"0",10);
+  var _paid=false; try{_paid=localStorage.getItem("savant.paid")==="1";}catch(e){}
+  var _r=parseInt(new URLSearchParams(location.search).get("run")||"0",10);
+  if(!_paid&&Array.isArray(l)&&l.length<=4&&(_i>=4||_r>=4)){location.replace("?s=codegate");}
 }catch(e){}
 })();</script>
 
@@ -3916,6 +3923,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
   });
   next.addEventListener('click',function(){
     var n=i+1;
+    if(window.savantFreeLocked&&window.savantFreeLocked(u,n)){location.href='?s=codegate'+(en()?'&lang=en':'');return;}
     if(n>=pool.length){location.href='?s=result&u='+u+(en()?'&lang=en':'');return;}
     location.href='?s=practice&u='+u+'&i='+n+(en()?'&lang=en':'');
   });
@@ -4013,6 +4021,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
   var run=p.get('run');
   next.addEventListener('click',function(){
     var n=i+1, L=en()?'&lang=en':'';
+    if(window.savantFreeLocked&&window.savantFreeLocked(u,n)){location.href='?s=codegate'+L;return;}
     if(run!==null){
       var r=parseInt(run,10)+1;
       if(n>=pool.length){location.href='?s=run&u='+u+'&i='+r+L;return;}
