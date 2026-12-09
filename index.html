@@ -2278,6 +2278,12 @@ window.pc=window.pc||function(n){return (document.documentElement.lang==='en')?(
 /* unit registry: grade, term, unit number, title and live question count per unit id */
 (function(){
   var reg={
+  u1:{unitNum:"١",gradeAr:"الصف الأول الابتدائي",termAr:"الأول",title:"Welcome to My School"},
+  u2:{unitNum:"٢",gradeAr:"الصف الأول الابتدائي",termAr:"الأول",title:"The Garden of Colors and Shapes"},
+  u3:{unitNum:"٣",gradeAr:"الصف الأول الابتدائي",termAr:"الأول",title:"I Love My Family"},
+  u4:{unitNum:"٤",gradeAr:"الصف الأول الابتدائي",termAr:"الأول",title:"My Body and My Senses"},
+  u5:{unitNum:"٥",gradeAr:"الصف الأول الابتدائي",termAr:"الأول",title:"On the Farm"},
+  u6:{unitNum:"٦",gradeAr:"الصف الأول الابتدائي",termAr:"الأول",title:"Animals Around Me"},
   g1t2u1:{unitNum:"١",gradeAr:"الصف الأول الابتدائي",termAr:"الثاني",title:"My Week"},
   g1t2u2:{unitNum:"٢",gradeAr:"الصف الأول الابتدائي",termAr:"الثاني",title:"Feelings"},
   g1t2u3:{unitNum:"٣",gradeAr:"الصف الأول الابتدائي",termAr:"الثاني",title:"Seasons"},
@@ -3784,7 +3790,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
         var lk=(s1==='locked');
         var row=document.createElement('div'); row.className='urow '+(lk?'lock':(s1==='done'?'done':'open'));
         row.setAttribute('data-u',n1);
-        var cnt=lk?'':(rr.total?(ENX?(rr.total+' questions'):(arc(rr.total,ARF.qs))):(ENX?'Not started':'لسه'));
+        var cnt=lk?'':(rr.total?(ENX?(rr.total+' questions'):(arc(rr.total,ARF.qs))):(ENX?'Being prepared':'قيد الإنشاء'));
         var lab1=lk?(ENX?'Locked':'مقفولة'):(s1==='done'?(ENX?'Finished':'خلصتها'):(s1==='current'?(ENX?'In progress':'شغّالة دلوقتي'):(ENX?'Open now':'مفتوحة دلوقتي')));
         row.innerHTML='<span class="un num">'+(rr.unitNum||ad(ix+1))+'</span><div class="uw"><b><i class="en">'+(rr.title||id)+'</i></b><span>'+cnt+'</span></div><span class="us">'+lab1+'</span>';
         if(!lk)row.addEventListener('click',function(){location.search='?s=run&u='+id+'&i=0&v='+Date.now();});
