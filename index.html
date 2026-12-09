@@ -3562,8 +3562,9 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
   var p=new URLSearchParams(location.search);
   var UT={u1:'Welcome to My School',u2:'The Garden of Colors and Shapes',u3:'I Love My Family',u4:'My Body and My Senses',u5:'On the Farm',u6:'Animals Around Me'};
   var REG=(window.SAVANT_UNITS||{});
-  var u=p.get('u')||'u1'; if(!UT[u]&&!REG[u])u='u1';
-  var un=+u.slice(1);
+  var u=p.get('u')||'u1';
+  if(!UT[u]&&!REG[u])u='u1';
+  var un=/^u\d+$/.test(u)?+u.slice(1):0;
   var utitle=REG[u]?REG[u].title:UT[u]; var unum=REG[u]?REG[u].unitNum:String(un).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];});
   var en=function(){return document.documentElement.lang==='en';};
   var ad=function(n){return en()?String(n):String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];});};
@@ -3574,7 +3575,19 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
   if(withImg.length)i=Math.min(i,withImg.length-1);
   var q=withImg[i]||null;
   var grid=document.getElementById('pgrid');
-  if(!q){var ql0=document.getElementById('pql'); if(ql0)ql0.textContent='مفيش أسئلة صور في الوحدة دي.'; return;}
+  /* write the header from the requested unit before anything can bail out */
+  try{
+    var _rg=REG[u]||null;
+    var _ttl=sc.querySelector('.qtop .ttl b');
+    if(_ttl)_ttl.innerHTML='الوحدة '+unum+' · <i class="en">'+(utitle||'')+'</i>';
+    var _sub=sc.querySelector('.qtop .ttl > span');
+    if(_sub&&_rg&&_rg.gradeAr)_sub.textContent=_rg.gradeAr;
+    var _pr=sc.querySelector('.qprog');
+    if(_pr)_pr.style.display=withImg.length?'':'none';
+    if(_pr&&withImg.length){var _l=_pr.querySelector('.l span'); if(_l)_l.textContent='سؤال '+ad(i+1)+' من '+ad(withImg.length);}
+  }catch(e){}
+  if(!q){var ql0=document.getElementById('pql');
+    if(ql0)ql0.textContent=(utitle?('مفيش أسئلة صور في وحدة «'+utitle+'» لسه.'):'مفيش أسئلة صور في الوحدة دي.'); return;}
   /* the next button belongs to this screen: move to the next picture question, or back to the unit */
   (function(){
     var fb=sc.querySelector('.qfoot .cta'); if(!fb)return;
