@@ -145,7 +145,8 @@
     var _m = (o.method || 'GET').toUpperCase();
     if(_m !== 'GET'){ _sbDrop(); }
     else {
-      var _hit = _sbCache[path] || _sbGet(path);
+      var _key = path.replace(/gt\.\d{4}-\d\d-\d\dT[\d:.]+Z/g, 'gt.TS');
+    var _hit = _sbCache[_key] || _sbGet(_key);
       if(_hit){ return Promise.resolve(_hit); }
     }
     var s = sbSess();
@@ -157,7 +158,7 @@
         return r.text().then(function(t){
           var d = null; try{ d = t ? JSON.parse(t) : null; }catch(e){ d = t; }
           var out = { ok: r.ok, status: r.status, data: d };
-          if(_m === 'GET' && r.ok){ _sbCache[path] = out; _sbPut(path, out); }
+          if(_m === 'GET' && r.ok){ _sbCache[_key] = out; _sbPut(_key, out); }
           return out;
         });
       });
@@ -235,9 +236,11 @@
   })();
 
   function sbGetTerms(){
+    var _c = _sbGet('terms');
+    if(_c) return Promise.resolve(_c);
     return fetch(SB_URL + '/rest/v1/settings?select=key,value&key=eq.terms', { headers: { 'apikey': SB_KEY } })
       .then(function(r){ return r.json(); })
-      .then(function(d){ return (d && d[0] && d[0].value) || null; })
+      .then(function(d){ var v=(d && d[0] && d[0].value) || null; if(v) _sbPut('terms', v); return v; })
       .catch(function(){ return null; });
   }
   function cacheTerms(t){

@@ -2996,6 +2996,22 @@ function paint(){
     a.sort(function(p,q){var o1=(p.ord==null?1e9:p.ord),o2=(q.ord==null?1e9:q.ord);return o1-o2;});
     return a;}
   function ad(n){n=String(n);return (lang==='en')?n:n.replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];});}
+  /* one resolver for "which screen shows question n of this unit". The run screen uses it, and so does
+     every question screen's next button — so moving to the next question no longer goes through an
+     extra ?s=run page load. Same ordering, same limits, same type index as the run screen. */
+  window.savantRunUrl=function(u,i){
+    var list=unitList(u);
+    if(!list.length)return null;
+    var _exl=parseInt(qs.get('lim')||'0',10)||0;
+    if(!_exl){try{var _exj=JSON.parse(localStorage.getItem('savant_ex')||'null'); if(_exj&&_exj.unit===u&&_exj.lim>0)_exl=_exj.lim;}catch(e){}}
+    if(_exl>0&&_exl<list.length)list=list.slice(0,_exl);
+    var n=parseInt(i,10); if(!(n>=0))n=0;
+    if(n>=list.length)return null;
+    var q=list[n];
+    var same=all.filter(function(x){return x.u===u&&keyOf(x)===keyOf(q);});
+    var idx=same.indexOf(q);
+    return '?s='+keyOf(q)+'&u='+u+'&i='+idx+'&run='+n+(lang==='en'?'&lang=en':'')+'&v='+Date.now();
+  };
   var s=qs.get('s');
 
   if(s==='run'){
@@ -4039,7 +4055,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
     if(window.savantFreeLocked&&window.savantFreeLocked(u,n)){location.href='?s=codegate'+L;return;}
     if(run!==null){
       var r=parseInt(run,10)+1;
-      if(n>=pool.length){location.href='?s=run&u='+u+'&i='+r+L;return;}
+      if(n>=pool.length){var _nu3=(window.savantRunUrl?window.savantRunUrl(u,r):null);location.href=_nu3||('?s=run&u='+u+'&i='+r+L);return;}
       location.href='?s=wq&u='+u+'&i='+n+'&run='+r+L;return;
     }
     if(n>=pool.length){location.href='?s=result&u='+u+L;return;}
@@ -4204,7 +4220,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
     var n=i+1, L=en()?'&lang=en':'', run=p.get('run');
     if(window.savantFreeLocked&&window.savantFreeLocked(u,n)){location.href='?s=codegate'+L;return;}
     if(n>=pool.length){
-      if(run!==null){location.href='?s=run&u='+u+'&i='+(parseInt(run,10)+1)+L;return;}
+      if(run!==null){var _nr=parseInt(run,10)+1,_nu=(window.savantRunUrl?window.savantRunUrl(u,_nr):null);location.href=_nu||('?s=run&u='+u+'&i='+_nr+L);return;}
       location.href='?s=result&u='+u+L;return;
     }
     if(run!==null){location.href='?s=fill&u='+u+'&i='+n+'&run='+(parseInt(run,10)+1)+L;return;}
@@ -4303,7 +4319,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
     var n=i+1, L=en()?'&lang=en':'', run=p.get('run');
     if(window.savantFreeLocked&&window.savantFreeLocked(u,n)){location.href='?s=codegate'+L;return;}
     if(n>=pool.length){
-      if(run!==null){location.href='?s=run&u='+u+'&i='+(parseInt(run,10)+1)+L;return;}
+      if(run!==null){var _nr=parseInt(run,10)+1,_nu=(window.savantRunUrl?window.savantRunUrl(u,_nr):null);location.href=_nu||('?s=run&u='+u+'&i='+_nr+L);return;}
       location.href='?s=result&u='+u+L;return;
     }
     location.href='?s=order&u='+u+'&i='+n+(run!==null?'&run='+(parseInt(run,10)+1):'')+L;
@@ -4441,7 +4457,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
     var n=i+1, L=en()?'&lang=en':'', run=p.get('run');
     if(window.savantFreeLocked&&window.savantFreeLocked(u,n)){location.href='?s=codegate'+L;return;}
     if(n>=pool.length){
-      if(run!==null){location.href='?s=run&u='+u+'&i='+(parseInt(run,10)+1)+L;return;}
+      if(run!==null){var _nr=parseInt(run,10)+1,_nu=(window.savantRunUrl?window.savantRunUrl(u,_nr):null);location.href=_nu||('?s=run&u='+u+'&i='+_nr+L);return;}
       location.href='?s=result&u='+u+L;return;
     }
     location.href='?s=q&u='+u+'&i='+n+(run!==null?'&run='+(parseInt(run,10)+1):'')+L;
@@ -4718,7 +4734,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
       if(_tot&&_next>=_tot)_next=0;
       var c3=cta.cloneNode(true); cta.parentNode.replaceChild(c3,cta);
       c3.childNodes[0].textContent=en?('Continue from question '+(_next+1)+' '):('كمّل من سؤال '+ad(_next+1)+' ');
-      c3.addEventListener('click',function(){location.href='?s=run&u='+u+'&i='+_next+(en?'&lang=en':'');});}
+      c3.addEventListener('click',function(){var _nu4=(window.savantRunUrl?window.savantRunUrl(u,_next):null);location.href=_nu4||('?s=run&u='+u+'&i='+_next+(en?'&lang=en':''));});}
     var pr=sc.querySelector('.uact .prbtn');
     if(pr){ var p3=pr.cloneNode(true); pr.parentNode.replaceChild(p3,pr); p3.setAttribute('data-pr',u);
       p3.addEventListener('click',function(){location.href='?s=practice&u='+u+'&i=0'+(en?'&lang=en':'');});}
@@ -4968,6 +4984,6 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
   [].forEach.call(document.querySelectorAll('#nav a,#home .icbtn,#home .av,#home .statcard'),function(el){el.style.cursor='pointer';});
 })();
 </script>
-<script src="savant-app.js?v=38"></script>
+<script src="savant-app.js?v=39"></script>
 </body>
 </html>
