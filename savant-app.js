@@ -691,6 +691,44 @@
     markEl.insertAdjacentHTML('beforeend', html);
   };
 
+  /* ---------- student homework list on home ---------- */
+  (function(){
+    var qh = new URLSearchParams(location.search);
+    if((qh.get('s') || 'home') !== 'home') return;
+    if(!sbSess()) return;
+    var units = [];
+    try{ units = (window.savantGrade && window.savantGrade.units(window.savantGrade.get())) || []; }catch(e){}
+    if(!units.length) return;
+    sbAuthed('/rest/v1/homework?select=id,unit,qcount,due_at&unit=in.(' + units.join(',') + ')&order=created_at.desc&limit=20').then(function(r){
+      if(!r.ok || !r.data || !r.data.length) return;
+      var rows = r.data;
+      return sbAuthed('/rest/v1/homework_done?select=homework_id,correct,answered').then(function(d){
+        var done = {};
+        ((d && d.ok && d.data) || []).forEach(function(x){ done[x.homework_id] = x; });
+        var host = document.querySelector('#home .body');
+        if(!host) return;
+        var en = isEn();
+        var wrap = document.createElement('div');
+        wrap.style.cssText = 'margin:14px 0 6px';
+        var html = '<div style="display:flex;align-items:center;justify-content:space-between;margin:0 4px 8px"><b style="font-size:14px;color:#1A1245">' + (en ? 'Homework' : 'الواجب') + '</b><span style="font-size:11.5px;color:#6B5CA5">' + rows.length + '</span></div>';
+        rows.forEach(function(h){
+          var st = done[h.id];
+          var due = h.due_at ? new Date(h.due_at).toLocaleDateString('ar-EG', { day:'numeric', month:'short' }) : '';
+          html += '<div style="display:flex;align-items:center;gap:10px;padding:13px 14px;border-radius:18px;background:rgba(255,255,255,.9);border:1px solid rgba(75,42,140,.10);margin-bottom:8px">'
+            + '<div style="flex:1;min-width:0"><b style="display:block;font-size:13.5px;color:#1A1245">' + h.qcount + ' ' + (en ? 'questions' : 'أسئلة') + (due ? (' · ' + due) : '') + '</b>'
+            + '<span style="font-size:11.5px;color:#6B5CA5">' + (en ? ('Unit ' + (units.indexOf(h.unit) + 1)) : ('الوحدة ' + String(units.indexOf(h.unit) + 1).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[+d]; }))) + '</span></div>'
+            + (st ? ('<span style="font-size:12px;font-weight:700;color:#4B2A8C">' + st.correct + '/' + h.qcount + '</span>')
+                  : ('<a href="?s=run&u=' + h.unit + '&i=0" style="padding:9px 16px;border-radius:13px;background:linear-gradient(180deg,#5A34A6,#4B2A8C);color:#FFF3E8;font-weight:700;font-size:12.5px;text-decoration:none">' + (en ? 'Solve' : 'حل') + '</a>'))
+            + '</div>';
+        });
+        wrap.innerHTML = html;
+        var anchor = host.querySelector('.sect');
+        if(anchor && anchor.parentNode) anchor.parentNode.insertBefore(wrap, anchor);
+        else host.appendChild(wrap);
+      });
+    }).catch(function(){});
+  })();
+
   /* ---------- toast ---------- */
   function toast(msg){
     var d = document.createElement('div');
