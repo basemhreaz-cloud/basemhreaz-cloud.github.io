@@ -183,7 +183,8 @@ body,#practice,#wq{background:transparent!important}
 .head{box-shadow:none}
 .card,.next,.storecard,.unit,.terms,.mini{
   box-shadow:0 16px 34px -30px rgba(26,18,69,.60), inset 0 1px 0 rgba(255,255,255,.9)}
-body{width:100%;max-width:100%;height:100dvh;overflow:hidden;background:var(--bg);color:var(--ink);
+html{overflow-x:hidden}
+body{width:100%;max-width:100%;min-height:100dvh;overflow-x:hidden;overflow-y:auto;background:var(--bg);color:var(--ink);
   font-family:'PlexAr',sans-serif;position:relative}
 /* zoom: two-finger pinch stays available; double-tap zoom and the browser's focus zoom are off */
 html,body{touch-action:manipulation}
@@ -4648,5 +4649,24 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
 
 
 
-<script>(function(){function load(u){return new Promise(function(res){var s=document.createElement("script");s.src="qdata/"+u+".js";s.onload=res;s.onerror=res;document.head.appendChild(s);});}window.__savantLoadQ=load;document.addEventListener("click",function(e){var el=e.target&&e.target.closest?e.target.closest("[data-u]"):null;if(!el)return;var u=el.getAttribute("data-u");if(!u||!window.SAVANT_Q_PENDING||!window.SAVANT_Q_PENDING[u])return;if(el.__rp){el.__rp=false;return;}e.preventDefault();e.stopPropagation();load(u).then(function(){el.__rp=true;el.click();});},true);})();</script><script src="pf.js"></script></body>
+<script>(function(){function load(u){return new Promise(function(res){var s=document.createElement("script");s.src="qdata/"+u+".js";s.onload=res;s.onerror=res;document.head.appendChild(s);});}window.__savantLoadQ=load;document.addEventListener("click",function(e){var el=e.target&&e.target.closest?e.target.closest("[data-u]"):null;if(!el)return;var u=el.getAttribute("data-u");if(!u||!window.SAVANT_Q_PENDING||!window.SAVANT_Q_PENDING[u])return;if(el.__rp){el.__rp=false;return;}e.preventDefault();e.stopPropagation();load(u).then(function(){el.__rp=true;el.click();});},true);})();</script><script src="pf.js"></script><script>
+/* ---- shell navigation: bottom bar, "see all" links, header buttons, stat cards ---- */
+(function(){
+  var q=new URLSearchParams(location.search);
+  var L=(q.get('lang')==='en')?'&lang=en':'';
+  var go=function(sc){location.href='?s='+sc+L;};
+  document.addEventListener('click',function(e){
+    var t=e.target; if(!t||!t.closest)return;
+    var a=t.closest('#nav a');
+    if(a){var i=[].indexOf.call(a.parentNode.children,a);var m=['home','path','progress','profile'][i];if(m){e.preventDefault();go(m);}return;}
+    var d=t.closest('[data-go]');
+    if(d){e.preventDefault();go(d.getAttribute('data-go'));return;}
+    if(t.closest('#home .icbtn')){e.preventDefault();go('grade');return;}
+    if(t.closest('#home .av')){e.preventDefault();go('profile');return;}
+    if(t.closest('#home .statcard')){e.preventDefault();go('progress');return;}
+  });
+  [].forEach.call(document.querySelectorAll('#nav a,#home .icbtn,#home .av,#home .statcard'),function(el){el.style.cursor='pointer';});
+})();
+</script>
+</body>
 </html>
