@@ -146,6 +146,8 @@ html,body{margin:0;padding:0}
 .statrow.mini div.statcard{background:none;border:0;border-radius:0;padding:6px 6px;gap:6px;box-shadow:none}
 .statrow.mini .l{font-family:PlexAr;font-size:11px;color:var(--ink2);height:30px;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.25}
 .statrow.mini .n{font-family:PlexAr;font-size:23px;color:var(--ink)}
+#home .mini .n{visibility:hidden}
+body.nums-ready #home .mini .n{visibility:visible}
 .statrow.mini .n.p{color:#C0483F}
 .progcard{margin:14px 18px 0;padding:14px 16px;border-radius:22px;background:rgba(255,255,255,.55);
   border:1px solid rgba(255,255,255,.92);box-shadow:0 18px 40px -30px rgba(26,18,69,.55), inset 0 1px 0 rgba(255,255,255,.95)}
@@ -3510,11 +3512,16 @@ function paint(){
     ml[1].textContent=en?'Wrong answers':plural(wTot,'إجابة خاطئة','إجابات خاطئة');
   }
   if(ml.length>=3)ml[2].textContent=en?'Accuracy of what you answered':'دقة إجاباتك';
-  [].forEach.call(document.querySelectorAll('#home .mini .n'),function(e,i){
-    if(i===0)e.textContent=en?String(rTot):ar(rTot);
-    else if(i===1)e.textContent=en?String(wTot):ar(wTot);
-    else e.textContent=pc(dTot?Math.round(rTot/dTot*100):0);
-  });
+  /* the first paint runs before the grade ladder exists, so it would write zeros it cannot vouch for:
+     until a paint can see the student's units, the numbers stay hidden rather than flash a false zero */
+  if(window.savantGrade){
+    [].forEach.call(document.querySelectorAll('#home .mini .n'),function(e,i){
+      if(i===0)e.textContent=en?String(rTot):ar(rTot);
+      else if(i===1)e.textContent=en?String(wTot):ar(wTot);
+      else e.textContent=pc(dTot?Math.round(rTot/dTot*100):0);
+    });
+    try{document.body.classList.add('nums-ready');}catch(e){}
+  }
   [].forEach.call(document.querySelectorAll('#progress .hn'),function(e){e.textContent=pc(term);});
   [].forEach.call(document.querySelectorAll('#progress .hb i'),function(e){e.style.width=term+'%';});
   [].forEach.call(document.querySelectorAll('#progress .hs'),function(e){
