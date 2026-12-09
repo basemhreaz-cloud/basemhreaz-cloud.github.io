@@ -757,6 +757,9 @@ html[lang="ar"] .pg-hero .hn{font-family:'Bricolage','PlexAr'}
 .uhero{background:var(--head);border-radius:32px;padding:18px;color:var(--head-ink);margin:2px 0 12px}
 .uhero .utag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.02em;color:var(--head-ink);background:rgba(255,243,232,.16);border-radius:12px;padding:4px 10px}
 .uhero h2{font-size:22px;font-weight:700;margin:10px 0 6px;line-height:1.25}
+/* an English title in an Arabic container ends with its own punctuation, not the container's:
+   plaintext lets the first strong letter decide the direction of that line */
+.qtop .ttl b,.uwt span{unicode-bidi:plaintext}
 .uhero .umeta{font-size:12.5px;color:var(--head-dim)}
 .uhero .ubar{height:6px;border-radius:3px;background:rgba(255,243,232,.18);margin-top:14px;overflow:hidden}
 .uhero .ubar i{display:block;height:100%;border-radius:3px;background:var(--accent)}
@@ -1143,6 +1146,20 @@ body.passagemode #q #qimg,body.passagemode #q #qq,body.passagemode #q #qopts{dis
 body.passagemode #q .pmid{display:block;overflow-y:auto;justify-content:flex-start;padding-bottom:10px}
 #qpsg{display:none}
 body.passagemode #qpsg{display:block;width:100%}
+/* a question that carries a text shows it here; one that carries none leaves the slot empty and hidden */
+#q #qpsg{display:block;width:100%;flex:0 0 auto}
+#q #qpsg:empty{display:none}
+/* the text a question belongs to: above the question, open by default, long text scrolls inside */
+#qpsg .psgbox{width:100%;box-sizing:border-box;background:rgba(255,255,255,.74);border:1px solid rgba(75,42,140,.14);
+  border-radius:18px;padding:10px 14px 12px;margin:0 0 12px}
+#qpsg .psgbox>summary{font-size:12px;font-weight:700;color:var(--brand);cursor:pointer;list-style:none;
+  display:flex;align-items:center;gap:7px;outline:none}
+#qpsg .psgbox>summary::-webkit-details-marker{display:none}
+#qpsg .psgbox>summary::before{content:'';width:6px;height:6px;border-right:1.7px solid currentColor;
+  border-bottom:1.7px solid currentColor;transform:rotate(45deg);transition:transform .18s;flex:0 0 auto}
+#qpsg .psgbox[open]>summary::before{transform:rotate(-135deg)}
+#qpsg .psgtext{font-size:14px;line-height:1.9;color:var(--ink);margin-top:9px;max-height:36vh;overflow-y:auto;
+  direction:ltr;text-align:left;unicode-bidi:isolate}
 #qpsg .pstitle{font-family:'Bricolage';font-size:17px;font-weight:600;color:var(--ink);text-align:center;margin:2px 0 9px}
 #qpsg .pstxt{background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;
   font-size:14.5px;line-height:1.85;color:var(--ink);box-shadow:none;
@@ -1922,7 +1939,6 @@ html[dir="rtl"] #q .pback svg{transform:scaleX(-1)}
 
     <div class="uhero">
       <div class="utag">الوحدة ١</div>
-      <h2>Welcome to My School</h2>
       <div class="umeta">٨١ سؤال · فيديو 19:59</div>
       <div class="ubar"><i style="width:47%"></i></div>
       <div class="ufoot"><span>خلصت ٣٨ من ٨١</span><span>٤٧٪</span></div>
@@ -4602,6 +4618,18 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
   }
   var OK='<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17.5 19 7"/></svg>';
   var NO='<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>';
+  /* the text this question belongs to. The order of questions never changes, so the same text
+     appears again above each of its questions rather than moving them next to each other. */
+  (function(){
+    var host=document.getElementById('qpsg'); if(!host)return;
+    host.innerHTML='';
+    var psg=(cur&&typeof cur.passage==='string')?cur.passage.replace(/\s+/g,' ').trim():'';
+    if(!psg)return;
+    var d=document.createElement('details'); d.className='psgbox'; d.open=true;
+    var sm=document.createElement('summary'); sm.textContent=en()?'Read the text':'القطعة';
+    var bd=document.createElement('div'); bd.className='psgtext'; bd.textContent=psg;
+    d.appendChild(sm); d.appendChild(bd); host.appendChild(d);
+  })();
   cnt.textContent=window.cntTxt(i,pool);
   var isBlank=/___/.test(String(cur.q||''));
   kick.textContent=en()?'Choose the answer':'اختار الإجابة';
