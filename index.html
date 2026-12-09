@@ -2651,15 +2651,9 @@ function playFeedback(kind,opts){
     if(_u&&window.__savantHwRecord)setTimeout(window.__savantHwRecord,0);}catch(e){}
   /* the exam score is computed on the server: tell it which question was answered and whether it was right */
   try{
-    var _p=new URLSearchParams(location.search), _rn=_p.get('run');
-    if(_rn!==null&&_rn!==undefined&&window.savantExamAns&&window.SAVANT_Q){
-      var _uu=_p.get('u')||'', _n=parseInt(_rn,10);
-      if(_uu&&_n>=0){
-        var _arr=(window.SAVANT_Q.questions||[]).filter(function(x){return x.u===_uu;});
-        _arr.sort(function(a,b){return (a.ord==null?1e9:a.ord)-(b.ord==null?1e9:b.ord);});
-        var _q=_arr[_n];
-        if(_q&&_q.ord)window.savantExamAns(_q.ord, kind==='correct'?String(_q.ans||''):'__no__');
-      }
+    var _p=new URLSearchParams(location.search), _q=window.__curQ;
+    if(_p.get('ex')&&_q&&_q.ord&&window.savantExamAns){
+      window.savantExamAns(_q.ord, kind==='correct'?String(_q.ans||''):'__no__');
     }
   }catch(e){}
   var res = (kind==='correct') ? window.savantVoice.ok() : window.savantVoice.no();
@@ -2776,7 +2770,7 @@ function paint(){
     cta.disabled=!full&&!done;
   }
   function render(){
-    cur=list[idx]; placed=[]; done=false;
+    cur=list[idx];window.__curQ=cur; placed=[]; done=false;
     sc.classList.remove('answered');
     var total=list.length, pct=Math.max(1,Math.round((idx+1)/total*100));
     var pl=(lang==='en')?'Question <b class="num">'+ad(idx+1)+'</b> of <b class="num">'+ad(total)+'</b> in this type':'سؤال <b class="num">'+ad(idx+1)+'</b> من <b class="num">'+ad(total)+'</b> في النوع ده';
@@ -2895,7 +2889,7 @@ function paint(){
     cta.disabled=(placed.length===0)&&!done;
   }
   function render(){
-    cur=list[idx]; placed=[]; done=false;
+    cur=list[idx];window.__curQ=cur; placed=[]; done=false;
     sc.classList.remove('answered');
     var total=list.length, pct=Math.max(1,Math.round((idx+1)/total*100));
     var pl=(lang==='en')?'Question <b class="num">'+ad(idx+1)+'</b> of <b class="num">'+ad(total)+'</b> in this type':'سؤال <b class="num">'+ad(idx+1)+'</b> من <b class="num">'+ad(total)+'</b> في النوع ده';
@@ -3203,7 +3197,7 @@ html[data-theme="dark"] .qsrc{color:rgba(255,243,232,.78)}
     for(var i=a.length-1;i>0;i--){var j=Math.floor(rnd()*(i+1));var x=a[i];a[i]=a[j];a[j]=x}return a}
   var cur=null,done=false,answer='';
   function render(){
-    cur=list[idx]; done=false; answer='';
+    cur=list[idx];window.__curQ=cur; done=false; answer='';
     sec.classList.remove('answered');
     var total=list.length, pct=Math.max(1,Math.round((idx+1)/total*100));
     var pl=(lang==='en')?'Question <b class="num">'+ad(idx+1)+'</b> of <b class="num">'+ad(total)+'</b> in this type':'سؤال <b class="num">'+ad(idx+1)+'</b> من <b class="num">'+ad(total)+'</b> في النوع ده';
@@ -3669,7 +3663,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
   /* ---- picker ---- */
   var gl=document.getElementById('glist');
   if(gl){
-    var cur=stored();
+    var cur=stored();window.__curQ=cur;
     LADDER.forEach(function(gr){
       var h=document.createElement('div'); h.className='ghead'; h.textContent=gr.label; gl.appendChild(h);
       gr.ids.forEach(function(pair){
@@ -3844,7 +3838,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
     if(c0)c0.textContent='';
     return;}
   var i=parseInt(p.get('i')||'0',10); if(!(i>=0))i=0; if(i>=pool.length&&!(window.savantFreeLocked&&window.savantFreeLocked(u,i)))i=0;
-  var cur=pool[i];
+  var cur=pool[i];window.__curQ=cur;
   var BLOCK={'g2t1u5.sleep':['g2t1u5.bed'],'g2t1u5.bed':['g2t1u5.sleep'],
              'g2t1u5.sit':['g2t1u5.chair'],'g2t1u5.chair':['g2t1u5.sit']};
   var ban=BLOCK[cur.img]||[], tg=GRP[cur.img]||'';
@@ -3946,7 +3940,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
   var pool=Q.filter(function(x){return x.u===u&&x.t==='unscramble'&&x.ans&&x.letters&&x.letters.indexOf('_')<0&&x.letters.length===x.ans.length&&!window.qBanned(x);});
   if(!pool.length){document.getElementById('wqar').textContent=en()?'No words yet':'لسه مفيش كلمات';return;}
   var i=parseInt(p.get('i')||'0',10); if(!(i>=0))i=0; if(i>=pool.length&&!(window.savantFreeLocked&&window.savantFreeLocked(u,i)))i=0;
-  var cur=pool[i], ans=String(cur.ans).toLowerCase();
+  var cur=pool[i], ans=String(cur.ans).toLowerCase();window.__curQ=cur;
   var cnt=document.getElementById('wqcount'), ar=document.getElementById('wqar'),
       box=document.getElementById('wqslots'), bank=document.getElementById('wqpool'),
       mark=document.getElementById('wqmark'), next=document.getElementById('wqnext'),
@@ -4052,7 +4046,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
     if(hasPick){location.replace('?s=q&u='+u+(en()?'&lang=en':'')+'&v='+Date.now());return;}
     kick.textContent='';qel.innerHTML=en()?'<div class="empty"><span class="eic"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#4B2A8C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15.5H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 18.5V5.5"/><path d="M8.5 7.5h6"/></svg></span><b>This unit is being prepared</b><span>Mr Basem is preparing its questions right now. Try another unit or go back home.</span><a class="ebtn" href="?s=home&lang=en">Back to home</a></div>':'<div class="empty"><span class="eic"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#4B2A8C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15.5H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 18.5V5.5"/><path d="M8.5 7.5h6"/></svg></span><b>الوحدة دي لسه بتتجهز</b><span>مستر باسم بيجهّز أسئلة الوحدة دي دلوقتي. جرّب وحدة تانية أو ارجع للرئيسية.</span><a class="ebtn" href="?s=home">رجوع للرئيسية</a></div>';qel.classList.add('en');next.style.display='none';return;}
   var i=parseInt(p.get('i')||'0',10); if(!(i>=0))i=0; if(i>=pool.length&&!(window.savantFreeLocked&&window.savantFreeLocked(u,i)))i=0;
-  var cur=pool[i], ans=String(cur.ans).toLowerCase(), answered=false;
+  var cur=pool[i], ans=String(cur.ans).toLowerCase(), answered=false;window.__curQ=cur;
   var OK='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17.5 19 7"/></svg>';
   var NO='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>';
   cnt.textContent=window.cntTxt(i,pool);
@@ -4200,7 +4194,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
       mark=document.getElementById('ormark'), next=document.getElementById('ornext');
   if(!pool.length){kick.textContent='';tray.innerHTML='<span style="font-family:PlexAr;color:var(--ink3)">'+(en()?'No sentences here yet':'لسه مفيش جمل في الوحدة دي')+'</span>';next.style.display='none';return;}
   var i=parseInt(p.get('i')||'0',10); if(!(i>=0))i=0; if(i>=pool.length&&!(window.savantFreeLocked&&window.savantFreeLocked(u,i)))i=0;
-  var cur=pool[i], done=false;
+  var cur=pool[i], done=false;window.__curQ=cur;
   var OK='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17.5 19 7"/></svg>';
   var NO='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>';
   cnt.textContent=window.cntTxt(i,pool);
@@ -4298,7 +4292,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
   if(p.get('p')!==null){passageMode();return;}
   if(!pool.length){kick.textContent='';qel.innerHTML=en()?'<div class="empty"><span class="eic"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#4B2A8C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15.5H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 18.5V5.5"/><path d="M8.5 7.5h6"/></svg></span><b>This unit is being prepared</b><span>Mr Basem is preparing its questions right now. Try another unit or go back home.</span><a class="ebtn" href="?s=home&lang=en">Back to home</a></div>':'<div class="empty"><span class="eic"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#4B2A8C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15.5H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 18.5V5.5"/><path d="M8.5 7.5h6"/></svg></span><b>الوحدة دي لسه بتتجهز</b><span>مستر باسم بيجهّز أسئلة الوحدة دي دلوقتي. جرّب وحدة تانية أو ارجع للرئيسية.</span><a class="ebtn" href="?s=home">رجوع للرئيسية</a></div>';qel.classList.add('en');next.style.display='none';return;}
   var i=parseInt(p.get('i')||'0',10); if(!(i>=0))i=0; if(i>=pool.length&&!(window.savantFreeLocked&&window.savantFreeLocked(u,i)))i=0;
-  var cur=pool[i], done=false;
+  var cur=pool[i], done=false;window.__curQ=cur;
   if(window.savantFreeLocked && window.savantFreeLocked(u, i)){
     cnt.textContent=''; kick.textContent='';
     qel.innerHTML = en()
@@ -4528,7 +4522,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
       mark=document.getElementById('tfmark'), next=document.getElementById('tfnext');
   if(!pool.length){qel.textContent=en()?'No true or false questions here yet':'لسه مفيش أسئلة صح وغلط في الوحدة دي';btns.style.display='none';next.style.display='none';return;}
   var i=parseInt(p.get('i')||'0',10); if(!(i>=0))i=0; if(i>=pool.length&&!(window.savantFreeLocked&&window.savantFreeLocked(u,i)))i=0;
-  var cur=pool[i], answered=false;
+  var cur=pool[i], answered=false;window.__curQ=cur;
   var OK='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17.5 19 7"/></svg>';
   var NO='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>';
   var ansv=(cur.ans===true||cur.ans==='true')?'true':'false';
@@ -4595,7 +4589,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
   }
   if(!pool.length){qel.textContent=en()?'No writing questions here yet':'لسه مفيش أسئلة كتابة حرة في الوحدة دي';ta.style.display='none';next.style.display='none';return;}
   var i=parseInt(p.get('i')||'0',10); if(!(i>=0))i=0; if(i>=pool.length&&!(window.savantFreeLocked&&window.savantFreeLocked(u,i)))i=0;
-  var cur=pool[i], sent=false;
+  var cur=pool[i], sent=false;window.__curQ=cur;
   var OK='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17.5 19 7"/></svg>';
   cnt.textContent=window.cntTxt(i,pool);
   qel.textContent=String(cur.q||'');
@@ -4930,6 +4924,6 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
   [].forEach.call(document.querySelectorAll('#nav a,#home .icbtn,#home .av,#home .statcard'),function(el){el.style.cursor='pointer';});
 })();
 </script>
-<script src="savant-app.js?v=32"></script>
+<script src="savant-app.js?v=33"></script>
 </body>
 </html>
