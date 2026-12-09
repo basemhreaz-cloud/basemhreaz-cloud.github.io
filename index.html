@@ -2403,7 +2403,10 @@ document.documentElement.lang=lang;
 document.documentElement.dir=lang==='en'?'ltr':'rtl';
 document.documentElement.dataset.theme='light';   /* dark theme parked until every surface is done */
 if(q.get('s')==='admin'){location.replace('/admin/');}
-var s=(function(v){return ['grade','home','q','profile','explain','video','tf','fill','essay','order','result','path','progress','unit','picq','practice','wq','word','sent','ml','onboard','codegate','signin'].indexOf(v)>-1?v:'home'})(q.get('s'));
+var _KNOWN=['grade','home','q','profile','explain','video','tf','fill','essay','order','result','path','progress','unit','picq','practice','wq','word','sent','ml','onboard','codegate','signin','notfound'];
+/* a link the app does not know is not the home screen: say so and keep the URL the student followed */
+var s=(function(v){ if(v===null||v==='')return 'home'; return _KNOWN.indexOf(v)>-1?v:'notfound'; })(q.get('s'));
+if(s==='notfound')window.__nf=1;
 /* a unit id on its own is not a unit: u1 is Grade 1's first unit, and no id at all is not Grade 1 either.
    Resolve both against the grade and term the student is actually on before any screen reads the URL. */
 (function(){
@@ -2586,7 +2589,7 @@ if(q.get('p')==='2'&&s==='q'){
   document.querySelector('#q .fb .en').textContent='This is my bag.';
 }
 var _sc=document.getElementById(s); if(_sc)_sc.classList.add('on');
-if(['q','picq','word','sent','signin','codegate','onboard','explain','video','tf','fill','essay','order','result'].indexOf(s)>-1)document.body.classList.add('noq');
+if(['q','picq','word','sent','signin','codegate','onboard','explain','video','tf','fill','essay','order','result','notfound'].indexOf(s)>-1)document.body.classList.add('noq');
 if(document.documentElement.dataset.theme==='dark'){var stg=document.getElementById('segTheme');if(stg){var sp=stg.querySelectorAll('span');sp[0].classList.remove('on');sp[1].classList.add('on')}}
 if(s==='profile'){document.querySelectorAll('#nav a').forEach(function(a,i){a.classList.toggle('on',i===3)})}
 if(s==='progress'){document.querySelectorAll('#nav a').forEach(function(a,i){a.classList.toggle('on',i===2)})}
@@ -5294,5 +5297,34 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
 })();
 </script>
 <script src="savant-app.js?v=44"></script>
+<section id="notfound" class="screen">
+  <div class="sb">
+    <span class="num">٩:٤١</span>
+    <span class="ic">
+      <svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg>
+      <span class="bat"></span>
+    </span>
+  </div>
+  <div class="qwrap" style="padding-top:64px">
+    <div class="card" style="padding:24px 20px;text-align:center">
+      <div style="width:52px;height:52px;margin:0 auto 14px;border-radius:16px;background:var(--brand-soft);display:flex;align-items:center;justify-content:center;color:var(--brand)">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="8.6"/><path d="M12 8v4.6"/><path d="M12 16h.01"/></svg>
+      </div>
+      <h2 style="font-size:19px;font-weight:700;margin:0 0 8px;color:var(--ink)">الصفحة مش موجودة</h2>
+      <p style="font-size:13px;line-height:1.85;color:var(--ink2);margin:0 0 12px">اللينك اللي فتحته مش من المنصة، أو الرابط اتغيّر. مفيش حاجة حصلت في حسابك.</p>
+      <p style="font-size:11.5px;line-height:1.6;color:var(--ink3);margin:0 0 18px;direction:ltr;text-align:center" data-keep><bdi id="nfUrl" style="word-break:break-all"></bdi></p>
+      <button class="cta" id="nfHome" style="width:100%">ارجع للرئيسية</button>
+    </div>
+  </div>
+</section>
+<script>
+(function(){
+  if(!window.__nf)return;
+  var n=document.getElementById('notfound'); if(n)n.classList.add('on');
+  var u=document.getElementById('nfUrl'); if(u)u.textContent=location.pathname+location.search;
+  var b=document.getElementById('nfHome'); if(b)b.addEventListener('click',function(){location.href='?s=home';});
+  document.querySelectorAll('#nav a').forEach(function(a){a.classList.remove('on');});
+})();
+</script>
 </body>
 </html>
