@@ -2256,6 +2256,7 @@ window.savantFreeLocked=window.savantFreeLocked||function(u,i){try{if(localStora
 <script src="qdata.js"></script>
 <script src="savant-t1.js?v=44"></script>
 <script src="savant-videos.js?v=45"></script>
+<script src="savant-counts.js?v=1"></script>
 
 <script>(function(){
 /* unit questions come from the server; this runs before the quiz code so a direct ?u= link has its questions */
@@ -2437,7 +2438,7 @@ window.pc=window.pc||function(n){return (document.documentElement.lang==='en')?(
     reg[u.id]={unitNum:ARD[ix+1]||String(ix+1),gradeAr:'الصف الأول الابتدائي',termAr:'الأول',title:u.title};
   });
   var _t1=window.SAVANT_T1||{}; for(var _k in _t1){ if(!reg[_k]) reg[_k]=_t1[_k]; }
-  Object.keys(reg).forEach(function(id){reg[id].total=Math.max(counts[id]||0,((window.SAVANT_Q_N||{})[id]||0));});
+  Object.keys(reg).forEach(function(id){reg[id].total=((window.SAVANT_Q_N||{})[id]||counts[id]||0);});
   window.SAVANT_UNITS=reg;
   window.paintUnitHead=function(sc,u){
     var r=reg[u]; if(!sc||!r)return;
@@ -5198,8 +5199,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
         (function(vn){
           if(!vn)return;
           var st={done:0}; try{st=window.savantAns.stat(u0);}catch(e){}
-          var tq=0; try{(window.SAVANT_Q&&window.SAVANT_Q.questions||[]).forEach(function(x){if(x.u===u0)tq++;});}catch(e){}
-          if(!tq)tq=(r0&&r0.total)||0;
+          var tq=(r0&&r0.total)||0;
           var rem=Math.max(0,tq-(st.done||0));
           var ids=[]; try{ids=window.savantGrade.units(window.savantGrade.get())||[];}catch(e){}
           var nx=ids[ids.length-1];
