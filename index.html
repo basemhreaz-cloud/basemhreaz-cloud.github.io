@@ -1162,7 +1162,11 @@ body.passagemode #qpsg{display:block;width:100%}
    moves the question area, never a box inside a box. */
 #qpsg .psgtext{font-size:14px;line-height:1.9;color:var(--ink);margin-top:9px;
   direction:ltr;text-align:left;unicode-bidi:isolate}
-#q .pmid.haspsg{justify-content:flex-start;overflow-y:auto;-webkit-overflow-scrolling:touch}
+/* a text above the question makes the column taller than the screen: centering it would push the
+   first lines above the top edge, where nothing can scroll to them. Start at the top instead. */
+#q .pmid:has(#qpsg .psgbox),#q .pmid.haspsg{justify-content:flex-start;overflow-y:auto;-webkit-overflow-scrolling:touch}
+/* same guard for any screen whose column outgrows the viewport (many options, long prompt) */
+#q .pmid{overflow-y:auto;-webkit-overflow-scrolling:touch}
 #qpsg .pstitle{font-family:'Bricolage';font-size:17px;font-weight:600;color:var(--ink);text-align:center;margin:2px 0 9px}
 #qpsg .pstxt{background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;
   font-size:14.5px;line-height:1.85;color:var(--ink);box-shadow:none;
@@ -1795,7 +1799,7 @@ html[dir="rtl"] #q .pback svg{transform:scaleX(-1)}
 
     <div class="qmain">
       <div class="card qcard">
-        <div class="k"><span class="pill">كوّن الكلمة</span><span class="pill v num">سؤال ١</span></div>
+        <div class="k"><span class="pill v num">سؤال ١</span></div>
         <div class="qimg none"></div>
         <div class="qline">Make the word.</div>
       </div>
@@ -2411,7 +2415,9 @@ window.pc=window.pc||function(n){return (document.documentElement.lang==='en')?(
       ttl.style.display='block';ttl.style.whiteSpace='nowrap';ttl.style.overflow='hidden';
       var ei=ttl.querySelector('i.en'); if(ei)ei.style.fontSize='11.5px';}
     var sub=sc.querySelector('.qtop .ttl span');
-    if(sub)sub.textContent=r.gradeAr+' · الترم '+r.termAr;
+    /* «الابتدائي» بلا همزة تحت الألف: أي مصدر بيكتبها بالإبتدائي بيتصلح هنا */
+    var _gAr=String(r.gradeAr||'').replace(/الإبتدائي/g,'الابتدائي');
+    if(sub)sub.textContent=_gAr+' · الترم '+r.termAr;
   };
 })();
 </script>
@@ -2910,9 +2916,9 @@ function paint(){
     var utl=(lang==='en')?'Unit '+un+' · ':'الوحدة '+ad(un)+' · ';
     if(window.paintUnitHead&&window.SAVANT_UNITS&&window.SAVANT_UNITS[cur.u])window.paintUnitHead(sc,cur.u);
     else sc.querySelector('.ttl').innerHTML='<b>'+utl+'<i class="en">'+(titles[cur.u]||'')+'</i></b><span>'+t('grade')+'</span>';
+    /* the card carries one pill, the question number: the chip text lives in the card title */
     var pills=sc.querySelectorAll('.qcard .pill');
-    if(pills[0])pills[0].textContent=t('chip');
-    if(pills[1])pills[1].textContent=(lang==='en'?'Question ':'سؤال ')+ad(idx+1);
+    if(pills[0])pills[0].textContent=(lang==='en'?'Question ':'سؤال ')+ad(idx+1);
     var qlineEl=sc.querySelector('.qline'); if(qlineEl)qlineEl.textContent=t('line');
     var hintEl=sc.querySelector('#whint'); if(hintEl)hintEl.textContent=t('hint');
     var im=sc.querySelector('.qimg'), src=IMG[cur.img];
@@ -3032,8 +3038,7 @@ function paint(){
     if(window.paintUnitHead&&window.SAVANT_UNITS&&window.SAVANT_UNITS[cur.u])window.paintUnitHead(sc,cur.u);
     else sc.querySelector('.ttl').innerHTML='<b>'+utl+'<i class="en">'+(titles[cur.u]||'')+'</i></b><span>'+t('grade')+'</span>';
     var pills=sc.querySelectorAll('.qcard .pill');
-    pills[0].textContent=t('chip');
-    pills[1].textContent=(lang==='en'?'Question ':'سؤال ')+ad(idx+1);
+    pills[0].textContent=(lang==='en'?'Question ':'سؤال ')+ad(idx+1);
     sc.querySelector('.qline').textContent=t('line');
     sc.querySelector('#shint').textContent=t('hint');
     var words=shuffle(cur.words.filter(function(w){return !/^[.,?!;:]+$/.test(w);}),cur.words.join('|'));
@@ -3647,9 +3652,11 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
   var UT={u1:'Welcome to My School',u2:'The Garden of Colors and Shapes',u3:'I Love My Family',u4:'My Body and My Senses',u5:'On the Farm',u6:'Animals Around Me'};
   var REG=(window.SAVANT_UNITS||{});
   var u=p.get('u')||(window.savantUParam?window.savantUParam():'u1');
-  if(!UT[u]&&!REG[u])u='u1';
-  var un=/^u\d+$/.test(u)?+u.slice(1):0;
-  var utitle=REG[u]?REG[u].title:UT[u]; var unum=REG[u]?REG[u].unitNum:String(un).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];});
+  /* only a malformed id falls back: a real unit from another grade keeps its own name and number */
+  if(!/^([a-z]\d+t\du\d+|u\d+|kg\dt\du\d+)$/i.test(u))u=(window.savantUParam?window.savantUParam():'u1');
+  var un=(/^u\d+$/.test(u))?+u.slice(1):(function(){var m=/(\d+)$/.exec(u);return m?+m[1]:1;})();
+  var utitle=REG[u]?REG[u].title:(UT[u]||'');
+  var unum=REG[u]?REG[u].unitNum:String(un).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];});
   var en=function(){return document.documentElement.lang==='en';};
   var ad=function(n){return en()?String(n):String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];});};
   var all=Q.filter(function(x){return x.u===u;});
