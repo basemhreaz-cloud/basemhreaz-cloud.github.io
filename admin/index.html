@@ -123,7 +123,7 @@ input:focus,select:focus{outline:2px solid rgba(75,42,140,.25);border-color:rgba
         <select id="hwUnit"></select>
         <div class="row">
           <div><label for="hwQ">عدد الأسئلة</label><input id="hwQ" type="number" inputmode="numeric" dir="ltr" value="10"></div>
-          <div><label for="hwDue">آخر ميعاد (اختياري)</label><input id="hwDue" type="date" dir="ltr"></div>
+          <div><label>آخر ميعاد (اختياري)</label><div style="display:flex;gap:6px"><select id="hwDueD" style="flex:1"></select><select id="hwDueM" style="flex:1.4"></select><select id="hwDueY" style="flex:1"></select></div></div>
         </div>
         <button class="btn" id="hwGo">أنشئ واجب</button>
         <div class="ok" id="hwOk"></div>
@@ -298,13 +298,27 @@ input:focus,select:focus{outline:2px solid rgba(75,42,140,.25);border-color:rgba
 
   var UNITS = {"p1": {"1": ["u1", "u2", "u3", "u4", "u5", "u6"], "2": ["g1t2u1", "g1t2u2", "g1t2u3", "g1t2u4", "g1t2u5", "g1t2u6"]}, "p2": {"1": ["g2t1u1", "g2t1u2", "g2t1u3", "g2t1u4", "g2t1u5", "g2t1u6"], "2": ["g2t2u1", "g2t2u2", "g2t2u3", "g2t2u4", "g2t2u5", "g2t2u6"]}, "p3": {"1": ["g3t1u1", "g3t1u2", "g3t1u3", "g3t1u4", "g3t1u5", "g3t1u6"], "2": ["g3t2u1", "g3t2u2", "g3t2u3", "g3t2u4", "g3t2u5", "g3t2u6"]}, "p4": {"1": [], "2": ["g4t2u1", "g4t2u2", "g4t2u3", "g4t2u4", "g4t2u5", "g4t2u6"]}, "p5": {"1": [], "2": ["g5t2u1", "g5t2u2", "g5t2u3", "g5t2u4", "g5t2u5"]}, "p6": {"1": [], "2": ["g6t2u1", "g6t2u2", "g6t2u3", "g6t2u4", "g6t2u5"]}};
   var GNAME={p1:'أول ابتدائي',p2:'تاني ابتدائي',p3:'تالت ابتدائي',p4:'رابع ابتدائي',p5:'خامس ابتدائي',p6:'سادس ابتدائي'};
+  var UTITLE={u1:'Welcome to My School',u2:'The Garden of Colors and Shapes',u3:'I Love My Family',u4:'My Body and My Senses',u5:'On the Farm',u6:'Animals Around Me'};
+  var UIX={};
+  Object.keys(UNITS).forEach(function(g){[1,2].forEach(function(t){(UNITS[g][String(t)]||[]).forEach(function(id,ix){UIX[id]={g:g,t:t,n:ix+1};});});});
+  function ad2(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];});}
+  function unitLabel(id){var m=UIX[id]; if(!m)return id;
+    return 'الوحدة '+ad2(m.n)+(UTITLE[id]?(' · '+UTITLE[id]):'')+' · '+GNAME[m.g]+' · الترم '+(m.t===2?'التاني':'الأول');}
+  function fmtAr(iso){try{return new Date(iso).toLocaleDateString('ar-EG',{day:'numeric',month:'long',year:'numeric'});}catch(e){return '';}}
+  var MONTHS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+  function buildDue(){var d=$('hwDueD'),m=$('hwDueM'),y=$('hwDueY'); if(!d||d.options.length)return;
+    var h='<option value="">يوم</option>'; for(var i=1;i<=31;i++)h+='<option value="'+i+'">'+ad2(i)+'</option>'; d.innerHTML=h;
+    var hm='<option value="">شهر</option>'; MONTHS.forEach(function(x,ix){hm+='<option value="'+(ix+1)+'">'+x+'</option>';}); m.innerHTML=hm;
+    var yr=new Date().getFullYear(), hy='<option value="">سنة</option>'; for(var k=0;k<3;k++)hy+='<option value="'+(yr+k)+'">'+ad2(yr+k)+'</option>'; y.innerHTML=hy;}
+  function dueVal(){var d=$('hwDueD').value,m=$('hwDueM').value,y=$('hwDueY').value;
+    if(!d||!m||!y)return ''; return y+'-'+('0'+m).slice(-2)+'-'+('0'+d).slice(-2);}
   function buildUnits(){
     var sel=$('hwUnit'); if(!sel||sel.options.length)return;
     Object.keys(UNITS).forEach(function(g){
       [1,2].forEach(function(t){
         (UNITS[g][String(t)]||[]).forEach(function(id,ix){
           var o=document.createElement('option');
-          o.value=id; o.textContent=GNAME[g]+' · الترم '+(t===2?'التاني':'الأول')+' · الوحدة '+(ix+1);
+          o.value=id; o.textContent='الوحدة '+ad2(ix+1)+(UTITLE[id]?(' · '+UTITLE[id]):'')+' · '+GNAME[g]+' · الترم '+(t===2?'التاني':'الأول');
           sel.appendChild(o);
         });
       });
@@ -312,6 +326,7 @@ input:focus,select:focus{outline:2px solid rgba(75,42,140,.25);border-color:rgba
   }
   function loadHw(){
     buildUnits();
+    buildDue();
     return Promise.all([
       authed('/rest/v1/homework?select=id,unit,qcount,due_at,created_at&order=created_at.desc&limit=100'),
       authed('/rest/v1/homework_done?select=homework_id,correct&limit=1000')
@@ -322,14 +337,14 @@ input:focus,select:focus{outline:2px solid rgba(75,42,140,.25);border-color:rgba
       var byHw={}; done.forEach(function(d){byHw[d.homework_id]=(byHw[d.homework_id]||0)+1;});
       $('hwEmpty').textContent=rows.length?'':'مفيش واجب لسه.';
       tb.innerHTML=rows.map(function(h){
-        var d=h.due_at?fmt(h.due_at):'—';
-        return '<tr><td dir="ltr">'+h.unit+'</td><td>'+h.qcount+'</td><td>'+d+'</td><td>'+(byHw[h.id]||0)+'</td></tr>';
+        var d=h.due_at?fmtAr(h.due_at):'—';
+        return '<tr><td>'+unitLabel(h.unit)+'</td><td>'+h.qcount+'</td><td>'+d+'</td><td>'+(byHw[h.id]||0)+'</td></tr>';
       }).join('');
     }).catch(function(){});
   }
   $('hwGo').addEventListener('click',function(){
     err($('hwErr'),'');$('hwOk').textContent='';
-    var unit=$('hwUnit').value, q=parseInt($('hwQ').value||'10',10), due=$('hwDue').value;
+    var unit=$('hwUnit').value, q=parseInt($('hwQ').value||'10',10), due=dueVal();
     if(!unit){err($('hwErr'),'اختار الوحدة.');return;}
     if(!(q>0&&q<=200)){err($('hwErr'),'عدد الأسئلة لازم بين ١ و ٢٠٠.');return;}
     $('hwGo').disabled=true;
