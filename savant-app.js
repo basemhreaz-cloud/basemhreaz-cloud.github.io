@@ -99,7 +99,8 @@
   }
   function wipeLocal(){
     ['savant_user','savant_photo','savant_ans','savant_essay','savant_log','savant_ex','savant_hw','savant_hw_done',
-     'savant.paid','savant.gl','savant.term_manual','savant.term'].forEach(function(k){ drop(k); });
+     'savant.paid','savant.gl','savant.term_manual','savant.term',
+     'savant_sess'].forEach(function(k){ drop(k); });   /* savant_sess: session key left by an older build, still holds a token */
     try{
       var ls = localStorage, kill = [];
       for(var i=0;i<ls.length;i++){ var k = ls.key(i); if(k && (k.indexOf('savant.unit.') === 0 || k.indexOf('savant.qc.') === 0)) kill.push(k); }
@@ -927,6 +928,33 @@
     });
   }
 
+  /* ---------- sign out (asks first: one tap must not end a session mid-exam) ---------- */
+  function doSignOut(){
+    var _ss = sbSess(), _rt = (_ss && _ss.refresh_token) || '';
+    if(_rt){ try{ sbFetch('/auth/v1/logout', { method: 'POST', noauth: true, body: { refresh_token: _rt } }).catch(function(){}); }catch(err){} }
+    sbSetSess(null);
+    wipeLocal();
+    go('signin');
+  }
+  function outSheet(){
+    var en = isEn();
+    var d = openSheet(
+      '<div class="shhead"><b>' + (en ? 'Sign out?' : 'متأكد إنك عايز تخرج؟') + '</b><button class="sh-x" type="button" aria-label="' + (en ? 'Close' : 'إغلاق') + '">&times;</button></div>' +
+      '<div class="shbody"><p class="shtx">' + (en ? 'You can sign in again with your phone or your code.' : 'تقدر تدخل تاني برقم موبايلك أو بالكود.') + '</p></div>' +
+      '<div class="shfoot" style="display:flex;gap:10px">' +
+        '<button class="cta" id="out-go" type="button" style="flex:1;min-width:0;background:#C0392B;color:#fff">' + (en ? 'Sign out' : 'خروج') + '</button>' +
+        '<button class="ghostbtn" id="out-back" type="button" style="flex:1;min-width:0;margin:0;height:54px">' + (en ? 'Back' : 'رجوع') + '</button>' +
+      '</div>'
+    );
+    d.querySelector('#out-back').addEventListener('click', function(){ closeSheet(); });
+    d.querySelector('#out-go').addEventListener('click', function(){
+      var b = d.querySelector('#out-go');
+      if(b){ b.disabled = true; b.textContent = en ? 'Signing out…' : 'بيخرج…'; }
+      closeSheet();
+      doSignOut();
+    });
+  }
+
   /* ---------- reset progress ---------- */
   function resetSheet(){
     var en = isEn();
@@ -995,14 +1023,7 @@
     if(t.closest('#row-pass')){ e.preventDefault(); passSheet(); return; }
     if(t.closest('#row-reset')){ e.preventDefault(); resetSheet(); return; }
     if(t.closest('#subcard')){ e.preventDefault(); subSheet(); return; }
-    if(t.closest('#row-out')){
-      e.preventDefault();
-      var _ss = sbSess(), _rt = (_ss && _ss.refresh_token) || '';
-      if(_rt){ try{ sbFetch('/auth/v1/logout', { method: 'POST', noauth: true, body: { refresh_token: _rt } }).catch(function(){}); }catch(err){} }
-      sbSetSess(null);
-      wipeLocal();
-      go('signin');
-    }
+    if(t.closest('#row-out')){ e.preventDefault(); outSheet(); return; }
   });
 
   /* ---------- student exams list on home ---------- */
