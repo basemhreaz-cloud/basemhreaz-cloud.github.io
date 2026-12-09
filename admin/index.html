@@ -169,7 +169,7 @@ input:focus,select:focus{outline:2px solid rgba(75,42,140,.25);border-color:rgba
     <div id="tab-students" class="hide">
       <div class="card">
         <div class="scroll"><table class="tbl" id="stuTbl">
-          <thead><tr><th>الطالب</th><th>الموبايل</th><th>حل</th><th>صح</th><th>%</th><th>الكود</th></tr></thead>
+          <thead><tr><th>الطالب</th><th>الموبايل</th><th>حل</th><th>صح</th><th>%</th><th>امتحانات</th><th>متوسط</th><th>الكود</th></tr></thead>
           <tbody></tbody>
         </table></div>
         <div class="muted" id="stuEmpty"></div>
@@ -232,14 +232,22 @@ input:focus,select:focus{outline:2px solid rgba(75,42,140,.25);border-color:rgba
     });
   }
   function loadStudents(){
-    return authed('/rest/v1/rpc/students_overview',{method:'POST',body:{}}).then(function(r){
-      var tb=$('stuTbl').querySelector('tbody');if(!tb)return;
+    return Promise.all([
+      authed('/rest/v1/rpc/students_overview',{method:'POST',body:{}}),
+      authed('/rest/v1/exam_results?select=user_id,score,total&limit=2000')
+    ]).then(function(res){
+      var r=res[0], tb=$('stuTbl').querySelector('tbody');if(!tb)return;
       if(!r.ok){tb.innerHTML='';err($('mintErr'),'مش قادر أجيب الطلاب.');return;}
+      var exr=(res[1]&&res[1].ok&&res[1].data)||[];
+      var cnt={}, sum={};
+      exr.forEach(function(x){var uid=x.user_id||'';cnt[uid]=(cnt[uid]||0)+1;sum[uid]=(sum[uid]||0)+(x.total?(100*x.score/x.total):0);});
       var rows=r.data||[];
       $('stuEmpty').textContent=rows.length?'':'مفيش طلاب.';
       tb.innerHTML=rows.map(function(u){
         var a=+u.answered||0,k=+u.correct||0,p=a?Math.round(k*100/a):0;
+        var uid=u.id||u.user_id||'', ec=cnt[uid]||0, ea=ec?(Math.round(sum[uid]/ec)+'%'):'—';
         return '<tr><td>'+((u.name||'—'))+'</td><td dir="ltr">'+(u.phone||'—')+'</td><td>'+a+'</td><td>'+k+'</td><td>'+p+'%</td>'+
+          '<td>'+ec+'</td><td>'+ea+'</td>'+
           '<td>'+(u.code?'<span class="code">'+u.code+'</span>':'<span class="pill bad">مفيش</span>')+'</td></tr>';
       }).join('');
     });

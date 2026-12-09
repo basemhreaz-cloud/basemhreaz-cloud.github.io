@@ -867,6 +867,112 @@
     }
   });
 
+  /* ---------- student exams list on home ---------- */
+  (function(){
+    var qh = new URLSearchParams(location.search);
+    if((qh.get('s') || 'home') !== 'home') return;
+    if(!sbSess()) return;
+    var units = [];
+    try{ units = (window.savantGrade && window.savantGrade.units(window.savantGrade.get())) || []; }catch(e){}
+    if(!units.length) return;
+    sbAuthed('/rest/v1/exams?select=id,unit,title,qcount,duration_min&published=eq.true&unit=in.(' + units.join(',') + ')&order=created_at.desc&limit=20').then(function(r){
+      if(!r.ok || !r.data || !r.data.length) return;
+      var rows = r.data;
+      return sbAuthed('/rest/v1/exam_results?select=exam_id,score,total').then(function(d){
+        var done = {};
+        ((d && d.ok && d.data) || []).forEach(function(x){ done[x.exam_id] = x; });
+        var host = document.querySelector('#home .body'); if(!host) return;
+        var en = isEn();
+        var wrap = document.createElement('div');
+        wrap.style.cssText = 'margin:14px 0 6px';
+        var html = '<div style="display:flex;align-items:center;justify-content:space-between;margin:0 4px 8px"><b style="font-size:14px;color:#1A1245">' + (en?'Exams':'الامتحانات') + '</b><span style="font-size:11.5px;color:#6B5CA5">' + rows.length + '</span></div>';
+        rows.forEach(function(x){
+          var st = done[x.id];
+          html += '<div style="display:flex;align-items:center;gap:10px;padding:13px 14px;border-radius:18px;background:rgba(255,255,255,.9);border:1px solid rgba(75,42,140,.10);margin-bottom:8px">'
+            + '<div style="flex:1;min-width:0"><b style="display:block;font-size:13.5px;color:#1A1245">' + (x.title || (en?'Exam':'امتحان')) + '</b>'
+            + '<span style="font-size:11.5px;color:#6B5CA5">' + (en ? (x.qcount + ' questions · ' + x.duration_min + ' min') : (arNum(x.qcount) + ' سؤال · ' + arNum(x.duration_min) + ' دقيقة')) + '</span></div>'
+            + (st ? ('<span style="font-size:12px;font-weight:700;color:#4B2A8C">' + st.score + '/' + st.total + '</span>')
+                  : ('<a href="?s=run&u=' + x.unit + '&i=0&ex=' + x.id + '&lim=' + x.qcount + '&min=' + x.duration_min + '" style="padding:9px 16px;border-radius:13px;background:linear-gradient(180deg,#5A34A6,#4B2A8C);color:#FFF3E8;font-weight:700;font-size:12.5px;text-decoration:none">' + (en?'Start':'ابدأ') + '</a>'))
+            + '</div>';
+        });
+        wrap.innerHTML = html;
+        var anchor = host.querySelector('.sect');
+        if(anchor && anchor.parentNode) anchor.parentNode.insertBefore(wrap, anchor);
+        else host.appendChild(wrap);
+      });
+    }).catch(function(){});
+  })();
+
+  /* ---------- exam run: countdown + score ---------- */
+  (function(){
+    var qh = new URLSearchParams(location.search);
+    var KEY = 'savant_ex';
+    function rd(){ try{ return JSON.parse(localStorage.getItem(KEY)||'null'); }catch(e){ return null; } }
+    function wr(v){ try{ if(v===null) localStorage.removeItem(KEY); else localStorage.setItem(KEY, JSON.stringify(v)); }catch(e){} }
+    var ex = rd(), exId = qh.get('ex');
+    if(exId && (!ex || ex.id !== exId)){
+      ex = { id: exId, unit: qh.get('u')||'', lim: parseInt(qh.get('lim')||'0',10)||10,
+             end: Date.now() + ((parseInt(qh.get('min')||'0',10)||15)*60000), ans: 0, ok: 0, posted: false };
+      wr(ex);
+    }
+    if(!ex || !ex.id) return;
+    function post(){
+      var e = rd(); if(!e || e.posted) return;
+      var s = sbSess(); if(!s || !s.access_token) return;
+      e.posted = true; wr(e);
+      try{
+        fetch(SB_URL + '/rest/v1/exam_results?on_conflict=exam_id,user_id', {
+          method: 'POST', keepalive: true,
+          headers: { 'apikey': SB_KEY, 'Content-Type': 'application/json',
+                     'Prefer': 'resolution=merge-duplicates,return=minimal',
+                     'Authorization': 'Bearer ' + s.access_token },
+          body: JSON.stringify({ exam_id: e.id, user_id: s.user_id, score: e.ok||0, total: e.lim||0, taken_at: new Date().toISOString() })
+        }).catch(function(){});
+      }catch(err){}
+    }
+    function finish(){
+      var e = rd(); if(!e) return;
+      post();
+      try{ localStorage.removeItem(KEY); }catch(err){}
+      location.href = '?s=result&u=' + (e.unit||'') + (isEn()?'&lang=en':'');
+    }
+    if(window.savantAns && typeof window.savantAns.rec === 'function'){
+      var _r = window.savantAns.rec;
+      window.savantAns.rec = function(u,k,ok){
+        _r(u,k,ok);
+        var e = rd(); if(!e || !e.id) return;
+        e.ans = (e.ans||0)+1; e.ok = (e.ok||0)+(ok?1:0); wr(e);
+        if(e.ans >= (e.lim||0)) setTimeout(finish, 600);
+      };
+    }
+    window.addEventListener('beforeunload', post);
+    var en = isEn(), iv = null, bar = null;
+    function build(){
+      if(bar || !document.body) return;
+      bar = document.createElement('div');
+      bar.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:99999;display:flex;align-items:center;justify-content:center;gap:10px;padding:10px 12px;background:linear-gradient(180deg,#3B1F73,#2A1557);color:#FFF3E8;font-weight:800;font-size:13px;box-shadow:0 6px 18px rgba(26,18,69,.22)';
+      bar.innerHTML = '<span>' + (en?'Exam':'امتحان') + '</span><span id="savantExLeft" style="font-variant-numeric:tabular-nums">—</span>';
+      document.body.appendChild(bar);
+      document.body.style.paddingTop = '50px';
+      start();
+    }
+    function start(){
+      if(iv) return;
+      var el = document.getElementById('savantExLeft');
+      function tick(){
+        var e = rd(); if(!e){ if(iv) clearInterval(iv); return; }
+        var left = Math.max(0, e.end - Date.now());
+        var m = Math.floor(left/60000), sec = Math.floor((left%60000)/1000);
+        var ss = ('0'+sec).slice(-2);
+        if(el) el.textContent = en ? (m + ':' + ss) : (arNum(m) + ':' + arNum(ss));
+        if(left <= 0){ if(iv) clearInterval(iv); finish(); }
+      }
+      tick(); iv = setInterval(tick, 1000);
+    }
+    if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build);
+    else build();
+  })();
+
   /* expose for later batches */
   /* answers -> server (localStorage stays the offline copy) */
   if(window.savantAns && typeof window.savantAns.rec === 'function'){
