@@ -485,6 +485,12 @@ html[dir="rtl"] .wph{text-align:right}
 .collab img{height:13px;width:auto;opacity:.9}
 .collab .mbh-sm{height:16px}
 .legal2{text-align:center;font-size:10px;color:var(--ink3);margin:14px 0 6px}
+/* v2 boxless lists, hidden scrollbars */
+#home .unit,#progress .pgrow{background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none;border-radius:0;padding:10px 2px;margin-bottom:2px}
+#home .unit .bar,#progress .pgrow .bar{background:transparent!important}
+#home .unit .bar i,#progress .pgrow .bar i{border-radius:2px}
+*{scrollbar-width:none;-ms-overflow-style:none}
+*::-webkit-scrollbar{display:none;width:0;height:0}
 #profile .body{padding-bottom:calc(130px + env(safe-area-inset-bottom,0px))}
 /* profile v2: no boxes, no lines */
 #profile .card,#profile .srow,#profile .seg{background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none}
