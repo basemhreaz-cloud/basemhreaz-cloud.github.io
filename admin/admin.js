@@ -24,6 +24,7 @@
     try{var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();}catch(e){}}
 
   function show(ok){
+    var rc=$('recCard'); if(rc&&ok)rc.classList.add('hide');
     $('loginCard').classList.toggle('hide',!!ok);
     $('app').classList.toggle('hide',!ok);
     $('logout').classList.toggle('hide',!ok);
@@ -141,6 +142,7 @@
   });
 
   function boot(){
+    if(_rt){showRec();return;}
     var s=sess();
     if(!s){show(false);return;}
     me().then(function(p){
@@ -163,6 +165,62 @@
         show(true);loadCodes();loadStudents();
       });
     }).catch(function(){$('loginBtn').disabled=false;err($('loginErr'),'حصلت مشكلة، جرّب تاني.');});
+  });
+
+  /* ---- password recovery: a link from the email lands here, the student or the teacher sets a new password ---- */
+  var REDIR=location.origin+'/admin/?reset=1';
+  function recToken(){var h=(location.hash||'').replace(/^#/,'');if(!h||h.indexOf('access_token')<0)return null;
+    var q={};h.split('&').forEach(function(kv){var i=kv.indexOf('=');if(i<0)return;q[kv.slice(0,i)]=decodeURIComponent(kv.slice(i+1)||'');});
+    return (q.type==='recovery'&&q.access_token)?q:null;}
+  function recEmail(){try{return (localStorage.getItem('savant_rec_email')||'').trim().toLowerCase();}catch(e){return '';}}
+  function showRec(){
+    $('loginCard').classList.add('hide');$('app').classList.add('hide');$('logout').classList.add('hide');
+    $('recCard').classList.remove('hide');err($('recErr'),'');
+    var who=$('recWho'); if(who)who.textContent=recEmail()?('الحساب: '+recEmail()):'';
+    var f=$('np1'); if(f)f.focus();
+  }
+  var _rt=recToken();
+  if(_rt)showRec();
+
+  $('forgotBtn').addEventListener('click',function(){
+    var em=($('email').value||'').trim().toLowerCase();
+    err($('loginErr'),'');
+    if(!em||em.indexOf('@')<0){err($('loginErr'),'اكتب الإيميل اللي بتسجل بيه فوق، وبعدين اضغط «نسيت كلمة السر».');return;}
+    $('forgotBtn').disabled=true;
+    api('/auth/v1/recover?redirect_to='+encodeURIComponent(REDIR),{method:'POST',noauth:true,body:{email:em}}).then(function(r){
+      $('forgotBtn').disabled=false;
+      try{localStorage.setItem('savant_rec_email',em);}catch(e){}
+      if(!r.ok){err($('loginErr'),'مش قادر أبعت اللينك دلوقتي، جرّب بعد شوية.');return;}
+      err($('loginErr'),'بعتنالك لينك على '+em+' — افتحه من الإيميل وهتلاقي مكان تحدد فيه كلمة سر جديدة.');
+    }).catch(function(){$('forgotBtn').disabled=false;err($('loginErr'),'حصلت مشكلة، جرّب تاني.');});
+  });
+
+  $('savePassBtn').addEventListener('click',function(){
+    var tok=recToken();
+    if(!tok){err($('recErr'),'اللينك ده مش صالح أو انتهت صلاحيته. اطلب لينك جديد.');return;}
+    var p1=$('np1').value||'',p2=$('np2').value||'';
+    err($('recErr'),'');
+    if(p1.length<8){err($('recErr'),'كلمة السر لازم ٨ حروف على الأقل.');return;}
+    if(p1!==p2){err($('recErr'),'الكلمتين مش زي بعض.');return;}
+    var em=recEmail()||($('email').value||'').trim().toLowerCase();
+    $('savePassBtn').disabled=true;
+    fetch(SB_URL+'/auth/v1/user',{method:'PUT',headers:{'apikey':SB_KEY,'Authorization':'Bearer '+tok.access_token,'Content-Type':'application/json'},body:JSON.stringify({password:p1})})
+      .then(function(r){return r.text().then(function(t){return {ok:r.ok,data:t};});})
+      .then(function(r){
+        $('savePassBtn').disabled=false;
+        if(!r.ok){err($('recErr'),'مش قادر أحفظ كلمة السر: '+String(r.data).slice(0,90));return;}
+        try{history.replaceState(null,'',location.pathname+'?reset=done');}catch(e){}
+        if(!em){err($('recErr'),'اتحفظت. ادخل بيها من الشاشة الأولى.');$('recCard').classList.add('hide');$('loginCard').classList.remove('hide');return;}
+        return fetch(SB_URL+'/auth/v1/token?grant_type=password',{method:'POST',headers:{'apikey':SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({email:em,password:p1})})
+          .then(function(r2){return r2.json();}).then(function(d){
+            if(!d||!d.access_token){err($('recErr'),'اتحفظت. ادخل بيها من الشاشة الأولى.');$('recCard').classList.add('hide');$('loginCard').classList.remove('hide');return;}
+            save(d);
+            return me().then(function(pr){
+              if(!pr||pr.role!=='teacher'){setSess(null);err($('recErr'),'اتحفظت، بس الحساب ده مش حساب إدارة.');$('recCard').classList.add('hide');$('loginCard').classList.remove('hide');return;}
+              show(true);loadCodes();loadStudents();
+            });
+          });
+      }).catch(function(){$('savePassBtn').disabled=false;err($('recErr'),'حصلت مشكلة، جرّب تاني.');});
   });
 
   $('logout').addEventListener('click',function(){setSess(null);show(false);$('pass').value='';});

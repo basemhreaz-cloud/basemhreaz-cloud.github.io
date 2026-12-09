@@ -68,7 +68,21 @@ input:focus,select:focus{outline:2px solid rgba(75,42,140,.25);border-color:rgba
     <label for="pass">كلمة السر</label>
     <input id="pass" type="password" dir="ltr" autocomplete="current-password">
     <button class="btn" id="loginBtn">دخول</button>
+    <div style="text-align:center;margin-top:10px">
+      <button id="forgotBtn" style="background:none;border:0;color:var(--violet);font-weight:700;font-size:13.5px;font-family:inherit;cursor:pointer;text-decoration:underline">نسيت كلمة السر</button>
+    </div>
     <div class="err" id="loginErr"></div>
+  </div>
+  <div class="card hide" id="recCard">
+    <h3 style="margin:0 0 6px;font-size:18px">كلمة سر جديدة</h3>
+    <div class="muted" id="recWho" style="margin-bottom:12px;font-size:13px"></div>
+    <label for="np1">كلمة السر الجديدة</label>
+    <input id="np1" type="password" dir="ltr" autocomplete="new-password">
+    <label for="np2">اكتبها تاني</label>
+    <input id="np2" type="password" dir="ltr" autocomplete="new-password">
+    <button class="btn" id="savePassBtn" style="margin-top:12px">احفظ كلمة السر</button>
+    <div class="err" id="recErr"></div>
+    <div class="muted" style="font-size:12px;margin-top:10px">٨ حروف على الأقل. بعد الحفظ هتدخل اللوحة على طول.</div>
   </div>
 
   <div id="app" class="hide">
@@ -203,6 +217,6 @@ input:focus,select:focus{outline:2px solid rgba(75,42,140,.25);border-color:rgba
   </div>
 </div>
 
-<script src="admin.js?v=44" defer></script>
+<script src="admin.js?v=45" defer></script>
 </body>
 </html>
