@@ -3605,6 +3605,11 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
   window.savantGrade={get:stored,set:save,name:nameOf,units:unitsOf,plan:planOf,terms:termsOf,all:function(){return Object.keys(TERMS);},term:{get:termOf,set:setTerm,has:function(g){return !!TERMS[g];}},eff:effTerm};
   /* unit dates come from the settings table (cached in localStorage by savant-app.js) */
   window.savantTerms=function(){try{return JSON.parse(localStorage.getItem('savant.terms')||'null');}catch(e){return null;}};
+  /* free tier: first 4 questions of each unit until a code is redeemed (savant-app.js refreshes the flag) */
+  window.savantFreeLocked=function(u,i){
+    try{ if(localStorage.getItem('savant.paid')==='1') return false; }catch(e){}
+    return (i>=4);
+  };
   window.savantUnlockDate=function(id){
     var T=window.savantTerms(); if(!T)return null;
     var term=termOf(stored());
@@ -4260,6 +4265,14 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
   if(!pool.length){kick.textContent='';qel.innerHTML=en()?'<div class="empty"><span class="eic"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#4B2A8C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15.5H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 18.5V5.5"/><path d="M8.5 7.5h6"/></svg></span><b>This unit is being prepared</b><span>Mr Basem is preparing its questions right now. Try another unit or go back home.</span><a class="ebtn" href="?s=home&lang=en">Back to home</a></div>':'<div class="empty"><span class="eic"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#4B2A8C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15.5H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 18.5V5.5"/><path d="M8.5 7.5h6"/></svg></span><b>الوحدة دي لسه بتتجهز</b><span>مستر باسم بيجهّز أسئلة الوحدة دي دلوقتي. جرّب وحدة تانية أو ارجع للرئيسية.</span><a class="ebtn" href="?s=home">رجوع للرئيسية</a></div>';qel.classList.add('en');next.style.display='none';return;}
   var i=parseInt(p.get('i')||'0',10); if(!(i>=0&&i<pool.length))i=0;
   var cur=pool[i], done=false;
+  if(window.savantFreeLocked && window.savantFreeLocked(u, i)){
+    cnt.textContent=''; kick.textContent='';
+    qel.innerHTML = en()
+      ? '<div class="empty"><span class="eic"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#4B2A8C" stroke-width="1.6" stroke-linecap="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"/></svg></span><b>Free account</b><span>You can try the first 4 questions of each unit. Enter your code to open the rest.</span><button class="ebtn" type="button" onclick="window.savantCodeSheet&&window.savantCodeSheet()">Enter code</button></div>'
+      : '<div class="empty"><span class="eic"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#4B2A8C" stroke-width="1.6" stroke-linecap="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"/></svg></span><b>الحساب المجاني</b><span>تقدر تجرب أول ٤ أسئلة في كل وحدة. ادخل الكود عشان تفتح باقي الوحدة.</span><button class="ebtn" type="button" onclick="window.savantCodeSheet&&window.savantCodeSheet()">ادخل الكود</button></div>';
+    box.innerHTML=''; box.style.display='none'; mark.style.display='none'; next.style.display='none';
+    return;
+  }
   var OK='<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17.5 19 7"/></svg>';
   var NO='<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>';
   cnt.textContent=window.cntTxt(i,pool);

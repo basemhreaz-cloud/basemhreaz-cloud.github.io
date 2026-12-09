@@ -205,6 +205,8 @@
             if(Date.now() - last > 5000){ sessionStorage.setItem(k, String(Date.now())); location.replace(location.href); }
           }catch(e){}
         }
+        if(p.role === 'teacher'){ try{ localStorage.setItem('savant.paid','1'); }catch(e){} }
+        else { sbHasCode().then(function(paid){ try{ localStorage.setItem('savant.paid', paid ? '1' : '0'); }catch(e){} }); }
       }
       return p;
     });
@@ -247,6 +249,43 @@
       paintUser();
     });
   }
+
+  /* ---------- free tier: paid state + code sheet ---------- */
+  function sbHasCode(){
+    var s = sbSess(); if(!s) return Promise.resolve(false);
+    return sbAuthed('/rest/v1/redemptions?select=id&user_id=eq.' + s.user_id + '&limit=1').then(function(r){
+      return !!(r.ok && r.data && r.data.length);
+    }).catch(function(){ return false; });
+  }
+  window.savantPaid = function(){ try{ return localStorage.getItem('savant.paid') === '1'; }catch(e){ return false; } };
+  window.savantFreeLocked = function(u, i){
+    if(window.savantPaid()) return false;
+    return (i >= 4);
+  };
+  window.savantCodeSheet = function(){
+    var en = isEn();
+    var d = openSheet(
+      '<div class="shhead"><b>' + (en ? 'Enter your code' : 'ادخل الكود') + '</b><button class="sh-x" type="button" aria-label="close">&times;</button></div>' +
+      '<p class="shtx">' + (en ? 'The code opens every question in your grade.' : 'الكود بيفتح كل أسئلة صفّك.') + '</p>' +
+      '<input id="cd-in" type="text" dir="ltr" autocomplete="off" placeholder="LUU1871234" style="width:100%;padding:14px 16px;border-radius:16px;border:1px solid rgba(75,42,140,.18);background:rgba(255,255,255,.9);font-family:inherit;font-size:16px;letter-spacing:1px;text-align:center">' +
+      '<button class="btn" id="cd-go" type="button" style="width:100%;margin-top:10px;padding:14px;border-radius:16px;border:0;background:linear-gradient(180deg,#5A34A6,#4B2A8C);color:#FFF3E8;font-weight:700;font-size:15px;font-family:inherit">' + (en ? 'Unlock' : 'افتح') + '</button>' +
+      '<div class="err" id="cd-err" style="color:#B4472B;font-size:13px;margin-top:8px;min-height:18px"></div>'
+    );
+    var inp = d.querySelector('#cd-in'), btn = d.querySelector('#cd-go'), er = d.querySelector('#cd-err');
+    btn.addEventListener('click', function(){
+      var code = String((inp && inp.value) || '').replace(/[^0-9A-Za-z]/g, '').toUpperCase();
+      if(code.length < 6){ if(er) er.textContent = en ? 'Write the full code.' : 'اكتب الكود كامل.'; return; }
+      btn.disabled = true;
+      sbRedeem(code).then(function(r){
+        btn.disabled = false;
+        if(!r || !r.ok){ if(er) er.textContent = en ? 'This code is not valid or already used.' : 'الكود مش صح أو مستخدم قبل كده.'; return; }
+        try{ localStorage.setItem('savant.paid','1'); }catch(_){}
+        closeSheet();
+        toast(en ? 'Unlocked' : 'اتفتح، يلا كمّل');
+        setTimeout(function(){ location.reload(); }, 700);
+      }).catch(function(){ btn.disabled = false; if(er) er.textContent = en ? 'Something went wrong.' : 'حصلت مشكلة، جرّب تاني.'; });
+    });
+  };
 
   /* ---------- onboarding: grade + term ---------- */
   var obGo = $('ob-go');
@@ -524,10 +563,11 @@
       if(ph.length < 10){ err('su-err', en ? 'Phone number must be 11 digits.' : 'رقم الموبايل لازم ١١ رقم.'); return; }
       if(!nm){ err('su-err', en ? 'Write the name you want to show.' : 'اكتب الاسم اللي تحب يظهر.'); return; }
       if(pw.length < 8){ err('su-err', en ? 'Password must be 8 characters or more.' : 'كلمة السر ٨ حروف على الأقل.'); return; }
-      if(cd.length < 6){ err('su-err', en ? 'Write the code from Mr Basem.' : 'اكتب الكود اللي جالك من المدرس.'); return; }
+
       err('su-err', '');
       suGo.disabled = true;
       sbSignUp(ph, pw, nm).then(function(){
+        if(cd.length < 6) return sbPatchProfile({ name: nm, phone: ph });
         return sbRedeem(cd).then(function(r){
           if(!r.ok) throw new Error(en ? 'This code is not valid or already used.' : 'الكود مش صح أو مستخدم قبل كده.');
           return sbPatchProfile({ name: nm, phone: ph });
