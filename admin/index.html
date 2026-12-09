@@ -272,9 +272,21 @@ input:focus,select:focus{outline:2px solid rgba(75,42,140,.25);border-color:rgba
       }).join('');
     });
   }
+  function allStudents(){
+    var out=[], PAGE=1000;
+    function step(from){
+      return authed('/rest/v1/profiles?select=id,name,phone&role=eq.student&order=name.asc&limit='+PAGE+'&offset='+from).then(function(r){
+        if(!r.ok) return out;
+        var rows=r.data||[]; out=out.concat(rows);
+        if(rows.length===PAGE) return step(from+PAGE);
+        return out;
+      }).catch(function(){ return out; });
+    }
+    return step(0);
+  }
   function loadNtf(){
     return Promise.all([
-      authed('/rest/v1/profiles?select=id,name,phone,role&role=eq.student&order=name.asc&limit=500'),
+      allStudents().then(function(rows){ return {ok:true,data:rows}; }),
       authed('/rest/v1/notifications?select=id,user_id,body,kind,created_at,read_at&order=created_at.desc&limit=50')
     ]).then(function(res){
       var st=(res[0]&&res[0].ok&&res[0].data)||[], nt=(res[1]&&res[1].ok&&res[1].data)||[];
@@ -303,14 +315,27 @@ input:focus,select:focus{outline:2px solid rgba(75,42,140,.25);border-color:rgba
     var ids = to ? [to] : Array.prototype.map.call($('ntfTo').options,function(o){return o.value;}).filter(Boolean);
     if(!ids.length){err($('ntfErr'),'مفيش طلاب.');return;}
     $('ntfGo').disabled=true;
-    var rows=ids.map(function(uid){return {user_id:uid, body:body, kind:kind};});
-    authed('/rest/v1/notifications',{method:'POST',body:rows}).then(function(r){
+    var total=ids.length, done=0, okN=0, failed=0, CH=200;
+    function chunk(i){
+      var part=ids.slice(i,i+CH).map(function(uid){return {user_id:uid, body:body, kind:kind};});
+      if(!part.length) return Promise.resolve();
+      return authed('/rest/v1/notifications',{method:'POST',body:part}).then(function(r){
+        if(r.ok){ okN+=part.length; } else { failed+=part.length; }
+        done+=part.length;
+        $('ntfOk').textContent='بيبعت… '+done+' من '+total;
+        return chunk(i+CH);
+      }).catch(function(){ failed+=part.length; done+=part.length; return chunk(i+CH); });
+    }
+    chunk(0).then(function(){
       $('ntfGo').disabled=false;
-      if(!r.ok){err($('ntfErr'),'مش قادر أبعت. اتأكد إنك داخل بحساب الإدارة.');return;}
-      $('ntfOk').textContent='اتبعت ✓'; $('ntfBody').value='';
-      setTimeout(function(){$('ntfOk').textContent='';},2500);
+      if(okN===0){err($('ntfErr'),'مفيش إشعار اتبعت. اتأكد إنك داخل بحساب الإدارة.');return;}
+      $('ntfOk').textContent = failed
+        ? ('اتبعت لـ '+okN+' من '+total+' · فشل '+failed)
+        : ('اتبعت لـ '+okN+' من '+total+' ✓');
+      if(!failed) $('ntfBody').value='';
+      setTimeout(function(){$('ntfOk').textContent='';},4000);
       loadNtf();
-    }).catch(function(){$('ntfGo').disabled=false;err($('ntfErr'),'حصلت مشكلة، جرّب تاني.');});
+    });
   });
 
   function boot(){
@@ -473,7 +498,7 @@ input:focus,select:focus{outline:2px solid rgba(75,42,140,.25);border-color:rgba
       tb.innerHTML=rows.map(function(x){
         var avg=n[x.id]?(Math.round(sum[x.id]/n[x.id])+'%'):'—';
         return '<tr><td style="min-width:150px">'+unitCell(x.unit)
-          +(x.title?('<div style="font-size:11.5px;margin-top:3px">'+x.title+'</div>'):'')
+          +(x.title?('<div style="font-size:11.5px;margin-top:3px">'+esc(x.title)+'</div>'):'')
           +(x.published?'':'<div style="font-size:11px;color:var(--muted);margin-top:2px">مش منشور</div>')
           +'</td><td>'+x.qcount+'</td><td>'+(x.duration_min?(x.duration_min+' د'):'مفتوح')+'</td><td>'+(n[x.id]||0)+'</td><td>'+avg+'</td></tr>';
       }).join('');

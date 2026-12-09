@@ -2,6 +2,7 @@
 (function(){
   var QS = new URLSearchParams(location.search);
   var ARD = '\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669';
+  function escH(t){ return String(t == null ? '' : t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
 
   function isEn(){ return QS.get('lang') === 'en'; }
   function $(id){ return document.getElementById(id); }
@@ -254,7 +255,7 @@
   }
   function refreshEntitlement(){
     var s = sbSess(); if(!s) return Promise.resolve(false);
-    return sbAuthed('/rest/v1/redemptions?select=code,expires_at,redeemed_at&user_id=eq.' + s.user_id + '&order=redeemed_at.desc&limit=1').then(function(r){
+    return sbAuthed('/rest/v1/redemptions?select=code,expires_at,redeemed_at&user_id=eq.' + s.user_id + '&or=(expires_at.is.null,expires_at.gt.' + encodeURIComponent(new Date().toISOString()) + ')&order=redeemed_at.desc&limit=1').then(function(r){
       if(!r || !r.ok) return false;
       var row = (r.data && r.data[0]) || null;
       var u = getUser() || {};
@@ -288,7 +289,7 @@
   /* ---------- free tier: paid state + code sheet ---------- */
   function sbHasCode(){
     var s = sbSess(); if(!s) return Promise.resolve(false);
-    return sbAuthed('/rest/v1/redemptions?select=id&user_id=eq.' + s.user_id + '&limit=1').then(function(r){
+    return sbAuthed('/rest/v1/redemptions?select=id&user_id=eq.' + s.user_id + '&or=(expires_at.is.null,expires_at.gt.' + encodeURIComponent(new Date().toISOString()) + ')&limit=1').then(function(r){
       return !!(r.ok && r.data && r.data.length);
     }).catch(function(){ return false; });
   }
@@ -384,18 +385,18 @@
         var st, col, who = '';
         if(c.revoked){ st = isEn()?'Canceled':'ملغي'; col = '#c0392b'; }
         else if(c.uses >= c.max_uses){ st = isEn()?'Used':'مستخدم'; col = '#c0392b';
-          who = (c.used_by_name || '') + (c.used_at ? ' · ' + admDate(c.used_at) : ''); }
+          who = escH(c.used_by_name || '') + (c.used_at ? ' · ' + admDate(c.used_at) : ''); }
         else if(c.issued_at){ st = isEn()?'Issued':'اتسلّم'; col = '#b06a00'; }
-        else { st = isEn()?'Available':'متاح'; col = '#1f8a4c'; }
+        else { st = isEn()?'Available':'متاح'; col = '#4B2A8C'; }
         return '<div style="background:rgba(255,255,255,.75);border-radius:18px;padding:12px 14px;margin-bottom:10px">' +
           '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px">' +
             '<span style="display:flex;align-items:center;gap:8px"><span style="font-size:11px;font-weight:700;color:#6b6480;background:rgba(75,42,140,.08);border-radius:8px;padding:2px 6px">' + (c.seq || '—') + '</span>' +
-            '<span dir="ltr" style="font-weight:800;font-size:17px;letter-spacing:1.5px;color:#1A1245">' + c.code + '</span></span>' +
+            '<span dir="ltr" style="font-weight:800;font-size:17px;letter-spacing:1.5px;color:#1A1245">' + escH(c.code) + '</span></span>' +
             '<span style="font-size:12px;font-weight:700;color:' + col + '">' + st + '</span></div>' +
           '<div style="font-size:12.5px;color:#6b6480;margin-top:6px">' +
             (isEn()?'used ':'استخدم ') + c.uses + (isEn()?' of ':' من ') + c.max_uses + ' · ' + ((c.days >= 30000) ? (isEn()?'no expiry':'من غير انتهاء') : (c.days + (isEn()?' days':' يوم'))) +
             (who ? ('<br>' + (isEn()?'by ':'استخدمه ') + who) : '') + '</div>' +
-          '<button data-copy="' + c.code + '" style="margin-top:8px;padding:8px 14px;border-radius:12px;border:0;background:rgba(75,42,140,.10);color:#4B2A8C;font-weight:700;font-size:13px;font-family:inherit">' +
+          '<button data-copy="' + escH(c.code) + '" style="margin-top:8px;padding:8px 14px;border-radius:12px;border:0;background:rgba(75,42,140,.10);color:#4B2A8C;font-weight:700;font-size:13px;font-family:inherit">' +
             (isEn()?'Copy':'انسخ') + '</button></div>';
       }).join('');
       [].forEach.call(box.querySelectorAll('[data-copy]'), function(b){
@@ -421,12 +422,12 @@
           var acc = ans ? Math.round(ok * 100 / ans) : 0;
           return '<div style="background:rgba(255,255,255,.75);border-radius:18px;padding:12px 14px;margin-bottom:10px">' +
             '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px">' +
-              '<span style="font-weight:700;font-size:15px;color:#1A1245">' + (u.name || '—') + '</span>' +
-              '<span dir="ltr" style="font-size:12.5px;color:#6b6480">' + (u.phone || '') + '</span></div>' +
+              '<span style="font-weight:700;font-size:15px;color:#1A1245">' + escH(u.name || '—') + '</span>' +
+              '<span dir="ltr" style="font-size:12.5px;color:#6b6480">' + escH(u.phone || '') + '</span></div>' +
             '<div style="font-size:12.5px;color:#6b6480;margin-top:6px">' +
               (isEn()?'answered ':'حل ') + ans + (isEn()?' · correct ':' · صح ') + ok + ' · ' + acc + '%</div>' +
-            '<div style="font-size:12.5px;margin-top:4px;color:' + (u.code ? '#1f8a4c' : '#c0392b') + '">' +
-              (u.code ? ((isEn()?'code ':'الكود ') + u.code) : (isEn()?'no code':'مفيش كود')) + '</div></div>';
+            '<div style="font-size:12.5px;margin-top:4px;color:' + (u.code ? '#4B2A8C' : '#c0392b') + '">' +
+              (u.code ? ((isEn()?'code ':'الكود ') + escH(u.code)) : (isEn()?'no code':'مفيش كود')) + '</div></div>';
         }).join('');
       }).catch(function(){});
     };
@@ -1100,7 +1101,7 @@
           h += '<div style="background:' + (isNew ? '#FFF7F1' : '#fff') + ';border:1px solid ' + (isNew ? 'rgba(240,138,107,.38)' : 'rgba(75,42,140,.10)') + ';border-radius:16px;padding:12px 14px;margin-bottom:8px">'
             + '<div style="display:flex;align-items:flex-start;gap:8px">'
             + (isNew ? '<span style="flex:0 0 auto;margin-top:3px;width:7px;height:7px;border-radius:50%;background:#F08A6B"></span>' : '')
-            + '<div style="font-size:13.5px;color:#1A1245;font-weight:600;line-height:1.6;flex:1">' + x.body + '</div>'
+            + '<div style="font-size:13.5px;color:#1A1245;font-weight:600;line-height:1.6;flex:1">' + escH(x.body) + '</div>'
             + (isNew ? '<span style="flex:0 0 auto;font-size:10px;font-weight:800;color:#4B2A8C;background:rgba(75,42,140,.10);border-radius:8px;padding:2px 7px">' + (en?'new':'جديد') + '</span>' : '')
             + '</div>'
             + '<div style="font-size:11px;color:#6B5CA5;margin-top:5px">' + d + (isNew ? '' : (en ? ' · read' : ' · مقروء')) + '</div></div>';
