@@ -677,6 +677,17 @@ bdi{display:inline-block;direction:ltr;unicode-bidi:isolate}
 .vcover .vu{font-size:12px;color:rgba(255,243,232,.82)}
 .vcover .vpbtn{width:60px;height:60px;border-radius:18px;background:rgba(255,243,232,.95);display:flex;align-items:center;justify-content:center;margin-top:6px}
 .vcover .vpbtn i{display:block;width:0;height:0;border-left:18px solid #4B2A8C;border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:6px}
+/* the page ends a third of the way down a phone: what the child does next belongs here */
+#video .vnext{margin:16px 0 0}
+#video .vnext .vcard{background:var(--surface);border:1.5px solid var(--line);border-radius:18px;padding:14px 16px}
+#video .vnext .vt{font-size:12.5px;font-weight:700;color:var(--ink2)}
+#video .vnext .vn{font-family:'Bricolage';font-size:17px;font-weight:600;color:var(--ink);margin-top:4px}
+#video .vnext .vs{font-size:12.5px;color:var(--ink3);margin-top:3px}
+#video .vnext .vb{display:flex;align-items:center;justify-content:center;height:46px;margin-top:12px;border-radius:14px;
+  background:var(--brand);color:#FFF3E8;font-weight:700;font-size:14px;text-decoration:none}
+#video .vnext .vlink{display:block;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);text-decoration:none}
+#video .vnext .vlink .vl1{display:block;font-size:12px;font-weight:700;color:var(--ink3)}
+#video .vnext .vlink .vl2{display:block;font-family:'Bricolage';font-size:14.5px;font-weight:600;color:var(--brand);margin-top:2px}
 .vbig .pl span{width:60px;height:60px;border-radius:18px;background:rgba(255,243,232,.95);display:flex;align-items:center;justify-content:center}
 .vbig .pl{width:60px;height:60px;border-radius:18px;background:rgba(255,243,232,.95)}
 .vmeta{position:absolute;inset-inline:0;bottom:0;padding:12px 14px;display:flex;align-items:center;gap:8px;background:linear-gradient(transparent,rgba(0,0,0,.55))}
@@ -1707,6 +1718,7 @@ html[dir="rtl"] #q .pback svg{transform:scaleX(-1)}
     <div class="vbig"><div class="pl"><span><i></i></span></div><div class="vmeta"><span class="n">شرح مستر باسم</span><span class="d">19:59</span></div></div>
     <div class="vcap">شرح الوحدة كاملة في فيديو واحد، من أول كلمة لآخر مثال.</div>
 
+    <div class="vnext" id="vnext"></div>
     <button class="cta">رجوع للسؤال
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6l-6 6 6 6"/></svg>
     </button>
@@ -5183,6 +5195,27 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
         big.style.display='block';
         var vm=vs.querySelector('.vmeta'); if(vm)vm.style.display='none';
         if(cap){cap.style.display='block'; cap.textContent=en?'The whole unit in one video, from the first word to the last example.':'شرح الوحدة كاملة في فيديو واحد، من أول كلمة لآخر مثال.';}
+        (function(vn){
+          if(!vn)return;
+          var st={done:0}; try{st=window.savantAns.stat(u0);}catch(e){}
+          var tq=0; try{(window.SAVANT_Q&&window.SAVANT_Q.questions||[]).forEach(function(x){if(x.u===u0)tq++;});}catch(e){}
+          if(!tq)tq=(r0&&r0.total)||0;
+          var rem=Math.max(0,tq-(st.done||0));
+          var ids=[]; try{ids=window.savantGrade.units(window.savantGrade.get())||[];}catch(e){}
+          var nx=ids[ids.length-1];
+          for(var z=0;z<ids.length-1;z++){if(ids[z]===u0){nx=ids[z+1];break;}}
+          var nr=(window.SAVANT_UNITS||{})[nx]||null;
+          var hasNext=nr&&nx!==u0;
+          vn.innerHTML='<div class="vcard">'
+            +'<div class="vt">'+(en?'This unit':'الوحدة دي')+'</div>'
+            +'<div class="vn">'+((r0&&r0.title)||'')+'</div>'
+            +'<div class="vs">'+(en?(rem+' questions left'):('فاضل '+rem+' سؤال'))+'</div>'
+            +'<a class="vb" href="?s=run&u='+encodeURIComponent(u0)+'&i=0'+(en?'&lang=en':'')+'">'+(en?'Start the questions':'ابدأ الأسئلة')+'</a>'
+            +(hasNext?('<a class="vlink" href="?s=unit&u='+encodeURIComponent(nx)+(en?'&lang=en':'')+'">'
+              +'<span class="vl1">'+(en?'Next unit':'الوحدة اللي بعدها')+'</span>'
+              +'<span class="vl2" dir="ltr">'+(nr.title||'')+'</span></a>'):'')
+            +'</div>';
+        })(vs.querySelector('#vnext'));
         var dEl=vs.querySelector('.vttl');
         if(dEl)dEl.textContent=(en?'Unit '+r0.unitNum+' · unit video':'الوحدة '+r0.unitNum+' · فيديو الوحدة')+(vmap.d?(' · '+vmap.d):'');
       }
