@@ -10,8 +10,10 @@ If you add, remove or move questions, regenerate the file and run the check:
     node build/check-counts.mjs --regen   # rewrite savant-counts.js from the data
     node build/check-counts.mjs           # exit 0 = counts match the data, exit 1 = drift
 
-The check signs in as a student and re-counts every unit through the same
-`rpc/unit_questions` call the app uses. If it exits non-zero, do not publish.
+The check re-counts every unit through the same `rpc/unit_questions` call the app uses.
+It needs a real session (an anonymous caller only gets a 4-question sample), and no password
+lives in this repo: export SAVANT_CHECK_EMAIL and SAVANT_CHECK_PASS from your own test account.
+If it exits non-zero, or says it has no session, do not publish.
 
 ## A lesson is not an entity
 Lessons exist only as title strings inside the unit question data. There is no lesson
@@ -21,3 +23,10 @@ row per lesson. That is a product decision, not a fix.
 
 ## Build check is manual
 There is no CI. The publish step is: run `node build/check-counts.mjs`, then push.
+
+## Test accounts
+Never create a test account with a readable password on the live site. A test account with a
+memorable password is the first thing a stranger guesses, and the person who walks in looks
+like a student. Every test account gets a long random password that is not written down
+anywhere, and is rotated (or the account deleted) as soon as the testing is done.
+A test student account must only ever see its own rows: check that before trusting a test run.
