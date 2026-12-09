@@ -75,6 +75,7 @@ input:focus,select:focus{outline:2px solid rgba(75,42,140,.25);border-color:rgba
       <button data-tab="students">الطلاب</button>
       <button data-tab="dates">المواعيد</button>
       <button data-tab="hw">الواجب</button>
+      <button data-tab="exams">الامتحانات</button>
     </div>
 
     <div id="tab-codes">
@@ -139,6 +140,29 @@ input:focus,select:focus{outline:2px solid rgba(75,42,140,.25);border-color:rgba
           <tbody></tbody>
         </table></div>
         <div class="muted" id="hwEmpty"></div>
+      </div>
+    </div>
+    <div id="tab-exams" class="hide">
+      <div class="card">
+        <label for="exUnit">الوحدة</label>
+        <select id="exUnit"></select>
+        <label for="exTitle">اسم الامتحان (اختياري)</label>
+        <input id="exTitle" type="text" placeholder="مثال: امتحان الوحدة الأولى">
+        <div class="row">
+          <div><label for="exQ">عدد الأسئلة</label><input id="exQ" type="number" inputmode="numeric" dir="ltr" value="10"></div>
+          <div><label for="exMin">المدة (دقايق)</label><input id="exMin" type="number" inputmode="numeric" dir="ltr" value="15"></div>
+        </div>
+        <label style="display:flex;align-items:center;gap:8px;margin:12px 0;font-weight:600"><input id="exPub" type="checkbox" style="width:auto;margin:0"> انشره للطلاب</label>
+        <button class="btn" id="exGo">أنشئ امتحان</button>
+        <div class="ok" id="exOk"></div>
+        <div class="err" id="exErr"></div>
+      </div>
+      <div class="card">
+        <div class="scroll"><table class="tbl" id="exTbl">
+          <thead><tr><th>الامتحان</th><th>أسئلة</th><th>المدة</th><th>حلوه</th><th>متوسط</th></tr></thead>
+          <tbody></tbody>
+        </table></div>
+        <div class="muted" id="exEmpty"></div>
       </div>
     </div>
     <div id="tab-students" class="hide">
@@ -270,9 +294,11 @@ input:focus,select:focus{outline:2px solid rgba(75,42,140,.25);border-color:rgba
       $('tab-students').classList.toggle('hide',t!=='students');
       $('tab-dates').classList.toggle('hide',t!=='dates');
       $('tab-hw').classList.toggle('hide',t!=='hw');
+      $('tab-exams').classList.toggle('hide',t!=='exams');
       if(t==='students')loadStudents();
       else if(t==='dates')loadTerms();
       else if(t==='hw')loadHw();
+      else if(t==='exams')loadExams();
       else loadCodes();
     });
   });
@@ -350,6 +376,55 @@ input:focus,select:focus{outline:2px solid rgba(75,42,140,.25);border-color:rgba
       }).join('');
     }).catch(function(){});
   }
+  function buildExUnits(){var sel=$('exUnit'); if(!sel||sel.options.length)return;
+    Object.keys(UNITS).forEach(function(g){
+      [1,2].forEach(function(t){
+        (UNITS[g][String(t)]||[]).forEach(function(id,ix){
+          var o=document.createElement('option');
+          o.value=id;
+          o.textContent='الوحدة '+ad2(ix+1)+(UTITLE[id]?(' · '+UTITLE[id]):'')+' · '+GNAME[g]+' · الترم '+(t===2?'التاني':'الأول');
+          sel.appendChild(o);
+        });
+      });
+    });
+  }
+  function loadExams(){
+    buildExUnits();
+    return Promise.all([
+      authed('/rest/v1/exams?select=id,unit,title,qcount,duration_min,published,created_at&order=created_at.desc&limit=100'),
+      authed('/rest/v1/exam_results?select=exam_id,score,total&limit=2000')
+    ]).then(function(res){
+      var tb=$('exTbl').querySelector('tbody'); if(!tb)return;
+      if(!res[0].ok){tb.innerHTML='';err($('exErr'),'مش قادر أجيب الامتحانات.');return;}
+      var rows=res[0].data||[], done=(res[1].ok&&res[1].data)||[];
+      var n={}, sum={};
+      done.forEach(function(d){n[d.exam_id]=(n[d.exam_id]||0)+1; sum[d.exam_id]=(sum[d.exam_id]||0)+(d.total?(100*d.score/d.total):0);});
+      $('exEmpty').textContent=rows.length?'':'مفيش امتحان لسه.';
+      tb.innerHTML=rows.map(function(x){
+        var avg=n[x.id]?(Math.round(sum[x.id]/n[x.id])+'%'):'—';
+        return '<tr><td style="min-width:150px">'+unitCell(x.unit)
+          +(x.title?('<div style="font-size:11.5px;margin-top:3px">'+x.title+'</div>'):'')
+          +(x.published?'':'<div style="font-size:11px;color:var(--muted);margin-top:2px">مش منشور</div>')
+          +'</td><td>'+x.qcount+'</td><td>'+x.duration_min+'</td><td>'+(n[x.id]||0)+'</td><td>'+avg+'</td></tr>';
+      }).join('');
+    }).catch(function(){});
+  }
+  $('exGo').addEventListener('click',function(){
+    err($('exErr'),''); $('exOk').textContent='';
+    var unit=$('exUnit').value, q=parseInt($('exQ').value||'10',10), mn=parseInt($('exMin').value||'15',10),
+        title=($('exTitle').value||'').trim(), pub=$('exPub').checked;
+    if(!unit){err($('exErr'),'اختار الوحدة.');return;}
+    if(!(q>0&&q<=200)){err($('exErr'),'عدد الأسئلة لازم بين ١ و ٢٠٠.');return;}
+    if(!(mn>=1&&mn<=180)){err($('exErr'),'المدة لازم بين ١ و ١٨٠ دقيقة.');return;}
+    $('exGo').disabled=true;
+    authed('/rest/v1/exams',{method:'POST',body:{unit:unit,title:title||null,qcount:q,duration_min:mn,published:pub}}).then(function(r){
+      $('exGo').disabled=false;
+      if(!r.ok){err($('exErr'),'مش قادر أنشئ الامتحان. اتأكد إنك داخل بحساب الإدارة.');return;}
+      $('exOk').textContent='اتعمل ✓';setTimeout(function(){$('exOk').textContent='';},2500);
+      loadExams();
+    }).catch(function(){$('exGo').disabled=false;err($('exErr'),'حصلت مشكلة، جرّب تاني.');});
+  });
+
   $('hwGo').addEventListener('click',function(){
     err($('hwErr'),'');$('hwOk').textContent='';
     var unit=$('hwUnit').value, q=parseInt($('hwQ').value||'10',10), due=dueVal();
