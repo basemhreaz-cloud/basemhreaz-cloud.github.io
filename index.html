@@ -1706,7 +1706,6 @@ html[dir="rtl"] #q .pback svg{transform:scaleX(-1)}
     <div class="vh">Welcome to My School</div>
     <div class="vbig"><div class="pl"><span><i></i></span></div><div class="vmeta"><span class="n">شرح مستر باسم</span><span class="d">19:59</span></div></div>
     <div class="vcap">شرح الوحدة كاملة في فيديو واحد، من أول كلمة لآخر مثال.</div>
-    <div class="fhint">الفيديو بيشتغل جوه الصفحة، ومن غير ما تسيب الدرس.</div>
 
     <button class="cta">رجوع للسؤال
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6l-6 6 6 6"/></svg>
@@ -3640,7 +3639,8 @@ function paint(){
       e.textContent=(en?'Next: ':'سؤالك الجاي: ')+(en?String(dn+1):ar(dn+1));});
     [].forEach.call(document.querySelectorAll('#home .next .meta span'),function(e){
       var rem=tot-dn;
-      e.innerHTML=tot?(en?('<b>'+rem+'</b> questions left in this unit'):('فاضل '+arcNum(rem,ARF.qs)+' في الوحدة دي')):(en?'No questions in this unit yet':'لسه مفيش أسئلة في الوحدة دي');});
+      /* an empty unit inside an empty term says it once, above this card: no second sentence here */
+      e.innerHTML=tot?(en?('<b>'+rem+'</b> questions left in this unit'):('فاضل '+arcNum(rem,ARF.qs)+' في الوحدة دي')):'';});
   })();
   [].forEach.call(document.querySelectorAll('#path .urow[data-u]'),function(row){
     var n=+row.getAttribute('data-u'),s=st(n),p=pct(n);
