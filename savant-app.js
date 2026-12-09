@@ -278,10 +278,75 @@
 
   var pfEdit = $('pfEdit');
   if(pfEdit) pfEdit.addEventListener('click', editSheet);
+
+  /* ---------- toast ---------- */
+  function toast(msg){
+    var d = document.createElement('div');
+    d.className = 'toast';
+    d.textContent = msg;
+    document.body.appendChild(d);
+    setTimeout(function(){ if(d.parentNode) d.parentNode.removeChild(d); }, 1800);
+  }
+
+  /* ---------- change password ---------- */
+  function passSheet(){
+    var en = isEn();
+    var d = openSheet(
+      '<div class="shhead"><b>' + (en ? 'Change password' : 'تغيير كلمة السر') + '</b><button class="sh-x" type="button" aria-label="' + (en?'Close':'إغلاق') + '">&times;</button></div>' +
+      '<div class="shbody">' +
+        '<div class="frow2"><span class="flab">' + (en ? 'New password' : 'كلمة السر الجديدة') + '</span><input class="fval" id="pw1" type="password" placeholder="' + (en?'8 characters or more':'٨ حروف على الأقل') + '"></div>' +
+        '<div class="frow2"><span class="flab">' + (en ? 'Repeat it' : 'كرّرها') + '</span><input class="fval" id="pw2" type="password"></div>' +
+        '<div class="ferr" id="pw-err"></div>' +
+      '</div>' +
+      '<div class="shfoot"><button class="cta" id="pw-save" type="button">' + (en ? 'Save' : 'حفظ') + '</button></div>'
+    );
+    d.querySelector('#pw-save').addEventListener('click', function(){
+      var a = d.querySelector('#pw1').value || '', b = d.querySelector('#pw2').value || '';
+      if(a.length < 8){ err('pw-err', en ? 'Password must be 8 characters or more.' : 'كلمة السر ٨ حروف على الأقل.'); return; }
+      if(a !== b){ err('pw-err', en ? 'The two passwords are not the same.' : 'كلمتين السر مش زي بعض.'); return; }
+      var u = getUser() || {};
+      u.pass = b64(a);
+      setUser(u);
+      closeSheet();
+      toast(en ? 'Password changed' : 'كلمة السر اتغيرت');
+    });
+  }
+
+  /* ---------- reset progress ---------- */
+  function resetSheet(){
+    var en = isEn();
+    var d = openSheet(
+      '<div class="shhead"><b>' + (en ? 'Reset progress' : 'تصفير التقدم') + '</b><button class="sh-x" type="button" aria-label="' + (en?'Close':'إغلاق') + '">&times;</button></div>' +
+      '<div class="shbody"><p class="shtx">' + (en ? 'This deletes every answer saved in all units and starts you over. It cannot be undone.' : 'ده بيمسح كل إجاباتك في كل الوحدات ويرجعك من الأول. مش ممكن ترجعه.') + '</p></div>' +
+      '<div class="shfoot"><button class="cta" id="rs-go" type="button" style="background:#C0392B;color:#fff">' + (en ? 'Yes, reset' : 'أيوة، صفّر') + '</button></div>'
+    );
+    d.querySelector('#rs-go').addEventListener('click', function(){
+      drop('savant_ans'); drop('savant_essay'); drop('savant_log');
+      closeSheet();
+      toast(en ? 'Progress reset' : 'التقدم اتصفّر');
+      setTimeout(function(){ location.reload(); }, 800);
+    });
+  }
+
+  /* ---------- subscription ---------- */
+  function subSheet(){
+    var en = isEn(), u = getUser() || {}, code = (u.code || '').trim();
+    var d = openSheet(
+      '<div class="shhead"><b>' + (en ? 'Your subscription' : 'اشتراكك') + '</b><button class="sh-x" type="button" aria-label="' + (en?'Close':'إغلاق') + '">&times;</button></div>' +
+      '<div class="shbody"><p class="shtx">' + (code
+        ? (en ? 'Your code is active. The videos and explanations are open for you.' : 'كودك شغال، والفيديوهات والشرح مفتوحين لك.')
+        : (en ? 'You have no code yet. Ask Mr Basem for a code, then sign in with it from the sign-in screen.' : 'مفيش كود لسه. خد كود من مستر باسم، وبعدين ادخل بيه من شاشة الدخول.')) + '</p></div>' +
+      '<div class="shfoot"><button class="cta" id="sub-ok" type="button">' + (en ? 'OK' : 'تمام') + '</button></div>'
+    );
+    d.querySelector('#sub-ok').addEventListener('click', closeSheet);
+  }
+
   document.addEventListener('click', function(e){
     var t = e.target;
     if(!t || !t.closest) return;
-    if(t.closest('#row-pass') || t.closest('#pf-av') || t.closest('#pf-nm')){ }
+    if(t.closest('#row-pass')){ e.preventDefault(); passSheet(); return; }
+    if(t.closest('#row-reset')){ e.preventDefault(); resetSheet(); return; }
+    if(t.closest('#subcard')){ e.preventDefault(); subSheet(); return; }
     if(t.closest('#row-out')){
       e.preventDefault();
       drop('savant_user');
