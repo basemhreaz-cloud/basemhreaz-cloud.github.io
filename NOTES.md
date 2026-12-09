@@ -30,3 +30,19 @@ memorable password is the first thing a stranger guesses, and the person who wal
 like a student. Every test account gets a long random password that is not written down
 anywhere, and is rotated (or the account deleted) as soon as the testing is done.
 A test student account must only ever see its own rows: check that before trusting a test run.
+
+## Known exposures, on purpose
+- **profiles read policy is `(id = auth.uid()) OR is_teacher()`.** A teacher account can read every
+  profile row: name, phone, role. Kept deliberately (10 Dec 2026): the teacher Basem creates by hand
+  needs to reach his students. A stranger cannot become a teacher - insert and update both force
+  `role = 'student'` and a `guard_profile_role` trigger rejects any change (a live attempt returns
+  `400 not allowed`), so teacher rows only come from a hand-written database write. Revisit when there
+  is more than one teacher, or when an enrollment table exists (then: a teacher sees only their own
+  students).
+- **homework read policy** was `true` for any signed-in account, which meant any student could read
+  every other student's homework once the table had rows. Fixed 10 Dec 2026 01:23 to
+  `(teacher_id = auth.uid()) OR is_teacher()`. Verified with one row in the table: a plain student
+  query returned 200 with 0 rows.
+- **Signup without a phone number fails with 500.** `profiles_phone_key` is unique and the signup
+  trigger writes an empty phone, so a second empty-phone profile collides. The site always sends a
+  number; any script that creates accounts must send one too.
