@@ -3130,6 +3130,15 @@ function paint(){
     var u=qs.get('u')||(window.savantUParam?window.savantUParam():'u1');
     var list=unitList(u);
     if(!list.length){location.replace('?s=path');return;}
+    /* review your mistakes: a real session over every question this student got wrong, not just the
+       picture ones the practice screen can draw */
+    if(qs.get('wrong')==='1'){
+      /* the answer store is written by a later script block: read the record itself, not the helper */
+      var _wr={}; try{_wr=(JSON.parse(localStorage.getItem('savant_ans')||'{}')[u])||{};}catch(e){}
+      var _wl=list.filter(function(x){var k=(x.ord!=null)?('q'+x.ord):('a'+(x.img||x.ans||''));return _wr[k]===0;});
+      if(!_wl.length){location.replace('?s=practice&u='+encodeURIComponent(u)+'&wrong=1'+(lang==='en'?'&lang=en':''));return;}
+      list=_wl;
+    }
     var _exl=parseInt(qs.get('lim')||'0',10)||0;
     if(!_exl){try{var _exj=JSON.parse(localStorage.getItem('savant_ex')||'null'); if(_exj&&_exj.unit===u&&_exj.lim>0)_exl=_exj.lim;}catch(e){}}
     if(_exl>0&&_exl<list.length)list=list.slice(0,_exl);
@@ -3634,7 +3643,7 @@ function paint(){
     if(rn){rn.textContent=en?(n<6?('Unit '+(n+1)):'Back home'):(n<6?('الوحدة '+(n+1)):'رجوع للرئيسية');
       rn.addEventListener('click',function(){var nx2=(n<6)?gradeUnitId(n+1):null;location.href=nx2?('?s=unit&u='+nx2+(en?'&lang=en':'')):('?s=home'+(en?'&lang=en':''));});}
     if(rw){rw.textContent=en?'Review your mistakes':'راجع غلطاتك';
-      rw.addEventListener('click',function(){var cu2=gradeUnitId(n);if(cu2)location.href='?s=practice&u='+cu2+'&i=0&wrong=1'+(en?'&lang=en':'');});}
+      rw.addEventListener('click',function(){var cu2=gradeUnitId(n);if(cu2)location.href='?s=run&u='+cu2+'&i=0&wrong=1'+(en?'&lang=en':'');});}
     [].forEach.call(document.querySelectorAll('#home .next .pill.v'),function(e){
       e.textContent=(en?'Next: ':'سؤالك الجاي: ')+(en?String(dn+1):ar(dn+1));});
     [].forEach.call(document.querySelectorAll('#home .next .meta span'),function(e){
