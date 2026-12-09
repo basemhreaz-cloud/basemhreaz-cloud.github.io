@@ -1158,8 +1158,11 @@ body.passagemode #qpsg{display:block;width:100%}
 #qpsg .psgbox>summary::before{content:'';width:6px;height:6px;border-right:1.7px solid currentColor;
   border-bottom:1.7px solid currentColor;transform:rotate(45deg);transition:transform .18s;flex:0 0 auto}
 #qpsg .psgbox[open]>summary::before{transform:rotate(-135deg)}
-#qpsg .psgtext{font-size:14px;line-height:1.9;color:var(--ink);margin-top:9px;max-height:36vh;overflow-y:auto;
+/* no inner scroll in the text itself: one scroller per screen. A finger swipe over the text
+   moves the question area, never a box inside a box. */
+#qpsg .psgtext{font-size:14px;line-height:1.9;color:var(--ink);margin-top:9px;
   direction:ltr;text-align:left;unicode-bidi:isolate}
+#q .pmid.haspsg{justify-content:flex-start;overflow-y:auto;-webkit-overflow-scrolling:touch}
 #qpsg .pstitle{font-family:'Bricolage';font-size:17px;font-weight:600;color:var(--ink);text-align:center;margin:2px 0 9px}
 #qpsg .pstxt{background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;
   font-size:14.5px;line-height:1.85;color:var(--ink);box-shadow:none;
@@ -2867,7 +2870,8 @@ window.playFeedback=playFeedback;
   var titles={}; qd.units.forEach(function(u){titles[u.id]=u.title});
   var unit=q.get('u')||(window.savantUParam?window.savantUParam():'u1');
   if(window.paintUnitHead)window.paintUnitHead(sc,unit);
-  var list=qd.questions.filter(function(x){return x.t==='unscramble'&&!x.label&&x.u===unit});
+  /* a question with no letter set cannot be built: keep it out of this screen instead of throwing */
+  var list=qd.questions.filter(function(x){return x.t==='unscramble'&&!x.label&&x.letters&&x.ans&&x.u===unit});
   if(!list.length)return;
   var idx=0, iv=parseInt(q.get('i'),10); if(!isNaN(iv)&&iv>=0&&iv<list.length)idx=iv;
   var cur=null, placed=[], done=false;
@@ -2882,6 +2886,9 @@ window.playFeedback=playFeedback;
     grade:['الصف الأول الابتدائي','Primary 1']};
   function t(k){return L[k][lang==='en'?1:0]}
   var slotsEl=sc.querySelector('#wslots'), poolEl=sc.querySelector('#wpool'), cta=sc.querySelector('#wcheck');
+  /* every screen lives in the same document: this block must do nothing on a page whose word
+     screen has no slots, or it throws and takes the rest of the page's scripts with it */
+  if(!slotsEl||!poolEl||!cta)return;
   function seed(str){var h=2166136261;for(var i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
   function shuffle(a,str){var s=seed(str||'x');function rnd(){s=(Math.imul(s,1664525)+1013904223)>>>0;return s/4294967296}
     for(var i=a.length-1;i>0;i--){var j=Math.floor(rnd()*(i+1));var x=a[i];a[i]=a[j];a[j]=x}return a}
@@ -2893,7 +2900,7 @@ function paint(){
     cta.disabled=!full&&!done;
   }
   function render(){
-    cur=list[idx];window.__curQ=cur; placed=[]; done=false;
+    cur=list[idx]; if(!cur||!cur.ans||!cur.letters)return; window.__curQ=cur; placed=[]; done=false;
     sc.classList.remove('answered');
     var total=list.length, pct=Math.max(1,Math.round((idx+1)/total*100));
     var pl=(lang==='en')?'Question <b class="num">'+ad(idx+1)+'</b> of <b class="num">'+ad(total)+'</b> in this type':'سؤال <b class="num">'+ad(idx+1)+'</b> من <b class="num">'+ad(total)+'</b> في النوع ده';
@@ -2904,17 +2911,19 @@ function paint(){
     if(window.paintUnitHead&&window.SAVANT_UNITS&&window.SAVANT_UNITS[cur.u])window.paintUnitHead(sc,cur.u);
     else sc.querySelector('.ttl').innerHTML='<b>'+utl+'<i class="en">'+(titles[cur.u]||'')+'</i></b><span>'+t('grade')+'</span>';
     var pills=sc.querySelectorAll('.qcard .pill');
-    pills[0].textContent=t('chip');
-    pills[1].textContent=(lang==='en'?'Question ':'سؤال ')+ad(idx+1);
-    sc.querySelector('.qline').textContent=t('line');
-    sc.querySelector('#whint').textContent=t('hint');
+    if(pills[0])pills[0].textContent=t('chip');
+    if(pills[1])pills[1].textContent=(lang==='en'?'Question ':'سؤال ')+ad(idx+1);
+    var qlineEl=sc.querySelector('.qline'); if(qlineEl)qlineEl.textContent=t('line');
+    var hintEl=sc.querySelector('#whint'); if(hintEl)hintEl.textContent=t('hint');
     var im=sc.querySelector('.qimg'), src=IMG[cur.img];
-    if(src){im.className='qimg has';im.innerHTML='<img src="'+src+'" alt="">';}
-    else{im.className='qimg none';im.innerHTML='';}
+    if(im&&src){im.className='qimg has';im.innerHTML='<img src="'+src+'" alt="">';}
+    else if(im){im.className='qimg none';im.innerHTML='';}
     var n=cur.ans.length, i;
     slotsEl.innerHTML='';
     for(i=0;i<n;i++){var b=document.createElement('button');b.className='wslot';slotsEl.appendChild(b);}
-    var letters=shuffle(cur.letters.toLowerCase().split(''),cur.letters+cur.ans);
+    /* letters arrive as an array from the bank and as a string from older items: accept both */
+    var lstr=(Object.prototype.toString.call(cur.letters)==='[object Array]')?cur.letters.join(''):String(cur.letters||'');
+    var letters=shuffle(lstr.toLowerCase().split(''),lstr+cur.ans);
     poolEl.innerHTML='';
     letters.forEach(function(ch){
       var lb=document.createElement('button'); lb.className='wletter'; lb.textContent=ch;
@@ -3012,7 +3021,7 @@ function paint(){
     cta.disabled=(placed.length===0)&&!done;
   }
   function render(){
-    cur=list[idx];window.__curQ=cur; placed=[]; done=false;
+    cur=list[idx]; if(!cur||!cur.ans||!cur.letters)return; window.__curQ=cur; placed=[]; done=false;
     sc.classList.remove('answered');
     var total=list.length, pct=Math.max(1,Math.round((idx+1)/total*100));
     var pl=(lang==='en')?'Question <b class="num">'+ad(idx+1)+'</b> of <b class="num">'+ad(total)+'</b> in this type':'سؤال <b class="num">'+ad(idx+1)+'</b> من <b class="num">'+ad(total)+'</b> في النوع ده';
@@ -4625,6 +4634,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
     host.innerHTML='';
     var psg=(cur&&typeof cur.passage==='string')?cur.passage.replace(/\s+/g,' ').trim():'';
     if(!psg)return;
+    var mid=document.getElementById('qmid'); if(mid)mid.classList.add('haspsg');
     var d=document.createElement('details'); d.className='psgbox'; d.open=true;
     var sm=document.createElement('summary'); sm.textContent=en()?'Read the text':'القطعة';
     var bd=document.createElement('div'); bd.className='psgtext'; bd.textContent=psg;
