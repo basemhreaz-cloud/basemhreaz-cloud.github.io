@@ -2944,7 +2944,9 @@ function paint(){
     var same=all.filter(function(x){return x.u===u&&keyOf(x)===keyOf(q);});
     var idx=same.indexOf(q);
     var _hw=qs.get('hw')||'';
-    location.replace('?s='+keyOf(q)+'&u='+u+'&i='+idx+'&run='+i+(lang==='en'?'&lang=en':'')+(_hw?('&hw='+encodeURIComponent(_hw)):'')+'&v='+Date.now());
+    var _exq='';
+    if(qs.get('ex')){_exq='&ex='+encodeURIComponent(qs.get('ex'))+'&lim='+(parseInt(qs.get('lim')||'0',10)||'')+'&min='+(parseInt(qs.get('min')||'0',10)||'');}
+    location.replace('?s='+keyOf(q)+'&u='+u+'&i='+idx+'&run='+i+(lang==='en'?'&lang=en':'')+(_hw?('&hw='+encodeURIComponent(_hw)):'')+_exq+'&v='+Date.now());
     return;
   }
 
@@ -4899,6 +4901,6 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
   [].forEach.call(document.querySelectorAll('#nav a,#home .icbtn,#home .av,#home .statcard'),function(el){el.style.cursor='pointer';});
 })();
 </script>
-<script src="savant-app.js?v=8"></script>
+<script src="savant-app.js?v=11"></script>
 </body>
 </html>

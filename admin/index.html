@@ -151,7 +151,7 @@ input:focus,select:focus{outline:2px solid rgba(75,42,140,.25);border-color:rgba
         <input id="exTitle" type="text" placeholder="مثال: امتحان الوحدة الأولى">
         <div class="row">
           <div><label for="exQ">عدد الأسئلة</label><input id="exQ" type="number" inputmode="numeric" dir="ltr" value="10"></div>
-          <div><label for="exMin">المدة (دقايق)</label><input id="exMin" type="number" inputmode="numeric" dir="ltr" value="15"></div>
+          <div><label for="exMin">المدة بالدقايق (اختياري)</label><input id="exMin" type="number" inputmode="numeric" dir="ltr" placeholder="سيبها فاضية = وقت مفتوح"></div>
         </div>
         <label style="display:flex;align-items:center;gap:8px;margin:12px 0;font-weight:600"><input id="exPub" type="checkbox" style="width:auto;margin:0"> انشره للطلاب</label>
         <button class="btn" id="exGo">أنشئ امتحان</button>
@@ -414,17 +414,18 @@ input:focus,select:focus{outline:2px solid rgba(75,42,140,.25);border-color:rgba
         return '<tr><td style="min-width:150px">'+unitCell(x.unit)
           +(x.title?('<div style="font-size:11.5px;margin-top:3px">'+x.title+'</div>'):'')
           +(x.published?'':'<div style="font-size:11px;color:var(--muted);margin-top:2px">مش منشور</div>')
-          +'</td><td>'+x.qcount+'</td><td>'+x.duration_min+'</td><td>'+(n[x.id]||0)+'</td><td>'+avg+'</td></tr>';
+          +'</td><td>'+x.qcount+'</td><td>'+(x.duration_min?(x.duration_min+' د'):'مفتوح')+'</td><td>'+(n[x.id]||0)+'</td><td>'+avg+'</td></tr>';
       }).join('');
     }).catch(function(){});
   }
   $('exGo').addEventListener('click',function(){
     err($('exErr'),''); $('exOk').textContent='';
-    var unit=$('exUnit').value, q=parseInt($('exQ').value||'10',10), mn=parseInt($('exMin').value||'15',10),
+    var unit=$('exUnit').value, q=parseInt($('exQ').value||'10',10),
+        mnRaw=($('exMin').value||'').trim(), mn=mnRaw?parseInt(mnRaw,10):null,
         title=($('exTitle').value||'').trim(), pub=$('exPub').checked;
     if(!unit){err($('exErr'),'اختار الوحدة.');return;}
     if(!(q>0&&q<=200)){err($('exErr'),'عدد الأسئلة لازم بين ١ و ٢٠٠.');return;}
-    if(!(mn>=1&&mn<=180)){err($('exErr'),'المدة لازم بين ١ و ١٨٠ دقيقة.');return;}
+    if(mnRaw&&!(mn>=1&&mn<=180)){err($('exErr'),'المدة لازم بين ١ و ١٨٠ دقيقة، أو سيبها فاضية لوقت مفتوح.');return;}
     $('exGo').disabled=true;
     authed('/rest/v1/exams',{method:'POST',body:{unit:unit,title:title||null,qcount:q,duration_min:mn,published:pub}}).then(function(r){
       $('exGo').disabled=false;

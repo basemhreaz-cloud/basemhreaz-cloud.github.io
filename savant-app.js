@@ -775,7 +775,7 @@
     var t = null;
     function soon(){ if(t) clearTimeout(t); t = setTimeout(function(){ t = null; post(); }, 1200); }
     if(window.savantAns && typeof window.savantAns.rec === 'function'){
-      var _r0 = window.savantAns.rec;
+      var _r0 = window.savantAns.rec.bind(window.savantAns);
       window.savantAns.rec = function(u, k, ok){ _r0(u, k, ok); try{ soon(); }catch(e){} };
     }
     document.addEventListener('click', function(e){
@@ -890,9 +890,9 @@
           var st = done[x.id];
           html += '<div style="display:flex;align-items:center;gap:10px;padding:13px 14px;border-radius:18px;background:rgba(255,255,255,.9);border:1px solid rgba(75,42,140,.10);margin-bottom:8px">'
             + '<div style="flex:1;min-width:0"><b style="display:block;font-size:13.5px;color:#1A1245">' + (x.title || (en?'Exam':'امتحان')) + '</b>'
-            + '<span style="font-size:11.5px;color:#6B5CA5">' + (en ? (x.qcount + ' questions · ' + x.duration_min + ' min') : (arNum(x.qcount) + ' سؤال · ' + arNum(x.duration_min) + ' دقيقة')) + '</span></div>'
+            + '<span style="font-size:11.5px;color:#6B5CA5">' + (en ? (x.qcount + ' questions · ' + (x.duration_min ? (x.duration_min + ' min') : 'open time')) : (arNum(x.qcount) + ' سؤال · ' + (x.duration_min ? (arNum(x.duration_min) + ' دقيقة') : 'وقت مفتوح'))) + '</span></div>'
             + (st ? ('<span style="font-size:12px;font-weight:700;color:#4B2A8C">' + st.score + '/' + st.total + '</span>')
-                  : ('<a href="?s=run&u=' + x.unit + '&i=0&ex=' + x.id + '&lim=' + x.qcount + '&min=' + x.duration_min + '" style="padding:9px 16px;border-radius:13px;background:linear-gradient(180deg,#5A34A6,#4B2A8C);color:#FFF3E8;font-weight:700;font-size:12.5px;text-decoration:none">' + (en?'Start':'ابدأ') + '</a>'))
+                  : ('<a href="?s=run&u=' + x.unit + '&i=0&ex=' + x.id + '&lim=' + x.qcount + '&min=' + (x.duration_min||0) + '" style="padding:9px 16px;border-radius:13px;background:linear-gradient(180deg,#5A34A6,#4B2A8C);color:#FFF3E8;font-weight:700;font-size:12.5px;text-decoration:none">' + (en?'Start':'ابدأ') + '</a>'))
             + '</div>';
         });
         wrap.innerHTML = html;
@@ -912,7 +912,7 @@
     var ex = rd(), exId = qh.get('ex');
     if(exId && (!ex || ex.id !== exId)){
       ex = { id: exId, unit: qh.get('u')||'', lim: parseInt(qh.get('lim')||'0',10)||10,
-             end: Date.now() + ((parseInt(qh.get('min')||'0',10)||15)*60000), ans: 0, ok: 0, posted: false };
+             end: (parseInt(qh.get('min')||'0',10)>0 ? Date.now()+parseInt(qh.get('min'),10)*60000 : 0), ans: 0, ok: 0, posted: false };
       wr(ex);
     }
     if(!ex || !ex.id) return;
@@ -937,7 +937,7 @@
       location.href = '?s=result&u=' + (e.unit||'') + (isEn()?'&lang=en':'');
     }
     if(window.savantAns && typeof window.savantAns.rec === 'function'){
-      var _r = window.savantAns.rec;
+      var _r = window.savantAns.rec.bind(window.savantAns);
       window.savantAns.rec = function(u,k,ok){
         _r(u,k,ok);
         var e = rd(); if(!e || !e.id) return;
@@ -947,6 +947,8 @@
     }
     window.addEventListener('beforeunload', post);
     var en = isEn(), iv = null, bar = null;
+    var exNow = rd();
+    if(!exNow || !exNow.end) return;
     function build(){
       if(bar || !document.body) return;
       bar = document.createElement('div');
