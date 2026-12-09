@@ -2189,6 +2189,7 @@ window.savantFreeLocked=window.savantFreeLocked||function(u,i){try{if(localStora
 
 <script src="qdata.js"></script>
 <script src="savant-t1.js?v=44"></script>
+<script src="savant-videos.js?v=45"></script>
 
 <script>(function(){
 /* unit questions come from the server; this runs before the quiz code so a direct ?u= link has its questions */
@@ -3126,7 +3127,7 @@ function paint(){
 
   /* ---------- video with code gate ---------- */
   var vi=document.getElementById('video');
-  if(vi && qs.get('s')==='video'){
+  if(vi && qs.get('s')==='video' && !((window.SAVANT_VIDEOS||{})[qs.get('u')||'u6'])){
     var u3=qs.get('u')||'u6';
     var _paidNow=false; try{_paidNow=localStorage.getItem('savant.paid')==='1';}catch(e){}
     var hasCode=_paidNow||(localStorage.getItem('savant_code')==='1')||qs.get('code')==='1';
@@ -4800,7 +4801,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
       sub.textContent=gline(r,u);}
     var utag=sc.querySelector('.uhero .utag'); if(utag&&r)utag.textContent=(en?'Unit ':'الوحدة ')+(en?latNum(r.unitNum):r.unitNum);
     var h2=sc.querySelector('.uhero h2'); if(h2&&r)h2.textContent=r.title;
-    var vd=VID[u];
+    var vd=VID[u]||((window.SAVANT_VIDEOS||{})[u]||{}).d;
     var um=sc.querySelector('.uhero .umeta');
     var _rg=(window.SAVANT_UNITS||{})[u], _tot=(_rg&&_rg.total)||n;
     var _free=false; try{_free=localStorage.getItem('savant.paid')!=='1';}catch(e){_free=true;}
@@ -4906,6 +4907,35 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
       var vh=vs.querySelector('.vh'); if(vh)vh.innerHTML='<i class="en">'+(r0.title||'')+'</i>';
       var big=vs.querySelector('.vbig'), cap=vs.querySelector('.vcap'), hint=vs.querySelector('.fhint');
       var gate=vs.querySelector('.vgate')||null;
+      var vmap=vids[u0]||null;
+      var _paid=false; try{_paid=localStorage.getItem('savant.paid')==='1';}catch(e){}
+      if(!_paid){
+        /* free account: the unit video stays behind the code wall, exercises stay open */
+        if(big){
+          big.outerHTML='<div class="vlock" style="margin:6px 0 14px"><h4>'
+            +(en?'Video and explanation are for code subscribers':'الفيديو وشرح مستر باسم لمشتركي الكود')+'</h4>'
+            +'<p>'+(en?'Your exercises and progress are open for free. To watch the unit video, get a code from Mr Basem on WhatsApp.':'تمارينك وتقدمك مفتوحين مجاناً. عشان تتفرج على فيديو الوحدة، هات كود من مستر باسم على واتساب.')+'</p>'
+            +'<a class="wa" href="https://wa.me/201156176205" target="_blank" rel="noopener">'
+            +((en)?'Get a code on WhatsApp':'هات كود على واتساب')+'</a>'
+            +'<p style="margin:14px 0 0"><a href="#" onclick="if(window.savantCodeSheet){window.savantCodeSheet();}return false;" style="color:var(--brand);font-weight:700">'
+            +((en)?'I already have a code':'معايا كود')+'</a></p></div>';
+          big=null;
+        }
+        if(cap)cap.style.display='none';
+        if(hint)hint.style.display='none';
+        var dEl0=vs.querySelector('.vttl');
+        if(dEl0)dEl0.textContent=(en?'Unit '+r0.unitNum+' · unit video':'الوحدة '+r0.unitNum+' · فيديو الوحدة')+(vmap&&vmap.d?(' · '+vmap.d):'');
+      }
+      if(vmap&&big&&_paid){
+        /* a real player pointed at the file on Releases, never the old videos/ path */
+        big.innerHTML='<video controls playsinline preload="metadata" style="width:100%;display:block;border-radius:16px;background:#0d0a20"'
+          +(vmap.p?(' poster="'+vmap.p+'"'):'')+' src="'+vmap.url+'"></video>';
+        big.style.display='block';
+        var vm=vs.querySelector('.vmeta'); if(vm)vm.style.display='none';
+        if(cap){cap.style.display='block'; cap.textContent=en?'The whole unit in one video, from the first word to the last example.':'شرح الوحدة كاملة في فيديو واحد، من أول كلمة لآخر مثال.';}
+        var dEl=vs.querySelector('.vttl');
+        if(dEl)dEl.textContent=(en?'Unit '+r0.unitNum+' · unit video':'الوحدة '+r0.unitNum+' · فيديو الوحدة')+(vmap.d?(' · '+vmap.d):'');
+      }
       if(!has){
         var lk=vs.querySelector('.vlock'); if(lk&&lk.parentNode)lk.parentNode.removeChild(lk);
         if(big)big.style.display='none';
