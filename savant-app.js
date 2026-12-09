@@ -1309,7 +1309,7 @@
   };
   document.addEventListener('click',function(e){
     var el=e.target&&e.target.closest?e.target.closest('[data-u]'):null; if(!el) return;
-    var u=el.getAttribute('data-u'); if(!u || !/^(g\d+t\du\d+|u\d+)$/.test(u) || has(u)) return;
+    var u=el.getAttribute('data-u'); if(!u || !/^([a-z]\d+t\du\d+|u\d+)$/i.test(u) || has(u)) return;
     if(el.__rp){ el.__rp=false; return; }
     e.preventDefault(); e.stopPropagation();
     window.__savantLoadQ(u).then(function(){ el.__rp=true; el.click(); });
