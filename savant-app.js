@@ -178,6 +178,7 @@
     }catch(e){}
     return false;
   }
+  /* الترم التاني بيبدأ من يوم آخر امتحانات الترم الأول نفسه (قرار مستر باسم) — يعني term2_start = آخر يوم امتحانات، والقلب بيحصل من أول اليوم ده */
   function autoTermNow(){
     var t = null;
     try{ t = JSON.parse(localStorage.getItem('savant.terms') || 'null'); }catch(e){}
