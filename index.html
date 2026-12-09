@@ -2649,6 +2649,19 @@ function playFeedback(kind,opts){
   try{var _u=new URLSearchParams(location.search).get('u');
     if(_u&&window.savantAns)window.savantAns.rec(_u,opts.key||ansKey(),kind==='correct');
     if(_u&&window.__savantHwRecord)setTimeout(window.__savantHwRecord,0);}catch(e){}
+  /* the exam score is computed on the server: tell it which question was answered and whether it was right */
+  try{
+    var _p=new URLSearchParams(location.search), _rn=_p.get('run');
+    if(_rn!==null&&_rn!==undefined&&window.savantExamAns&&window.SAVANT_Q){
+      var _uu=_p.get('u')||'', _n=parseInt(_rn,10);
+      if(_uu&&_n>=0){
+        var _arr=(window.SAVANT_Q.questions||[]).filter(function(x){return x.u===_uu;});
+        _arr.sort(function(a,b){return (a.ord==null?1e9:a.ord)-(b.ord==null?1e9:b.ord);});
+        var _q=_arr[_n];
+        if(_q&&_q.ord)window.savantExamAns(_q.ord, kind==='correct'?String(_q.ans||''):'__no__');
+      }
+    }
+  }catch(e){}
   var res = (kind==='correct') ? window.savantVoice.ok() : window.savantVoice.no();
   if(!res.spoken){
     var v=document.querySelector('.answered .verdict')||document.querySelector('.verdict')||document.querySelector('.answered .mark');
@@ -4917,6 +4930,6 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
   [].forEach.call(document.querySelectorAll('#nav a,#home .icbtn,#home .av,#home .statcard'),function(el){el.style.cursor='pointer';});
 })();
 </script>
-<script src="savant-app.js?v=31"></script>
+<script src="savant-app.js?v=32"></script>
 </body>
 </html>

@@ -933,30 +933,40 @@
     var ex = rd(), exId = qh.get('ex');
     if(exId && (!ex || ex.id !== exId)){
       ex = { id: exId, unit: qh.get('u')||'', lim: parseInt(qh.get('lim')||'0',10)||10,
-             end: (parseInt(qh.get('min')||'0',10)>0 ? Date.now()+parseInt(qh.get('min'),10)*60000 : 0), ans: 0, ok: 0, posted: false };
+             end: (parseInt(qh.get('min')||'0',10)>0 ? Date.now()+parseInt(qh.get('min'),10)*60000 : 0), ans: 0, ok: 0, posted: false, list: {} };
       wr(ex);
     }
     if(!ex || !ex.id) return;
-    function post(){
-      var e = rd(); if(!e || e.posted) return;
-      var s = sbSess(); if(!s || !s.access_token) return;
-      e.posted = true; wr(e);
+    /* the score is computed on the server from the answers themselves; the client never sends a score */
+    function post(cb){
+      var e = rd(); if(!e || !e.id || e.posted){ if(cb) cb(true); return; }
+      var s = sbSess(); if(!s || !s.access_token){ if(cb) cb(false); return; }
+      var list = e.list || {}, keys = Object.keys(list), ans = [];
+      for(var i=0;i<keys.length;i++){ ans.push({ ord: parseInt(keys[i],10), a: String(list[keys[i]]) }); }
       try{
-        fetch(SB_URL + '/rest/v1/exam_results?on_conflict=exam_id,user_id', {
+        fetch(SB_URL + '/rest/v1/rpc/submit_exam', {
           method: 'POST', keepalive: true,
           headers: { 'apikey': SB_KEY, 'Content-Type': 'application/json',
-                     'Prefer': 'resolution=merge-duplicates,return=minimal',
                      'Authorization': 'Bearer ' + s.access_token },
-          body: JSON.stringify({ exam_id: e.id, user_id: s.user_id, score: e.ok||0, total: e.lim||0, taken_at: new Date().toISOString() })
-        }).catch(function(){});
-      }catch(err){}
+          body: JSON.stringify({ p_exam_id: e.id, p_answers: ans })
+        }).then(function(r){
+          if(r && r.ok){ var e2 = rd(); if(e2){ e2.posted = true; wr(e2); } if(cb) cb(true); }
+          else if(cb) cb(false);
+        }).catch(function(){ if(cb) cb(false); });
+      }catch(err){ if(cb) cb(false); }
     }
     function finish(){
       var e = rd(); if(!e) return;
-      post();
-      try{ localStorage.removeItem(KEY); }catch(err){}
-      location.href = '?s=result&u=' + (e.unit||'') + (isEn()?'&lang=en':'');
+      post(function(ok){
+        if(ok){ try{ localStorage.removeItem(KEY); }catch(err){} }
+        location.href = '?s=result&u=' + (e.unit||'') + (isEn()?'&lang=en':'');
+      });
     }
+    /* the quiz tells us which question was answered and whether it was right */
+    window.savantExamAns = function(ord, a){
+      var e = rd(); if(!e || !e.id || !ord) return;
+      e.list = e.list || {}; e.list[ord] = a; wr(e);
+    };
     if(window.savantAns && typeof window.savantAns.rec === 'function'){
       var _r = window.savantAns.rec.bind(window.savantAns);
       window.savantAns.rec = function(u,k,ok){
