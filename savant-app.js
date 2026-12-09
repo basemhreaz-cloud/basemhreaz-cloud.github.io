@@ -148,7 +148,8 @@
       .then(function(r){ if(!r.ok) throw new Error(sbMsg(r)); sbSaveSession(r.data); return r.data; });
   }
   function sbProfile(){
-    return sbAuthed('/rest/v1/profiles?select=name,phone,photo,role', {}).then(function(r){
+    var s0 = sbSess(); if(!s0 || !s0.user_id) return Promise.resolve(null);
+    return sbAuthed('/rest/v1/profiles?id=eq.' + s0.user_id + '&select=name,phone,photo,role', {}).then(function(r){
       return (r.ok && r.data && r.data[0]) || null;
     }).catch(function(){ return null; });
   }
@@ -177,6 +178,71 @@
       if(p.photo) store('savant_photo', p.photo);
       paintUser();
     });
+  }
+
+  /* ---------- teacher admin: subscription codes ---------- */
+  var admBtn = $('adm-go');
+  if(admBtn){
+    var admErr = function(m){ var e = $('adm-err'); if(e) e.textContent = m || ''; };
+    var admCopy = function(t){
+      try{ if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t); }catch(e){}
+      try{ var ta = document.createElement('textarea'); ta.value = t; ta.style.position='fixed'; ta.style.opacity='0';
+        document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); }catch(e){}
+    };
+    var admDate = function(iso){ try{ return new Date(iso).toLocaleDateString(isEn()?'en-GB':'ar-EG',{day:'numeric',month:'short'}); }catch(e){ return ''; } };
+    var admRows = function(rows){
+      var box = $('adm-list'); if(!box) return;
+      if(!rows || !rows.length){ box.innerHTML = '<div style="padding:14px 4px;color:#6b6480;font-size:14px">' + (isEn()?'No codes yet.':'مفيش أكواد لسه.') + '</div>'; return; }
+      box.innerHTML = rows.map(function(c){
+        var st, col;
+        if(c.revoked){ st = isEn()?'Canceled':'ملغي'; col = '#c0392b'; }
+        else if(c.uses >= c.max_uses){ st = isEn()?'Used up':'خلص'; col = '#c0392b'; }
+        else { st = isEn()?'Available':'متاح'; col = '#1f8a4c'; }
+        return '<div style="background:rgba(255,255,255,.75);border-radius:18px;padding:12px 14px;margin-bottom:10px">' +
+          '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px">' +
+            '<span dir="ltr" style="font-weight:800;font-size:17px;letter-spacing:1.5px;color:#1A1245">' + c.code + '</span>' +
+            '<span style="font-size:12px;font-weight:700;color:' + col + '">' + st + '</span></div>' +
+          '<div style="font-size:12.5px;color:#6b6480;margin-top:6px">' + c.days + (isEn()?' days':' يوم') + ' · ' +
+            (isEn()?'used ':'استخدم ') + c.uses + (isEn()?' of ':' من ') + c.max_uses + ' · ' + admDate(c.created_at) + '</div>' +
+          '<button data-copy="' + c.code + '" style="margin-top:8px;padding:8px 14px;border-radius:12px;border:0;background:rgba(75,42,140,.10);color:#4B2A8C;font-weight:700;font-size:13px;font-family:inherit">' +
+            (isEn()?'Copy':'انسخ') + '</button></div>';
+      }).join('');
+      [].forEach.call(box.querySelectorAll('[data-copy]'), function(b){
+        b.addEventListener('click', function(){ admCopy(b.getAttribute('data-copy')); b.textContent = isEn()?'Copied':'اتنسخ'; });
+      });
+    };
+    var admLoad = function(){
+      sbAuthed('/rest/v1/codes?select=code,days,max_uses,uses,revoked,created_at&order=created_at.desc&limit=200', {}).then(function(r){
+        if(!r.ok){ admErr(isEn()?'Sign in with the teacher account.':'ادخل بحساب المدرس الأول.'); admRows(null); return; }
+        admRows(r.data || []);
+      }).catch(function(){ admErr(isEn()?'Could not load codes.':'مش قادر أجيب الأكواد.'); });
+    };
+    admBtn.addEventListener('click', function(){
+      var d = parseInt((($('adm-days')||{}).value||'30'), 10), u = parseInt((($('adm-uses')||{}).value||'1'), 10);
+      if(!(d > 0) || !(u > 0)){ admErr(isEn()?'Days and students must be more than zero.':'الأيام وعدد الطلاب لازم أكبر من صفر.'); return; }
+      admErr(''); admBtn.disabled = true;
+      sbAuthed('/rest/v1/rpc/mint_code', { method: 'POST',
+        body: { p_days: d, p_max_uses: u, p_note: (($('adm-note')||{}).value || '') } }).then(function(r){
+        admBtn.disabled = false;
+        if(!r.ok || !r.data){ admErr(isEn()?'Only the teacher account can make codes.':'الصفحة دي للمدرس بس.'); return; }
+        var code = (typeof r.data === 'string') ? r.data : (r.data[0] || '');
+        $('adm-new').style.display = 'block';
+        $('adm-code').textContent = code;
+        admLoad();
+      }).catch(function(){ admBtn.disabled = false; admErr(isEn()?'Something went wrong.':'حصلت مشكلة، جرّب تاني.'); });
+    });
+    var admCp = $('adm-copy');
+    if(admCp) admCp.addEventListener('click', function(){ admCopy(($('adm-code')||{}).textContent || ''); admCp.textContent = isEn()?'Copied':'اتنسخ'; });
+    var admRe = $('adm-reload');
+    if(admRe) admRe.addEventListener('click', function(e){ e.preventDefault(); admLoad(); });
+    var admBack = $('adm-back');
+    if(admBack) admBack.addEventListener('click', function(e){ e.preventDefault(); go('profile'); });
+    admLoad();
+  }
+  var admRow = $('row-admin');
+  if(admRow){
+    admRow.addEventListener('click', function(){ go('admin'); });
+    if(sbSess()) sbProfile().then(function(p){ if(p && p.role === 'teacher') admRow.style.display = ''; });
   }
 
   /* ---------- account ---------- */
