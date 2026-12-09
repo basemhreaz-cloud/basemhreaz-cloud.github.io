@@ -304,7 +304,7 @@ body.sc .head{margin-top:-52px}
 
 
 /* progress v2 */
-#progress .qwrap{padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
+#progress .qwrap{padding-bottom:calc(160px + env(safe-area-inset-bottom,0px))}
 #progress .pg-hero .hs,#progress .pg-hero .hf{color:#4A3F6B!important;opacity:.92}
 #progress .pg-hero .hb{background:rgba(75,42,140,.14)!important}
 #progress .pg-hero .hb i{background:linear-gradient(90deg,#4B2A8C,#7B54D6)!important}
@@ -318,8 +318,10 @@ body.sc .head{margin-top:-52px}
 #progress .pg-hero .hn{font-family:PlexAr;font-size:34px;font-weight:700;color:var(--ink)!important;line-height:1}
 .pchip{font-family:PlexAr;font-size:11px;padding:6px 10px;border-radius:12px;background:rgba(75,42,140,.10);color:var(--brand);font-weight:600}
 .pgtb{display:flex;align-items:flex-end;gap:8px;height:96px;margin:14px 0 6px}
-.pgtb i{flex:1 1 0;border-radius:9px;background:rgba(75,42,140,.18);min-height:8px}
-.pgtb i.now{background:linear-gradient(180deg,#4B2A8C,#1A1245)}
+.pgtb i{flex:1 1 0;border-radius:9px;background:rgba(75,42,140,.16);height:8px}
+.pgtb i.has{background:linear-gradient(180deg,#4B2A8C,#1A1245)}
+.pgempty{font-family:PlexAr;font-size:11px;color:var(--ink2);text-align:center;margin:2px 0 8px}
+
 .pgdays{display:flex;gap:8px;margin-bottom:8px}
 .pgdays span{flex:1 1 0;text-align:center;font-family:PlexAr;font-size:9px;color:var(--ink2);opacity:.8}
 .grid22{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 0 6px}
@@ -1883,11 +1885,12 @@ html[dir="rtl"] #q .pback svg{transform:scaleX(-1)}
       <div class="pghead"><div class="hn num">٧٪</div><span class="pchip">الترم الأول</span></div>
       <div class="hs">خلصت ٣٨ سؤال من ٥١٩ في الترم الأول</div>
       <div class="hb"><i style="width:7%"></i></div>
-      <div class="pgtb"><i style="height:34%"></i><i style="height:22%"></i><i style="height:46%"></i><i style="height:30%"></i><i style="height:62%"></i><i class="now" style="height:88%"></i><i style="height:40%"></i></div>
+      <div class="pgtb" id="pgBars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="pgempty" id="pgEmpty">لسه ما بدأتش — أول ما تحل أسئلة، الرسم هيتحرك</div>
       <div class="pgdays"><span>السبت</span><span>الحد</span><span>الاتنين</span><span>التلات</span><span>الأربع</span><span>الخميس</span><span>الجمعة</span></div>
       <div class="hf"><span>آخر مرة اشتغلت: امبارح</span><span>٤ أيام ورا بعض</span></div>
     </div>
-    <div class="sechead"><b>آخر نشاط</b><button type="button" class="more">شوف الكل</button></div>
+    <div class="sechead"><b>آخر نشاط</b></div>
     <div class="grid22">
       <div class="g22"><span class="gi"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 20s-7-4.3-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 4.7-7 9-7 9Z"/></svg></span><b>الدقة</b><div class="gv num">—</div><span class="gu">لسه</span></div>
       <div class="g22"><span class="gi"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3c3 4 5 6 5 9a5 5 0 0 1-10 0c0-3 2-5 5-9Z"/></svg></span><b>أسئلة جاوبتها</b><div class="gv num">٠</div><span class="gu">من ٦٨٥</span></div>
@@ -3399,7 +3402,7 @@ var PROG={order:[1,2,3,4,5,6],total:{1:0,2:0,3:0,4:0,5:0,6:0},done:{1:0,2:0,3:0,
 /* one entry per question the student answered, per unit: the only source of every number on screen */
 window.savantAns={
   read:function(){try{return JSON.parse(localStorage.getItem('savant_ans')||'{}')}catch(e){return{}}},
-  rec:function(u,key,ok){var o=this.read();o[u]=o[u]||{};o[u][key]=ok?1:0;try{localStorage.setItem('savant_ans',JSON.stringify(o))}catch(e){}},
+  rec:function(u,key,ok){var o=this.read();o[u]=o[u]||{};o[u][key]=ok?1:0;try{localStorage.setItem('savant_ans',JSON.stringify(o))}catch(e){}try{var lg=JSON.parse(localStorage.getItem('savant_log')||'[]');var d=new Date();var k=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);lg.push(k);if(lg.length>400)lg=lg.slice(-400);localStorage.setItem('savant_log',JSON.stringify(lg))}catch(e){}},
   stat:function(u){var o=(this.read()[u])||{},d=0,w=0;Object.keys(o).forEach(function(k){d++;if(!o[k])w++;});return{done:d,wrong:w};}
 };
 function unitNumOf(id){var r=(window.SAVANT_UNITS||{})[id]||{};
@@ -4946,6 +4949,21 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
     for(var i=0;i<list.length;i++)fixText(list[i]);
   }
   window.sweepDigits=sweep;
+  function pgPad(n){return ('0'+n).slice(-2);}
+  function pgKey(d){return d.getFullYear()+'-'+pgPad(d.getMonth()+1)+'-'+pgPad(d.getDate());}
+  function paintPgBars(){
+    var bars=document.querySelectorAll('#pgBars i'); if(!bars.length) return;
+    var lg=[]; try{lg=JSON.parse(localStorage.getItem('savant_log')||'[]');}catch(e){lg=[];}
+    var c={}; for(var i=0;i<lg.length;i++){c[lg[i]]=(c[lg[i]]||0)+1;}
+    var now=new Date(); var back=(now.getDay()+1)%7; var sat=new Date(now.getFullYear(),now.getMonth(),now.getDate()-back);
+    var vals=[],max=0;
+    for(var k=0;k<7;k++){var dd=new Date(sat.getFullYear(),sat.getMonth(),sat.getDate()+k);var v=c[pgKey(dd)]||0;vals.push(v);if(v>max)max=v;}
+    for(var j2=0;j2<bars.length&&j2<7;j2++){var b=bars[j2];var v2=vals[j2];b.style.height=(v2&&max)?(16+Math.round(72*v2/max))+'%':'8px';b.className=v2?'has':'';}
+    var em=document.getElementById('pgEmpty'); if(em) em.style.display=max?'none':'block';
+  }
+  window.savantPaintBars=paintPgBars;
+  document.addEventListener('click',function(e){var t=e.target; if(t&&t.closest&&(t.closest('a[href="#progress"]')||t.closest('[data-go="progress"]'))){setTimeout(paintPgBars,60);}},true);
+  setTimeout(paintPgBars,120);
   sweep(document.body);
   try{
     new MutationObserver(function(ms){
@@ -4958,6 +4976,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
   }catch(e){}
 })();
 </script>
+
 
 
 </body>
