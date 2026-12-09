@@ -2180,6 +2180,8 @@ window.cntTxt=function(i,pool,label){
 window.savantFreeLocked=window.savantFreeLocked||function(u,i){try{if(localStorage.getItem("savant.paid")==="1")return false;}catch(e){}return i>=4;};</script>
 
 <script src="qdata.js"></script>
+<script src="savant-t1.js?v=41"></script>
+
 <script>(function(){
 /* unit questions come from the server; this runs before the quiz code so a direct ?u= link has its questions */
 var u=new URLSearchParams(location.search).get("u");
@@ -2359,6 +2361,7 @@ window.pc=window.pc||function(n){return (document.documentElement.lang==='en')?(
   g1.forEach(function(u,ix){
     reg[u.id]={unitNum:ARD[ix+1]||String(ix+1),gradeAr:'الصف الأول الابتدائي',termAr:'الأول',title:u.title};
   });
+  var _t1=window.SAVANT_T1||{}; for(var _k in _t1){ if(!reg[_k]) reg[_k]=_t1[_k]; }
   Object.keys(reg).forEach(function(id){reg[id].total=Math.max(counts[id]||0,((window.SAVANT_Q_N||{})[id]||0));});
   window.SAVANT_UNITS=reg;
   window.paintUnitHead=function(sc,u){
@@ -3357,6 +3360,7 @@ window.paintUnitMeta=function(){
   var t1=PROG.total[n]||0, d1=PROG.done[n]||0, p1=t1?Math.round(d1/t1*100):0;
   var um=document.querySelector('#unit .umeta');
   if(um)um.innerHTML=ad(t1)+' سؤال · فيديو 19:59';
+  var _rt=((window.SAVANT_UNITS||{})[n]||{}).total||0; if(um&&_rt>t1){t1=_rt;}
   var uf=document.querySelector('#unit .ufoot');
   if(uf){var sp=uf.querySelectorAll('span');
     if(sp[0])sp[0].textContent='جاوبت '+ad(d1)+' من '+arc(t1,ARF.qs);
@@ -3652,7 +3656,10 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
                 p3:['g3t1u1','g3t1u2','g3t1u3','g3t1u4','g3t1u5','g3t1u6'],
                 p4:['g4t2u1','g4t2u2','g4t2u3','g4t2u4','g4t2u5','g4t2u6'],
                 p5:['g5t2u1','g5t2u2','g5t2u3','g5t2u4','g5t2u5'],
-                p6:['g6t2u1','g6t2u2','g6t2u3','g6t2u4','g6t2u5']};
+                p6:['g6t2u1','g6t2u2','g6t2u3','g6t2u4','g6t2u5'],
+                m1:['m1t1u1','m1t1u2','m1t1u3','m1t1u4','m1t1u5','m1t1u6'],
+                m2:['m2t1u1','m2t1u2','m2t1u3','m2t1u4','m2t1u5','m2t1u6'],
+                m3:['m3t1u1','m3t1u2','m3t1u3','m3t1u4','m3t1u5','m3t1u6']};
   /* a grade can carry two terms: the tab picks which units every number counts */
   var TERMS={p1:{1:['u1','u2','u3','u4','u5','u6'],
                  2:['g1t2u1','g1t2u2','g1t2u3','g1t2u4','g1t2u5','g1t2u6']},
@@ -3660,9 +3667,15 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
                  2:['g2t2u1','g2t2u2','g2t2u3','g2t2u4','g2t2u5','g2t2u6']},
               p3:{1:['g3t1u1','g3t1u2','g3t1u3','g3t1u4','g3t1u5','g3t1u6'],
                  2:['g3t2u1','g3t2u2','g3t2u3','g3t2u4','g3t2u5','g3t2u6']},
-              p4:{1:[],2:['g4t2u1','g4t2u2','g4t2u3','g4t2u4','g4t2u5','g4t2u6']},
-              p5:{1:[],2:['g5t2u1','g5t2u2','g5t2u3','g5t2u4','g5t2u5']},
-              p6:{1:[],2:['g6t2u1','g6t2u2','g6t2u3','g6t2u4','g6t2u5']}};
+              p4:{1:['g4t1u1','g4t1u2','g4t1u3','g4t1u4','g4t1u5','g4t1u6'],
+                  2:['g4t2u1','g4t2u2','g4t2u3','g4t2u4','g4t2u5','g4t2u6']},
+              p5:{1:['g5t1u1','g5t1u2','g5t1u3','g5t1u4','g5t1u5','g5t1u6'],
+                  2:['g5t2u1','g5t2u2','g5t2u3','g5t2u4','g5t2u5']},
+              p6:{1:['g6t1u1','g6t1u2','g6t1u3','g6t1u4','g6t1u5','g6t1u6'],
+                  2:['g6t2u1','g6t2u2','g6t2u3','g6t2u4','g6t2u5']},
+              m1:{1:['m1t1u1','m1t1u2','m1t1u3','m1t1u4','m1t1u5','m1t1u6'],2:[]},
+              m2:{1:['m2t1u1','m2t1u2','m2t1u3','m2t1u4','m2t1u5','m2t1u6'],2:[]},
+              m3:{1:['m3t1u1','m3t1u2','m3t1u3','m3t1u4','m3t1u5','m3t1u6'],2:[]}};
   /* the term belongs to the grade: a student who picked term 2 in p1 must not carry it into p2 */
   function tkey(g){return 'savant.term.'+g;}
   function termOf(g){
@@ -4724,7 +4737,10 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
     var h2=sc.querySelector('.uhero h2'); if(h2&&r)h2.textContent=r.title;
     var vd=VID[u];
     var um=sc.querySelector('.uhero .umeta');
-    if(um)um.textContent=(en?ad(n)+' questions':arc(n,ARF.qs))+(vd?(' · '+(en?'video ':'فيديو ')+vd):'');
+    var _rg=(window.SAVANT_UNITS||{})[u], _tot=(_rg&&_rg.total)||n;
+    var _free=false; try{_free=localStorage.getItem('savant.paid')!=='1';}catch(e){_free=true;}
+    var _note=_free?(en?' · 4 free':(' · '+ad(4)+' متاحين مجاناً')):'';
+    if(um)um.textContent=(en?ad(_tot)+' questions':arc(_tot,ARF.qs))+_note+(vd?(' · '+(en?'video ':'فيديو ')+vd):'');
     var _st=(window.savantAns&&window.savantAns.stat(u))||{done:0,wrong:0};
     var _dn=_st.done, _pv=n?Math.round(_dn/n*100):0;
     var ub=sc.querySelector('.uhero .ubar i'); if(ub)ub.style.width=_pv+'%';
@@ -4734,7 +4750,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
         :(_wr===0?'مفيش أسئلة غلط في الوحدة دي'
           :(arc(_wr,ARF.wrong)+' في الوحدة دي'));}
     var uf=sc.querySelectorAll('.uhero .ufoot span');
-    if(uf.length>=2){uf[0].textContent=en?('answered '+_dn+' of '+n+' questions'):('جاوبت '+ad(_dn)+' من '+arc(n,ARF.qs));
+    if(uf.length>=2){var _tn2=(_rg&&_rg.total)||n;uf[0].textContent=en?('answered '+_dn+' of '+_tn2+' questions'):('جاوبت '+ad(_dn)+' من '+arc(_tn2,ARF.qs));
       uf[1].innerHTML='<bdi dir="ltr">'+pc(_pv)+'</bdi>';}
     var words=[],seen={};
     list.forEach(function(x){ if(words.length>=6)return; var im=x.img; if(!im||!IMG[im]||seen[im])return; seen[im]=1; words.push({im:im,w:(x.ans||'')}); });
@@ -5003,6 +5019,6 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
   [].forEach.call(document.querySelectorAll('#nav a,#home .icbtn,#home .av,#home .statcard'),function(el){el.style.cursor='pointer';});
 })();
 </script>
-<script src="savant-app.js?v=40"></script>
+<script src="savant-app.js?v=41"></script>
 </body>
 </html>

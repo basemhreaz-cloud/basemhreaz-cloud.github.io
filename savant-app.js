@@ -157,7 +157,7 @@
       }
     }
     else {
-      var _key = path.replace(/gt\.\d{4}-\d\d-\d\dT[\d:.]+Z/g, 'gt.TS');
+      var _key = path.replace(/gt\.[^&)]+/g, 'gt.TS');
     var _hit = _sbCache[_key] || _sbGet(_key);
       if(_hit){ return Promise.resolve(_hit); }
     }
