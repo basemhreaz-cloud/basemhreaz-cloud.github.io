@@ -1355,7 +1355,7 @@ html[dir="rtl"] #q .pback svg{transform:scaleX(-1)}
         <div class="av" aria-label="حساب باسم">ب</div>
       </div>
     </div>
-    <h2 class="h hh1">أهلاً باسم</h2>
+    <h2 class="h hh1" data-keep>أهلاً باسم</h2>
     <div class="hsub"><span class="s"><span class="ar">إزاي ماشي النهاردة؟</span></span></div>
     <div class="hdate" id="hdate"></div>
     <label class="hsearch"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.4"/><path d="M16 16l4 4"/></svg><input type="search" placeholder="دوّر على وحدة أو درس"></label>
@@ -1515,7 +1515,7 @@ html[dir="rtl"] #q .pback svg{transform:scaleX(-1)}
 
     <div class="pf-id">
       <span class="pf-av" id="pf-av">؟</span>
-      <div class="pf-nm" id="pf-nm">اسمك</div>
+      <div class="pf-nm" id="pf-nm" data-keep>اسمك</div>
       <div class="gr"><span class="ar" id="pf-code">مفيش كود لسه</span></div>
       <div class="gr"><span class="ar" id="pf-phone">مفيش رقم لسه</span></div>
     </div>
@@ -5210,6 +5210,9 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
     node.parentNode.replaceChild(frag,node);
   }
   function fixText(t){
+    /* a name is what the student typed: ٠-٩ in it is his text, not a numeral style */
+    var _pn=t.parentNode;
+    if(_pn&&_pn.closest&&_pn.closest('[data-keep]'))return;
     var v=t.nodeValue;
     if(needs(v))v=cv(v);
     if(v!==t.nodeValue)t.nodeValue=v;
@@ -5220,6 +5223,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
   function sweep(n){
     if(n.nodeType===3){fixText(n);return;}
     if(n.nodeType!==1)return;
+    if(n.closest&&n.closest('[data-keep]'))return;
     var tag=n.tagName; if(tag==='SCRIPT'||tag==='STYLE')return;
     var w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT,null),t,list=[];
     while(t=w.nextNode())list.push(t);
