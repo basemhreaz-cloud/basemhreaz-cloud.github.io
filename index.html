@@ -305,6 +305,12 @@ body.sc .head{margin-top:-52px}
 .unit.locked{opacity:.62}
 .unit.locked .ico{background:transparent;border:1.5px solid var(--line);color:var(--lock)}
 .unit.locked .r{color:var(--ink3);font-size:11px;font-weight:600}
+.ulock{margin:14px 0 0;padding:15px 16px;border-radius:18px;background:var(--brand-soft);border:1px solid rgba(75,42,140,.18);display:flex;gap:12px;align-items:flex-start}
+.ulock .uli{flex:0 0 34px;width:34px;height:34px;border-radius:11px;background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center}
+.ulock .ult b{display:block;font-size:14px;font-weight:700;color:var(--ink);line-height:1.4}
+.ulock .ult p{margin:6px 0 0;font-size:12.5px;line-height:1.75;color:var(--ink2)}
+.ulock .ult .uld{font-family:'Bricolage';font-weight:700;font-size:14px;color:var(--brand);letter-spacing:0}
+.ulock .ult .ulb{display:inline-block;margin:11px 0 0;font-size:12.5px;font-weight:700;color:var(--brand);text-decoration:none;border-bottom:1.5px solid rgba(75,42,140,.35);padding-bottom:1px}
 .bar{height:4px;border-radius:2px;background:var(--line);overflow:hidden;margin-top:8px}
 .bar i{display:block;height:100%;width:47%;background:var(--brand);border-radius:2px}
 
@@ -3814,6 +3820,28 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
     var d=new Date(start+'T00:00:00'); if(isNaN(d.getTime()))return null;
     d.setDate(d.getDate()+ix*gap); return d;
   };
+  /* the date a unit opens. Read the term off the unit's own id, so a term-1 student cannot open a
+     term-2 unit by URL; fall back to the grade's own list when the id carries no term. */
+  window.savantOpenDate=function(id){
+    var d=null;
+    try{
+      var T=window.savantTerms&&window.savantTerms();
+      if(T){
+        var m=/t(\d)u/.exec(id), term=m?+m[1]:termOf(stored());
+        var start=term===2?T.term2_start:T.term1_start;
+        var list=(TERMS[stored()]||{})[term]||[];
+        var ix=list.indexOf(id);
+        if(ix<0){ var mm=/u(\d+)$/.exec(id); ix=mm?(+mm[1])-1:-1; }
+        if(start&&ix>=0){
+          var gap=parseInt(T.unit_gap_days,10); if(!(gap>0))gap=14;
+          d=new Date(start+'T00:00:00');
+          if(isNaN(d.getTime()))d=null; else d.setDate(d.getDate()+ix*gap);
+        }
+      }
+    }catch(e){}
+    if(!d&&window.savantUnlockDate)d=window.savantUnlockDate(id);
+    return d;
+  };
   /* the lock has to be enforced where a question route is entered, not only where the card is drawn:
      the URL is one of the ways in, and a unit that opens in January must not start in December */
   (function(){
@@ -3823,24 +3851,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
       if(['q','fill','tf','picq','word','order','essay','practice','wq','sent','result'].indexOf(_s)<0)return;
       if(_p.get('ex'))return;                       /* an exam the teacher set is not the open-date gate */
       var _u=_p.get('u'); if(!_u)return;
-      /* resolve the unit's own term from its id, so a term-1 student cannot open a term-2 unit by URL */
-      var _d=null;
-      try{
-        var _T=window.savantTerms&&window.savantTerms();
-        if(_T){
-          var _m=/t(\d)u/.exec(_u), _term=_m?+_m[1]:termOf(stored());
-          var _start=_term===2?_T.term2_start:_T.term1_start;
-          var _list=(TERMS[stored()]||{})[_term]||[];
-          var _ix=_list.indexOf(_u);
-          if(_ix<0){ var _mm=/u(\d+)$/.exec(_u); _ix=_mm?(+_mm[1])-1:-1; }
-          if(_start&&_ix>=0){
-            var _gap=parseInt(_T.unit_gap_days,10); if(!(_gap>0))_gap=14;
-            _d=new Date(_start+'T00:00:00');
-            if(isNaN(_d.getTime()))_d=null; else _d.setDate(_d.getDate()+_ix*_gap);
-          }
-        }
-      }catch(e){}
-      if(!_d&&window.savantUnlockDate)_d=window.savantUnlockDate(_u);
+      var _d=window.savantOpenDate(_u);
       if(_d&&_d.getTime()>Date.now()){
         location.replace('?s=unit&u='+encodeURIComponent(_u)+'&locked=1');
       }
@@ -4884,6 +4895,27 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
     var pr=sc.querySelector('.uact .prbtn');
     if(pr){ var p3=pr.cloneNode(true); pr.parentNode.replaceChild(p3,pr); p3.setAttribute('data-pr',u);
       p3.addEventListener('click',function(){location.href='?s=practice&u='+u+'&i=0'+(en?'&lang=en':'');});}
+    var _old=sc.querySelector('.ulock'); if(_old)_old.parentNode.removeChild(_old);
+    if(qs.get('locked')==='1'){
+      var _od=null; try{_od=window.savantOpenDate&&window.savantOpenDate(u);}catch(e){}
+      var _soon=_od&&_od.getTime()>Date.now();
+      var _when=_soon?window.savantFmtDate(_od):'';
+      var _gapd='14';
+      try{var _TT=window.savantTerms&&window.savantTerms(); var _gg=parseInt(_TT&&_TT.unit_gap_days,10); if(_gg>0)_gapd=ad(_gg);}catch(e){}
+      var _nid=(window.savantGrade&&window.savantGrade.units)?window.savantGrade.units(window.savantGrade.get()||'p1'):[];
+      var _pi=_nid.indexOf(u), _prevU=_pi>0?_nid[_pi-1]:'';
+      var box=document.createElement('div'); box.className='ulock';
+      box.innerHTML='<span class="uli"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"/></svg></span>'
+        +'<span class="ult"><b>'+(en?'This unit is not open yet':'الوحدة دي لسه مقفولة')+'</b>'
+        +'<p>'+(en?'Units open one after another, a unit every ':'الوحدات بتفتح واحدة ورا التانية، وحدة كل ')+'<bdi dir="ltr" lang="en" class="uld">'+_gapd+'</bdi>'+(en?' days from the start of the term.':' يوم من أول الترم.')
+          +(_soon?(en?'<br>This one opens on <span class="uld">'+_when+'</span>.':'<br>الوحدة دي بتفتح يوم <span class="uld">'+_when+'</span>.'):'')+'</p>'
+        +(_prevU?('<a class="ulb" href="?s=unit&u='+encodeURIComponent(_prevU)+(en?'&lang=en':'')+'">'+(en?'Open the unit before it':'افتح الوحدة اللي قبلها')+'</a>'):'')
+        +'</span>';
+      var hero=sc.querySelector('.uhero');
+      if(hero&&hero.parentNode)hero.parentNode.insertBefore(box,hero.nextSibling);
+      var _cta=sc.querySelector('.uact .cta'); if(_cta)_cta.style.display='none';
+      var _prb=sc.querySelector('.uact .prbtn'); if(_prb)_prb.style.display='none';
+    }
     var gb=sc.querySelector('.qtop .ghost');
     if(gb)gb.addEventListener('click',function(){location.href='?s=path&g='+((window.savantGrade&&window.savantGrade.get())||'p1');});
     return;
