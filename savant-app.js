@@ -252,6 +252,25 @@
   function sbRedeem(code){
     return sbAuthed('/rest/v1/rpc/redeem_code', { method: 'POST', body: { p_code: code } });
   }
+  function refreshEntitlement(){
+    var s = sbSess(); if(!s) return Promise.resolve(false);
+    return sbAuthed('/rest/v1/redemptions?select=code,expires_at,redeemed_at&user_id=eq.' + s.user_id + '&order=redeemed_at.desc&limit=1').then(function(r){
+      if(!r || !r.ok) return false;
+      var row = (r.data && r.data[0]) || null;
+      var u = getUser() || {};
+      if(row){
+        try{ localStorage.setItem('savant.paid','1'); }catch(e){}
+        if(row.code) u.code = row.code;
+      }else{
+        try{ localStorage.removeItem('savant.paid'); }catch(e){}
+        if(u.code){ delete u.code; }
+      }
+      setUser(u);
+      paintUser();
+      return !!row;
+    }).catch(function(){ return false; });
+  }
+  window.savantRefreshEntitlement = refreshEntitlement;
   function sbPullProfile(){
     if(!sbSess()) return;
     sbProfile().then(function(p){
@@ -523,6 +542,7 @@
   }
   paintUser();
   sbPullProfile();
+  refreshEntitlement();
 
   /* ---------- sheet ---------- */
   var sheetEl = null;
