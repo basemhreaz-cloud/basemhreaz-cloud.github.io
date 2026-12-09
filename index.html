@@ -3239,13 +3239,13 @@ function paint(){
     vi.querySelector('.vh').textContent=_rr?_rr.title:T[u3];
     var _gc=vi.querySelector('#gradeChip'); if(_gc&&_rr)_gc.textContent=_rr.gradeAr;
     /* a unit with no video is announced once, by the empty state further down: no message here */
-    if(hasCode){
+    if(hasCode&&vd){
       big.outerHTML='<div class="vplay" id="vplay"><img src="'+vd.p+'" alt="">'
         +'<div class="soon"><b>'+((lang==='en')?'Video coming soon':'الفيديو قريبًا')+'</b></div></div>';
       cap.textContent=(lang==='en')?'The whole unit in one video, coming soon to the platform.':'شرح الوحدة كاملة في فيديو واحد، قريبًا على المنصة.';
       var fh0=vi.querySelector('.fhint'); if(fh0)fh0.style.display='none';
       cta.childNodes[0].textContent=(lang==='en')?'Back to the question ':'رجوع للسؤال ';
-    }else{
+    }else if(!hasCode){
       big.outerHTML='<div class="vlock"><h4>'+((lang==='en')?'Video and explanation are for code subscribers':'الفيديو وشرح مستر باسم لمشتركي الكود')+'</h4>'
         +'<p>'+((lang==='en')?'Your exercises and progress are open for free. To watch the unit video, get a code from Mr Basem on WhatsApp.':'تمارينك وتقدمك مفتوحين مجانًا. عشان تتفرج على فيديو الوحدة، خد كود من مستر باسم على واتساب.')+'</p>'
         +'<a class="wa" href="https://wa.me/201156176205" target="_blank" rel="noopener">'
