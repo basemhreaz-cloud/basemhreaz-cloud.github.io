@@ -699,6 +699,8 @@
         }).catch(function(){ err('sh-err', en ? 'Could not change the number. Try again.' : 'الرقم ماتغيرش، جرّب تاني.'); if(b0){ b0.disabled = false; b0.textContent = en ? 'Save' : 'حفظ'; } });
         return;
       }
+      u2.name = nm;
+      if(ph) u2.phone = ph;
       setUser(u2);
       if(pendingPhoto){ store('savant_photo', pendingPhoto); pendingPhoto = null; }
       paintUser();
