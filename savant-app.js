@@ -718,7 +718,7 @@
             + '<div style="flex:1;min-width:0"><b style="display:block;font-size:13.5px;color:#1A1245">' + h.qcount + ' ' + (en ? 'questions' : 'أسئلة') + (due ? (' · ' + due) : '') + '</b>'
             + '<span style="font-size:11.5px;color:#6B5CA5">' + (en ? ('Unit ' + (units.indexOf(h.unit) + 1)) : ('الوحدة ' + String(units.indexOf(h.unit) + 1).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[+d]; }))) + '</span></div>'
             + (st ? ('<span style="font-size:12px;font-weight:700;color:#4B2A8C">' + st.correct + '/' + h.qcount + '</span>')
-                  : ('<a href="?s=run&u=' + h.unit + '&i=0" style="padding:9px 16px;border-radius:13px;background:linear-gradient(180deg,#5A34A6,#4B2A8C);color:#FFF3E8;font-weight:700;font-size:12.5px;text-decoration:none">' + (en ? 'Solve' : 'حل') + '</a>'))
+                  : ('<a href="?s=run&u=' + h.unit + '&i=0&hw=' + h.id + '" style="padding:9px 16px;border-radius:13px;background:linear-gradient(180deg,#5A34A6,#4B2A8C);color:#FFF3E8;font-weight:700;font-size:12.5px;text-decoration:none">' + (en ? 'Solve' : 'حل') + '</a>'))
             + '</div>';
         });
         wrap.innerHTML = html;
@@ -728,6 +728,63 @@
       });
     }).catch(function(){});
   })();
+
+  /* ---------- homework: record the score when the student works through it ---------- */
+  (function(){
+    var qh = new URLSearchParams(location.search);
+    var HWK = 'savant_hw', HWQ = 'savant_hwq';
+    function ls(k, v){
+      try{
+        if(v === undefined) return localStorage.getItem(k) || '';
+        if(v === null) localStorage.removeItem(k); else localStorage.setItem(k, v);
+      }catch(e){}
+      return '';
+    }
+    var hw = qh.get('hw') || '';
+    if(hw) ls(HWK, hw);
+    else if(!qh.get('run') && qh.get('s') !== 'q' && qh.get('s') !== 'run') ls(HWK, null);
+    if(!ls(HWK) || !sbSess()) return;
+    if(qh.get('s') === 'run' && hw){
+      sbAuthed('/rest/v1/homework?id=eq.' + encodeURIComponent(hw) + '&select=qcount,question_keys,unit').then(function(r){
+        if(r && r.ok && r.data && r.data[0]) ls(HWQ, JSON.stringify(r.data[0]));
+      }).catch(function(){});
+    }
+    function post(){
+      var hwid = ls(HWK); if(!hwid) return;
+      var s = sbSess(); if(!s || !s.access_token) return;
+      var info = {}; try{ info = JSON.parse(ls(HWQ) || '{}'); }catch(e){}
+      var unit = qh.get('u') || info.unit || '';
+      var all = {}; try{ all = (window.savantAns && window.savantAns.read()[unit]) || {}; }catch(e){}
+      var qk = info.question_keys, keys;
+      if(qk && qk.length) keys = Object.keys(all).filter(function(k){ return qk.indexOf(k) >= 0; });
+      else keys = Object.keys(all).slice(0, info.qcount || 10);
+      if(!keys.length) return;
+      var correct = keys.filter(function(k){ return all[k]; }).length;
+      try{
+        fetch(SB_URL + '/rest/v1/homework_done?on_conflict=homework_id,user_id', {
+          method: 'POST', keepalive: true,
+          headers: { 'apikey': SB_KEY, 'Content-Type': 'application/json',
+                     'Prefer': 'resolution=merge-duplicates,return=minimal',
+                     'Authorization': 'Bearer ' + s.access_token },
+          body: JSON.stringify({ homework_id: hwid, user_id: s.user_id, answered: keys.length,
+                                 correct: correct, done_at: new Date().toISOString() })
+        }).catch(function(){});
+      }catch(e){}
+    }
+    window.__savantHwRecord = post;
+    var t = null;
+    function soon(){ if(t) clearTimeout(t); t = setTimeout(function(){ t = null; post(); }, 1200); }
+    if(window.savantAns && typeof window.savantAns.rec === 'function'){
+      var _r0 = window.savantAns.rec;
+      window.savantAns.rec = function(u, k, ok){ _r0(u, k, ok); try{ soon(); }catch(e){} };
+    }
+    document.addEventListener('click', function(e){
+      var b = e.target.closest && e.target.closest('#qnext');
+      if(b) post();
+    }, true);
+    window.addEventListener('beforeunload', post);
+  })();
+
 
   /* ---------- toast ---------- */
   function toast(msg){
