@@ -4063,7 +4063,9 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
   var _bk=document.getElementById('pback');
   if(_bk)_bk.addEventListener('click',function(){location.href='?s=unit&u='+encodeURIComponent(u)+(en()?'&lang=en':'');});
   var pool=[],seen={};
-  Q.filter(function(x){return x.u===u&&x.img&&IMG[x.img]&&x.ans&&x.ar&&!window.qBanned(x);}).forEach(function(x){
+  /* a choose-the-picture question is about the English word: the Arabic line is a helper, not a condition,
+     and requiring it emptied the whole pool for units whose picture questions carry no ar */
+  Q.filter(function(x){return x.u===u&&x.img&&IMG[x.img]&&x.ans&&!window.qBanned(x);}).forEach(function(x){
     if(seen[x.img])return; seen[x.img]=1; pool.push(x);
   });
   var BLOCKP={'g2t1u5.sleep':['g2t1u5.bed'],'g2t1u5.bed':['g2t1u5.sleep'],
@@ -4112,7 +4114,8 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
       cnt=document.getElementById('pcount'), box=document.getElementById('popts'),
       next=document.getElementById('pnext');
   kick.textContent=en()?'Choose the answer':'اختار الإجابة';
-  qq.textContent=cur.ar;
+  qq.textContent=cur.ar||W(cur.ans);
+  qq.classList.toggle('en',!cur.ar);
   cnt.textContent=window.cntTxt(i,pool,['اختيار من متعدد','multiple choice']);
   box.innerHTML='';
   var OK='<svg class="i-ok" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17.5 19 7"/></svg>';
