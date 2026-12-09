@@ -304,7 +304,7 @@ body.sc .head{margin-top:-52px}
 /* feedback row must never squeeze the explanation: phrase on one line, explanation under it */
 #q .wmark{height:auto;min-height:26px;flex-wrap:wrap;align-items:flex-start;justify-content:flex-start;gap:6px 8px;text-align:start}
 #q .wmark > span{flex:0 0 auto}
-#q .fexp{flex:1 1 100%;text-align:start}
+.fexp{flex:1 1 100%;text-align:start;width:100%;order:9}
 #tf .wmark,#fill .wmark,#essay .wmark{height:auto;flex-wrap:wrap;align-items:flex-start;justify-content:flex-start;gap:6px 8px;text-align:start}
 .fexp{margin-top:8px;font-size:12.5px;line-height:1.7;color:#3A2E6B}
   .fexp .fq{font-family:PlexAr;direction:ltr;text-align:left}
@@ -4216,7 +4216,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
     mark.innerHTML=(good?OK:NO)+'<span>'+(good?window.SVphrase(true):window.SVphrase(false))+'</span>';
     mark.classList.add('on');
     bank.classList.add('hide');
-    if(!good){sol.innerHTML=OK+'<span>'+(en()?'The answer: ':'الإجابة الصح: ')+'<b>'+cur.ans+'</b></span>';sol.classList.add('on');}
+    if(!good){sol.innerHTML=OK+'<span>'+(en()?'The answer: ':'الإجابة الصح: ')+'<b dir="ltr" lang="en">'+cur.ans+'</b>'+(cur.ar?(' · '+cur.ar):'')+'</span>';sol.classList.add('on');}
     next.textContent=en()?'Next question':'السؤال اللي بعده';
     next.classList.add('on');
     if(window.playFeedback)playFeedback(good?'correct':'wrong',{answer:cur.ans,explain:!good});
@@ -4504,6 +4504,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
       bt.forEach(function(x){if(x!==b&&x!==right)x.classList.add('dim');});
       mark.innerHTML=(ok?OK:NO)+'<span>'+(ok?window.SVphrase(true):window.SVphrase(false))+'</span>';
       mark.classList.add('on'); next.classList.add('on');
+      if(!ok&&window.savantExplain)window.savantExplain(mark, ansv==='true'?(en()?'True':'صح'):(en()?'False':'غلط'), '', cur.ar);
       if(window.playFeedback)window.playFeedback(ok?'correct':'wrong',{answer:ansv,explain:!ok});
     });
   });

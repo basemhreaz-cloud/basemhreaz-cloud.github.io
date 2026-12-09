@@ -632,6 +632,24 @@
   var pfEdit = $('pfEdit');
   if(pfEdit) pfEdit.addEventListener('click', editSheet);
 
+  /* ---------- wrong-answer explanation (shared) ---------- */
+  window.savantExplain = function(markEl, ans, qText, arText){
+    if(!markEl) return;
+    var old = markEl.querySelector('.fexp'); if(old && old.parentNode) old.parentNode.removeChild(old);
+    var esc = function(t){ return String(t == null ? '' : t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); };
+    var en = isEn();
+    var a = String(ans == null ? '' : ans);
+    var html = '<div class="fexp"><div>' + (en ? 'Answer: ' : 'الإجابة الصح: ') + '<b dir="ltr" lang="en">' + esc(a) + '</b></div>';
+    var q = String(qText || '');
+    if(q){
+      var re = /_{2,}|\u2026|\.{3}/;
+      if(re.test(q)) html += '<div class="fq">' + esc(q).replace(re, '<b dir="ltr" lang="en">' + esc(a) + '</b>') + '</div>';
+    }
+    if(arText) html += '<div class="far">' + (en ? 'Meaning: ' : 'معناها: ') + esc(arText) + '</div>';
+    html += '</div>';
+    markEl.insertAdjacentHTML('beforeend', html);
+  };
+
   /* ---------- toast ---------- */
   function toast(msg){
     var d = document.createElement('div');
