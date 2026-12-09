@@ -152,9 +152,49 @@
     try{
       var q0 = new URLSearchParams(location.search);
       var sc0 = q0.get('s') || 'home';
-      if(!sbSess() && sc0 !== 'signin' && sc0 !== 'admin'){ location.replace(urlFor('signin')); }
+      if(sc0 === 'grade'){ try{ if(localStorage.getItem('savant.gl')){ location.replace(urlFor('home')); return; } }catch(e){} }
+      if(!sbSess()){ if(sc0 !== 'signin' && sc0 !== 'admin'){ location.replace(urlFor('signin')); } return; }
+      if(sc0 === 'signin' || sc0 === 'admin') return;
+      syncAccount().then(function(p){
+        if(p && !p.grade && sc0 !== 'onboard'){ location.replace(urlFor('onboard')); }
+      });
     }catch(e){}
   })();
+
+  function sbGetTerms(){
+    return fetch(SB_URL + '/rest/v1/settings?select=key,value&key=eq.terms', { headers: { 'apikey': SB_KEY } })
+      .then(function(r){ return r.json(); })
+      .then(function(d){ return (d && d[0] && d[0].value) || null; })
+      .catch(function(){ return null; });
+  }
+  function cacheTerms(t){
+    if(!t) return;
+    try{
+      var old = localStorage.getItem('savant.terms') || '';
+      var nw = JSON.stringify(t);
+      if(old !== nw){ localStorage.setItem('savant.terms', nw); return true; }
+    }catch(e){}
+    return false;
+  }
+  function applyTermFromSettings(t){
+    if(!t || !t.term2_start || !window.savantGrade) return;
+    try{
+      var d = new Date(t.term2_start + 'T00:00:00');
+      var term = (Date.now() >= d.getTime()) ? 2 : 1;
+      window.savantGrade.term.set(term);
+    }catch(e){}
+  }
+  function syncAccount(){
+    if(!sbSess()) return Promise.resolve(null);
+    return sbProfile().then(function(p){
+      if(p && p.grade && window.savantGrade){
+        window.savantGrade.set(p.grade);
+        if(p.term) window.savantGrade.term.set(p.term);
+        try{ localStorage.setItem('savant.gl','1'); }catch(e){}
+      }
+      return p;
+    });
+  }
 
   function sbSignInEmail(email, pass){
     return sbFetch('/auth/v1/token?grant_type=password', { method: 'POST', noauth: true,
@@ -163,7 +203,7 @@
   }
   function sbProfile(){
     var s0 = sbSess(); if(!s0 || !s0.user_id) return Promise.resolve(null);
-    return sbAuthed('/rest/v1/profiles?id=eq.' + s0.user_id + '&select=name,phone,photo,role', {}).then(function(r){
+    return sbAuthed('/rest/v1/profiles?id=eq.' + s0.user_id + '&select=name,phone,photo,role,grade,term,onboarded', {}).then(function(r){
       return (r.ok && r.data && r.data[0]) || null;
     }).catch(function(){ return null; });
   }
@@ -193,6 +233,37 @@
       paintUser();
     });
   }
+
+  /* ---------- onboarding: grade + term ---------- */
+  var obGo = $('ob-go');
+  if(obGo){
+    var OB_OFF = 'padding:13px 10px;border-radius:16px;border:1px solid rgba(75,42,140,.18);background:rgba(255,255,255,.8);color:#4B2A8C;font-weight:700;font-size:14px;font-family:inherit';
+    var OB_ON  = 'padding:13px 10px;border-radius:16px;border:1px solid #4B2A8C;background:#4B2A8C;color:#FFF3E8;font-weight:700;font-size:14px;font-family:inherit';
+    var g0 = null, t0 = null;
+    var obPaint = function(){
+      [].forEach.call(document.querySelectorAll('#ob-grade button'), function(b){ b.setAttribute('style', b.getAttribute('data-g') === g0 ? OB_ON : OB_OFF); });
+      [].forEach.call(document.querySelectorAll('#ob-term button'), function(b){ b.setAttribute('style', b.getAttribute('data-t') === String(t0) ? OB_ON : OB_OFF); });
+    };
+    [].forEach.call(document.querySelectorAll('#ob-grade button'), function(b){ b.addEventListener('click', function(){ g0 = b.getAttribute('data-g'); obPaint(); }); });
+    [].forEach.call(document.querySelectorAll('#ob-term button'), function(b){ b.addEventListener('click', function(){ t0 = parseInt(b.getAttribute('data-t'), 10); obPaint(); }); });
+    obGo.addEventListener('click', function(){
+      var e = $('ob-err'); if(e) e.textContent = '';
+      if(!g0){ if(e) e.textContent = isEn() ? 'Pick your grade first.' : 'اختار صفك الأول.'; return; }
+      if(!t0){ if(e) e.textContent = isEn() ? 'Pick the term.' : 'اختار الترم.'; return; }
+      obGo.disabled = true;
+      sbPatchProfile({ grade: g0, term: t0, onboarded: true }).then(function(){
+        obGo.disabled = false;
+        if(window.savantGrade){ window.savantGrade.set(g0); window.savantGrade.term.set(t0); }
+        go('home');
+      }).catch(function(){ obGo.disabled = false; if(e) e.textContent = isEn() ? 'Something went wrong.' : 'حصلت مشكلة، جرّب تاني.'; });
+    });
+    obPaint();
+  }
+  sbGetTerms().then(function(t){
+    if(!t) return;
+    applyTermFromSettings(t);
+    if(cacheTerms(t)){ location.replace(location.href); }
+  });
 
   /* ---------- teacher admin: subscription codes ---------- */
   var admBtn = $('adm-go');
@@ -442,7 +513,7 @@
       }).then(function(){
         setUser({ name: nm, phone: ph });
         paintUser();
-        go('home');
+        go('onboard');
       }).catch(function(e){
         err('su-err', e.message || (en ? 'Could not create the account.' : 'معرفناش نعمل الحساب.'));
       }).then(function(){ suGo.disabled = false; });

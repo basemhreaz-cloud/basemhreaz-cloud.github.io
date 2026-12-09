@@ -1514,6 +1514,37 @@ html[dir="rtl"] #q .pback svg{transform:scaleX(-1)}
   </div>
 </section>
 
+<!-- ================= ONBOARD ================= -->
+<section id="onboard" class="screen">
+  <div class="head">
+    <div class="hrow">
+      <span style="width:38px"></span>
+      <div class="h" style="font-size:20px;font-weight:700">خلّينا نظبط حسابك</div>
+      <span style="width:38px"></span>
+    </div>
+  </div>
+  <div class="body">
+    <div class="card" style="padding:16px;border-radius:22px">
+      <div style="font-size:14px;font-weight:700;color:#1A1245;margin-bottom:4px">إنت في أي صف؟</div>
+      <div id="ob-grade" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px">
+        <button data-g="p1" style="padding:13px 10px;border-radius:16px;border:1px solid rgba(75,42,140,.18);background:rgba(255,255,255,.8);color:#4B2A8C;font-weight:700;font-size:14px;font-family:inherit">الأول الابتدائي</button>
+        <button data-g="p2" style="padding:13px 10px;border-radius:16px;border:1px solid rgba(75,42,140,.18);background:rgba(255,255,255,.8);color:#4B2A8C;font-weight:700;font-size:14px;font-family:inherit">التاني الابتدائي</button>
+        <button data-g="p3" style="padding:13px 10px;border-radius:16px;border:1px solid rgba(75,42,140,.18);background:rgba(255,255,255,.8);color:#4B2A8C;font-weight:700;font-size:14px;font-family:inherit">التالت الابتدائي</button>
+        <button data-g="p4" style="padding:13px 10px;border-radius:16px;border:1px solid rgba(75,42,140,.18);background:rgba(255,255,255,.8);color:#4B2A8C;font-weight:700;font-size:14px;font-family:inherit">الرابع الابتدائي</button>
+        <button data-g="p5" style="padding:13px 10px;border-radius:16px;border:1px solid rgba(75,42,140,.18);background:rgba(255,255,255,.8);color:#4B2A8C;font-weight:700;font-size:14px;font-family:inherit">الخامس الابتدائي</button>
+        <button data-g="p6" style="padding:13px 10px;border-radius:16px;border:1px solid rgba(75,42,140,.18);background:rgba(255,255,255,.8);color:#4B2A8C;font-weight:700;font-size:14px;font-family:inherit">السادس الابتدائي</button>
+      </div>
+      <div style="font-size:14px;font-weight:700;color:#1A1245;margin:18px 0 4px">وإنت في أي ترم؟</div>
+      <div id="ob-term" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px">
+        <button data-t="1" style="padding:13px 10px;border-radius:16px;border:1px solid rgba(75,42,140,.18);background:rgba(255,255,255,.8);color:#4B2A8C;font-weight:700;font-size:14px;font-family:inherit">الترم الأول</button>
+        <button data-t="2" style="padding:13px 10px;border-radius:16px;border:1px solid rgba(75,42,140,.18);background:rgba(255,255,255,.8);color:#4B2A8C;font-weight:700;font-size:14px;font-family:inherit">الترم التاني</button>
+      </div>
+      <button id="ob-go" style="display:block;width:100%;padding:15px;border-radius:18px;border:0;background:linear-gradient(180deg,#5A34A6,#4B2A8C);color:#FFF3E8;font-weight:700;font-size:15px;font-family:inherit;margin-top:18px">يلا نبدأ</button>
+      <div id="ob-err" style="color:#B4472B;font-size:13px;margin-top:8px;min-height:18px"></div>
+    </div>
+  </div>
+</section>
+
 <!-- ================= QUESTION ================= -->
 <section id="q" class="screen">
   <div class="sb">
@@ -2290,7 +2321,7 @@ var lang=q.get('lang')==='en'?'en':'ar';
 document.documentElement.lang=lang;
 document.documentElement.dir=lang==='en'?'ltr':'rtl';
 document.documentElement.dataset.theme=(q.get('t')==='dark'||(!q.get('t')&&localStorage.getItem('savant_theme')==='dark'))?'dark':'light';
-var s=(function(v){return ['grade','home','q','profile','explain','video','tf','fill','essay','order','result','path','progress','unit','picq','practice','wq','word','sent','ml','admin','signin'].indexOf(v)>-1?v:'home'})(q.get('s'));
+var s=(function(v){return ['grade','home','q','profile','explain','video','tf','fill','essay','order','result','path','progress','unit','picq','practice','wq','word','sent','ml','admin','onboard','signin'].indexOf(v)>-1?v:'home'})(q.get('s'));
 if(q.get('q')==='1'){document.getElementById('nav').classList.add('quiet');}
 if(q.get('sc')==='1'){document.body.classList.add('sc');}
 var dr=q.get('door')==='signup'?'signup':'login';
@@ -3492,6 +3523,21 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
     return out;
   }
   window.savantGrade={get:stored,set:save,name:nameOf,units:unitsOf,plan:planOf,all:function(){return Object.keys(TERMS);},term:{get:termOf,set:setTerm,has:function(g){return !!TERMS[g];}}};
+  /* unit dates come from the settings table (cached in localStorage by savant-app.js) */
+  window.savantTerms=function(){try{return JSON.parse(localStorage.getItem('savant.terms')||'null');}catch(e){return null;}};
+  window.savantUnlockDate=function(id){
+    var T=window.savantTerms(); if(!T)return null;
+    var term=termOf(stored());
+    var start=term===2?T.term2_start:T.term1_start; if(!start)return null;
+    var list=unitsOf(stored()); var ix=list.indexOf(id); if(ix<0)return null;
+    var gap=parseInt(T.unit_gap_days,10); if(!(gap>0))gap=14;
+    var d=new Date(start+'T00:00:00'); if(isNaN(d.getTime()))return null;
+    d.setDate(d.getDate()+ix*gap); return d;
+  };
+  window.savantFmtDate=function(d){
+    var m=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+    return ad(d.getDate())+' '+m[d.getMonth()];
+  };
   try{if(window.paintProgress)window.paintProgress();}catch(e){}
   /* the progress paint ran before this picker existed; run it again with real totals */
   if(window.paintProgress){try{window.paintProgress();}catch(e){}}
@@ -3525,7 +3571,10 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
   var g=stored();
   if(chip){
     chip.textContent=nameOf(g);
-    chip.addEventListener('click',function(){location.search='?s=grade&v='+Date.now();});
+    chip.addEventListener('click',function(){
+      try{ if(localStorage.getItem('savant.gl')) return; }catch(e){}
+      location.search='?s=grade&v='+Date.now();
+    });
   }
   var ENX=(new URLSearchParams(location.search).get('lang')==='en');
   var gname=function(k){return ENX?('Grade '+(+k.slice(1))):window.savantGrade.name(k);};
@@ -3561,7 +3610,11 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
       var sstate=(typeof st==='function')?st(n):'open';
       var pp=(typeof pct==='function')?pct(n):0;
       var locked=(sstate==='locked');
-      var status=locked?(ENX?('Opens after Unit '+(n-1)):('بتفتح بعد ما تخلص الوحدة اللي قبلها'))
+      var _ud=(window.savantUnlockDate?window.savantUnlockDate(id):null);
+      var _dateLock=!!(_ud&&_ud.getTime()>Date.now());
+      if(_dateLock)locked=true;
+      var status=_dateLock?(ENX?('Opens '+(_ud.getMonth()+1)+'/'+_ud.getDate()):('بتفتح '+window.savantFmtDate(_ud)))
+        :locked?(ENX?('Opens after Unit '+(n-1)):('بتفتح بعد ما تخلص الوحدة اللي قبلها'))
         :(r.total?(ENX?(r.total+' questions'):(arc(r.total,ARF.qs))):(ENX?'Not started':'لسه'));
       var right=locked?('<span class="r">'+(ENX?'Locked':'مقفولة')+'</span>')
         :('<span class="r num">'+pc(pp)+'</span>');
