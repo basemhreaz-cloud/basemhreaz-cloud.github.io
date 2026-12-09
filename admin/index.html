@@ -299,7 +299,7 @@ input:focus,select:focus{outline:2px solid rgba(75,42,140,.25);border-color:rgba
     err($('ntfErr'),''); $('ntfOk').textContent='';
     var body=($('ntfBody').value||'').trim(), kind=$('ntfKind').value||'general', to=$('ntfTo').value||'';
     if(!body){err($('ntfErr'),'اكتب نص الإشعار.');return;}
-    var ids = to ? [to] : [].map.call($('ntfTo').options,function(o){return o.value;}).filter(Boolean);
+    var ids = to ? [to] : Array.prototype.map.call($('ntfTo').options,function(o){return o.value;}).filter(Boolean);
     if(!ids.length){err($('ntfErr'),'مفيش طلاب.');return;}
     $('ntfGo').disabled=true;
     var rows=ids.map(function(uid){return {user_id:uid, body:body, kind:kind};});

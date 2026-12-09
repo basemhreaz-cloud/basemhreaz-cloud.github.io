@@ -888,11 +888,16 @@
       var a = d.querySelector('#pw1').value || '', b = d.querySelector('#pw2').value || '';
       if(a.length < 8){ err('pw-err', en ? 'Password must be 8 characters or more.' : 'كلمة السر ٨ حروف على الأقل.'); return; }
       if(a !== b){ err('pw-err', en ? 'The two passwords are not the same.' : 'كلمتين السر مش زي بعض.'); return; }
-      var u = getUser() || {};
-      u.pass = b64(a);
-      setUser(u);
-      closeSheet();
-      toast(en ? 'Password changed' : 'كلمة السر اتغيرت');
+      var s0 = sbSess();
+      if(!s0 || !s0.access_token){ err('pw-err', en ? 'Sign in again first.' : 'سجّل دخول تاني الأول.'); return; }
+      var btn = d.querySelector('#pw-save'); btn.disabled = true;
+      sbFetch('/auth/v1/user', { method: 'PUT', body: { password: a } }).then(function(r){
+        btn.disabled = false;
+        if(!r.ok){ err('pw-err', sbMsg(r)); return; }
+        var u = getUser() || {}; delete u.pass; setUser(u);
+        closeSheet();
+        toast(en ? 'Password changed' : 'كلمة السر اتغيرت');
+      }).catch(function(){ btn.disabled = false; err('pw-err', en ? 'Something went wrong. Try again.' : 'حصلت مشكلة، جرّب تاني.'); });
     });
   }
 
