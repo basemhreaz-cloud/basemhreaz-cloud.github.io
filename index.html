@@ -3814,6 +3814,38 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
     var d=new Date(start+'T00:00:00'); if(isNaN(d.getTime()))return null;
     d.setDate(d.getDate()+ix*gap); return d;
   };
+  /* the lock has to be enforced where a question route is entered, not only where the card is drawn:
+     the URL is one of the ways in, and a unit that opens in January must not start in December */
+  (function(){
+    try{
+      var _p=new URLSearchParams(location.search);
+      var _s=_p.get('s')||'';
+      if(['q','fill','tf','picq','word','order','essay','practice','wq','sent','result'].indexOf(_s)<0)return;
+      if(_p.get('ex'))return;                       /* an exam the teacher set is not the open-date gate */
+      var _u=_p.get('u'); if(!_u)return;
+      /* resolve the unit's own term from its id, so a term-1 student cannot open a term-2 unit by URL */
+      var _d=null;
+      try{
+        var _T=window.savantTerms&&window.savantTerms();
+        if(_T){
+          var _m=/t(\d)u/.exec(_u), _term=_m?+_m[1]:termOf(stored());
+          var _start=_term===2?_T.term2_start:_T.term1_start;
+          var _list=(TERMS[stored()]||{})[_term]||[];
+          var _ix=_list.indexOf(_u);
+          if(_ix<0){ var _mm=/u(\d+)$/.exec(_u); _ix=_mm?(+_mm[1])-1:-1; }
+          if(_start&&_ix>=0){
+            var _gap=parseInt(_T.unit_gap_days,10); if(!(_gap>0))_gap=14;
+            _d=new Date(_start+'T00:00:00');
+            if(isNaN(_d.getTime()))_d=null; else _d.setDate(_d.getDate()+_ix*_gap);
+          }
+        }
+      }catch(e){}
+      if(!_d&&window.savantUnlockDate)_d=window.savantUnlockDate(_u);
+      if(_d&&_d.getTime()>Date.now()){
+        location.replace('?s=unit&u='+encodeURIComponent(_u)+'&locked=1');
+      }
+    }catch(e){}
+  })();
   window.savantFmtDate=function(d){
     var m=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
     return ad(d.getDate())+' '+m[d.getMonth()];
