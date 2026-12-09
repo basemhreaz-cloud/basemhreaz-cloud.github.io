@@ -2180,7 +2180,7 @@ window.cntTxt=function(i,pool,label){
 window.savantFreeLocked=window.savantFreeLocked||function(u,i){try{if(localStorage.getItem("savant.paid")==="1")return false;}catch(e){}return i>=4;};</script>
 
 <script src="qdata.js"></script>
-<script src="savant-t1.js?v=41"></script>
+<script src="savant-t1.js?v=42"></script>
 
 <script>(function(){
 /* unit questions come from the server; this runs before the quiz code so a direct ?u= link has its questions */
@@ -3791,9 +3791,13 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
   /* greeting follows the device clock: morning from dawn to noon, evening after */
   window.savantGreet=function(){var hh=new Date().getHours();return (hh>=4&&hh<12)?['صباح الخير','Good morning']:['مساء الخير','Good evening'];};
   (function(){var el=document.querySelector('#home .head .h');if(el){var t=window.savantGreet();el.textContent=t[ENX?1:0];}})();
-  var home=document.getElementById('home');
+  /* the term tab calls this: rebuild the unit list in place, without a page reload */
+  function renderHomeUnits(){
+  var home=document.getElementById('home'); if(!home) return;
+  var g=stored();
+  [].forEach.call(home.querySelectorAll('.unit[data-gen]'),function(r){if(r.parentNode)r.parentNode.removeChild(r);});
   var _ids0=unitsOf(g), _allReg=_ids0.length&&_ids0.every(function(x){return !!REG[x];});
-  if(home&&(g!=='p1'||_allReg)){
+  if(g!=='p1'||_allReg){
     var authored=home.querySelectorAll('.unit[data-u]');
     [].forEach.call(authored,function(r){r.style.display='none';});
     var heading=null;
@@ -3812,6 +3816,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
         wrow.innerHTML='<div class="urow"><span class="ico">'+ad(ix+1)+'</span>'+
           '<span class="txt"><span class="t"><i class="en">'+(e.t||'')+'</i></span>'+
           '<span class="u">'+(ENX?'Being prepared':'قيد الإنشاء')+'</span></span></div><div class="bar"><i style="width:0%"></i></div>';
+        wrow.setAttribute('data-gen','1');
         if(last&&last.parentNode)last.parentNode.insertBefore(wrow,last.nextSibling),last=wrow;
         else home.appendChild(wrow);
         return;
@@ -3832,6 +3837,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
       row.innerHTML='<div class="urow"><span class="ico">'+(locked?LOCK:(r.unitNum||ad(n)))+'</span>'+
         '<span class="txt"><span class="t"><i class="en">'+(r.title||id)+'</i></span>'+
         '<span class="u">'+status+'</span></span>'+right+'</div><div class="bar"><i style="width:'+(locked?0:pp)+'%"></i></div>';
+      row.setAttribute('data-gen','1');
       if(!locked&&r.total)row.addEventListener('click',function(){location.search='?s=run&u='+id+'&i=0&v='+Date.now();});
       if(last&&last.parentNode)last.parentNode.insertBefore(row,last.nextSibling),last=row;
       else home.appendChild(row);
@@ -3857,6 +3863,9 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
     if(_avT2.length===1&&window.savantGrade.term.get()!==_avT2[0])window.savantGrade.term.set(_avT2[0]);
     if(window.paintProgress)window.paintProgress();
   }
+  }
+  renderHomeUnits();
+  window.savantUnitsRender=function(){ try{ renderHomeUnits(); if(window.paintProgress)window.paintProgress(); }catch(e){} };
   var pathSc=document.getElementById('path');
   var _ids1=unitsOf(g), _allReg1=_ids1.length&&_ids1.every(function(x){return !!REG[x];});
   if(pathSc&&(g!=='p1'||_allReg1)){
@@ -5019,6 +5028,6 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
   [].forEach.call(document.querySelectorAll('#nav a,#home .icbtn,#home .av,#home .statcard'),function(el){el.style.cursor='pointer';});
 })();
 </script>
-<script src="savant-app.js?v=41"></script>
+<script src="savant-app.js?v=42"></script>
 </body>
 </html>
