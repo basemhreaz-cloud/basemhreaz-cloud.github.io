@@ -309,7 +309,7 @@ input:focus,select:focus{outline:2px solid rgba(75,42,140,.25);border-color:rgba
       var K={general:'عام',grade:'درجة',fees:'مصروفات'};
       $('ntfEmpty').textContent=nt.length?'':'مفيش إشعارات لسه.';
       tb.innerHTML=nt.map(function(x){
-        return '<tr><td style="min-width:140px">'+esc(x.body)+'</td><td>'+(K[x.kind]||'عام')+'</td><td>'+(names[x.user_id]||'—')+'</td><td>'+(x.read_at?'اتقرأ':'جديد')+'</td></tr>';
+        return '<tr><td style="min-width:140px">'+esc(x.body)+'</td><td>'+(K[x.kind]||'عام')+'</td><td>'+esc(names[x.user_id]||'—')+'</td><td>'+(x.read_at?'اتقرأ':'جديد')+'</td></tr>';
       }).join('');
     }).catch(function(){});
   }
