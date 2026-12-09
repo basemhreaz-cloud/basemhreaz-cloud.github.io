@@ -280,6 +280,7 @@
         btn.disabled = false;
         if(!r || !r.ok){ if(er) er.textContent = en ? 'This code is not valid or already used.' : 'الكود مش صح أو مستخدم قبل كده.'; return; }
         try{ localStorage.setItem('savant.paid','1'); }catch(_){}
+        try{ var u0 = getUser() || {}; u0.code = code; setUser(u0); }catch(_){}
         closeSheet();
         toast(en ? 'Unlocked' : 'اتفتح، يلا كمّل');
         setTimeout(function(){ location.reload(); }, 700);
@@ -746,10 +747,13 @@
       '<div class="shhead"><b>' + (en ? 'Your subscription' : 'اشتراكك') + '</b><button class="sh-x" type="button" aria-label="' + (en?'Close':'إغلاق') + '">&times;</button></div>' +
       '<div class="shbody"><p class="shtx">' + (code
         ? (en ? 'Your code is active. The videos and explanations are open for you.' : 'كودك شغال، والفيديوهات والشرح مفتوحين لك.')
-        : (en ? 'You have no code yet. Ask Mr Basem for a code, then sign in with it from the sign-in screen.' : 'مفيش كود لسه. خد كود من مستر باسم، وبعدين ادخل بيه من شاشة الدخول.')) + '</p></div>' +
-      '<div class="shfoot"><button class="cta" id="sub-ok" type="button">' + (en ? 'OK' : 'تمام') + '</button></div>'
+        : (en ? 'Free account: the first 4 questions of each unit and the first unit video are open. If you have a code, enter it here to open everything.' : 'حساب مجاني: أول ٤ أسئلة في كل وحدة وفيديو الوحدة الأولى مفتوحين. لو معاك كود ادخله هنا وكل حاجة تتفتح.')) + '</p></div>' +
+      '<div class="shfoot">' + (code ? '' : '<button class="cta" id="sub-code" type="button" style="margin-bottom:8px">' + (en ? 'Enter my code' : 'ادخل الكود') + '</button>') +
+      '<button class="cta" id="sub-ok" type="button">' + (en ? 'OK' : 'تمام') + '</button></div>'
     );
     d.querySelector('#sub-ok').addEventListener('click', closeSheet);
+    var sc = d.querySelector('#sub-code');
+    if(sc) sc.addEventListener('click', function(){ closeSheet(); window.savantCodeSheet(); });
   }
 
   document.addEventListener('click', function(e){
