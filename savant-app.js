@@ -197,8 +197,6 @@
         var avT = (window.savantGrade.terms ? window.savantGrade.terms(p.grade) : []);
         if(avT.length === 1 && window.savantGrade.term.get() !== avT[0]){
           window.savantGrade.term.set(avT[0]);
-          changed = true;
-          sbPatchProfile({ term: avT[0] });
         }
         try{ localStorage.setItem('savant.gl','1'); }catch(e){}
         if(changed){
