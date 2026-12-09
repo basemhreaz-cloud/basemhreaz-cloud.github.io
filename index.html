@@ -3824,9 +3824,21 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
   window.savantTerms=function(){try{return JSON.parse(localStorage.getItem('savant.terms')||'null');}catch(e){return null;}};
   /* the lock is a real gate, not a badge on the card: a unit opens only when the one before it
      is finished. Free accounts finish a unit by answering the four questions they can open. */
+  /* the unit's own list, read off its id: gating a p3 unit against the p1 list silently let it through,
+     because a unit that is not in the student's own list can never have a predecessor there */
+  window.savantListOf=function(id){
+    try{
+      var m=/^([gm])(\d)t(\d)u(\d+)$/.exec(String(id));
+      if(m){ var g=(m[1]==='g'?'p':'m')+m[2], T=TERMS[g]; if(T)return T[+m[3]]||[]; }
+      var m2=/^u(\d+)$/.exec(String(id));
+      if(m2)return (TERMS.p1&&TERMS.p1[1])||[];
+    }catch(e){}
+    return [];
+  };
   window.savantUnitLocked=function(u){
     try{
-      var ids=unitsOf(stored());
+      var ids=window.savantListOf(u);
+      if(!ids.length)ids=unitsOf(stored());
       var ix=ids.indexOf(u); if(ix<=0)return false;
       var prev=ids[ix-1];
       var paid=false; try{paid=localStorage.getItem('savant.paid')==='1';}catch(e){}
