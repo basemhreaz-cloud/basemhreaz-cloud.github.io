@@ -2188,7 +2188,7 @@ window.cntTxt=function(i,pool,label){
 window.savantFreeLocked=window.savantFreeLocked||function(u,i){try{if(localStorage.getItem("savant.paid")==="1")return false;}catch(e){}return i>=4;};</script>
 
 <script src="qdata.js"></script>
-<script src="savant-t1.js?v=43"></script>
+<script src="savant-t1.js?v=44"></script>
 
 <script>(function(){
 /* unit questions come from the server; this runs before the quiz code so a direct ?u= link has its questions */
@@ -3128,7 +3128,8 @@ function paint(){
   var vi=document.getElementById('video');
   if(vi && qs.get('s')==='video'){
     var u3=qs.get('u')||'u6';
-    var hasCode=(localStorage.getItem('savant_code')==='1')||qs.get('code')==='1';
+    var _paidNow=false; try{_paidNow=localStorage.getItem('savant.paid')==='1';}catch(e){}
+    var hasCode=_paidNow||(localStorage.getItem('savant_code')==='1')||qs.get('code')==='1';
     var VID={u1:{p:'videos/P1_U1_poster.jpg',m:'videos/P1_U1.mp4',d:'19:59'},
              u2:{p:'videos/P1_U2_poster.jpg',m:'videos/P1_U2.mp4',d:'24:10'},
              u3:{p:'videos/P1_U3_poster.jpg',m:'videos/P1_U3.mp4',d:'29:52'},
@@ -3182,7 +3183,8 @@ function paint(){
     [].forEach.call(document.querySelectorAll('.screen'),function(x){if(x!==sec)x.classList.remove('on');});
     document.getElementById('cbtn').addEventListener('click',function(){
       var v=(document.getElementById('cf').value||'').trim();
-      var ok=v.length>=4;
+      /* a real subscription only: any four characters used to unlock the subscriber video */
+      var ok=false; try{ok=localStorage.getItem('savant.paid')==='1';}catch(e){}
       var box=document.getElementById('cfb');
       box.style.display='block';
       var vd=box.querySelector('.verdict');
@@ -3756,6 +3758,34 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
   window.savantGrade={get:stored,set:save,name:nameOf,units:unitsOf,plan:planOf,terms:termsOf,all:function(){return Object.keys(TERMS);},term:{get:termOf,set:setTerm,has:function(g){return !!TERMS[g];}},eff:effTerm};
   /* unit dates come from the settings table (cached in localStorage by savant-app.js) */
   window.savantTerms=function(){try{return JSON.parse(localStorage.getItem('savant.terms')||'null');}catch(e){return null;}};
+  /* the lock is a real gate, not a badge on the card: a unit opens only when the one before it
+     is finished. Free accounts finish a unit by answering the four questions they can open. */
+  window.savantUnitLocked=function(u){
+    try{
+      var ids=unitsOf(stored());
+      var ix=ids.indexOf(u); if(ix<=0)return false;
+      var prev=ids[ix-1];
+      var paid=false; try{paid=localStorage.getItem('savant.paid')==='1';}catch(e){}
+      var tot=(((window.SAVANT_UNITS||{})[prev])||{}).total||0;
+      var need=paid?(tot||1):Math.min(4,tot||4);
+      var d=((window.savantAns&&window.savantAns.stat)?(window.savantAns.stat(prev)||{}):{}).done||0;
+      return d<need;
+    }catch(e){ return false; }
+  };
+  (function(){
+    try{
+      var qp=new URLSearchParams(location.search);
+      var _s=qp.get('s')||'', _u=qp.get('u')||'';
+      var open=['home','path','progress','profile','grade','result','codegate','onboard','signin','','unitlist'];
+      if(!_u||open.indexOf(_s)>-1)return;
+      if(window.savantUnitLocked(_u)){
+        var _ids=unitsOf(stored());
+        var _ix=_ids.indexOf(_u);
+        var _prev=_ix>0?_ids[_ix-1]:'';
+        location.replace('?s=home'+(_prev?('&locked='+encodeURIComponent(_prev)):''));
+      }
+    }catch(e){}
+  })();
   /* free tier: first 4 questions of each unit until a code is redeemed (savant-app.js refreshes the flag) */
   window.savantFreeLocked=function(u,i){
     try{ if(localStorage.getItem('savant.paid')==='1') return false; }catch(e){}
@@ -5054,6 +5084,6 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
   [].forEach.call(document.querySelectorAll('#nav a,#home .icbtn,#home .av,#home .statcard'),function(el){el.style.cursor='pointer';});
 })();
 </script>
-<script src="savant-app.js?v=43"></script>
+<script src="savant-app.js?v=44"></script>
 </body>
 </html>

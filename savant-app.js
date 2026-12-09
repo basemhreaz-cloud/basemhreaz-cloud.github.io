@@ -693,7 +693,19 @@
         var _g = null; try{ _g = localStorage.getItem('savant.grade'); }catch(_){}
         if(window.savantClearUnitCache){ try{ window.savantClearUnitCache(); }catch(_){} }
         if(window.refreshEntitlement){ try{ window.refreshEntitlement(); }catch(_){} }
-        go(_g ? 'home' : 'onboard');
+        var _route = function(onb){ go(onb ? 'home' : 'onboard'); };
+        if(_g){ _route(true); }
+        else {
+          try{
+            var _s2 = sbSess();
+            if(_s2 && _s2.user_id){
+              sbAuthed('/rest/v1/profiles?id=eq.' + _s2.user_id + '&select=onboarded,grade').then(function(pr){
+                var row = (pr && pr.ok && pr.data && pr.data[0]) || null;
+                _route(!!(row && (row.onboarded || row.grade)));
+              }).catch(function(){ _route(false); });
+            } else { _route(false); }
+          }catch(_){ _route(false); }
+        }
       }).catch(function(){ cgOk.disabled = false; cgErr(en ? 'Something went wrong.' : 'حصلت مشكلة، جرّب تاني.'); });
     };
     cgOk.addEventListener('click', cgEnter);
