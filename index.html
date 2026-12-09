@@ -4059,6 +4059,9 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
   var DISP={tidyup:'tidy up',livingroom:'living room',diningroom:'dining room',trainstation:'train station',nextto:'next to'};
   var W=function(x){return DISP[x]||x;};
   var u=p.get('u')||(window.savantUParam?window.savantUParam():'u1');
+  /* the back arrow had no handler on this screen at all, so it did nothing on every practice page */
+  var _bk=document.getElementById('pback');
+  if(_bk)_bk.addEventListener('click',function(){location.href='?s=unit&u='+encodeURIComponent(u)+(en()?'&lang=en':'');});
   var pool=[],seen={};
   Q.filter(function(x){return x.u===u&&x.img&&IMG[x.img]&&x.ans&&x.ar&&!window.qBanned(x);}).forEach(function(x){
     if(seen[x.img])return; seen[x.img]=1; pool.push(x);
@@ -4080,6 +4083,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
     var anyPic=Q.some(function(x){return x.u===u&&x.img&&IMG[x.img];});
     if(q0){q0.textContent=anyPic?(en()?"This unit's pictures are inside the questions":'صور الوحدة دي موجودة جوه الأسئلة'):(en()?'No pictures for this unit yet':'لسه مفيش صور للوحدة دي');q0.classList.add('en');q0.style.fontSize='19px';q0.style.opacity='.55';}
     if(c0)c0.textContent='';
+    var _ft=document.querySelector('#practice .pfoot'); if(_ft)_ft.style.display='none';  /* no question: no dead "next" */
     return;}
   var i=parseInt(p.get('i')||'0',10); if(!(i>=0))i=0; if(i>=pool.length&&!(window.savantFreeLocked&&window.savantFreeLocked(u,i)))i=0;
   var cur=pool[i];window.__curQ=cur;
