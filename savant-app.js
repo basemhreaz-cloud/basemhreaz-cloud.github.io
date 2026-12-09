@@ -975,6 +975,68 @@
     else build();
   })();
 
+  /* ---------- notifications: bell + list ---------- */
+  (function(){
+    var qh = new URLSearchParams(location.search);
+    if((qh.get('s') || 'home') !== 'home') return;
+    if(!sbSess()) return;
+    var en = isEn();
+    sbAuthed('/rest/v1/notifications?select=id,body,kind,created_at,read_at&order=created_at.desc&limit=30').then(function(r){
+      if(!r.ok || !r.data || !r.data.length) return;
+      var rows = r.data;
+      var unread = rows.filter(function(x){ return !x.read_at; }).length;
+      function markRead(){
+        var ids = rows.filter(function(x){ return !x.read_at; }).map(function(x){ return x.id; });
+        if(!ids.length) return;
+        sbAuthed('/rest/v1/notifications?id=in.(' + ids.join(',') + ')', { method: 'PATCH',
+          headers: { 'Prefer': 'return=minimal' }, body: { read_at: new Date().toISOString() } }).catch(function(){});
+      }
+      function sheet(){
+        var ov = document.createElement('div');
+        ov.style.cssText = 'position:fixed;inset:0;z-index:99998;background:rgba(26,18,69,.45);display:flex;align-items:flex-end';
+        var box = document.createElement('div');
+        box.style.cssText = 'width:100%;max-height:78vh;overflow:auto;background:#FFF3E8;border-radius:24px 24px 0 0;padding:18px 16px 26px;box-shadow:0 -10px 30px rgba(26,18,69,.25)';
+        var h = '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px"><b style="font-size:16px;color:#1A1245">' + (en?'Notifications':'الإشعارات') + '</b><button id="savantNtfClose" style="border:0;background:rgba(75,42,140,.10);color:#4B2A8C;font-weight:800;border-radius:12px;padding:8px 12px;font-family:inherit;font-size:13px">' + (en?'Close':'اقفل') + '</button></div>';
+        rows.forEach(function(x){
+          var d = new Date(x.created_at).toLocaleDateString(en?'en-GB':'ar-EG', { day:'numeric', month:'short' });
+          h += '<div style="background:#fff;border:1px solid rgba(75,42,140,.10);border-radius:16px;padding:12px 14px;margin-bottom:8px">'
+            + '<div style="font-size:13.5px;color:#1A1245;font-weight:600;line-height:1.6">' + x.body + '</div>'
+            + '<div style="font-size:11px;color:#6B5CA5;margin-top:5px">' + d + '</div></div>';
+        });
+        box.innerHTML = h;
+        ov.appendChild(box);
+        document.body.appendChild(ov);
+        box.querySelector('#savantNtfClose').addEventListener('click', function(){ ov.remove(); });
+        ov.addEventListener('click', function(e){ if(e.target === ov) ov.remove(); });
+        markRead();
+      }
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'icbtn';
+      btn.setAttribute('aria-label', en?'Notifications':'الإشعارات');
+      btn.style.cssText = 'position:relative';
+      btn.innerHTML = '<svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M12 22a2.2 2.2 0 0 0 2.2-2.2H9.8A2.2 2.2 0 0 0 12 22Zm7-5.3-1.6-1.7v-4.4a5.4 5.4 0 0 0-4-5.2V4.6a1.4 1.4 0 1 0-2.8 0v.8a5.4 5.4 0 0 0-4 5.2V15L5 16.7V18h14v-1.3Z"/></svg>'
+        + (unread ? ('<span style="position:absolute;top:-4px;left:-4px;min-width:16px;height:16px;border-radius:9px;background:#F08A6B;color:#1A1245;font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center;padding:0 4px">' + (en?unread:arNum(unread)) + '</span>') : '');
+      btn.addEventListener('click', sheet);
+      var host = document.querySelector('#home .head .hrow');
+      if(host) host.appendChild(btn);
+      if(unread){
+        var body = document.querySelector('#home .body');
+        if(body){
+          var card = document.createElement('div');
+          card.style.cssText = 'margin:10px 0 4px;padding:13px 14px;border-radius:18px;background:rgba(240,138,107,.16);border:1px solid rgba(240,138,107,.35);display:flex;align-items:center;gap:10px;cursor:pointer';
+          card.innerHTML = '<span style="font-size:15px">🔔</span><span style="flex:1;font-size:13px;font-weight:700;color:#1A1245">'
+            + (en ? ('You have ' + unread + ' new') : ('عندك ' + arNum(unread) + ' إشعار جديد'))
+            + '</span><span style="font-size:12px;color:#4B2A8C;font-weight:700">' + (en?'View':'اعرض') + '</span>';
+          card.addEventListener('click', sheet);
+          var anchor = body.querySelector('.sect');
+          if(anchor && anchor.parentNode) anchor.parentNode.insertBefore(card, anchor);
+          else body.appendChild(card);
+        }
+      }
+    }).catch(function(){});
+  })();
+
   /* expose for later batches */
   /* answers -> server (localStorage stays the offline copy) */
   if(window.savantAns && typeof window.savantAns.rec === 'function'){

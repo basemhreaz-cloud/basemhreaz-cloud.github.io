@@ -168,6 +168,25 @@ input:focus,select:focus{outline:2px solid rgba(75,42,140,.25);border-color:rgba
     </div>
     <div id="tab-students" class="hide">
       <div class="card">
+        <label for="ntfTo">المستلم</label>
+        <select id="ntfTo"></select>
+        <label for="ntfKind">النوع</label>
+        <select id="ntfKind"><option value="general">عام</option><option value="grade">درجة</option><option value="fees">مصروفات</option></select>
+        <label for="ntfBody">نص الإشعار</label>
+        <input id="ntfBody" type="text" placeholder="مثال: امتحان الوحدة الأولى يوم الأحد الساعة ٦">
+        <button class="btn" id="ntfGo">ابعت الإشعار</button>
+        <div class="ok" id="ntfOk"></div>
+        <div class="err" id="ntfErr"></div>
+      </div>
+      <div class="card">
+        <div class="scroll"><table class="tbl" id="ntfTbl">
+          <thead><tr><th>النص</th><th>النوع</th><th>الطالب</th><th>الحالة</th></tr></thead>
+          <tbody></tbody>
+        </table></div>
+        <div class="muted" id="ntfEmpty"></div>
+      </div>
+
+      <div class="card">
         <div class="scroll"><table class="tbl" id="stuTbl">
           <thead><tr><th>الطالب</th><th>الموبايل</th><th>حل</th><th>صح</th><th>%</th><th>امتحانات</th><th>متوسط</th><th>الكود</th></tr></thead>
           <tbody></tbody>
@@ -252,6 +271,47 @@ input:focus,select:focus{outline:2px solid rgba(75,42,140,.25);border-color:rgba
       }).join('');
     });
   }
+  function loadNtf(){
+    return Promise.all([
+      authed('/rest/v1/profiles?select=id,name,phone,role&role=eq.student&order=name.asc&limit=500'),
+      authed('/rest/v1/notifications?select=id,user_id,body,kind,created_at,read_at&order=created_at.desc&limit=50')
+    ]).then(function(res){
+      var st=(res[0]&&res[0].ok&&res[0].data)||[], nt=(res[1]&&res[1].ok&&res[1].data)||[];
+      var sel=$('ntfTo');
+      if(sel && !sel.options.length){
+        sel.innerHTML='<option value="">كل الطلاب</option>';
+        st.forEach(function(u){
+          var o=document.createElement('option'); o.value=u.id;
+          o.textContent=(u.name||u.phone||'طالب')+(u.phone?(' · '+u.phone):'');
+          sel.appendChild(o);
+        });
+      }
+      var names={}; st.forEach(function(u){names[u.id]=(u.name||u.phone||'طالب');});
+      var tb=$('ntfTbl').querySelector('tbody'); if(!tb)return;
+      var K={general:'عام',grade:'درجة',fees:'مصروفات'};
+      $('ntfEmpty').textContent=nt.length?'':'مفيش إشعارات لسه.';
+      tb.innerHTML=nt.map(function(x){
+        return '<tr><td style="min-width:140px">'+x.body+'</td><td>'+(K[x.kind]||'عام')+'</td><td>'+(names[x.user_id]||'—')+'</td><td>'+(x.read_at?'اتقرأ':'جديد')+'</td></tr>';
+      }).join('');
+    }).catch(function(){});
+  }
+  $('ntfGo').addEventListener('click',function(){
+    err($('ntfErr'),''); $('ntfOk').textContent='';
+    var body=($('ntfBody').value||'').trim(), kind=$('ntfKind').value||'general', to=$('ntfTo').value||'';
+    if(!body){err($('ntfErr'),'اكتب نص الإشعار.');return;}
+    var ids = to ? [to] : [].map.call($('ntfTo').options,function(o){return o.value;}).filter(Boolean);
+    if(!ids.length){err($('ntfErr'),'مفيش طلاب.');return;}
+    $('ntfGo').disabled=true;
+    var rows=ids.map(function(uid){return {user_id:uid, body:body, kind:kind};});
+    authed('/rest/v1/notifications',{method:'POST',body:rows}).then(function(r){
+      $('ntfGo').disabled=false;
+      if(!r.ok){err($('ntfErr'),'مش قادر أبعت. اتأكد إنك داخل بحساب الإدارة.');return;}
+      $('ntfOk').textContent='اتبعت ✓'; $('ntfBody').value='';
+      setTimeout(function(){$('ntfOk').textContent='';},2500);
+      loadNtf();
+    }).catch(function(){$('ntfGo').disabled=false;err($('ntfErr'),'حصلت مشكلة، جرّب تاني.');});
+  });
+
   function boot(){
     var s=sess();
     if(!s){show(false);return;}
@@ -304,7 +364,7 @@ input:focus,select:focus{outline:2px solid rgba(75,42,140,.25);border-color:rgba
       $('tab-dates').classList.toggle('hide',t!=='dates');
       $('tab-hw').classList.toggle('hide',t!=='hw');
       $('tab-exams').classList.toggle('hide',t!=='exams');
-      if(t==='students')loadStudents();
+      if(t==='students'){loadStudents();loadNtf();}
       else if(t==='dates')loadTerms();
       else if(t==='hw')loadHw();
       else if(t==='exams')loadExams();
