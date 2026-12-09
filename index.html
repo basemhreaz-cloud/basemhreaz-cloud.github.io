@@ -120,7 +120,7 @@ html,body{margin:0;padding:0}
 .statrow::-webkit-scrollbar{display:none}
 .statcard{flex:1 1 0;min-width:0;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:8px;padding:13px 10px;min-height:112px;text-align:center;
   border-radius:0;background:none;border:0;box-shadow:none}
-.statcard .l{font-family:PlexAr;font-size:11px;color:var(--ink2);line-height:1.3;white-space:nowrap}
+.statcard .l{font-family:PlexAr;font-size:11px;color:var(--ink2);line-height:1.3;white-space:normal;overflow-wrap:anywhere;text-align:center}
 .statcard .n{font-family:PlexAr;font-size:23px;font-weight:700;color:var(--ink);line-height:1;margin:2px 0}
 .statcard .n.p{color:#C0483F}
 .badge{align-self:center;font-family:PlexAr;font-size:10px;padding:3px 8px;border-radius:999px;max-width:100%;overflow:hidden;text-overflow:ellipsis;
@@ -139,12 +139,14 @@ html,body{margin:0;padding:0}
 .widecard .meta{opacity:.9}
 .widecard .wtag{background:rgba(255,255,255,.18);color:#FFF3E8;border:1px solid rgba(255,255,255,.35)}
 .widecard .uact{padding:12px 16px 16px}
-.widecard .wtxt{padding:12px 4px 0}
+.widecard .uact .cta{flex:1 1 100%}
+.widecard .uact .prbtn{flex:0 0 auto;justify-content:center}
+.widecard .wtxt{padding:40px 4px 0}   /* clears the absolutely placed 'Next: N' pill, which overlapped the unit tag in English */
 .widecard .wtag{display:inline-block;margin-bottom:8px}
 .widecard h2{margin:0 0 6px;font-size:17px}
 .widecard .uact{margin-top:12px}
 .statrow.mini div.statcard{background:none;border:0;border-radius:0;padding:6px 6px;gap:6px;box-shadow:none}
-.statrow.mini .l{font-family:PlexAr;font-size:11px;color:var(--ink2);height:30px;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.25}
+.statrow.mini .l{font-family:PlexAr;font-size:11px;color:var(--ink2);min-height:30px;height:auto;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.25;overflow-wrap:anywhere;overflow:visible}
 .statrow.mini .n{font-family:PlexAr;font-size:23px;color:var(--ink)}
 #home .mini .n{visibility:hidden}
 body.nums-ready #home .mini .n{visibility:visible}
@@ -912,9 +914,9 @@ html[dir="ltr"] #practice .po .w{text-align:right}
   font-family:'PlexAr';font-size:16px;font-weight:700;opacity:1;pointer-events:auto;transition:opacity .2s ease}
 #practice .pnext.on{opacity:1;pointer-events:auto}
 /* practice entry button on the unit card / home next card */
-.uact{display:flex;gap:12px;align-items:stretch}
+.uact{display:flex;gap:12px;align-items:stretch;flex-wrap:wrap}
 .uact .cta{width:auto;flex:1;min-width:0}
-.prbtn{flex:0 0 auto;padding:0 18px;height:auto;border-radius:var(--r-m);border:1px solid var(--line);
+.prbtn{flex:0 1 auto;min-width:0;max-width:100%;white-space:nowrap;padding:0 18px;height:auto;border-radius:var(--r-m);border:1px solid var(--line);
   background:transparent;color:var(--ink);font-family:'PlexAr';font-size:15px;font-weight:700;
   display:inline-flex;align-items:center;gap:7px;cursor:pointer;-webkit-appearance:none;appearance:none}
 .prbtn svg{display:block;opacity:.75}
@@ -2399,7 +2401,7 @@ var q=new URLSearchParams(location.search);
 var lang=q.get('lang')==='en'?'en':'ar';
 document.documentElement.lang=lang;
 document.documentElement.dir=lang==='en'?'ltr':'rtl';
-document.documentElement.dataset.theme=(q.get('t')==='dark'||(!q.get('t')&&localStorage.getItem('savant_theme')==='dark'))?'dark':'light';
+document.documentElement.dataset.theme='light';   /* dark theme parked until every surface is done */
 if(q.get('s')==='admin'){location.replace('/admin/');}
 var s=(function(v){return ['grade','home','q','profile','explain','video','tf','fill','essay','order','result','path','progress','unit','picq','practice','wq','word','sent','ml','onboard','codegate','signin'].indexOf(v)>-1?v:'home'})(q.get('s'));
 /* a unit id on its own is not a unit: u1 is Grade 1's first unit, and no id at all is not Grade 1 either.
@@ -5275,6 +5277,12 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
   try{
     var _th=document.getElementById('segTheme'); if(_th){var _row=_th.closest('.srow'); if(_row)_row.style.display='none';}
     [].forEach.call(document.querySelectorAll('.ic-moon'),function(el){var g=el.closest('.ghost'); if(g)g.style.display='none';});
+    /* the language toggle: a half-translated screen reads as a broken app, so it stays hidden until
+       every string on every screen is translated. ?lang=en still works for testing. */
+    [].forEach.call(document.querySelectorAll('.langseg'),function(el){
+      var r=el.closest('.srow')||el.closest('.head')||el.parentNode;
+      if(r&&r!==document.body)r.style.display='none'; else el.style.display='none';
+    });
   }catch(e){}
 })();
 </script>
