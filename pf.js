@@ -12,4 +12,4 @@ v3.textContent=ad(tot?Math.round(dn/tot*100):0)+(en?'%':'٪');
 var pl=document.querySelectorAll('#pfTrio .pl');if(en&&pl.length>2){pl[1].textContent='Units finished';pl[2].textContent='Progress';}
 var nme=document.querySelector('#profile .pf-nm');if(en&&nme)nme.textContent='Basem';
 }catch(e){document.documentElement.setAttribute('data-pferr',String(e&&e.message))}}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(run,0)});else setTimeout(run,0);window.addEventListener('load',run);})();
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(run,0)});else setTimeout(run,0);window.addEventListener('load',run);window.savantPfPaint=run;})();

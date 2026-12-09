@@ -966,6 +966,7 @@
           try{ sbPatchProfile({ term: _nt }); }catch(err){}
         }
         paintTermSeg();
+        if(window.savantPfPaint){ try{ window.savantPfPaint(); }catch(err){} }
         if(window.paintProgress){ try{ window.paintProgress(); }catch(err){} }
         if(window.savantUnitsRender){ try{ window.savantUnitsRender(); }catch(err){} }
       }
