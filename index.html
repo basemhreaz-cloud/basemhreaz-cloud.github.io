@@ -3840,13 +3840,11 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
     try{
       var qp=new URLSearchParams(location.search);
       var _s=qp.get('s')||'', _u=qp.get('u')||'';
-      var open=['home','path','progress','profile','grade','result','codegate','onboard','signin','','unitlist'];
+      var open=['home','path','progress','profile','grade','result','codegate','onboard','signin','','unitlist','unit'];
       if(!_u||open.indexOf(_s)>-1)return;
       if(window.savantUnitLocked(_u)){
-        var _ids=unitsOf(stored());
-        var _ix=_ids.indexOf(_u);
-        var _prev=_ix>0?_ids[_ix-1]:'';
-        location.replace('?s=home'+(_prev?('&locked='+encodeURIComponent(_prev)):''));
+        /* the unit's own card explains a lock; sending the student home told him nothing */
+        location.replace('?s=unit&u='+encodeURIComponent(_u)+'&locked=1&prev=1');
       }
     }catch(e){}
   })();
@@ -4963,6 +4961,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
       p3.addEventListener('click',function(){location.href='?s=practice&u='+u+'&i=0'+(en?'&lang=en':'');});}
     var _old=sc.querySelector('.ulock'); if(_old)_old.parentNode.removeChild(_old);
     if(qs.get('locked')==='1'){
+      var _prevGate=(qs.get('prev')==='1');
       var _od=null; try{_od=window.savantOpenDate&&window.savantOpenDate(u);}catch(e){}
       var _soon=_od&&_od.getTime()>Date.now();
       var _when=_soon?window.savantFmtDate(_od):'';
@@ -4973,8 +4972,11 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
       var box=document.createElement('div'); box.className='ulock';
       box.innerHTML='<span class="uli"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"/></svg></span>'
         +'<span class="ult"><b>'+(en?'This unit is not open yet':'الوحدة دي لسه مقفولة')+'</b>'
-        +'<p>'+(en?'Units open one after another, a unit every ':'الوحدات بتفتح واحدة ورا التانية، وحدة كل ')+'<bdi dir="ltr" lang="en" class="uld">'+_gapd+'</bdi>'+(en?' days from the start of the term.':' يوم من أول الترم.')
-          +(_soon?(en?'<br>This one opens on <span class="uld">'+_when+'</span>.':'<br>الوحدة دي بتفتح يوم <span class="uld">'+_when+'</span>.'):'')+'</p>'
+        +'<p>'+(function(){
+            if(_prevGate)return en?'It opens after you finish the unit before it. Finish that one and come back.':'بتفتح بعد ما تخلص الوحدة اللي قبلها. خلّص اللي قبلها وارجع لها.';
+            return (en?'Units open one after another, a unit every ':'الوحدات بتفتح واحدة ورا التانية، وحدة كل ')+'<bdi dir="ltr" lang="en" class="uld">'+_gapd+'</bdi>'+(en?' days from the start of the term.':' يوم من أول الترم.')
+              +(_soon?(en?'<br>This one opens on <span class="uld">'+_when+'</span>.':'<br>الوحدة دي بتفتح يوم <span class="uld">'+_when+'</span>.'):'');
+          })()+'</p>'
         +(_prevU?('<a class="ulb" href="?s=unit&u='+encodeURIComponent(_prevU)+(en?'&lang=en':'')+'">'+(en?'Open the unit before it':'افتح الوحدة اللي قبلها')+'</a>'):'')
         +'</span>';
       var hero=sc.querySelector('.uhero');
