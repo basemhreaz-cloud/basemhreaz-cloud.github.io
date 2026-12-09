@@ -123,7 +123,7 @@ input:focus,select:focus{outline:2px solid rgba(75,42,140,.25);border-color:rgba
         <select id="hwUnit"></select>
         <div class="row">
           <div><label for="hwQ">عدد الأسئلة</label><input id="hwQ" type="number" inputmode="numeric" dir="ltr" value="10"></div>
-          <div><label>آخر ميعاد (اختياري)</label><div style="display:flex;gap:6px"><select id="hwDueD" style="flex:1"></select><select id="hwDueM" style="flex:1.4"></select><select id="hwDueY" style="flex:1"></select></div></div>
+          <div><label>آخر ميعاد (اختياري)</label><div style="display:flex;gap:6px"><select id="hwDueD" style="flex:1;padding:12px 4px;font-size:14px;text-align:center"></select><select id="hwDueM" style="flex:1.6;padding:12px 2px;font-size:14px;text-align:center"></select><select id="hwDueY" style="flex:1.1;padding:12px 2px;font-size:14px;text-align:center"></select></div></div>
         </div>
         <button class="btn" id="hwGo">أنشئ واجب</button>
         <div class="ok" id="hwOk"></div>
@@ -304,6 +304,9 @@ input:focus,select:focus{outline:2px solid rgba(75,42,140,.25);border-color:rgba
   function ad2(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];});}
   function unitLabel(id){var m=UIX[id]; if(!m)return id;
     return 'الوحدة '+ad2(m.n)+(UTITLE[id]?(' · '+UTITLE[id]):'')+' · '+GNAME[m.g]+' · الترم '+(m.t===2?'التاني':'الأول');}
+  function unitCell(id){var m=UIX[id]; if(!m)return id;
+    return '<div>الوحدة '+ad2(m.n)+(UTITLE[id]?(' · <bdi>'+UTITLE[id]+'</bdi>'):'')+'</div>'
+      +'<div style="font-size:11px;color:var(--muted);margin-top:3px">'+GNAME[m.g]+' · الترم '+(m.t===2?'التاني':'الأول')+'</div>';}
   function fmtAr(iso){try{return new Date(iso).toLocaleDateString('ar-EG',{day:'numeric',month:'long',year:'numeric'});}catch(e){return '';}}
   var MONTHS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
   function buildDue(){var d=$('hwDueD'),m=$('hwDueM'),y=$('hwDueY'); if(!d||d.options.length)return;
@@ -338,7 +341,7 @@ input:focus,select:focus{outline:2px solid rgba(75,42,140,.25);border-color:rgba
       $('hwEmpty').textContent=rows.length?'':'مفيش واجب لسه.';
       tb.innerHTML=rows.map(function(h){
         var d=h.due_at?fmtAr(h.due_at):'—';
-        return '<tr><td>'+unitLabel(h.unit)+'</td><td>'+h.qcount+'</td><td>'+d+'</td><td>'+(byHw[h.id]||0)+'</td></tr>';
+        return '<tr><td style="min-width:150px">'+unitCell(h.unit)+'</td><td>'+h.qcount+'</td><td>'+d+'</td><td>'+(byHw[h.id]||0)+'</td></tr>';
       }).join('');
     }).catch(function(){});
   }
