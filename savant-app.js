@@ -939,9 +939,10 @@
     if(!ex || !ex.id) return;
     /* the score is computed on the server from the answers themselves; the client never sends a score */
     function post(cb){
-      var e = rd(); if(!e || !e.id || e.posted){ if(cb) cb(true); return; }
+      var e = rd(); if(!e || !e.id){ if(cb) cb(true); return; }
       var s = sbSess(); if(!s || !s.access_token){ if(cb) cb(false); return; }
       var list = e.list || {}, keys = Object.keys(list), ans = [];
+      if(e.posted && e.postedN === keys.length){ if(cb) cb(true); return; }
       for(var i=0;i<keys.length;i++){ ans.push({ ord: parseInt(keys[i],10), a: String(list[keys[i]]) }); }
       try{
         fetch(SB_URL + '/rest/v1/rpc/submit_exam', {
@@ -950,7 +951,7 @@
                      'Authorization': 'Bearer ' + s.access_token },
           body: JSON.stringify({ p_exam_id: e.id, p_answers: ans })
         }).then(function(r){
-          if(r && r.ok){ var e2 = rd(); if(e2){ e2.posted = true; wr(e2); } if(cb) cb(true); }
+          if(r && r.ok){ var e2 = rd(); if(e2){ e2.posted = true; e2.postedN = keys.length; wr(e2); } if(cb) cb(true); }
           else if(cb) cb(false);
         }).catch(function(){ if(cb) cb(false); });
       }catch(err){ if(cb) cb(false); }
