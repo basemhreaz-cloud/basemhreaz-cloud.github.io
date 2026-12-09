@@ -3878,7 +3878,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
     try{
       var _p=new URLSearchParams(location.search);
       var _s=_p.get('s')||'';
-      if(['q','fill','tf','picq','word','order','essay','practice','wq','sent','result'].indexOf(_s)<0)return;
+      if(['q','fill','tf','picq','word','order','essay','practice','wq','sent','result','video','explain'].indexOf(_s)<0)return;
       if(_p.get('ex'))return;                       /* an exam the teacher set is not the open-date gate */
       var _u=_p.get('u'); if(!_u)return;
       var _d=window.savantOpenDate(_u);
