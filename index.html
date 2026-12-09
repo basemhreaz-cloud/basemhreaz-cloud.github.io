@@ -2195,7 +2195,7 @@ window.savantFreeLocked=window.savantFreeLocked||function(u,i){try{if(localStora
 /* unit questions come from the server; this runs before the quiz code so a direct ?u= link has its questions */
 var u=new URLSearchParams(location.search).get("u");
 window.SAVANT_Q=window.SAVANT_Q||{};
-if(!u||!/^(g\d+t\du\d+|u\d+)$/.test(u))return;
+if(!u||!/^([a-z]\d+t\du\d+|u\d+)$/i.test(u))return;
 try{
   var l=null;
   /* 1) a copy on the device: opening the same unit again (and every next question) is instant */
