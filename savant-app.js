@@ -153,6 +153,7 @@
       var q0 = new URLSearchParams(location.search);
       var sc0 = q0.get('s') || 'home';
       if(sc0 === 'grade'){ try{ if(localStorage.getItem('savant.gl')){ location.replace(urlFor('home')); return; } }catch(e){} }
+      if(sc0 === 'onboard'){ var _nv = document.getElementById('nav'); if(_nv) _nv.style.display = 'none'; }
       if(!sbSess()){ if(sc0 !== 'signin' && sc0 !== 'admin'){ location.replace(urlFor('signin')); } return; }
       if(sc0 === 'signin' || sc0 === 'admin') return;
       syncAccount().then(function(p){
@@ -188,9 +189,17 @@
     if(!sbSess()) return Promise.resolve(null);
     return sbProfile().then(function(p){
       if(p && p.grade && window.savantGrade){
+        var curG = window.savantGrade.get(), curT = window.savantGrade.term.get();
+        var changed = (curG !== p.grade) || (p.term && curT !== p.term);
         window.savantGrade.set(p.grade);
         if(p.term) window.savantGrade.term.set(p.term);
         try{ localStorage.setItem('savant.gl','1'); }catch(e){}
+        if(changed){
+          try{
+            var k = 'savant.sync', last = +(sessionStorage.getItem(k) || 0);
+            if(Date.now() - last > 5000){ sessionStorage.setItem(k, String(Date.now())); location.replace(location.href); }
+          }catch(e){}
+        }
       }
       return p;
     });
