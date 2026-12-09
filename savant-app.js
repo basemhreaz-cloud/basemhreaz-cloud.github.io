@@ -147,6 +147,11 @@
       body: { email: phone + SB_DOMAIN, password: pass } })
       .then(function(r){ if(!r.ok) throw new Error(sbMsg(r)); sbSaveSession(r.data); return r.data; });
   }
+  function sbSignInEmail(email, pass){
+    return sbFetch('/auth/v1/token?grant_type=password', { method: 'POST', noauth: true,
+      body: { email: email, password: pass } })
+      .then(function(r){ if(!r.ok) throw new Error(sbMsg(r)); sbSaveSession(r.data); return r.data; });
+  }
   function sbProfile(){
     var s0 = sbSess(); if(!s0 || !s0.user_id) return Promise.resolve(null);
     return sbAuthed('/rest/v1/profiles?id=eq.' + s0.user_id + '&select=name,phone,photo,role', {}).then(function(r){
@@ -194,16 +199,20 @@
       var box = $('adm-list'); if(!box) return;
       if(!rows || !rows.length){ box.innerHTML = '<div style="padding:14px 4px;color:#6b6480;font-size:14px">' + (isEn()?'No codes yet.':'مفيش أكواد لسه.') + '</div>'; return; }
       box.innerHTML = rows.map(function(c){
-        var st, col;
+        var st, col, who = '';
         if(c.revoked){ st = isEn()?'Canceled':'ملغي'; col = '#c0392b'; }
-        else if(c.uses >= c.max_uses){ st = isEn()?'Used up':'خلص'; col = '#c0392b'; }
+        else if(c.uses >= c.max_uses){ st = isEn()?'Used':'مستخدم'; col = '#c0392b';
+          who = (c.used_by_name || '') + (c.used_at ? ' · ' + admDate(c.used_at) : ''); }
+        else if(c.issued_at){ st = isEn()?'Issued':'اتسلّم'; col = '#b06a00'; }
         else { st = isEn()?'Available':'متاح'; col = '#1f8a4c'; }
         return '<div style="background:rgba(255,255,255,.75);border-radius:18px;padding:12px 14px;margin-bottom:10px">' +
           '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px">' +
-            '<span dir="ltr" style="font-weight:800;font-size:17px;letter-spacing:1.5px;color:#1A1245">' + c.code + '</span>' +
+            '<span style="display:flex;align-items:center;gap:8px"><span style="font-size:11px;font-weight:700;color:#6b6480;background:rgba(75,42,140,.08);border-radius:8px;padding:2px 6px">' + (c.seq || '—') + '</span>' +
+            '<span dir="ltr" style="font-weight:800;font-size:17px;letter-spacing:1.5px;color:#1A1245">' + c.code + '</span></span>' +
             '<span style="font-size:12px;font-weight:700;color:' + col + '">' + st + '</span></div>' +
           '<div style="font-size:12.5px;color:#6b6480;margin-top:6px">' + c.days + (isEn()?' days':' يوم') + ' · ' +
-            (isEn()?'used ':'استخدم ') + c.uses + (isEn()?' of ':' من ') + c.max_uses + ' · ' + admDate(c.created_at) + '</div>' +
+            (isEn()?'used ':'استخدم ') + c.uses + (isEn()?' of ':' من ') + c.max_uses + ' · ' + admDate(c.created_at) +
+            (who ? ('<br>' + (isEn()?'by ':'استخدمه ') + who) : '') + '</div>' +
           '<button data-copy="' + c.code + '" style="margin-top:8px;padding:8px 14px;border-radius:12px;border:0;background:rgba(75,42,140,.10);color:#4B2A8C;font-weight:700;font-size:13px;font-family:inherit">' +
             (isEn()?'Copy':'انسخ') + '</button></div>';
       }).join('');
@@ -212,10 +221,32 @@
       });
     };
     var admLoad = function(){
-      sbAuthed('/rest/v1/codes?select=code,days,max_uses,uses,revoked,created_at&order=created_at.desc&limit=200', {}).then(function(r){
+      sbAuthed('/rest/v1/codes?select=code,seq,days,max_uses,uses,revoked,created_at,issued_at,used_by_name,used_at&order=seq.asc.nullslast&limit=200', {}).then(function(r){
         if(!r.ok){ admErr(isEn()?'Sign in with the teacher account.':'ادخل بحساب المدرس الأول.'); admRows(null); return; }
         admRows(r.data || []);
       }).catch(function(){ admErr(isEn()?'Could not load codes.':'مش قادر أجيب الأكواد.'); });
+    };
+    var admStudents = function(){
+      var box = $('adm-students'); if(!box) return;
+      sbAuthed('/rest/v1/rpc/students_overview', { method: 'POST', body: {} }).then(function(r){
+        if(!r.ok){ box.innerHTML = '<div style="padding:10px 4px;color:#c0392b;font-size:13px">' + (isEn()?'Could not load students.':'مش قادر أجيب الطلاب.') + '</div>'; return; }
+        var rows = r.data || [];
+        var cnt = $('adm-stu-count');
+        if(cnt) cnt.textContent = rows.length ? (rows.length + (isEn()?' students':' طالب')) : '';
+        if(!rows.length){ box.innerHTML = '<div style="padding:10px 4px;color:#6b6480;font-size:14px">' + (isEn()?'No students yet.':'مفيش طلاب لسه.') + '</div>'; return; }
+        box.innerHTML = rows.map(function(u){
+          var ans = +u.answered || 0, ok = +u.correct || 0;
+          var acc = ans ? Math.round(ok * 100 / ans) : 0;
+          return '<div style="background:rgba(255,255,255,.75);border-radius:18px;padding:12px 14px;margin-bottom:10px">' +
+            '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px">' +
+              '<span style="font-weight:700;font-size:15px;color:#1A1245">' + (u.name || '—') + '</span>' +
+              '<span dir="ltr" style="font-size:12.5px;color:#6b6480">' + (u.phone || '') + '</span></div>' +
+            '<div style="font-size:12.5px;color:#6b6480;margin-top:6px">' +
+              (isEn()?'answered ':'حل ') + ans + (isEn()?' · correct ':' · صح ') + ok + ' · ' + acc + '%</div>' +
+            '<div style="font-size:12.5px;margin-top:4px;color:' + (u.code ? '#1f8a4c' : '#c0392b') + '">' +
+              (u.code ? ((isEn()?'code ':'الكود ') + u.code) : (isEn()?'no code':'مفيش كود')) + '</div></div>';
+        }).join('');
+      }).catch(function(){});
     };
     admBtn.addEventListener('click', function(){
       var d = parseInt((($('adm-days')||{}).value||'30'), 10), u = parseInt((($('adm-uses')||{}).value||'1'), 10);
@@ -234,10 +265,44 @@
     var admCp = $('adm-copy');
     if(admCp) admCp.addEventListener('click', function(){ admCopy(($('adm-code')||{}).textContent || ''); admCp.textContent = isEn()?'Copied':'اتنسخ'; });
     var admRe = $('adm-reload');
-    if(admRe) admRe.addEventListener('click', function(e){ e.preventDefault(); admLoad(); });
+    if(admRe) admRe.addEventListener('click', function(e){ e.preventDefault(); admLoad(); admStudents(); });
     var admBack = $('adm-back');
     if(admBack) admBack.addEventListener('click', function(e){ e.preventDefault(); go('profile'); });
-    admLoad();
+    var admGate = function(){
+      return sbProfile().then(function(p){
+        var ok = !!(p && p.role === 'teacher');
+        var si = $('adm-signin'); if(si) si.style.display = ok ? 'none' : 'block';
+        var mt = $('adm-mint'); if(mt) mt.style.display = ok ? '' : 'none';
+        if(!ok){
+          var b = $('adm-list'); if(b) b.innerHTML = '';
+          var d = $('adm-students'); if(d) d.innerHTML = '';
+          var cnt = $('adm-stu-count'); if(cnt) cnt.textContent = '';
+        }
+        return ok;
+      });
+    };
+    var admLoginBtn = $('adm-login');
+    if(admLoginBtn) admLoginBtn.addEventListener('click', function(){
+      var em = ((($('adm-email')||{}).value) || '').trim().toLowerCase();
+      var ps = ($('adm-pass')||{}).value || '';
+      var le = $('adm-login-err');
+      if(le) le.textContent = '';
+      if(!em || ps.length < 6){ if(le) le.textContent = isEn()?'Write the admin email and password.':'اكتب إيميل الإدارة وكلمة السر.'; return; }
+      admLoginBtn.disabled = true;
+      sbSignInEmail(em, ps).then(function(){ return sbProfile(); }).then(function(p){
+        admLoginBtn.disabled = false;
+        if(!p || p.role !== 'teacher'){
+          sbSetSess(null);
+          if(le) le.textContent = isEn()?'This is not the admin account.':'الحساب ده مش حساب الإدارة.';
+          return;
+        }
+        admGate().then(function(){ admLoad(); admStudents(); });
+      }).catch(function(e){
+        admLoginBtn.disabled = false;
+        if(le) le.textContent = e.message || (isEn()?'Sign in failed.':'الدخول مش مظبوط.');
+      });
+    });
+    admGate().then(function(ok){ if(ok){ admLoad(); admStudents(); } });
   }
   var admRow = $('row-admin');
   if(admRow){
