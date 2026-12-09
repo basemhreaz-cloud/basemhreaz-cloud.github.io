@@ -1244,17 +1244,17 @@ html[dir="rtl"] #q .pback svg{transform:scaleX(-1)}
         </button>
         <div class="hint">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
-          <span>الكود لوحده بيدخلك من غير كلمة سر. لو ضيّعته، كلّم المدرس وهو يديك واحد جديد.</span>
+          <span>الكود بيتستخدم مرة واحدة وقت إنشاء الحساب، وبعد كده بتدخل برقم الموبايل وكلمة السر من أي جهاز.</span>
         </div>
         <div class="ferr" id="si-err"></div>
       </div>
 
       <div class="doorpanel" id="door-signup" style="display:none">
         <div class="fgroup">
-          <div class="frow2"><span class="flab">رقم الموبايل</span><span class="fval num ph-code"><bdi dir="ltr">01xxxxxxxxx</bdi></span></div>
+          <div class="frow2"><span class="flab">رقم الموبايل</span><input class="fval num" id="su-phone" type="tel" inputmode="numeric" autocomplete="tel" dir="ltr" placeholder="01xxxxxxxxx"></div>
           <div class="frow2"><span class="flab">اسمك زي ما تحب يظهر</span><input class="fval" id="su-name" type="text" autocomplete="name" placeholder="طالب تجريبي"></div>
           <div class="frow2"><span class="flab">كلمة السر</span><input class="fval" id="su-pass" type="password" autocomplete="new-password" placeholder="٨ حروف على الأقل"></div>
-          <div class="frow2"><span class="flab">الكود اللي جاله من المدرس</span><input class="fval code num" id="su-code" type="text" inputmode="numeric" maxlength="6" dir="ltr" placeholder="٦ أرقام"></div>
+          <div class="frow2"><span class="flab">الكود اللي جاله من المدرس</span><input class="fval code" id="su-code" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" maxlength="12" dir="ltr" placeholder="الكود"></div>
         </div>
         <button class="cta mid-cta" id="su-go" type="button">إنشاء الحساب
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6l-6 6 6 6"/></svg>

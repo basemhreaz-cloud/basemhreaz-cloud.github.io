@@ -83,6 +83,102 @@
     }
   }, true);
 
+
+  /* ---------- backend (Supabase) ---------- */
+  var SB_URL = 'https://podrldtgnxblqfhtvzym.supabase.co';
+  var SB_KEY = 'sb_publishable_KdRGXkDQMREo2NSZL2m2MQ_5mbR1jdv';
+  var SB_DOMAIN = '@students.basemhreaz-cloud.github.io';
+
+  function sbSess(){ try{ return JSON.parse(read('savant_session') || 'null'); }catch(e){ return null; } }
+  function sbSetSess(s){ if(s) store('savant_session', JSON.stringify(s)); else drop('savant_session'); }
+  function sbSaveSession(d){
+    if(!d || !d.access_token) return null;
+    var s = { access_token: d.access_token, refresh_token: d.refresh_token,
+              expires_at: Date.now() + ((d.expires_in || 3600) * 1000),
+              user_id: (d.user && d.user.id) || (sbSess() || {}).user_id || '' };
+    sbSetSess(s);
+    return s;
+  }
+  function sbFetch(path, o){
+    o = o || {};
+    var s = sbSess();
+    var h = { 'apikey': SB_KEY, 'Content-Type': 'application/json' };
+    if(s && s.access_token && !o.noauth) h['Authorization'] = 'Bearer ' + s.access_token;
+    if(o.headers) for(var k in o.headers) h[k] = o.headers[k];
+    return fetch(SB_URL + path, { method: o.method || 'GET', headers: h, body: o.body ? JSON.stringify(o.body) : undefined })
+      .then(function(r){
+        return r.text().then(function(t){
+          var d = null; try{ d = t ? JSON.parse(t) : null; }catch(e){ d = t; }
+          return { ok: r.ok, status: r.status, data: d };
+        });
+      });
+  }
+  function sbRefresh(){
+    var s = sbSess();
+    if(!s || !s.refresh_token) return Promise.resolve(null);
+    return fetch(SB_URL + '/auth/v1/token?grant_type=refresh_token', {
+      method: 'POST', headers: { 'apikey': SB_KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ refresh_token: s.refresh_token })
+    }).then(function(r){ return r.json(); }).then(function(d){ return sbSaveSession(d); }).catch(function(){ return null; });
+  }
+  function sbAuthed(path, o){
+    var s = sbSess();
+    if(s && s.expires_at && (s.expires_at - Date.now()) < 60000){
+      return sbRefresh().then(function(){ return sbFetch(path, o); });
+    }
+    return sbFetch(path, o);
+  }
+  function sbMsg(r){
+    var d = r.data || {};
+    var m = d.msg || d.message || d.error_description || d.error || '';
+    if(/invalid login|invalid_grant|invalid_credentials/i.test(m)) return isEn() ? 'Wrong phone or password.' : 'الرقم أو كلمة السر مش صح.';
+    if(/already registered|user_already_exists/i.test(m)) return isEn() ? 'This number already has an account.' : 'الرقم ده عنده حساب بالفعل.';
+    if(/password/i.test(m) && /least|length|short/i.test(m)) return isEn() ? 'Password is too short.' : 'كلمة السر قصيرة.';
+    if(/rate limit/i.test(m)) return isEn() ? 'Too many tries. Wait a minute.' : 'محاولات كتير، استنى دقيقة.';
+    return m || (isEn() ? 'Something went wrong. Try again.' : 'حصلت مشكلة، جرّب تاني.');
+  }
+  function sbSignUp(phone, pass, name){
+    return sbFetch('/auth/v1/signup', { method: 'POST', noauth: true,
+      body: { email: phone + SB_DOMAIN, password: pass, data: { name: name || '', phone: phone } } })
+      .then(function(r){ if(!r.ok) throw new Error(sbMsg(r)); sbSaveSession(r.data); return r.data; });
+  }
+  function sbSignIn(phone, pass){
+    return sbFetch('/auth/v1/token?grant_type=password', { method: 'POST', noauth: true,
+      body: { email: phone + SB_DOMAIN, password: pass } })
+      .then(function(r){ if(!r.ok) throw new Error(sbMsg(r)); sbSaveSession(r.data); return r.data; });
+  }
+  function sbProfile(){
+    return sbAuthed('/rest/v1/profiles?select=name,phone,photo,role', {}).then(function(r){
+      return (r.ok && r.data && r.data[0]) || null;
+    }).catch(function(){ return null; });
+  }
+  function sbPatchProfile(patch){
+    var s = sbSess(); if(!s) return Promise.resolve(null);
+    return sbAuthed('/rest/v1/profiles?id=eq.' + s.user_id, { method: 'PATCH',
+      headers: { 'Prefer': 'return=representation' }, body: patch }).catch(function(){ return null; });
+  }
+  function sbSaveAnswer(u, k, ok){
+    var s = sbSess(); if(!s) return;
+    sbAuthed('/rest/v1/answers', { method: 'POST',
+      headers: { 'Prefer': 'resolution=merge-duplicates' },
+      body: { user_id: s.user_id, unit: u, qkey: k, ok: !!ok } }).catch(function(){});
+  }
+  function sbRedeem(code){
+    return sbAuthed('/rest/v1/rpc/redeem_code', { method: 'POST', body: { p_code: code } });
+  }
+  function sbPullProfile(){
+    if(!sbSess()) return;
+    sbProfile().then(function(p){
+      if(!p) return;
+      var u = getUser() || {};
+      if(p.name) u.name = p.name;
+      if(p.phone) u.phone = p.phone;
+      setUser(u);
+      if(p.photo) store('savant_photo', p.photo);
+      paintUser();
+    });
+  }
+
   /* ---------- account ---------- */
   function getUser(){
     try{ return JSON.parse(read('savant_user') || 'null'); }catch(e){ return null; }
@@ -122,6 +218,7 @@
     if(sbn) sbn.textContent = code ? (isEn() ? 'Code active' : 'الكود شغال') : (isEn() ? 'No code yet' : 'مفيش كود لسه');
   }
   paintUser();
+  sbPullProfile();
 
   /* ---------- sheet ---------- */
   var sheetEl = null;
@@ -157,25 +254,28 @@
       var ph = digits(($('si-phone') || {}).value);
       var pw = ($('si-pass') || {}).value || '';
       var cd = digits(($('si-code') || {}).value);
-      var prev = getUser() || {};
-      if(cd.length === 6){
-        err('si-err','');
-        setUser({ name: prev.name || '', phone: ph || prev.phone || '', code: cd, pass: prev.pass || '' });
-        go('home');
-        return;
-      }
-      if(ph.length >= 10 && pw.length >= 4){
-        if(prev.pass && prev.phone === ph && prev.pass !== b64(pw)){
-          err('si-err', isEn() ? 'Wrong password.' : 'كلمة السر مش صح.');
-          return;
-        }
-        err('si-err','');
-        setUser({ name: prev.name || '', phone: ph, code: prev.code || '', pass: b64(pw) });
-        go('home');
-        return;
-      }
-      err('si-err', isEn() ? 'Enter your phone and password, or the 6-digit code from Mr Basem.'
-                           : 'اكتب رقم الموبايل وكلمة السر، أو كود المدرس ٦ أرقام.');
+      var en = isEn();
+      if(ph.length < 10){ err('si-err', en ? 'Enter your 11-digit phone number.' : 'اكتب رقم الموبايل ١١ رقم.'); return; }
+      if(pw.length < 6){ err('si-err', en ? 'Enter your password (6 characters or more).' : 'اكتب كلمة السر (٦ حروف على الأقل).'); return; }
+      err('si-err', '');
+      siGo.disabled = true;
+      sbSignIn(ph, pw).then(function(){
+        var step = (cd.length === 6) ? sbRedeem(cd) : Promise.resolve(null);
+        return step.then(function(r){
+          if(r && !r.ok) throw new Error(en ? 'The code is not valid or used.' : 'الكود مش صح أو مستخدم.');
+          return sbProfile();
+        }).then(function(p){
+          var u = getUser() || {};
+          u.phone = ph;
+          if(p && p.name) u.name = p.name;
+          if(p && p.photo) store('savant_photo', p.photo);
+          setUser(u);
+          paintUser();
+          go('home');
+        });
+      }).catch(function(e){
+        err('si-err', e.message || (en ? 'Sign in failed.' : 'الدخول مش مظبوط.'));
+      }).then(function(){ siGo.disabled = false; });
     });
   }
 
@@ -185,14 +285,26 @@
       var ph = digits(($('su-phone') || {}).value);
       var nm = (($('su-name') || {}).value || '').trim();
       var pw = ($('su-pass') || {}).value || '';
-      var cd = digits(($('su-code') || {}).value);
-      if(ph.length < 10){ err('su-err', isEn() ? 'Phone number must be 11 digits.' : 'رقم الموبايل لازم ١١ رقم.'); return; }
-      if(!nm){ err('su-err', isEn() ? 'Write the name you want to show.' : 'اكتب الاسم اللي تحب يظهر.'); return; }
-      if(pw.length < 8){ err('su-err', isEn() ? 'Password must be 8 characters or more.' : 'كلمة السر ٨ حروف على الأقل.'); return; }
-      if(cd.length !== 6){ err('su-err', isEn() ? 'The code from Mr Basem is 6 digits.' : 'كود المدرس ٦ أرقام.'); return; }
-      err('su-err','');
-      setUser({ name: nm, phone: ph, code: cd, pass: b64(pw) });
-      go('home');
+      var cd = (((($('su-code') || {}).value) || '')).replace(/[^0-9A-Za-z]/g, '').toUpperCase();
+      var en = isEn();
+      if(ph.length < 10){ err('su-err', en ? 'Phone number must be 11 digits.' : 'رقم الموبايل لازم ١١ رقم.'); return; }
+      if(!nm){ err('su-err', en ? 'Write the name you want to show.' : 'اكتب الاسم اللي تحب يظهر.'); return; }
+      if(pw.length < 8){ err('su-err', en ? 'Password must be 8 characters or more.' : 'كلمة السر ٨ حروف على الأقل.'); return; }
+      if(cd.length < 6){ err('su-err', en ? 'Write the code from Mr Basem.' : 'اكتب الكود اللي جالك من المدرس.'); return; }
+      err('su-err', '');
+      suGo.disabled = true;
+      sbSignUp(ph, pw, nm).then(function(){
+        return sbRedeem(cd).then(function(r){
+          if(!r.ok) throw new Error(en ? 'This code is not valid or already used.' : 'الكود مش صح أو مستخدم قبل كده.');
+          return sbPatchProfile({ name: nm, phone: ph });
+        });
+      }).then(function(){
+        setUser({ name: nm, phone: ph });
+        paintUser();
+        go('home');
+      }).catch(function(e){
+        err('su-err', e.message || (en ? 'Could not create the account.' : 'معرفناش نعمل الحساب.'));
+      }).then(function(){ suGo.disabled = false; });
     });
   }
 
@@ -272,6 +384,13 @@
       setUser(u2);
       if(pendingPhoto){ store('savant_photo', pendingPhoto); pendingPhoto = null; }
       paintUser();
+      var patch = { name: nm };
+      if(ph) patch.phone = ph;
+      var ph2 = read('savant_photo');
+      if(ph2) patch.photo = ph2;
+      sbPatchProfile(patch).then(function(r){
+        if(r && !r.ok) toast(en ? 'Saved on this device only' : 'اتحفظ على الجهاز بس');
+      });
       closeSheet();
     });
   }
@@ -349,6 +468,7 @@
     if(t.closest('#subcard')){ e.preventDefault(); subSheet(); return; }
     if(t.closest('#row-out')){
       e.preventDefault();
+      sbSetSess(null);
       drop('savant_user');
       drop('savant_photo');
       go('signin');
@@ -356,6 +476,12 @@
   });
 
   /* expose for later batches */
+  /* answers -> server (localStorage stays the offline copy) */
+  if(window.savantAns && typeof window.savantAns.rec === 'function'){
+    var _rec = window.savantAns.rec.bind(window.savantAns);
+    window.savantAns.rec = function(u, k, ok){ _rec(u, k, ok); try{ sbSaveAnswer(u, k, ok); }catch(e){} };
+  }
+
   window.SAVANT_APP = {
     go: go, isEn: isEn, getUser: getUser, setUser: setUser,
     paintUser: paintUser, openSheet: openSheet, closeSheet: closeSheet,
