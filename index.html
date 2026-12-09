@@ -2191,7 +2191,23 @@ window.cntTxt=function(i,pool,label){
 
 <script src="img/manifest.js"></script>
 <script src="qdata.js"></script>
-<script>if(window.SAVANT_Q_PENDING){var _u=new URLSearchParams(location.search).get("u");if(_u&&window.SAVANT_Q_PENDING[_u]){document.write('<scr'+'ipt src="qdata/'+_u+'.js"></scr'+'ipt>');}}</script>
+<script>(function(){
+/* unit questions come from the server; this runs before the quiz code so a direct ?u= link has its questions */
+var u=new URLSearchParams(location.search).get("u");
+window.SAVANT_Q=window.SAVANT_Q||{};
+if(!u||!/^(g\d+t\du\d+|u\d+)$/.test(u))return;
+try{
+  var s=JSON.parse(localStorage.getItem("savant_session")||"null");
+  var x=new XMLHttpRequest();
+  x.open("POST","https://podrldtgnxblqfhtvzym.supabase.co/rest/v1/rpc/unit_questions",false);
+  x.setRequestHeader("apikey","sb_publishable_KdRGXkDQMREo2NSZL2m2MQ_5mbR1jdv");
+  x.setRequestHeader("Content-Type","application/json");
+  if(s&&s.access_token)x.setRequestHeader("Authorization","Bearer "+s.access_token);
+  x.send(JSON.stringify({p_unit:u}));
+  var l=JSON.parse(x.responseText||"[]");
+  if(Array.isArray(l))window.SAVANT_Q.questions=(window.SAVANT_Q.questions||[]).concat(l);
+}catch(e){}
+})();</script>
 
 <script>
 /* ===== multi-object art rule =====
@@ -2338,7 +2354,7 @@ window.pc=window.pc||function(n){return (document.documentElement.lang==='en')?(
   g1.forEach(function(u,ix){
     reg[u.id]={unitNum:ARD[ix+1]||String(ix+1),gradeAr:'الصف الأول الابتدائي',termAr:'الأول',title:u.title};
   });
-  Object.keys(reg).forEach(function(id){reg[id].total=counts[id]||((window.SAVANT_Q_N||{})[id]||0);});
+  Object.keys(reg).forEach(function(id){reg[id].total=Math.max(counts[id]||0,((window.SAVANT_Q_N||{})[id]||0));});
   window.SAVANT_UNITS=reg;
   window.paintUnitHead=function(sc,u){
     var r=reg[u]; if(!sc||!r)return;
@@ -2967,7 +2983,11 @@ function paint(){
     var _exl=parseInt(qs.get('lim')||'0',10)||0;
     if(!_exl){try{var _exj=JSON.parse(localStorage.getItem('savant_ex')||'null'); if(_exj&&_exj.unit===u&&_exj.lim>0)_exl=_exj.lim;}catch(e){}}
     if(_exl>0&&_exl<list.length)list=list.slice(0,_exl);
-    var i=parseInt(qs.get('i')||'0',10); if(!(i>=0&&i<list.length))i=0;
+    var i=parseInt(qs.get('i')||'0',10); if(!(i>=0))i=0;
+    if(i>=list.length){
+      if(window.savantFreeLocked&&window.savantFreeLocked(u,i)){location.replace('?s=codegate'+(lang==='en'?'&lang=en':''));return;}
+      i=0;
+    }
     var q=list[i];
     var same=all.filter(function(x){return x.u===u&&keyOf(x)===keyOf(q);});
     var idx=same.indexOf(q);
@@ -3839,7 +3859,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
     if(q0){q0.textContent=anyPic?(en()?"This unit's pictures are inside the questions":'صور الوحدة دي موجودة جوه الأسئلة'):(en()?'No pictures for this unit yet':'لسه مفيش صور للوحدة دي');q0.classList.add('en');q0.style.fontSize='19px';q0.style.opacity='.55';}
     if(c0)c0.textContent='';
     return;}
-  var i=parseInt(p.get('i')||'0',10); if(!(i>=0&&i<pool.length))i=0;
+  var i=parseInt(p.get('i')||'0',10); if(!(i>=0))i=0; if(i>=pool.length&&!(window.savantFreeLocked&&window.savantFreeLocked(u,i)))i=0;
   var cur=pool[i];
   var BLOCK={'g2t1u5.sleep':['g2t1u5.bed'],'g2t1u5.bed':['g2t1u5.sleep'],
              'g2t1u5.sit':['g2t1u5.chair'],'g2t1u5.chair':['g2t1u5.sit']};
@@ -3940,7 +3960,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
   var u=p.get('u')||'u1';
   var pool=Q.filter(function(x){return x.u===u&&x.t==='unscramble'&&x.ans&&x.letters&&x.letters.indexOf('_')<0&&x.letters.length===x.ans.length&&!window.qBanned(x);});
   if(!pool.length){document.getElementById('wqar').textContent=en()?'No words yet':'لسه مفيش كلمات';return;}
-  var i=parseInt(p.get('i')||'0',10); if(!(i>=0&&i<pool.length))i=0;
+  var i=parseInt(p.get('i')||'0',10); if(!(i>=0))i=0; if(i>=pool.length&&!(window.savantFreeLocked&&window.savantFreeLocked(u,i)))i=0;
   var cur=pool[i], ans=String(cur.ans).toLowerCase();
   var cnt=document.getElementById('wqcount'), ar=document.getElementById('wqar'),
       box=document.getElementById('wqslots'), bank=document.getElementById('wqpool'),
@@ -4045,7 +4065,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
     var hasPick=Q.some(function(x){return x.u===u&&x.t==='picpick'&&x.img&&IMG[x.img];});
     if(hasPick){location.replace('?s=q&u='+u+(en()?'&lang=en':'')+'&v='+Date.now());return;}
     kick.textContent='';qel.innerHTML=en()?'<div class="empty"><span class="eic"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#4B2A8C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15.5H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 18.5V5.5"/><path d="M8.5 7.5h6"/></svg></span><b>This unit is being prepared</b><span>Mr Basem is preparing its questions right now. Try another unit or go back home.</span><a class="ebtn" href="?s=home&lang=en">Back to home</a></div>':'<div class="empty"><span class="eic"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#4B2A8C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15.5H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 18.5V5.5"/><path d="M8.5 7.5h6"/></svg></span><b>الوحدة دي لسه بتتجهز</b><span>مستر باسم بيجهّز أسئلة الوحدة دي دلوقتي. جرّب وحدة تانية أو ارجع للرئيسية.</span><a class="ebtn" href="?s=home">رجوع للرئيسية</a></div>';qel.classList.add('en');next.style.display='none';return;}
-  var i=parseInt(p.get('i')||'0',10); if(!(i>=0&&i<pool.length))i=0;
+  var i=parseInt(p.get('i')||'0',10); if(!(i>=0))i=0; if(i>=pool.length&&!(window.savantFreeLocked&&window.savantFreeLocked(u,i)))i=0;
   var cur=pool[i], ans=String(cur.ans).toLowerCase(), answered=false;
   var OK='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17.5 19 7"/></svg>';
   var NO='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>';
@@ -4158,6 +4178,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
   next.addEventListener('click',function(){
     if(!answered){check();return;}
     var n=i+1, L=en()?'&lang=en':'', run=p.get('run');
+    if(window.savantFreeLocked&&window.savantFreeLocked(u,n)){location.href='?s=codegate'+L;return;}
     if(n>=pool.length){
       if(run!==null){location.href='?s=run&u='+u+'&i='+(parseInt(run,10)+1)+L;return;}
       location.href='?s=result&u='+u+L;return;
@@ -4192,7 +4213,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
       tray=document.getElementById('ortray'), bank=document.getElementById('orpool'),
       mark=document.getElementById('ormark'), next=document.getElementById('ornext');
   if(!pool.length){kick.textContent='';tray.innerHTML='<span style="font-family:PlexAr;color:var(--ink3)">'+(en()?'No sentences here yet':'لسه مفيش جمل في الوحدة دي')+'</span>';next.style.display='none';return;}
-  var i=parseInt(p.get('i')||'0',10); if(!(i>=0&&i<pool.length))i=0;
+  var i=parseInt(p.get('i')||'0',10); if(!(i>=0))i=0; if(i>=pool.length&&!(window.savantFreeLocked&&window.savantFreeLocked(u,i)))i=0;
   var cur=pool[i], done=false;
   var OK='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17.5 19 7"/></svg>';
   var NO='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>';
@@ -4256,6 +4277,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
   next.addEventListener('click',function(){
     if(!done){check();return;}
     var n=i+1, L=en()?'&lang=en':'', run=p.get('run');
+    if(window.savantFreeLocked&&window.savantFreeLocked(u,n)){location.href='?s=codegate'+L;return;}
     if(n>=pool.length){
       if(run!==null){location.href='?s=run&u='+u+'&i='+(parseInt(run,10)+1)+L;return;}
       location.href='?s=result&u='+u+L;return;
@@ -4289,7 +4311,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
       wi=document.getElementById('qimg');
   if(p.get('p')!==null){passageMode();return;}
   if(!pool.length){kick.textContent='';qel.innerHTML=en()?'<div class="empty"><span class="eic"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#4B2A8C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15.5H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 18.5V5.5"/><path d="M8.5 7.5h6"/></svg></span><b>This unit is being prepared</b><span>Mr Basem is preparing its questions right now. Try another unit or go back home.</span><a class="ebtn" href="?s=home&lang=en">Back to home</a></div>':'<div class="empty"><span class="eic"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#4B2A8C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15.5H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 18.5V5.5"/><path d="M8.5 7.5h6"/></svg></span><b>الوحدة دي لسه بتتجهز</b><span>مستر باسم بيجهّز أسئلة الوحدة دي دلوقتي. جرّب وحدة تانية أو ارجع للرئيسية.</span><a class="ebtn" href="?s=home">رجوع للرئيسية</a></div>';qel.classList.add('en');next.style.display='none';return;}
-  var i=parseInt(p.get('i')||'0',10); if(!(i>=0&&i<pool.length))i=0;
+  var i=parseInt(p.get('i')||'0',10); if(!(i>=0))i=0; if(i>=pool.length&&!(window.savantFreeLocked&&window.savantFreeLocked(u,i)))i=0;
   var cur=pool[i], done=false;
   if(window.savantFreeLocked && window.savantFreeLocked(u, i)){
     cnt.textContent=''; kick.textContent='';
@@ -4393,6 +4415,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
   })();
   next.addEventListener('click',function(){
     var n=i+1, L=en()?'&lang=en':'', run=p.get('run');
+    if(window.savantFreeLocked&&window.savantFreeLocked(u,n)){location.href='?s=codegate'+L;return;}
     if(n>=pool.length){
       if(run!==null){location.href='?s=run&u='+u+'&i='+(parseInt(run,10)+1)+L;return;}
       location.href='?s=result&u='+u+L;return;
@@ -4518,7 +4541,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
       qel=document.getElementById('tfq'), btns=document.getElementById('tfbtns'),
       mark=document.getElementById('tfmark'), next=document.getElementById('tfnext');
   if(!pool.length){qel.textContent=en()?'No true or false questions here yet':'لسه مفيش أسئلة صح وغلط في الوحدة دي';btns.style.display='none';next.style.display='none';return;}
-  var i=parseInt(p.get('i')||'0',10); if(!(i>=0&&i<pool.length))i=0;
+  var i=parseInt(p.get('i')||'0',10); if(!(i>=0))i=0; if(i>=pool.length&&!(window.savantFreeLocked&&window.savantFreeLocked(u,i)))i=0;
   var cur=pool[i], answered=false;
   var OK='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17.5 19 7"/></svg>';
   var NO='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>';
@@ -4585,7 +4608,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
     return 'https://wa.me/201156176205?text='+encodeURIComponent([head,l1,l2,l3,l4].join('\n'));
   }
   if(!pool.length){qel.textContent=en()?'No writing questions here yet':'لسه مفيش أسئلة كتابة حرة في الوحدة دي';ta.style.display='none';next.style.display='none';return;}
-  var i=parseInt(p.get('i')||'0',10); if(!(i>=0&&i<pool.length))i=0;
+  var i=parseInt(p.get('i')||'0',10); if(!(i>=0))i=0; if(i>=pool.length&&!(window.savantFreeLocked&&window.savantFreeLocked(u,i)))i=0;
   var cur=pool[i], sent=false;
   var OK='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17.5 19 7"/></svg>';
   cnt.textContent=window.cntTxt(i,pool);
