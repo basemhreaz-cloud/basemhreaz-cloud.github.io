@@ -783,6 +783,7 @@
       if(b) post();
     }, true);
     window.addEventListener('beforeunload', post);
+    try{ setInterval(post, 3000); }catch(e){}
   })();
 
 

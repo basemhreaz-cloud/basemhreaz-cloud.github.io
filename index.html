@@ -2632,7 +2632,8 @@ function ansKey(){
 function playFeedback(kind,opts){
   opts=opts||{};
   try{var _u=new URLSearchParams(location.search).get('u');
-    if(_u&&window.savantAns)window.savantAns.rec(_u,opts.key||ansKey(),kind==='correct');}catch(e){}
+    if(_u&&window.savantAns)window.savantAns.rec(_u,opts.key||ansKey(),kind==='correct');
+    if(_u&&window.__savantHwRecord)setTimeout(window.__savantHwRecord,0);}catch(e){}
   var res = (kind==='correct') ? window.savantVoice.ok() : window.savantVoice.no();
   if(!res.spoken){
     var v=document.querySelector('.answered .verdict')||document.querySelector('.verdict')||document.querySelector('.answered .mark');
@@ -2939,7 +2940,8 @@ function paint(){
     var q=list[i];
     var same=all.filter(function(x){return x.u===u&&keyOf(x)===keyOf(q);});
     var idx=same.indexOf(q);
-    location.replace('?s='+keyOf(q)+'&u='+u+'&i='+idx+'&run='+i+(lang==='en'?'&lang=en':'')+'&v='+Date.now());
+    var _hw=qs.get('hw')||'';
+    location.replace('?s='+keyOf(q)+'&u='+u+'&i='+idx+'&run='+i+(lang==='en'?'&lang=en':'')+(_hw?('&hw='+encodeURIComponent(_hw)):'')+'&v='+Date.now());
     return;
   }
 
@@ -4894,6 +4896,6 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
   [].forEach.call(document.querySelectorAll('#nav a,#home .icbtn,#home .av,#home .statcard'),function(el){el.style.cursor='pointer';});
 })();
 </script>
-<script src="savant-app.js?v=4"></script>
+<script src="savant-app.js?v=7"></script>
 </body>
 </html>
