@@ -9,6 +9,11 @@
 <meta name="author" content="باسم حريز">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://basemhreaz-cloud.github.io/">
+<link rel="icon" href="/favicon-96.png" sizes="96x96">
+<link rel="icon" href="/favicon-64.png" sizes="64x64">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://podrldtgnxblqfhtvzym.supabase.co" crossorigin>
+<link rel="dns-prefetch" href="https://podrldtgnxblqfhtvzym.supabase.co">
 <link rel="alternate" hreflang="ar" href="https://basemhreaz-cloud.github.io/">
 <link rel="alternate" hreflang="en" href="https://basemhreaz-cloud.github.io/en/">
 <meta property="og:type" content="website">
@@ -1355,7 +1360,7 @@ html[dir="rtl"] #q .pback svg{transform:scaleX(-1)}
   <div class="body">
     <div class="sechead"><b>آخر وحدة شغال عليها</b><button type="button" class="more" data-go="path">كل الوحدات</button></div>
     <div class="next widecard">
-      <div class="wimg"><img class="wphoto" src="img/g1u1/friends.webp" alt=""><span class="wscrim"></span><span class="wpill pill v num">سؤال ٣٩</span></div>
+      <div class="wimg"><img class="wphoto" src="img/g1u1/friends.webp" alt="" loading="lazy" decoding="async"><span class="wscrim"></span><span class="wpill pill v num">سؤال ٣٩</span></div>
       <div class="wtxt">
         <span class="wtag pill">كمّل من هنا</span>
         <h2><i class="en">Welcome to My School</i></h2>
@@ -1913,7 +1918,7 @@ html[dir="rtl"] #q .pback svg{transform:scaleX(-1)}
     </div>
 
 
-    <div class="uwords"><div class="uwt"><img src="img/g1u1/bag.webp" alt=""><span>bag</span></div><div class="uwt"><img src="img/g1u1/book.webp" alt=""><span>book</span></div><div class="uwt"><img src="img/g1u1/chair.webp" alt=""><span>chair</span></div><div class="uwt"><img src="img/g1u1/desk.webp" alt=""><span>desk</span></div><div class="uwt"><img src="img/g1u1/pencil.webp" alt=""><span>pencil</span></div><div class="uwt"><img src="img/g1u1/teacher.webp" alt=""><span>teacher</span></div></div>
+    <div class="uwords"><div class="uwt"><img src="img/g1u1/bag.webp" alt="" loading="lazy" decoding="async"><span>bag</span></div><div class="uwt"><img src="img/g1u1/book.webp" alt="" loading="lazy" decoding="async"><span>book</span></div><div class="uwt"><img src="img/g1u1/chair.webp" alt="" loading="lazy" decoding="async"><span>chair</span></div><div class="uwt"><img src="img/g1u1/desk.webp" alt="" loading="lazy" decoding="async"><span>desk</span></div><div class="uwt"><img src="img/g1u1/pencil.webp" alt="" loading="lazy" decoding="async"><span>pencil</span></div><div class="uwt"><img src="img/g1u1/teacher.webp" alt="" loading="lazy" decoding="async"><span>teacher</span></div></div>
     <div class="uvid">
       <span class="uplay"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
       <div class="uvt"><b>شرح مستر باسم</b><span>فيديو الوحدة كاملة · 19:59</span></div>
@@ -2181,14 +2186,26 @@ var u=new URLSearchParams(location.search).get("u");
 window.SAVANT_Q=window.SAVANT_Q||{};
 if(!u||!/^(g\d+t\du\d+|u\d+)$/.test(u))return;
 try{
-  var s=JSON.parse(localStorage.getItem("savant_session")||"null");
-  var x=new XMLHttpRequest();
-  x.open("POST","https://podrldtgnxblqfhtvzym.supabase.co/rest/v1/rpc/unit_questions",false);
-  x.setRequestHeader("apikey","sb_publishable_KdRGXkDQMREo2NSZL2m2MQ_5mbR1jdv");
-  x.setRequestHeader("Content-Type","application/json");
-  if(s&&s.access_token)x.setRequestHeader("Authorization","Bearer "+s.access_token);
-  x.send(JSON.stringify({p_unit:u}));
-  var l=JSON.parse(x.responseText||"[]");
+  var l=null;
+  /* 1) a copy on the device: opening the same unit again (and every next question) is instant */
+  try{ var _c=localStorage.getItem("savant.qc."+u); if(_c){ var _p=JSON.parse(_c); if(_p&&_p.length)l=_p; } }catch(e){}
+  if(!l){
+    var s=JSON.parse(localStorage.getItem("savant_session")||"null");
+    var x=new XMLHttpRequest();
+    x.open("POST","https://podrldtgnxblqfhtvzym.supabase.co/rest/v1/rpc/unit_questions",false);
+    x.setRequestHeader("apikey","sb_publishable_KdRGXkDQMREo2NSZL2m2MQ_5mbR1jdv");
+    x.setRequestHeader("Content-Type","application/json");
+    if(s&&s.access_token)x.setRequestHeader("Authorization","Bearer "+s.access_token);
+    x.send(JSON.stringify({p_unit:u}));
+    l=JSON.parse(x.responseText||"[]");
+    try{
+      if(Array.isArray(l)&&l.length){
+        localStorage.setItem("savant.qc."+u,JSON.stringify(l));
+        var _ix=[]; for(var _k=0;_k<localStorage.length;_k++){var _kk=localStorage.key(_k); if(_kk&&_kk.indexOf("savant.qc.")===0)_ix.push(_kk);}
+        while(_ix.length>6){ var _old=_ix.shift(); if(_old!=="savant.qc."+u)localStorage.removeItem(_old); }
+      }
+    }catch(e){}
+  }
   if(Array.isArray(l))window.SAVANT_Q.questions=(window.SAVANT_Q.questions||[]).concat(l);
   var _i=parseInt(new URLSearchParams(location.search).get("i")||"0",10);
   var _paid=false; try{_paid=localStorage.getItem("savant.paid")==="1";}catch(e){}

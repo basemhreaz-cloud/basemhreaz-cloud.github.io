@@ -91,13 +91,18 @@
   var SB_DOMAIN = '@students.basemhreaz-cloud.github.io';
 
   function sbSess(){ try{ return JSON.parse(read('savant_session') || 'null'); }catch(e){ return null; } }
-  function sbSetSess(s){ if(s) store('savant_session', JSON.stringify(s)); else drop('savant_session'); }
+  function sbSetSess(s){
+    var prev=null; try{ prev=JSON.parse(localStorage.getItem('savant_session')||'null'); }catch(e){}
+    if(s) store('savant_session', JSON.stringify(s)); else drop('savant_session');
+    /* a different user (or a sign-out) must never read the previous user's cached answers */
+    try{ if(!s || !prev || prev.user_id!==s.user_id){ _sbDrop(); _codeP=null; } }catch(e){}
+  }
   function wipeLocal(){
     ['savant_user','savant_photo','savant_ans','savant_essay','savant_log','savant_ex','savant_hw','savant_hw_done',
      'savant.paid','savant.gl','savant.term_manual','savant.term'].forEach(function(k){ drop(k); });
     try{
       var ls = localStorage, kill = [];
-      for(var i=0;i<ls.length;i++){ var k = ls.key(i); if(k && k.indexOf('savant.unit.') === 0) kill.push(k); }
+      for(var i=0;i<ls.length;i++){ var k = ls.key(i); if(k && (k.indexOf('savant.unit.') === 0 || k.indexOf('savant.qc.') === 0)) kill.push(k); }
       kill.forEach(function(k){ drop(k); });
     }catch(e){}
   }
@@ -113,8 +118,35 @@
     sbSetSess(s);
     return s;
   }
+  /* GET responses are reused for the life of the page: several parts of the app ask for the
+     same profile/settings/redemptions, and each ask was a separate round trip on mobile */
+  var _sbCache = {};
+  /* 60 seconds of memory + sessionStorage: every screen change reloads the page, and each reload
+     used to re-ask the server for the same profile, entitlement, homework, exams and notices. */
+  function _sbGet(key){
+    try{
+      var raw = sessionStorage.getItem('sbc.' + key);
+      if(!raw) return null;
+      var o = JSON.parse(raw);
+      if(!o || (Date.now() - o.t) > 60000) return null;
+      return o.v;
+    }catch(e){ return null; }
+  }
+  function _sbPut(key, v){
+    try{ sessionStorage.setItem('sbc.' + key, JSON.stringify({ t: Date.now(), v: v })); }catch(e){}
+  }
+  function _sbDrop(){
+    _sbCache = {};
+    try{ var ks=[]; for(var i=0;i<sessionStorage.length;i++){ var k=sessionStorage.key(i); if(k && k.indexOf('sbc.')===0) ks.push(k); } ks.forEach(function(k){ sessionStorage.removeItem(k); }); }catch(e){}
+  }
   function sbFetch(path, o){
     o = o || {};
+    var _m = (o.method || 'GET').toUpperCase();
+    if(_m !== 'GET'){ _sbDrop(); }
+    else {
+      var _hit = _sbCache[path] || _sbGet(path);
+      if(_hit){ return Promise.resolve(_hit); }
+    }
     var s = sbSess();
     var h = { 'apikey': SB_KEY, 'Content-Type': 'application/json' };
     if(s && s.access_token && !o.noauth) h['Authorization'] = 'Bearer ' + s.access_token;
@@ -123,7 +155,9 @@
       .then(function(r){
         return r.text().then(function(t){
           var d = null; try{ d = t ? JSON.parse(t) : null; }catch(e){ d = t; }
-          return { ok: r.ok, status: r.status, data: d };
+          var out = { ok: r.ok, status: r.status, data: d };
+          if(_m === 'GET' && r.ok){ _sbCache[path] = out; _sbPut(path, out); }
+          return out;
         });
       });
   }
@@ -342,7 +376,14 @@
   }
 
   /* ---------- free tier: paid state + code sheet ---------- */
+  var _codeP = null;
   function sbHasCode(){
+    if(_codeP) return _codeP;
+    var cached = _sbGet('hasCode');
+    if(cached !== null && typeof cached === 'boolean') return (_codeP = Promise.resolve(cached));
+    return (_codeP = sbHasCodeNow().then(function(v){ _sbPut('hasCode', !!v); return v; }));
+  }
+  function sbHasCodeNow(){
     var s = sbSess(); if(!s) return Promise.resolve(false);
     return sbAuthed('/rest/v1/redemptions?select=id&user_id=eq.' + s.user_id + '&or=(expires_at.is.null,expires_at.gt.' + encodeURIComponent(new Date().toISOString()) + ')&limit=1').then(function(r){
       return !!(r.ok && r.data && r.data.length);
@@ -419,8 +460,24 @@
   }
   sbGetTerms().then(function(t){
     if(!t) return;
+    var had = false; try{ had = !!localStorage.getItem('savant.terms'); }catch(e){}
     applyTermFromSettings(t);
-    if(cacheTerms(t)){ location.replace(location.href); }
+    var changed = cacheTerms(t);
+    /* a real change of the term dates while a returning student is in the app: repaint once,
+       guarded so it can never loop. A first visit has nothing painted from the old dates,
+       so it never reloads (that reload used to download the whole app a second time). */
+    if(changed && had){
+      try{
+        var k = 'savant.terms.reload', last = +(sessionStorage.getItem(k) || 0);
+        var scr = (new URLSearchParams(location.search).get('s') || 'home');
+        if(Date.now() - last > 60000 && /^(home|unit|q|run|practice|path|progress|result|grade|video)$/.test(scr)){
+          sessionStorage.setItem(k, String(Date.now()));
+          location.replace(location.href);
+          return;
+        }
+      }catch(e){}
+    }
+    try{ if(window.paintTermSeg) window.paintTermSeg(); }catch(e){}
   });
 
   /* ---------- teacher admin: moved to /admin/ (the duplicate panel here was removed) ---------- */
@@ -1160,7 +1217,7 @@
   function sess(){ try{ return JSON.parse(localStorage.getItem('savant_session')||'null'); }catch(e){ return null; } }
   window.savantClearUnitCache = function(){
     try{
-      var ks=[]; for(var i=0;i<localStorage.length;i++){ var k=localStorage.key(i); if(k && k.indexOf('savant.unit.')===0) ks.push(k); }
+      var ks=[]; for(var i=0;i<localStorage.length;i++){ var k=localStorage.key(i); if(k && (k.indexOf('savant.unit.')===0 || k.indexOf('savant.qc.')===0)) ks.push(k); }
       ks.forEach(function(k){ localStorage.removeItem(k); });
     }catch(e){}
   };
