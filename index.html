@@ -5215,13 +5215,20 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
     if(!node.parentNode)return;
     node.parentNode.replaceChild(frag,node);
   }
+  /* a label that NAMES a thing (وحدة، درس، ترم، صف) keeps Arabic-Indic digits; a label that
+     COUNTS (عدد أسئلة، نسبة، ترتيب) reads Latin. One place decides it, for the markup and for
+     anything a screen paints later. */
+  var NAME=/(الوحدة|وحدة|الدرس|درس|الترم|ترم|الصف|ابتدائي|إعدادي|كي جي)\s*([0-9]+)/g;
   function fixText(t){
     /* a name is what the student typed: ٠-٩ in it is his text, not a numeral style */
     var _pn=t.parentNode;
     if(_pn&&_pn.closest&&_pn.closest('[data-keep]'))return;
     var v=t.nodeValue;
     if(needs(v))v=cv(v);
+    var named=false;
+    v=v.replace(NAME,function(m,w,d){named=true;return w+' '+d.replace(/[0-9]/g,function(x){return MAP[+x];});});
     if(v!==t.nodeValue)t.nodeValue=v;
+    if(named)return;
     var p=t.parentNode;
     if(p&&p.classList&&p.classList.contains('dnum'))return;
     if(/[0-9]/.test(v))wrapDigits(t);
