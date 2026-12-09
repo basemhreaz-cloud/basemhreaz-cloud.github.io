@@ -669,7 +669,14 @@ bdi{display:inline-block;direction:ltr;unicode-bidi:isolate}
 .xen{font-family:'Bricolage';font-size:14px;line-height:1.6;color:var(--ink2);margin:10px 0 0;padding-top:10px;border-top:1px solid var(--line2)}
 .vttl{font-size:12px;font-weight:700;color:var(--ink3);margin:14px 2px 6px}
 .vh{font-size:20px;font-weight:700;color:var(--ink);margin:0 2px 12px}
-.vbig{position:relative;border-radius:32px;overflow:hidden;height:214px;background:linear-gradient(150deg,#1A1245,#3A2069 55%,#4B2A8C);display:flex;align-items:center;justify-content:center;box-shadow:0 14px 34px rgba(26,18,69,.22)}
+.vbig{position:relative;border-radius:32px;overflow:hidden;height:auto;aspect-ratio:16/9;background:linear-gradient(150deg,#1A1245,#3A2069 55%,#4B2A8C);display:flex;align-items:center;justify-content:center;box-shadow:0 14px 34px rgba(26,18,69,.22)}
+.vcover{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  background:linear-gradient(150deg,#1A1245,#3A2069 55%,#4B2A8C);cursor:pointer;z-index:2}
+.vcover img{width:68px;height:auto;opacity:.96}
+.vcover .vw{font-family:'Bricolage';font-weight:700;font-size:12px;letter-spacing:2.4px;color:#FFF3E8}
+.vcover .vu{font-size:12px;color:rgba(255,243,232,.82)}
+.vcover .vpbtn{width:50px;height:50px;border-radius:16px;background:rgba(255,243,232,.95);display:flex;align-items:center;justify-content:center;margin-top:6px}
+.vcover .vpbtn i{display:block;width:0;height:0;border-left:16px solid #4B2A8C;border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:5px}
 .vbig .pl span{width:60px;height:60px;border-radius:18px;background:rgba(255,243,232,.95);display:flex;align-items:center;justify-content:center}
 .vbig .pl{width:60px;height:60px;border-radius:18px;background:rgba(255,243,232,.95)}
 .vmeta{position:absolute;inset-inline:0;bottom:0;padding:12px 14px;display:flex;align-items:center;gap:8px;background:linear-gradient(transparent,rgba(0,0,0,.55))}
@@ -5153,8 +5160,17 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
       }
       if(vmap&&big&&_paid){
         /* a real player pointed at the file on Releases, never the old videos/ path */
-        big.innerHTML='<video controls playsinline preload="metadata" style="width:100%;display:block;border-radius:16px;background:#0d0a20"'
-          +(vmap.p?(' poster="'+vmap.p+'"'):'')+' src="'+vmap.url+'"></video>';
+        /* the cover is drawn, not a JPEG: sharp at any density, no burned-in text under the control bar */
+        big.innerHTML='<video controls playsinline preload="metadata" style="width:100%;display:block;border-radius:16px;background:#0d0a20" src="'+vmap.url+'"></video>'
+          +'<div class="vcover" id="vcover">'
+          +'<img src="assets/logo-ar-white.webp" alt="" width="132" height="135">'
+          +'<div class="vw">ENGLISH SAVANT</div>'
+          +'<div class="vu">'+((lang==='en')?'Unit ':'الوحدة ')+r0.unitNum+((lang==='en')?' · unit video':' · فيديو الوحدة')+'</div>'
+          +'<span class="vpbtn" aria-hidden="true"><i></i></span></div>';
+        (function(cv,vv){
+          if(!cv||!vv)return;
+          cv.addEventListener('click',function(ev){ev.preventDefault();cv.style.display='none';try{vv.play();}catch(e){}},true);
+        })(big.querySelector('.vcover'),big.querySelector('video'));
         big.style.display='block';
         var vm=vs.querySelector('.vmeta'); if(vm)vm.style.display='none';
         if(cap){cap.style.display='block'; cap.textContent=en?'The whole unit in one video, from the first word to the last example.':'شرح الوحدة كاملة في فيديو واحد، من أول كلمة لآخر مثال.';}
