@@ -185,7 +185,7 @@ html{background:
     linear-gradient(172deg,#FFF8F0 0%,#FFF3E8 46%,#F6EEFB 100%);
   background-attachment:fixed;background-repeat:no-repeat}
 body,#practice,#wq{background:transparent!important}
-#nav{background:rgba(255,255,255,.58);border-top:0;
+#nav{background:rgba(255,248,240,.97);border-top:0;   /* was .58 translucent: page text read through the bar */
   backdrop-filter:blur(18px) saturate(1.25);-webkit-backdrop-filter:blur(18px) saturate(1.25);
   box-shadow:0 -12px 30px -22px rgba(26,18,69,.45)}
 .head{box-shadow:none}
@@ -3399,7 +3399,10 @@ function syncGrade(){
   ids.forEach(function(id,ix){
     var n=unitNumOf(id)||(ix+1); if(!(n>=1&&n<=6))return;
     var r=(window.SAVANT_UNITS||{})[id]||{};
-    PROG.total[n]=r.total||0;
+    /* the number on the card must be what the student can actually answer: the registry total comes
+       from a frozen list in qdata.js and goes stale as soon as questions are added to a unit */
+    var _real=0; try{ var _qs=(window.SAVANT_Q&&window.SAVANT_Q.questions)||[]; for(var _i=0;_i<_qs.length;_i++){ if(_qs[_i].u===id)_real++; } }catch(e){}
+    PROG.total[n]=Math.max(r.total||0,_real);
     var stt=window.savantAns.stat(id);
     PROG.done[n]=stt.done; PROG.wrong[n]=stt.wrong;
   });
