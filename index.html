@@ -4901,7 +4901,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
 
 
 
-<script>(function(){function load(u){return new Promise(function(res){var s=document.createElement("script");s.src="qdata/"+u+".js";s.onload=res;s.onerror=res;document.head.appendChild(s);});}window.__savantLoadQ=load;document.addEventListener("click",function(e){var el=e.target&&e.target.closest?e.target.closest("[data-u]"):null;if(!el)return;var u=el.getAttribute("data-u");if(!u||!window.SAVANT_Q_PENDING||!window.SAVANT_Q_PENDING[u])return;if(el.__rp){el.__rp=false;return;}e.preventDefault();e.stopPropagation();load(u).then(function(){el.__rp=true;el.click();});},true);})();</script><script src="pf.js"></script><script>
+<script src="pf.js"></script><script>
 /* ---- shell navigation: bottom bar, "see all" links, header buttons, stat cards ---- */
 (function(){
   var q=new URLSearchParams(location.search);
@@ -4921,6 +4921,6 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
   [].forEach.call(document.querySelectorAll('#nav a,#home .icbtn,#home .av,#home .statcard'),function(el){el.style.cursor='pointer';});
 })();
 </script>
-<script src="savant-app.js?v=23"></script>
+<script src="savant-app.js?v=24"></script>
 </body>
 </html>
