@@ -957,26 +957,39 @@
     var d = openSheet(
       '<div class="shhead"><b>' + (en ? 'Change password' : 'تغيير كلمة السر') + '</b><button class="sh-x" type="button" aria-label="' + (en?'Close':'إغلاق') + '">&times;</button></div>' +
       '<div class="shbody">' +
-        '<div class="frow2"><span class="flab">' + (en ? 'New password' : 'كلمة السر الجديدة') + '</span><input class="fval" id="pw1" type="password" placeholder="' + (en?'8 characters or more':'٨ حروف على الأقل') + '"></div>' +
-        '<div class="frow2"><span class="flab">' + (en ? 'Repeat it' : 'كرّرها') + '</span><input class="fval" id="pw2" type="password"></div>' +
+        '<div class="frow2"><span class="flab">' + (en ? 'Current password' : 'كلمة السر الحالية') + '</span><input class="fval" id="pw0" type="password" autocomplete="current-password" placeholder="••••••••"></div>' +
+        '<div class="frow2"><span class="flab">' + (en ? 'New password' : 'كلمة السر الجديدة') + '</span><input class="fval" id="pw1" type="password" autocomplete="new-password" placeholder="' + (en?'8 characters or more':'٨ حروف على الأقل') + '"></div>' +
+        '<div class="frow2"><span class="flab">' + (en ? 'Repeat it' : 'كرّرها') + '</span><input class="fval" id="pw2" type="password" autocomplete="new-password"></div>' +
         '<div class="ferr" id="pw-err"></div>' +
       '</div>' +
       '<div class="shfoot"><button class="cta" id="pw-save" type="button">' + (en ? 'Save' : 'حفظ') + '</button></div>'
     );
     d.querySelector('#pw-save').addEventListener('click', function(){
+      var cur = d.querySelector('#pw0').value || '';
       var a = d.querySelector('#pw1').value || '', b = d.querySelector('#pw2').value || '';
+      /* من غير كلمة السر الحالية أي حد بيفتح الموبايل بيقفل صاحب الحساب بره */
+      if(cur.length < 6){ err('pw-err', en ? 'Enter your current password.' : 'اكتب كلمة السر الحالية.'); return; }
       if(a.length < 8){ err('pw-err', en ? 'Password must be 8 characters or more.' : 'كلمة السر ٨ حروف على الأقل.'); return; }
       if(a !== b){ err('pw-err', en ? 'The two passwords are not the same.' : 'كلمتين السر مش زي بعض.'); return; }
+      if(a === cur){ err('pw-err', en ? 'The new password is the same as the old one.' : 'كلمة السر الجديدة زي القديمة.'); return; }
       var s0 = sbSess();
       if(!s0 || !s0.access_token){ err('pw-err', en ? 'Sign in again first.' : 'سجّل دخول تاني الأول.'); return; }
+      var u0 = getUser() || {}, ph = digits(u0.phone || '');
+      if(!ph){ err('pw-err', en ? 'Your number is not on this device. Sign out and in again.' : 'رقمك مش محفوظ على الجهاز. اخرج وادخل تاني.'); return; }
       var btn = d.querySelector('#pw-save'); btn.disabled = true;
-      sbFetch('/auth/v1/user', { method: 'PUT', body: { password: a } }).then(function(r){
-        btn.disabled = false;
-        if(!r.ok){ err('pw-err', sbMsg(r)); return; }
-        var u = getUser() || {}; delete u.pass; setUser(u);
-        closeSheet();
-        toast(en ? 'Password changed' : 'كلمة السر اتغيرت');
-      }).catch(function(){ btn.disabled = false; err('pw-err', en ? 'Something went wrong. Try again.' : 'حصلت مشكلة، جرّب تاني.'); });
+      var back = function(msg){ btn.disabled = false; err('pw-err', msg); };
+      /* التحقق من كلمة السر الحالية على السيرفر: تسجيل دخول بنفس الرقم وكلمة السر القديمة */
+      sbFetch('/auth/v1/token?grant_type=password', { method: 'POST', noauth: true, body: { email: ph + SB_DOMAIN, password: cur } }).then(function(v){
+        if(!v || !v.ok){ back(en ? 'The current password is wrong.' : 'كلمة السر الحالية مش صح.'); return; }
+        sbSaveSession(v.data);
+        return sbFetch('/auth/v1/user', { method: 'PUT', body: { password: a } }).then(function(r){
+          btn.disabled = false;
+          if(!r.ok){ err('pw-err', sbMsg(r)); return; }
+          var u = getUser() || {}; delete u.pass; setUser(u);
+          closeSheet();
+          toast(en ? 'Password changed' : 'كلمة السر اتغيرت');
+        });
+      }).catch(function(){ back(en ? 'Something went wrong. Try again.' : 'حصلت مشكلة، جرّب تاني.'); });
     });
   }
 
