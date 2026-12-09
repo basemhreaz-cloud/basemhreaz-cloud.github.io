@@ -220,7 +220,14 @@
         var curG = window.savantGrade.get(), curT = window.savantGrade.term.get();
         var changed = (curG !== p.grade) || (p.term && curT !== p.term);
         window.savantGrade.set(p.grade);
-        if(p.term) window.savantGrade.term.set(p.term);
+        if(p.term){
+          window.savantGrade.term.set(p.term);
+          try{ localStorage.setItem('savant.term_manual', JSON.stringify({ g: p.grade, t: p.term })); }catch(e){}
+        } else {
+          /* الحساب على «تلقائي»: امسح أي اختيار قديم وامشي على التواريخ */
+          try{ localStorage.removeItem('savant.term_manual'); }catch(e){}
+          var _aT = autoTermNow(); if(_aT) window.savantGrade.term.set(_aT);
+        }
         /* a grade whose content lives in one term only: force that term */
         var avT = (window.savantGrade.terms ? window.savantGrade.terms(p.grade) : []);
         if(avT.length === 1 && window.savantGrade.term.get() !== avT[0]){
