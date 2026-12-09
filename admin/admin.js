@@ -39,15 +39,16 @@
       var rows=r.data||[];
       $('codesEmpty').textContent=rows.length?'':'مفيش أكواد.';
       tb.innerHTML=rows.map(function(c){
+        /* only an issued code can be redeemed: an unissued row is stock, not a working code */
         var st='<span class="pill ok">متاح</span>';
         if(c.revoked)st='<span class="pill bad">ملغي</span>';
         else if(c.uses>=c.max_uses)st='<span class="pill bad">مستخدم</span>';
-        else if(c.issued_at)st='<span class="pill warn">اتسلّم</span>';
+        else if(!c.issued_at)st='<span class="pill bad">مش مفعّل</span>';
         var who=c.used_by_name||'—';
         var when=fmt(c.used_at||c.created_at);
         return '<tr><td>'+(c.seq||'—')+'</td><td><span class="code">'+esc(c.code)+'</span></td><td>'+st+'</td>'+
           '<td>'+esc(who)+'<div class="muted" style="font-size:11px">'+when+'</div></td>'+
-          '<td><button class="copy" data-c="'+esc(c.code)+'">انسخ</button></td></tr>';
+          '<td>'+(c.issued_at&&!c.revoked&&c.uses<c.max_uses?('<button class="copy" data-c="'+esc(c.code)+'">انسخ</button>'):'<span class="muted">—</span>')+'</td></tr>';
       }).join('');
       [].forEach.call(tb.querySelectorAll('[data-c]'),function(b){b.addEventListener('click',function(){copy(b.getAttribute('data-c'));b.textContent='اتنسخ';});});
     });

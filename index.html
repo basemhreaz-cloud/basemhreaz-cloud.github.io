@@ -2164,14 +2164,22 @@ window.cntTxt=function(i,pool,label){
   var names={mcq:['اختيار من متعدد','multiple choice'],tf:['صح وغلط','true or false'],typein:['كتابة الكلمة','type the word'],reorder:['ترتيب الجملة','word order'],unscramble:['ترتيب الحروف','letter order'],picpick:['اختيار الصورة','picture choice'],essay:['كتابة','writing']};
   var t=(k===1&&pool[0])?pool[0].t:'';
   var nm=(label&&label.length===2)?label:(names[t]||['اختيار','choice']);
+  /* the count is always the questions the student can open in the whole unit, never one type */
+  var _u=new URLSearchParams(location.search).get('u')||'';
+  var _ALL=(((window.SAVANT_Q||{}).questions)||[]).filter(function(x){return x.u===_u;});
+  var _den=_ALL.length||(pool||[]).length;
+  var _reg=(window.SAVANT_UNITS||{})[_u]||{};
+  var _tot=_reg.total||_den;
+  var _free=false; try{_free=localStorage.getItem('savant.paid')!=='1';}catch(err){_free=true;}
+  var _note=(_free&&_den<_tot)?(e?' free':' متاحين مجاناً'):'';
   var rp=new URLSearchParams(location.search).get('run');
   if(rp!==null){
-    var uu=new URLSearchParams(location.search).get('u')||'';
-    var reg=(window.SAVANT_UNITS||{})[uu]||{};
-    var tot=reg.total||(pool||[]).length, pos=parseInt(rp,10)+1;
-    return e?('Question '+pos+' of '+tot+' · '+nm[1]):('سؤال '+ad(pos)+' من '+ad(tot)+' · '+nm[0]);
+    var pos=parseInt(rp,10)+1;
+    return e?('Question '+pos+' of '+_den+_note+' · '+nm[1]):('سؤال '+ad(pos)+' من '+ad(_den)+_note+' · '+nm[0]);
   }
-  return e?((i+1)+' of '+(pool||[]).length+' · '+nm[1]):('سؤال '+ad(i+1)+' من '+ad((pool||[]).length)+' · '+nm[0]);
+  var _cur=(pool||[])[i];
+  var _pos=(_cur&&_ALL.length&&_ALL.indexOf(_cur)>=0)?(_ALL.indexOf(_cur)+1):(i+1);
+  return e?(_pos+' of '+_den+_note+' · '+nm[1]):('سؤال '+ad(_pos)+' من '+ad(_den)+_note+' · '+nm[0]);
 };
 </script>
 
@@ -2180,7 +2188,7 @@ window.cntTxt=function(i,pool,label){
 window.savantFreeLocked=window.savantFreeLocked||function(u,i){try{if(localStorage.getItem("savant.paid")==="1")return false;}catch(e){}return i>=4;};</script>
 
 <script src="qdata.js"></script>
-<script src="savant-t1.js?v=42"></script>
+<script src="savant-t1.js?v=43"></script>
 
 <script>(function(){
 /* unit questions come from the server; this runs before the quiz code so a direct ?u= link has its questions */
@@ -3073,6 +3081,7 @@ function paint(){
   document.addEventListener('click',function(e){
     var b=e.target.closest&&e.target.closest('.qfoot .cta'); if(!b)return;
     var sc=document.querySelector('.screen.on');
+    if(sc&&sc.id==='picq')return; /* the picture screen owns its own next button */
     if(sc&&sc.id==='fill'&&!sc.classList.contains('answered'))return; /* fill runs its own check first */
     e.preventDefault(); e.stopPropagation();
     var nx=n+1; if(nx>=list2.length)nx=0;
@@ -3562,7 +3571,19 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
   if(withImg.length)i=Math.min(i,withImg.length-1);
   var q=withImg[i]||null;
   var grid=document.getElementById('pgrid');
-  if(!q){var ql0=document.getElementById('pql'); if(ql0)ql0.textContent='No pictures in this unit yet.'; return;}
+  if(!q){var ql0=document.getElementById('pql'); if(ql0)ql0.textContent='مفيش أسئلة صور في الوحدة دي.'; return;}
+  /* the next button belongs to this screen: move to the next picture question, or back to the unit */
+  (function(){
+    var fb=sc.querySelector('.qfoot .cta'); if(!fb)return;
+    var nx2=fb.cloneNode(true); fb.parentNode.replaceChild(nx2,fb);
+    nx2.addEventListener('click',function(ev){
+      ev.preventDefault(); ev.stopPropagation();
+      if(!sc.classList.contains('answered'))return;
+      var ni=i+1;
+      if(ni<withImg.length){ location.search='?s=picq&u='+u+'&i='+ni+(en()?'&lang=en':'')+'&v='+Date.now(); }
+      else { location.search='?s=unit&u='+u+(en()?'&lang=en':''); }
+    },true);
+  })();
   var wordOf0={}; withImg.forEach(function(x){if(x.ans&&!wordOf0[x.img])wordOf0[x.img]=x.ans;});
   var word=wordOf0[q.img]||String(q.img).split('.').pop();
 
@@ -3600,10 +3621,15 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
   var ql=document.getElementById('pql'); if(ql)ql.textContent='Which picture shows "'+word+'"?';
 
   function numbers(){
-    var num=all.indexOf(q)+1, pv=total?Math.round(num/total*100):0;
+    /* the count the student sees is the questions they can actually open, never the whole book */
+    var av=all.length||total, _free=false;
+    try{_free=localStorage.getItem('savant.paid')!=='1';}catch(e){_free=true;}
+    var den=(_free&&av<total)?av:total;
+    var num=all.indexOf(q)+1, pv=den?Math.round(num/den*100):0;
     var l=sc.querySelector('.qprog .l');
     if(l){var sp=l.querySelectorAll('span');
-      sp[0].innerHTML=(en()?'Question ':'سؤال ')+'<b class="num">'+ad(num)+'</b>'+(en()?' of ':' من ')+'<b class="num">'+ad(total)+'</b>';
+      sp[0].innerHTML=(en()?'Question ':'سؤال ')+'<b class="num">'+ad(num)+'</b>'+(en()?' of ':' من ')+'<b class="num">'+ad(den)+'</b>'
+        +((_free&&av<total)?(en()?' free':' متاحين مجاناً'):'');
       sp[1].innerHTML='<bdi>'+pc(pv)+'</bdi>';}
     var bar=sc.querySelector('.qprog .track i'); if(bar)bar.style.width=pv+'%';
     var pill=sc.querySelector('.qcard .pill.v'); if(pill)pill.textContent=(en()?'Question ':'سؤال ')+ad(num);
@@ -5028,6 +5054,6 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
   [].forEach.call(document.querySelectorAll('#nav a,#home .icbtn,#home .av,#home .statcard'),function(el){el.style.cursor='pointer';});
 })();
 </script>
-<script src="savant-app.js?v=42"></script>
+<script src="savant-app.js?v=43"></script>
 </body>
 </html>

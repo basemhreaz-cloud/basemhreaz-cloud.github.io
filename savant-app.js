@@ -678,11 +678,22 @@
       cgOk.disabled = true;
       sbRedeem(code).then(function(r){
         cgOk.disabled = false;
-        if(!r || !r.ok){ cgErr(en ? 'This code is not valid or already used.' : 'الكود مش صح أو مستخدم قبل كده.'); return; }
+        /* a code only counts when the server hands back a real expiry: a null body means
+           the redemption did not happen, so never show the student a paid account */
+        var exp = (r && r.ok && (typeof r.data === 'string' || typeof r.data === 'number')) ? r.data : null;
+        if(!exp){
+          var msg = (r && r.data && (r.data.message || r.data.hint || r.data.details)) || '';
+          if(/not issued/i.test(msg)) cgErr(en ? 'This code has not been activated by the teacher yet.' : 'الكود ده لسه متفعّلش من المدرس.');
+          else cgErr(en ? 'This code is not valid or already used.' : 'الكود مش صح أو مستخدم قبل كده.');
+          return;
+        }
         cgErr('');
         try{ localStorage.setItem('savant.paid','1'); }catch(_){}
         try{ var u0 = getUser() || {}; u0.code = code; setUser(u0); }catch(_){}
-        go('onboard');
+        var _g = null; try{ _g = localStorage.getItem('savant.grade'); }catch(_){}
+        if(window.savantClearUnitCache){ try{ window.savantClearUnitCache(); }catch(_){} }
+        if(window.refreshEntitlement){ try{ window.refreshEntitlement(); }catch(_){} }
+        go(_g ? 'home' : 'onboard');
       }).catch(function(){ cgOk.disabled = false; cgErr(en ? 'Something went wrong.' : 'حصلت مشكلة، جرّب تاني.'); });
     };
     cgOk.addEventListener('click', cgEnter);
