@@ -3073,7 +3073,9 @@ function paint(){
     if(sc&&sc.id==='fill'&&!sc.classList.contains('answered'))return; /* fill runs its own check first */
     e.preventDefault(); e.stopPropagation();
     var nx=n+1; if(nx>=list2.length)nx=0;
-    location.search='?s=run&u='+u2+'&i='+nx+(lang==='en'?'&lang=en':'')+'&v='+Date.now();
+    var _nru=(window.savantRunUrl?window.savantRunUrl(u2,nx):null);
+    if(_nru){ location.search=_nru; }
+    else { location.search='?s=run&u='+u2+'&i='+nx+(lang==='en'?'&lang=en':'')+'&v='+Date.now(); }
   },true);
 })();
 </script>
@@ -3661,9 +3663,26 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
               p4:{1:[],2:['g4t2u1','g4t2u2','g4t2u3','g4t2u4','g4t2u5','g4t2u6']},
               p5:{1:[],2:['g5t2u1','g5t2u2','g5t2u3','g5t2u4','g5t2u5']},
               p6:{1:[],2:['g6t2u1','g6t2u2','g6t2u3','g6t2u4','g6t2u5']}};
-  var TKEY='savant.term';
-  function termOf(g){try{var t=parseInt(localStorage.getItem(TKEY),10);var _g=g||stored();return (t===2&&TERMS[_g])?2:1;}catch(e){return 1;}}
-  function setTerm(t){try{localStorage.setItem(TKEY,String(t));}catch(e){}}
+  /* the term belongs to the grade: a student who picked term 2 in p1 must not carry it into p2 */
+  function tkey(g){return 'savant.term.'+g;}
+  function termOf(g){
+    var _g=g||stored(), T=TERMS[_g], t=1;
+    try{
+      var v=parseInt(localStorage.getItem(tkey(_g)),10);
+      if(v===1||v===2){ t=v; }
+      else {
+        /* one-time migration of the old single key, only for the grade the student is on now */
+        var old=parseInt(localStorage.getItem('savant.term'),10);
+        if(old===2){ t=2; localStorage.setItem(tkey(_g),'2'); }
+      }
+    }catch(e){}
+    if(!T) return t;
+    /* never hand back a term this grade has no units in: the picker and the welcome line
+       must say the same term the unit list is built from */
+    if(!(T[t]||[]).length){ var other=(t===2?1:2); if((T[other]||[]).length) return other; }
+    return t;
+  }
+  function setTerm(t){try{localStorage.setItem(tkey(stored()),String(t));}catch(e){}}
   function unitsOf(g){
     var T=TERMS[g]; if(!T)return UNITS_OF[g]||[];
     var t=termOf(g), list=T[t]||[];
@@ -4984,6 +5003,6 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
   [].forEach.call(document.querySelectorAll('#nav a,#home .icbtn,#home .av,#home .statcard'),function(el){el.style.cursor='pointer';});
 })();
 </script>
-<script src="savant-app.js?v=39"></script>
+<script src="savant-app.js?v=40"></script>
 </body>
 </html>

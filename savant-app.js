@@ -103,7 +103,7 @@
      'savant_sess'].forEach(function(k){ drop(k); });   /* savant_sess: session key left by an older build, still holds a token */
     try{
       var ls = localStorage, kill = [];
-      for(var i=0;i<ls.length;i++){ var k = ls.key(i); if(k && (k.indexOf('savant.unit.') === 0 || k.indexOf('savant.qc.') === 0)) kill.push(k); }
+      for(var i=0;i<ls.length;i++){ var k = ls.key(i); if(k && (k.indexOf('savant.unit.') === 0 || k.indexOf('savant.qc.') === 0 || k.indexOf('savant.term_manual.') === 0 || k.indexOf('savant.term.') === 0)) kill.push(k); }
       kill.forEach(function(k){ drop(k); });
     }catch(e){}
   }
@@ -143,7 +143,19 @@
   function sbFetch(path, o){
     o = o || {};
     var _m = (o.method || 'GET').toUpperCase();
-    if(_m !== 'GET'){ _sbDrop(); }
+    if(_m !== 'GET'){
+      /* a write only invalidates its own table: wiping everything made every screen change
+         re-ask the server for the profile, homework, exams and notices all over again */
+      var _tbl = (path.match(/\/rest\/v1\/([a-z_]+)/) || [])[1] || '';
+      if(!_tbl || _tbl === 'rpc'){ _sbDrop(); }
+      else {
+        for(var _k in _sbCache){ if(_k.indexOf('/rest/v1/' + _tbl) > -1) delete _sbCache[_k]; }
+        try{
+          var _ks=[]; for(var _i=0;_i<sessionStorage.length;_i++){ var _kk=sessionStorage.key(_i); if(_kk && _kk.indexOf('sbc./rest/v1/' + _tbl) === 0) _ks.push(_kk); }
+          _ks.forEach(function(k){ sessionStorage.removeItem(k); });
+        }catch(e){}
+      }
+    }
     else {
       var _key = path.replace(/gt\.\d{4}-\d\d-\d\dT[\d:.]+Z/g, 'gt.TS');
     var _hit = _sbCache[_key] || _sbGet(_key);
@@ -263,27 +275,43 @@
   }
   function paintTermSeg(){
     var segT = $('segTerm'); if(!segT || !window.savantGrade) return;
-    var man = termManual(), g = window.savantGrade.get();
-    var mode = (man && man.g === g && (man.t === 1 || man.t === 2)) ? man.t : 0;
+    var g = window.savantGrade.get(), man = termManual(g);
+    var mode = (man && (man.t === 1 || man.t === 2)) ? man.t : 0;
     [].forEach.call(segT.querySelectorAll('span[data-t]'), function(sp){
       sp.classList.toggle('on', (+sp.getAttribute('data-t')) === mode);
     });
     var _sd = $('term-sd'), cur = window.savantGrade.term.get(g);
     if(_sd) _sd.textContent = (cur === 2) ? 'الترم الثاني' : 'الترم الأول';
   }
-  function termManual(){
-    try{ return JSON.parse(localStorage.getItem('savant.term_manual') || 'null'); }catch(e){ return null; }
+  /* the manual term pick belongs to the grade: picking term 2 in p1 must not follow the
+     student into p2, and visiting another grade must not wipe the choice they made */
+  function termManual(g){
+    var _g = g || (window.savantGrade ? window.savantGrade.get() : '');
+    try{
+      var v = localStorage.getItem('savant.term_manual.' + _g);
+      if(v === '1' || v === '2') return { g: _g, t: +v };
+      var old = JSON.parse(localStorage.getItem('savant.term_manual') || 'null');
+      if(old && old.g === _g && (old.t === 1 || old.t === 2)){
+        localStorage.setItem('savant.term_manual.' + _g, String(old.t));
+        localStorage.removeItem('savant.term_manual');
+        return { g: _g, t: old.t };
+      }
+    }catch(e){}
+    return null;
+  }
+  function setTermManual(g, t){
+    try{
+      if(t === 1 || t === 2) localStorage.setItem('savant.term_manual.' + g, String(t));
+      else localStorage.removeItem('savant.term_manual.' + g);
+    }catch(e){}
   }
   function applyTermFromSettings(t){
     if(!window.savantGrade) return;
     var auto = autoTermNow(); if(auto === null) return;
     try{
-      var g = window.savantGrade.get(), man = termManual();
+      var g = window.savantGrade.get(), man = termManual(g);
       /* اختيار الطالب اليدوي بيفضل زي ما هو ومبيتغيرش لوحده لما التاريخ يقلب */
-      if(man && man.g === g && (man.t === 1 || man.t === 2)){
-        window.savantGrade.term.set(man.t); return;
-      }
-      if(man){ localStorage.removeItem('savant.term_manual'); }
+      if(man && (man.t === 1 || man.t === 2)){ window.savantGrade.term.set(man.t); return; }
       window.savantGrade.term.set(auto);
     }catch(e){}
   }
@@ -294,13 +322,11 @@
         var curG = window.savantGrade.get(), curT = window.savantGrade.term.get();
         var changed = (curG !== p.grade) || (p.term && curT !== p.term);
         window.savantGrade.set(p.grade);
-        if(p.term){
-          window.savantGrade.term.set(p.term);
-          try{ localStorage.setItem('savant.term_manual', JSON.stringify({ g: p.grade, t: p.term })); }catch(e){}
-        } else {
-          /* الحساب على «تلقائي»: امسح أي اختيار قديم وامشي على التواريخ */
-          try{ localStorage.removeItem('savant.term_manual'); }catch(e){}
-          var _aT = autoTermNow(); if(_aT) window.savantGrade.term.set(_aT);
+        /* الترم على السيرفر واحد لكل الصفوف، فمينفعش يتحمّل على الصف الحالي:
+           لو الطالب اختار الترم التاني في أولى ابتدائي، الخادم بيرجّع 2 وهو في تانية.
+           الاختيار بقى محفوظ للصف نفسه على الجهاز، والسيرفر بيتستخدم في الأونبوردنق بس. */
+        if(!termManual(p.grade)){
+          var _aT2 = autoTermNow(); if(_aT2) window.savantGrade.term.set(_aT2);
         }
         /* a grade whose content lives in one term only: force that term */
         var avT = (window.savantGrade.terms ? window.savantGrade.terms(p.grade) : []);
@@ -1008,12 +1034,12 @@
       if(_nt === 0 || _nt === 1 || _nt === 2){
         var _tg = window.savantGrade.get();
         if(_nt === 0){
-          try{ localStorage.removeItem('savant.term_manual'); }catch(err){}
+          setTermManual(_tg, null);
           var _au = autoTermNow(); if(_au) window.savantGrade.term.set(_au);
           try{ sbPatchProfile({ term: null }); }catch(err){}
         } else {
           window.savantGrade.term.set(_nt);
-          try{ localStorage.setItem('savant.term_manual', JSON.stringify({ g: _tg, t: _nt })); }catch(err){}
+          setTermManual(_tg, _nt);
           try{ sbPatchProfile({ term: _nt }); }catch(err){}
         }
         paintTermSeg();
