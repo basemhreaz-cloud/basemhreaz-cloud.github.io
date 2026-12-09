@@ -3048,7 +3048,7 @@ function paint(){
         +'<a class="wa" href="https://wa.me/201156176205" target="_blank" rel="noopener">'
         +'<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2Zm5.2 14.1c-.2.6-1.2 1.1-1.7 1.1-.5 0-2.1-.2-4-1.8-1.6-1.4-2.1-2.9-2.2-3.4-.1-.5.3-1.2.6-1.5.2-.2.4-.3.6-.3h.5c.2 0 .3 0 .5.4l.6 1.5c.1.2 0 .4-.1.5l-.4.5c-.1.2-.2.3 0 .6.2.3.7 1 1.4 1.5.9.7 1.3.8 1.6.9.2.1.4 0 .5-.1l.6-.7c.1-.2.3-.2.5-.1l1.4.7c.2.1.4.2.4.3.1.2.1.8-.2 1.4Z"/></svg>'
         +((lang==='en')?'Get a code on WhatsApp':'هات كود على واتساب')+'</a>'
-        +'<p style="margin:14px 0 0"><a href="?s=code'+(lang==='en'?'&lang=en':'')+'" style="color:var(--brand);font-weight:700;text-decoration:none">'+((lang==='en')?'I already have a code':'معايا كود بالفعل')+'</a></p></div>';
+        +'<p style="margin:14px 0 0"><a href="#" onclick="if(window.savantCodeSheet){window.savantCodeSheet();}return false;" style="color:var(--brand);font-weight:700;text-decoration:none">'+((lang==='en')?'I already have a code':'معايا كود بالفعل')+'</a></p></div>';
       cap.textContent=(lang==='en')?'':'الشرح مفتوح لصاحب الكود، والتمارين مفتوحة للكل.';
       var fh=vi.querySelector('.fhint'); if(fh)fh.style.display='none';
       var bar=vi.querySelector('.bar'); if(bar)bar.style.display='none';
