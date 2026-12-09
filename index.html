@@ -572,7 +572,7 @@ html[dir="rtl"] .wph{text-align:right}
 .frow2 input.fval{background:none;border:0;outline:none;font-family:inherit;font-size:16px;font-weight:600;color:var(--ink);width:100%;padding:0;text-align:start}
 .frow2 input.fval::placeholder{color:var(--ink3);font-weight:400}
 .sh{position:fixed;inset:0;z-index:80;display:flex;align-items:flex-end;background:rgba(20,14,40,.44)}
-.shcard{width:100%;background:var(--pane-fb,#fff);border-radius:26px 26px 0 0;padding:14px 16px calc(18px + env(safe-area-inset-bottom,0px));box-shadow:0 -18px 40px -24px rgba(26,18,69,.55);max-height:92dvh;overflow-y:auto}
+.shcard{width:100%;background:var(--sheet,#FFF8F0);border-radius:26px 26px 0 0;padding:14px 16px calc(18px + env(safe-area-inset-bottom,0px));box-shadow:0 -18px 40px -24px rgba(26,18,69,.55);max-height:92dvh;overflow-y:auto}
 .shhead{display:flex;align-items:center;justify-content:space-between;padding:4px 2px 10px}
 .shhead b{font-size:16px;font-weight:700;color:var(--ink)}
 .sh-x{border:0;background:none;font-size:26px;line-height:1;color:var(--ink2);cursor:pointer;padding:0 6px}
@@ -581,6 +581,8 @@ html[dir="rtl"] .wph{text-align:right}
 .shpick{font-size:13px;font-weight:700;color:var(--brand);cursor:pointer;padding:8px 0}
 .shfoot{padding-top:12px}
 .shtx{font-size:14px;line-height:1.9;color:var(--ink2);margin:2px 2px 6px}
+html{--sheet:#FFF8F0}
+html[data-theme="dark"]{--sheet:#170F33}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--navpad) + 6px);background:var(--brand);color:var(--brand-ink);padding:10px 16px;border-radius:14px;font-size:13px;font-weight:700;z-index:90;box-shadow:0 12px 26px -16px rgba(26,18,69,.6)}
 .ferr{display:none;font-size:12px;font-weight:700;color:#C0392B;margin:8px 2px 0;line-height:1.6}
 .seg span{cursor:pointer;-webkit-user-select:none;user-select:none}
