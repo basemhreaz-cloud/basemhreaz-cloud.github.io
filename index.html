@@ -3238,7 +3238,7 @@ function paint(){
     vi.querySelector('.vttl').textContent=((lang==='en')?'Unit '+(_rr?_rr.unitNum:UN[u3]):'الوحدة '+(_rr?_rr.unitNum:U[u3]))+' · '+((lang==='en')?'Unit video':'فيديو الوحدة');
     vi.querySelector('.vh').textContent=_rr?_rr.title:T[u3];
     var _gc=vi.querySelector('#gradeChip'); if(_gc&&_rr)_gc.textContent=_rr.gradeAr;
-    if(!vd&&hasCode){big.outerHTML='<div class="vplay" id="vplay" style="display:flex;align-items:center;justify-content:center;min-height:180px;background:var(--brand-soft);border-radius:18px"><span style="font-family:PlexAr;font-size:14px;color:var(--ink2);padding:0 18px;text-align:center">'+((lang==='en')?'The video for this unit is not uploaded yet.':'فيديو الوحدة دي لسه مش مرفوع.')+'</span></div>';}
+    /* a unit with no video is announced once, by the empty state further down: no message here */
     if(hasCode){
       big.outerHTML='<div class="vplay" id="vplay"><img src="'+vd.p+'" alt="">'
         +'<div class="soon"><b>'+((lang==='en')?'Video coming soon':'الفيديو قريبًا')+'</b></div></div>';
@@ -5165,7 +5165,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
         var lk=vs.querySelector('.vlock'); if(lk&&lk.parentNode)lk.parentNode.removeChild(lk);
         if(big)big.style.display='none';
         if(cap)cap.style.display='none';
-        if(hint)hint.textContent=en?'This unit has no video yet.':'فيديو الوحدة دي لسه ما اترفعش.';
+        if(hint){hint.textContent='';hint.style.display='none';}
         if(!vs.querySelector('.vempty')){
           var em=document.createElement('div'); em.className='vempty';
           em.style.cssText='background:#fff;border:1px solid #EFE2D6;border-radius:18px;padding:22px 18px;text-align:center;margin:6px 0 14px';
