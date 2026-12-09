@@ -302,6 +302,33 @@ body.sc .head{margin-top:-52px}
 .nav.s2 a .iset.i2{display:flex}
 
 
+
+/* progress v2 */
+#progress .qwrap{padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
+#progress .pg-hero .hs,#progress .pg-hero .hf{color:#4A3F6B!important;opacity:.92}
+#progress .pg-hero .hb{background:rgba(75,42,140,.14)!important}
+#progress .pg-hero .hb i{background:linear-gradient(90deg,#4B2A8C,#7B54D6)!important}
+
+.seg3{display:flex;gap:6px;margin:14px 0 12px;padding:5px;border-radius:20px;background:rgba(255,255,255,.42);box-shadow:0 10px 24px -20px rgba(26,18,69,.5)}
+.seg3 button{flex:1 1 0;display:flex;align-items:center;justify-content:center;gap:5px;padding:9px 4px;border:0;border-radius:15px;background:transparent;font-family:PlexAr;font-size:11.5px;font-weight:600;color:var(--ink2);cursor:pointer}
+.seg3 button.on{background:#fff;color:var(--brand);box-shadow:0 8px 18px -14px rgba(26,18,69,.7)}
+.seg3 svg{flex:0 0 auto}
+#progress .pg-hero{background:linear-gradient(180deg,rgba(255,255,255,.66) 0%,rgba(255,255,255,.9) 100%)!important;border-radius:26px;padding:16px 16px 14px;box-shadow:0 22px 44px -30px rgba(26,18,69,.5);color:var(--ink)!important}
+.pghead{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#progress .pg-hero .hn{font-family:PlexAr;font-size:34px;font-weight:700;color:var(--ink)!important;line-height:1}
+.pchip{font-family:PlexAr;font-size:11px;padding:6px 10px;border-radius:12px;background:rgba(75,42,140,.10);color:var(--brand);font-weight:600}
+.pgtb{display:flex;align-items:flex-end;gap:8px;height:96px;margin:14px 0 6px}
+.pgtb i{flex:1 1 0;border-radius:9px;background:rgba(75,42,140,.18);min-height:8px}
+.pgtb i.now{background:linear-gradient(180deg,#4B2A8C,#1A1245)}
+.pgdays{display:flex;gap:8px;margin-bottom:8px}
+.pgdays span{flex:1 1 0;text-align:center;font-family:PlexAr;font-size:9px;color:var(--ink2);opacity:.8}
+.grid22{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 0 6px}
+.g22{background:linear-gradient(180deg,rgba(255,244,233,1) 0%,rgba(255,250,246,.95) 22%,rgba(255,255,255,.72) 60%,rgba(255,255,255,.82) 100%);background-origin:border-box;background-clip:border-box;border-radius:20px;padding:12px;box-shadow:0 18px 34px -26px rgba(26,18,69,.45);display:flex;flex-direction:column;gap:4px;min-height:104px}
+.g22 .gi{width:28px;height:28px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:rgba(75,42,140,.10);color:var(--brand);margin-bottom:2px}
+.g22 b{font-family:PlexAr;font-size:11.5px;font-weight:600;color:var(--ink2)}
+.g22 .gv{font-family:PlexAr;font-size:21px;font-weight:700;color:var(--ink);line-height:1;text-align:start}
+.g22 .gu{font-family:PlexAr;font-size:10px;color:var(--ink2);opacity:.85}
+
 /* ---------- overlay pattern (one reusable layer for the whole app) ---------- */
 .overlay{position:absolute;inset:0;z-index:60;display:none}
 .overlay.on{display:block}
@@ -1847,11 +1874,25 @@ html[dir="rtl"] #q .pback svg{transform:scaleX(-1)}
     </div>
     <div class="ptitle">تقدمي</div>
 
+    <div class="seg3" id="pgSeg">
+      <button type="button" class="on"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h6"/></svg><span>الأسئلة</span></button>
+      <button type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 18l5-6 4 3 6-8"/></svg><span>الدقة</span></button>
+      <button type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="4"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg><span>الانتظام</span></button>
+    </div>
     <div class="pg-hero">
-      <div class="hn num">٧٪</div>
+      <div class="pghead"><div class="hn num">٧٪</div><span class="pchip">الترم الأول</span></div>
       <div class="hs">خلصت ٣٨ سؤال من ٥١٩ في الترم الأول</div>
       <div class="hb"><i style="width:7%"></i></div>
+      <div class="pgtb"><i style="height:34%"></i><i style="height:22%"></i><i style="height:46%"></i><i style="height:30%"></i><i style="height:62%"></i><i class="now" style="height:88%"></i><i style="height:40%"></i></div>
+      <div class="pgdays"><span>السبت</span><span>الحد</span><span>الاتنين</span><span>التلات</span><span>الأربع</span><span>الخميس</span><span>الجمعة</span></div>
       <div class="hf"><span>آخر مرة اشتغلت: امبارح</span><span>٤ أيام ورا بعض</span></div>
+    </div>
+    <div class="sechead"><b>آخر نشاط</b><button type="button" class="more">شوف الكل</button></div>
+    <div class="grid22">
+      <div class="g22"><span class="gi"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 20s-7-4.3-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 4.7-7 9-7 9Z"/></svg></span><b>الدقة</b><div class="gv num">—</div><span class="gu">لسه</span></div>
+      <div class="g22"><span class="gi"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3c3 4 5 6 5 9a5 5 0 0 1-10 0c0-3 2-5 5-9Z"/></svg></span><b>أسئلة جاوبتها</b><div class="gv num">٠</div><span class="gu">من ٦٨٥</span></div>
+      <div class="g22"><span class="gi"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg></span><b>وقت المراجعة</b><div class="gv num">٠</div><span class="gu">دقيقة</span></div>
+      <div class="g22"><span class="gi"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 18l5-6 4 3 6-8"/></svg></span><b>أيام ورا بعض</b><div class="gv num">٠</div><span class="gu">يوم</span></div>
     </div>
 
     <div class="sect2"><h3>الوحدات</h3></div>
