@@ -4113,7 +4113,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
   var kick=document.getElementById('pkick'), qq=document.getElementById('pqq'),
       cnt=document.getElementById('pcount'), box=document.getElementById('popts'),
       next=document.getElementById('pnext');
-  kick.textContent=en()?'Choose the answer':'اختار الإجابة';
+  kick.textContent=cur.ar?(en()?'Choose the answer':'اختار الإجابة'):(en()?'Choose the right picture':'اختار الصورة الصح');
   qq.textContent=cur.ar||W(cur.ans);
   qq.classList.toggle('en',!cur.ar);
   cnt.textContent=window.cntTxt(i,pool,['اختيار من متعدد','multiple choice']);
@@ -4127,6 +4127,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
     var el=document.createElement('img'); el.src=IMG[o.img]; el.alt=''; im.appendChild(el);
     var wd=document.createElement('span'); wd.className='w'; wd.textContent=W(o.ans);
     var mk=document.createElement('span'); mk.className='mk'; mk.innerHTML=OK+NO;
+    if(!cur.ar)wd.style.display='none';   /* English prompt: the word under each picture would print the answer */
     b.appendChild(im); b.appendChild(wd); b.appendChild(mk);
     box.appendChild(b);
   });
