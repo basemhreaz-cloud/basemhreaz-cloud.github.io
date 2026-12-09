@@ -242,9 +242,17 @@
     var g0 = null, t0 = null;
     var obPaint = function(){
       [].forEach.call(document.querySelectorAll('#ob-grade button'), function(b){ b.setAttribute('style', b.getAttribute('data-g') === g0 ? OB_ON : OB_OFF); });
-      [].forEach.call(document.querySelectorAll('#ob-term button'), function(b){ b.setAttribute('style', b.getAttribute('data-t') === String(t0) ? OB_ON : OB_OFF); });
+      var av = (g0 && window.savantGrade && window.savantGrade.terms) ? window.savantGrade.terms(g0) : [1,2];
+      if(av.length === 1){ t0 = av[0]; }
+      else if(t0 && av.indexOf(t0) < 0){ t0 = null; }
+      [].forEach.call(document.querySelectorAll('#ob-term button'), function(b){
+        var t = parseInt(b.getAttribute('data-t'), 10);
+        var on = av.indexOf(t) > -1;
+        b.disabled = !on;
+        b.setAttribute('style', (t === t0 ? OB_ON : OB_OFF) + (on ? '' : ';opacity:.38;pointer-events:none'));
+      });
     };
-    [].forEach.call(document.querySelectorAll('#ob-grade button'), function(b){ b.addEventListener('click', function(){ g0 = b.getAttribute('data-g'); obPaint(); }); });
+    [].forEach.call(document.querySelectorAll('#ob-grade button'), function(b){ b.addEventListener('click', function(){ g0 = b.getAttribute('data-g'); t0 = null; obPaint(); }); });
     [].forEach.call(document.querySelectorAll('#ob-term button'), function(b){ b.addEventListener('click', function(){ t0 = parseInt(b.getAttribute('data-t'), 10); obPaint(); }); });
     obGo.addEventListener('click', function(){
       var e = $('ob-err'); if(e) e.textContent = '';

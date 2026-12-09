@@ -1525,7 +1525,7 @@ html[dir="rtl"] #q .pback svg{transform:scaleX(-1)}
   </div>
   <div class="body">
     <div class="card" style="padding:16px;border-radius:22px">
-      <div style="font-size:14px;font-weight:700;color:#1A1245;margin-bottom:4px">إنت في أي صف؟</div>
+      <div style="font-size:14px;font-weight:700;color:#1A1245;margin-bottom:4px">أنت في أي صف؟</div>
       <div id="ob-grade" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px">
         <button data-g="p1" style="padding:13px 10px;border-radius:16px;border:1px solid rgba(75,42,140,.18);background:rgba(255,255,255,.8);color:#4B2A8C;font-weight:700;font-size:14px;font-family:inherit">الأول الابتدائي</button>
         <button data-g="p2" style="padding:13px 10px;border-radius:16px;border:1px solid rgba(75,42,140,.18);background:rgba(255,255,255,.8);color:#4B2A8C;font-weight:700;font-size:14px;font-family:inherit">التاني الابتدائي</button>
@@ -1534,7 +1534,7 @@ html[dir="rtl"] #q .pback svg{transform:scaleX(-1)}
         <button data-g="p5" style="padding:13px 10px;border-radius:16px;border:1px solid rgba(75,42,140,.18);background:rgba(255,255,255,.8);color:#4B2A8C;font-weight:700;font-size:14px;font-family:inherit">الخامس الابتدائي</button>
         <button data-g="p6" style="padding:13px 10px;border-radius:16px;border:1px solid rgba(75,42,140,.18);background:rgba(255,255,255,.8);color:#4B2A8C;font-weight:700;font-size:14px;font-family:inherit">السادس الابتدائي</button>
       </div>
-      <div style="font-size:14px;font-weight:700;color:#1A1245;margin:18px 0 4px">وإنت في أي ترم؟</div>
+      <div style="font-size:14px;font-weight:700;color:#1A1245;margin:18px 0 4px">وأنت في أي ترم؟</div>
       <div id="ob-term" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px">
         <button data-t="1" style="padding:13px 10px;border-radius:16px;border:1px solid rgba(75,42,140,.18);background:rgba(255,255,255,.8);color:#4B2A8C;font-weight:700;font-size:14px;font-family:inherit">الترم الأول</button>
         <button data-t="2" style="padding:13px 10px;border-radius:16px;border:1px solid rgba(75,42,140,.18);background:rgba(255,255,255,.8);color:#4B2A8C;font-weight:700;font-size:14px;font-family:inherit">الترم التاني</button>
@@ -2560,17 +2560,75 @@ function ansKey(){
   if(!t){var e2=document.querySelector('.qcard, .card'); t=e2?e2.textContent.trim().slice(0,60):'';}
   return sc+'|'+i+'|'+t.slice(0,80);
 }
+/* ---- voice praise + verdict phrases (device speech, no audio files) ---- */
+(function(){
+  var OK=['برافو يا بطل!','إجابة صح!','عاش يا نجم!','مظبوط كده!','إجابة صح، كمّل','حلو أوي!','الله ينور!','ده الكلام!','تمام كده، صح','إجابة صح، برافو','ممتاز!','كده يا بطل، كمّل'];
+  var OK3=['ثلاثة ورا بعض! إنت جامد','كده إنت شغال صح، كمّل','ماشاء الله، إجابات صح ورا بعض','إنت بطل بجد، كمّل كده'];
+  var NO=['معلش، الإجابة مش دي','قربت، بس مش صح','الإجابة غلط، شوف الصح','مش دي، بص على الإجابة الصح','تعرف تجيبها المرة الجاية','معلش، الإجابة الصح قدامك'];
+  var EN_OK=['Correct!','Nice one!','That is right!','Well done!','Spot on!'];
+  var EN_NO=['Not quite.','Not this one, look at the answer.','That is not right, check the answer.'];
+  var lastI=-1, streak=0;
+  function pick(a){
+    var i; var guard=0;
+    do{ i=Math.floor(Math.random()*a.length); guard++; }while(a.length>1&&i===lastI&&guard<20);
+    lastI=i; return a[i];
+  }
+  function isEnMode(){ try{ return /(^|&)lang=en/.test(location.search)||localStorage.getItem('savant_lang')==='en'; }catch(e){ return false; } }
+  function findVoice(){
+    if(!('speechSynthesis' in window)) return null;
+    var vs=[]; try{ vs=window.speechSynthesis.getVoices()||[]; }catch(e){ return null; }
+    var ar=vs.filter(function(v){ return /^ar/i.test(v.lang||''); });
+    if(!ar.length) return null;
+    var male=/male|ذكر|majed|naayf|shakir|hazem|tarik/i;
+    var fem=/female|أنثى|هدى|هند|سلمى|salma|hoda|zariyah|laila|layla|amina|sana/i;
+    var f=ar.filter(function(v){ return fem.test(v.name||''); });
+    if(f.length) return f[0];
+    var notMale=ar.filter(function(v){ return !male.test(v.name||''); });
+    return notMale.length?notMale[0]:null;
+  }
+  function speak(text){
+    try{
+      if(!('speechSynthesis' in window)) return false;
+      var v=findVoice(); if(!v) return false;
+      var u=new SpeechSynthesisUtterance(text);
+      u.lang='ar-EG'; u.voice=v; u.pitch=1.18; u.rate=1.0; u.volume=1;
+      window.speechSynthesis.cancel(); window.speechSynthesis.speak(u);
+      return true;
+    }catch(e){ return false; }
+  }
+  window.savantSpeak=speak;
+  if('speechSynthesis' in window){ try{ window.speechSynthesis.onvoiceschanged=function(){}; window.speechSynthesis.getVoices(); }catch(e){} }
+  window.savantVoice={
+    ok:function(){
+      streak++;
+      var en=isEnMode();
+      var line = en? pick(EN_OK) : (streak>=3? pick(OK3) : pick(OK));
+      if(streak>=3) streak=0;
+      return { line:line, spoken:speak(line) };
+    },
+    no:function(){
+      streak=0;
+      var en=isEnMode();
+      var line = en? pick(EN_NO) : pick(NO);
+      return { line:line, spoken:speak(line) };
+    },
+    stop:function(){ try{ window.speechSynthesis.cancel(); }catch(e){} }
+  };
+  /* one phrase for the verdict text on screen, same variety, never repeats twice running */
+  window.SVphrase=function(ok){
+    var en=isEnMode();
+    return ok ? (en? pick(EN_OK) : pick(OK)) : (en? pick(EN_NO) : pick(NO));
+  };
+})();
 function playFeedback(kind,opts){
   opts=opts||{};
   try{var _u=new URLSearchParams(location.search).get('u');
     if(_u&&window.savantAns)window.savantAns.rec(_u,opts.key||ansKey(),kind==='correct');}catch(e){}
-  var ui=SND.ui||{}, lead=SND.lead||{};
-  var word=wordFile(opts.answer);
-  var seq=[{src:kind==='correct'?ui.correct:ui.wrong,gap:0},{src:pickLine(kind),gap:100}];
-  seq.push({src:kind==='correct'?lead.correct:lead.wrong,gap:400});
-  if(word)seq.push({src:word,gap:250});
-  if(kind!=='correct'&&opts.explain&&lead.explain)seq.push({src:lead.explain,gap:250});
-  playSeq(seq);
+  var res = (kind==='correct') ? window.savantVoice.ok() : window.savantVoice.no();
+  if(!res.spoken){
+    var v=document.querySelector('.answered .verdict')||document.querySelector('.verdict')||document.querySelector('.answered .mark');
+    if(v){ v.classList.remove('vflash'); void v.offsetWidth; v.classList.add('vflash'); }
+  }
 }
 function tapSound(){var ui=SND.ui||{};if(!ui.tap)return;try{var a=new Audio(ui.tap);a.volume=1;var p=a.play();if(p&&p.catch)p.catch(function(){});}catch(e){}}
 document.addEventListener('click',function(e){
@@ -2662,7 +2720,7 @@ window.playFeedback=playFeedback;
     line:['كوّن الكلمة.','Make the word.'],
     hint:['دوس على الحروف بالترتيب عشان تعمل الكلمة.','Tap the letters in order to make the word.'],
     check:['تحقّق','Check'], next:['السؤال اللي بعده','Next question'],
-    good:['الإجابة صحيحة','Correct answer'], bad:['إجابة خاطئة','Wrong answer'],
+    get good(){return [window.SVphrase(true),window.SVphrase(true)];}, get bad(){return [window.SVphrase(false),window.SVphrase(false)];},
     lbl:['الإجابة الصح:','Answer:'],
     okline:['برافو، كده صح.','That is right.'],
     noline:['الكلمة الصح: ','The word is '],
@@ -2771,7 +2829,7 @@ function paint(){
     ph:['دوس على الكلمات بالترتيب','Tap the words in order'],
     hint:['دوس على الكلمة تروح في مكانها، ودوس عليها تاني ترجع.','Tap a word to place it, tap it again to send it back.'],
     check:['تحقّق','Check'], next:['السؤال اللي بعده','Next question'],
-    good:['الإجابة صحيحة','Correct answer'], bad:['إجابة خاطئة','Wrong answer'],
+    get good(){return [window.SVphrase(true),window.SVphrase(true)];}, get bad(){return [window.SVphrase(false),window.SVphrase(false)];},
     lbl:['الجملة الصح:','Answer:'],
     okline:['برافو، جملة صح.','That is right.'],
     grade:['الصف الأول الابتدائي','Primary 1']};
@@ -3068,7 +3126,7 @@ html[data-theme="dark"] .qsrc{color:rgba(255,243,232,.78)}
   function ad(n){n=String(n);return lang==='en'?n:n.replace(/[0-9]/g,function(d){return ARD[+d]})}
   var L={chip:['كمّل الحرف الناقص','Missing letter'],
     hint:['دوس على الحرف الناقص اللي بيكمّل الكلمة.','Tap the missing letter that completes the word.'],
-    good:['الإجابة صحيحة','Correct answer'],bad:['إجابة خاطئة','Wrong answer'],
+    get good(){return [window.SVphrase(true),window.SVphrase(true)];}, get bad(){return [window.SVphrase(false),window.SVphrase(false)];},
     lbl:['الإجابة الصح:','Answer:'],next:['السؤال اللي بعده','Next question'],
     grade:['الصف الأول الابتدائي','Primary 1'],tp:['تقدم النوع ','Type progress ']};
   function t(k){return L[k][lang==='en'?1:0]}
@@ -3454,7 +3512,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
     });
     var ok=!chosen||chosen===q.img;
     var v=sc.querySelector('.fb .verdict');
-    v.textContent=ok?(en()?'Correct answer':'الإجابة صحيحة'):(en()?'Wrong answer':'إجابة خاطئة');
+    v.textContent=ok?window.SVphrase(true):window.SVphrase(false);
     v.classList.add(ok?'ok':'no');
     card();
   }
@@ -3498,7 +3556,13 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
   var TKEY='savant.term';
   function termOf(g){try{var t=parseInt(localStorage.getItem(TKEY),10);return (t===2&&TERMS[g])?2:1;}catch(e){return 1;}}
   function setTerm(t){try{localStorage.setItem(TKEY,String(t));}catch(e){}}
-  function unitsOf(g){var T=TERMS[g];if(T)return T[termOf(g)]||T[1];return UNITS_OF[g]||[];}
+  function unitsOf(g){
+    var T=TERMS[g]; if(!T)return UNITS_OF[g]||[];
+    var t=termOf(g), list=T[t]||[];
+    if(!list.length) list=T[t===2?1:2]||[];   /* a grade whose content lives in one term only */
+    return list;
+  }
+  function termsOf(g){var T=TERMS[g];if(!T)return [];return [1,2].filter(function(t){return (T[t]||[]).length>0;});}
   /* the real unit list of a term, taken from the book's printed banners. A unit that is not built yet
      keeps its numbered place, so the term never reads as finished while units are still being built. */
   var PLAN={p5:{2:[{id:'g5t2u1'},{id:'g5t2u2'},{id:'g5t2u3'},
@@ -3522,7 +3586,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
     LADDER.forEach(function(gr){gr.ids.forEach(function(pair){if(pair[0]===g)out=pair[1];});});
     return out;
   }
-  window.savantGrade={get:stored,set:save,name:nameOf,units:unitsOf,plan:planOf,all:function(){return Object.keys(TERMS);},term:{get:termOf,set:setTerm,has:function(g){return !!TERMS[g];}}};
+  window.savantGrade={get:stored,set:save,name:nameOf,units:unitsOf,plan:planOf,terms:termsOf,all:function(){return Object.keys(TERMS);},term:{get:termOf,set:setTerm,has:function(g){return !!TERMS[g];}}};
   /* unit dates come from the settings table (cached in localStorage by savant-app.js) */
   window.savantTerms=function(){try{return JSON.parse(localStorage.getItem('savant.terms')||'null');}catch(e){return null;}};
   window.savantUnlockDate=function(id){
@@ -3644,7 +3708,9 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
     }
     var tabs=document.getElementById('terms');
     if(tabs){
-      var hasT=window.savantGrade.term.has(g);
+      var _avT=(window.savantGrade.terms?window.savantGrade.terms(g):[]);
+      if(_avT.length===1&&window.savantGrade.term.get()!==_avT[0])window.savantGrade.term.set(_avT[0]);
+      var hasT=_avT.length>1;
       tabs.style.display=hasT?'flex':'none';
       if(hasT){var curT=window.savantGrade.term.get(g);
         [].forEach.call(tabs.querySelectorAll('button'),function(bt){
@@ -4033,7 +4099,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
     var good=(got===norm(ans))||(cur.alt||[]).some(function(x){return got===norm(x);});
     box.classList.add(good?'ok':'bad');
     inp.readOnly=true;
-    mark.innerHTML=(good?OK:NO)+'<span>'+(good?(en()?'Correct answer':'الإجابة صحيحة'):(en()?'Wrong answer':'إجابة خاطئة'))+'</span>';
+    mark.innerHTML=(good?OK:NO)+'<span>'+(good?window.SVphrase(true):window.SVphrase(false))+'</span>';
     mark.classList.add('on');
     if(!good){
       var showAns=(isCount&&!en())?String(cur.ans).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];}):cur.ans;
@@ -4131,7 +4197,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
     var good=(got===want)||(got.replace(/[.?!]+$/,'')===want.replace(/[.?!]+$/,''));
     tray.dataset.good=good?'1':'0';
     tray.classList.add('on');
-    mark.innerHTML=(good?OK:NO)+'<span>'+(good?(en()?'Correct answer':'الإجابة صحيحة'):(en()?'Wrong answer':'إجابة خاطئة'))+'</span>';
+    mark.innerHTML=(good?OK:NO)+'<span>'+(good?window.SVphrase(true):window.SVphrase(false))+'</span>';
     mark.classList.add('on');
     bank.classList.add('hide');
     if(!good){sol.innerHTML=OK+'<span>'+(en()?'The answer: ':'الإجابة الصح: ')+'<b>'+cur.ans+'</b></span>';sol.classList.add('on');}
@@ -4210,7 +4276,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
       else el.classList.add('dim');
       el.disabled=true;
     });
-    mark.innerHTML=(good?OK:NO)+'<span>'+(good?(en()?'Correct answer':'الإجابة صحيحة'):(en()?'Wrong answer':'إجابة خاطئة'))+'</span>';
+    mark.innerHTML=(good?OK:NO)+'<span>'+(good?window.SVphrase(true):window.SVphrase(false))+'</span>';
     mark.classList.add('on');
     next.classList.add('on');
     if(window.playFeedback)playFeedback(good?'correct':'wrong',{answer:cur.ans,explain:!good});
@@ -4309,7 +4375,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
           else if(b===btn)b.classList.add('bad');
           else b.classList.add('dim');});
         var mk=document.createElement('div'); mk.className='psmk';
-        mk.innerHTML=(good?IOK:INO)+'<span>'+(good?(en()?'Correct answer':'الإجابة صحيحة'):(en()?'Wrong answer':'إجابة خاطئة'))+'</span>';
+        mk.innerHTML=(good?IOK:INO)+'<span>'+(good?window.SVphrase(true):window.SVphrase(false))+'</span>';
         card.appendChild(mk);
         if(!good){var so=document.createElement('div'); so.className='pssol';
           so.innerHTML=IOK+(window.ansHTML?window.ansHTML(txt):'<span>'+(en()?'The answer: ':'الإجابة الصح: ')+'<b>'+txt+'</b></span>'); card.appendChild(so);}
@@ -4409,7 +4475,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
       right.innerHTML=(en()?right.textContent:right.textContent)+OK;
       if(!ok){b.classList.add('wrong');b.innerHTML=b.textContent+NO;}
       bt.forEach(function(x){if(x!==b&&x!==right)x.classList.add('dim');});
-      mark.innerHTML=(ok?OK:NO)+'<span>'+(ok?(en()?'Correct answer':'الإجابة صحيحة'):(en()?'Wrong answer':'إجابة خاطئة'))+'</span>';
+      mark.innerHTML=(ok?OK:NO)+'<span>'+(ok?window.SVphrase(true):window.SVphrase(false))+'</span>';
       mark.classList.add('on'); next.classList.add('on');
       if(window.playFeedback)window.playFeedback(ok?'correct':'wrong',{answer:ansv,explain:!ok});
     });
