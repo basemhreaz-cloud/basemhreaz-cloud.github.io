@@ -109,12 +109,17 @@ input:focus,select:focus{outline:2px solid rgba(75,42,140,.25);border-color:rgba
           <div><label for="sT1">بداية الترم الأول</label><input id="sT1" type="date" dir="ltr"></div>
           <div><label for="sT2">آخر يوم امتحانات الترم الأول</label><input id="sT2" type="date" dir="ltr"></div>
         </div>
+        <div class="row">
+          <div><label for="sT2o">بداية الترم الثاني الرسمي</label><input id="sT2o" type="date" dir="ltr"></div>
+          <div><label for="sYE">آخر يوم في السنة</label><input id="sYE" type="date" dir="ltr"></div>
+        </div>
+        <button class="btn" id="useOfficial" type="button" style="margin-bottom:10px">خلي التحويل للترم التاني = الرسمي</button>
         <label for="sGap">كل وحدة بتفتح بعد كام يوم من بداية الترم</label>
         <input id="sGap" type="number" inputmode="numeric" dir="ltr" value="14">
         <button class="btn" id="saveTerms">حفظ المواعيد</button>
         <div class="ok" id="termsOk"></div>
         <div class="err" id="termsErr"></div>
-        <div class="muted">الطالب بيشوف وحدات صفّه بترتيب المنهج، وكل وحدة بتفتح في ميعادها. الترم بيتحول لوحده للترم الثاني في تاريخ بدايته.</div>
+        <div class="muted">الطالب بيشوف وحدات صفّه بترتيب المنهج، وكل وحدة بتفتح في ميعادها. الترم بيتحول لوحده يوم «آخر يوم امتحانات الترم الأول» (مش اليوم اللي بعده). لو حبيت تخليه يبدأ من بداية الترم التاني الرسمي اضغط الزرار اللي فوق.</div>
       </div>
     </div>
 
@@ -405,12 +410,22 @@ input:focus,select:focus{outline:2px solid rgba(75,42,140,.25);border-color:rgba
       $('sYear').value=v.year||'';
       $('sT1').value=v.term1_start||'';
       $('sT2').value=v.term2_start||'';
+      if($('sT2o'))$('sT2o').value=v.term2_official||'';
+      if($('sYE'))$('sYE').value=v.year_end||'';
       $('sGap').value=v.unit_gap_days||14;
     }).catch(function(){});
   }
+  var uo=$('useOfficial');
+  if(uo)uo.addEventListener('click',function(){
+    if(!$('sT2o')||!$('sT2o').value){err($('termsErr'),'اكتب تاريخ بداية الترم التاني الرسمي الأول.');return;}
+    $('sT2').value=$('sT2o').value;
+    err($('termsErr'),'');$('termsOk').textContent='التحويل بقى على الرسمي — اضغط حفظ.';
+  });
   $('saveTerms').addEventListener('click',function(){
     err($('termsErr'),'');$('termsOk').textContent='';
-    var v={year:$('sYear').value.trim(),term1_start:$('sT1').value,term2_start:$('sT2').value,unit_gap_days:parseInt($('sGap').value||'14',10)};
+    var v={year:$('sYear').value.trim(),term1_start:$('sT1').value,term2_start:$('sT2').value,
+      term2_official:($('sT2o')?$('sT2o').value:''),year_end:($('sYE')?$('sYE').value:''),
+      unit_gap_days:parseInt($('sGap').value||'14',10)};
     if(!v.term1_start||!v.term2_start){err($('termsErr'),'التاريخين مطلوبين.');return;}
     if(!(v.unit_gap_days>0)){err($('termsErr'),'مدة الوحدة لازم أكبر من صفر.');return;}
     $('saveTerms').disabled=true;
