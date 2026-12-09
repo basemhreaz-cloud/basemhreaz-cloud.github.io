@@ -2161,7 +2161,7 @@ window.arcNum=function(n,forms){
   return '<b class="num">'+String(n).replace(/[0-9]/g,function(d){return ARD[+d]})+'</b> '+arcw(n,forms);
 };
 /* ---- counter label: say which count this is ---- */
-window.cntTxt=function(i,pool,label){
+window.cntTxt=function(i,pool,label,scope){
   var e=(new URLSearchParams(location.search).get('lang')==='en');
   var ARD='٠١٢٣٤٥٦٧٨٩';
   function ad(n){n=String(n);return e?n:n.replace(/[0-9]/g,function(d){return ARD[+d]})}
@@ -2176,6 +2176,7 @@ window.cntTxt=function(i,pool,label){
   var _den=_ALL.length||(pool||[]).length;
   var _reg=(window.SAVANT_UNITS||{})[_u]||{};
   var _tot=_reg.total||_den;
+  if(scope==='pool'){ _tot=(pool||[]).length||_den; _den=_tot; }   /* a mode that serves a subset counts its own subset */
   var _free=false; try{_free=localStorage.getItem('savant.paid')!=='1';}catch(err){_free=true;}
   var _note=(_free&&_den<_tot)?(e?' free':' متاحين مجاناً'):'';
   var rp=new URLSearchParams(location.search).get('run');
@@ -2184,7 +2185,7 @@ window.cntTxt=function(i,pool,label){
     return e?('Question '+pos+' of '+_den+_note+' · '+nm[1]):('سؤال '+ad(pos)+' من '+ad(_den)+_note+' · '+nm[0]);
   }
   var _cur=(pool||[])[i];
-  var _pos=(_cur&&_ALL.length&&_ALL.indexOf(_cur)>=0)?(_ALL.indexOf(_cur)+1):(i+1);
+  var _pos=(scope==='pool')?(i+1):((_cur&&_ALL.length&&_ALL.indexOf(_cur)>=0)?(_ALL.indexOf(_cur)+1):(i+1));
   return e?(_pos+' of '+_den+_note+' · '+nm[1]):('سؤال '+ad(_pos)+' من '+ad(_den)+_note+' · '+nm[0]);
 };
 </script>
@@ -2730,7 +2731,13 @@ function ansKey(){
 function playFeedback(kind,opts){
   opts=opts||{};
   try{var _u=new URLSearchParams(location.search).get('u');
-    if(_u&&window.savantAns)window.savantAns.rec(_u,opts.key||ansKey(),kind==='correct');
+    if(_u&&window.savantAns){
+      /* a stable key per question, so "review your mistakes" can find it again: the old key embedded the
+         screen, the position and 80 characters of the prompt, which nothing can map back to a question */
+      var _q0=window.__curQ;
+      var _k0=opts.key||(_q0?((_q0.ord!=null)?('q'+_q0.ord):('a'+(_q0.img||_q0.ans||''))):ansKey());
+      window.savantAns.rec(_u,_k0,kind==='correct');
+    }
     if(_u&&window.__savantHwRecord)setTimeout(window.__savantHwRecord,0);}catch(e){}
   /* the exam score is computed on the server: tell it which question was answered and whether it was right */
   try{
@@ -3562,7 +3569,7 @@ function paint(){
     if(rn){rn.textContent=en?(n<6?('Unit '+(n+1)):'Back home'):(n<6?('الوحدة '+(n+1)):'رجوع للرئيسية');
       rn.addEventListener('click',function(){var nx2=(n<6)?gradeUnitId(n+1):null;location.href=nx2?('?s=unit&u='+nx2+(en?'&lang=en':'')):('?s=home'+(en?'&lang=en':''));});}
     if(rw){rw.textContent=en?'Review your mistakes':'راجع غلطاتك';
-      rw.addEventListener('click',function(){var cu2=gradeUnitId(n);if(cu2)location.href='?s=practice&u='+cu2+'&i=0'+(en?'&lang=en':'');});}
+      rw.addEventListener('click',function(){var cu2=gradeUnitId(n);if(cu2)location.href='?s=practice&u='+cu2+'&i=0&wrong=1'+(en?'&lang=en':'');});}
     [].forEach.call(document.querySelectorAll('#home .next .pill.v'),function(e){
       e.textContent=(en?'Next: ':'سؤالك الجاي: ')+(en?String(dn+1):ar(dn+1));});
     [].forEach.call(document.querySelectorAll('#home .next .meta span'),function(e){
@@ -4079,12 +4086,25 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
     });
     return c.length>=2;
   });
+  /* review your mistakes: the same screen, limited to the questions this student actually got wrong */
+  var _wrongOnly=(p.get('wrong')==='1');
+  if(_wrongOnly){
+    var _wr=(window.savantAns?window.savantAns.read():{})[u]||{};
+    pool=pool.filter(function(x){var k=(x.ord!=null)?('q'+x.ord):('a'+(x.img||x.ans||''));return _wr[k]===0;});
+  }
   if(!pool.length){
     var k0=document.getElementById('pkick'), q0=document.getElementById('pqq'), c0=document.getElementById('pcount');
     if(k0)k0.textContent='';
     var anyPic=Q.some(function(x){return x.u===u&&x.img&&IMG[x.img];});
-    if(q0){q0.textContent=anyPic?(en()?"This unit's pictures are inside the questions":'صور الوحدة دي موجودة جوه الأسئلة'):(en()?'No pictures for this unit yet':'لسه مفيش صور للوحدة دي');q0.classList.add('en');q0.style.fontSize='19px';q0.style.opacity='.55';}
+    var _mtxt;
+    if(_wrongOnly){ _mtxt=(en()?'No wrong answers in this unit yet.':'مفيش أسئلة غلط في الوحدة دي — كل اللي جاوبته صح.'); }
+    else { _mtxt=anyPic?(en()?"This unit's pictures are inside the questions":'صور الوحدة دي موجودة جوه الأسئلة'):(en()?'No pictures for this unit yet':'لسه مفيش صور للوحدة دي'); }
+    if(q0){q0.textContent=_mtxt;q0.classList.add('en');q0.style.fontSize='19px';q0.style.opacity='.55';}
+    if(k0)k0.textContent=_wrongOnly?(en()?'Review your mistakes':'راجع غلطاتك'):'';
     if(c0)c0.textContent='';
+    var _bk2=document.querySelector('#practice .pback');
+    if(_bk2&&_bk2.parentNode){var _nb=_bk2.cloneNode(true);_bk2.parentNode.replaceChild(_nb,_bk2);
+      _nb.addEventListener('click',function(){location.href='?s=unit&u='+encodeURIComponent(u)+(en()?'&lang=en':'');});}
     var _ft=document.querySelector('#practice .pfoot'); if(_ft)_ft.style.display='none';  /* no question: no dead "next" */
     return;}
   var i=parseInt(p.get('i')||'0',10); if(!(i>=0))i=0; if(i>=pool.length&&!(window.savantFreeLocked&&window.savantFreeLocked(u,i)))i=0;
@@ -4116,7 +4136,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
   kick.textContent=cur.ar?(en()?'Choose the answer':'اختار الإجابة'):(en()?'Choose the right picture':'اختار الصورة الصح');
   qq.textContent=cur.ar||W(cur.ans);
   qq.classList.toggle('en',!cur.ar);
-  cnt.textContent=window.cntTxt(i,pool,['اختيار من متعدد','multiple choice']);
+  cnt.textContent=window.cntTxt(i,pool,['اختيار من متعدد','multiple choice'],'pool');
   box.innerHTML='';
   var OK='<svg class="i-ok" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17.5 19 7"/></svg>';
   var NO='<svg class="i-no" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>';
@@ -4137,6 +4157,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
     box.setAttribute('data-done','1');
     [].forEach.call(box.querySelectorAll('.po'),function(x){x.classList.remove('sel');});
     var good=b.getAttribute('data-ok')==='1';
+    try{ if(window.savantAns&&window.__curQ){var _kq=(window.__curQ.ord!=null)?('q'+window.__curQ.ord):('a'+(window.__curQ.img||window.__curQ.ans||''));window.savantAns.rec(u,_kq,good);} }catch(e){}
     b.classList.add('sel'); b.classList.add(good?'ok':'bad');
     if(!good){var rt=box.querySelector('[data-ok="1"]'); if(rt)rt.classList.add('reveal');}
     next.classList.add('on');
@@ -5106,7 +5127,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
     }
     var rw=document.getElementById('rwrong');
     if(rw){var rw2=rw.cloneNode(true); rw.parentNode.replaceChild(rw2,rw);
-      rw2.addEventListener('click',function(){location.href='?s=practice&u='+u1r+(en?'&lang=en':'');});}
+      rw2.addEventListener('click',function(){location.href='?s=practice&u='+u1r+'&i=0&wrong=1'+(en?'&lang=en':'');});}
     return;
   }
   if(sp!=='progress')return;
