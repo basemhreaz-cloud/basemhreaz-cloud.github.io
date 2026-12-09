@@ -422,7 +422,7 @@ body.sc .head{margin-top:-52px}
 .qtop .ttl{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
 .qtop .ttl b{font-size:14px;font-weight:700;display:flex;align-items:center;gap:4px;white-space:nowrap;overflow:hidden}
 .qtop .ttl b i.en{font-size:13px;font-weight:600;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-.qtop .ttl span{font-size:11px;color:var(--ink3)}
+.qtop .ttl span{font-size:12.5px;color:var(--ink3);letter-spacing:.1px}
 .qprog{margin-bottom:12px}
 .qprog .l{display:flex;align-items:center;justify-content:space-between;font-size:11px;font-weight:600;color:var(--ink2);margin-bottom:8px}
 .qprog .l b{color:var(--ink);font-weight:700}
@@ -479,6 +479,9 @@ html[lang="en"] .fb .ans{direction:ltr;text-align:left}
 #picq.answered .hintline{display:none}
 #picq.answered .qfoot{display:block}
 #word .qfoot{display:block}
+/* the check button sits in the flow on this screen: a sticky footer rode over the hint line and cut it in half */
+#word .qfoot{position:static;margin-top:16px}
+#wq .hintline{margin:16px 0 0}
 #word.answered .fb{display:block}
 #word.answered #whint{display:none}
 #sent .qfoot{display:block}
