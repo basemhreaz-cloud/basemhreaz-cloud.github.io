@@ -177,12 +177,27 @@
     }catch(e){}
     return false;
   }
+  function autoTermNow(){
+    var t = null;
+    try{ t = JSON.parse(localStorage.getItem('savant.terms') || 'null'); }catch(e){}
+    if(!t || !t.term2_start) return null;
+    var d = new Date(t.term2_start + 'T00:00:00');
+    if(isNaN(d.getTime())) return null;
+    return (Date.now() >= d.getTime()) ? 2 : 1;
+  }
+  function termManual(){
+    try{ return JSON.parse(localStorage.getItem('savant.term_manual') || 'null'); }catch(e){ return null; }
+  }
   function applyTermFromSettings(t){
-    if(!t || !t.term2_start || !window.savantGrade) return;
+    if(!window.savantGrade) return;
+    var auto = autoTermNow(); if(auto === null) return;
     try{
-      var d = new Date(t.term2_start + 'T00:00:00');
-      var term = (Date.now() >= d.getTime()) ? 2 : 1;
-      window.savantGrade.term.set(term);
+      var g = window.savantGrade.get(), man = termManual();
+      if(man && man.g === g && man.base === auto && (man.t === 1 || man.t === 2)){
+        window.savantGrade.term.set(man.t); return;
+      }
+      if(man){ localStorage.removeItem('savant.term_manual'); }
+      window.savantGrade.term.set(auto);
     }catch(e){}
   }
   function syncAccount(){
@@ -488,6 +503,21 @@
     var pc = $('pf-code'); if(pc) pc.textContent = code ? ((isEn() ? 'Student code ' : 'كود الطالب ') + code) : (isEn() ? 'No code yet' : 'مفيش كود لسه');
     var pp = $('pf-phone');
     if(pp){ pp.textContent = ph ? ph : (isEn() ? 'No phone yet' : 'مفيش رقم لسه'); pp.setAttribute('dir','ltr'); }
+    var rt = $('row-term'), segT = $('segTerm');
+    if(rt && segT && window.savantGrade){
+      var _g = window.savantGrade.get();
+      var _av = window.savantGrade.terms ? window.savantGrade.terms(_g) : [];
+      var _show = _av.length > 1;
+      rt.style.display = _show ? '' : 'none';
+      if(_show){
+        var _cur = window.savantGrade.term.get(_g);
+        [].forEach.call(segT.querySelectorAll('span[data-t]'), function(sp){
+          sp.classList.toggle('on', (+sp.getAttribute('data-t')) === _cur);
+        });
+        var _sd = $('term-sd');
+        if(_sd) _sd.textContent = (_cur === 2) ? 'الترم الثاني' : 'الترم الأول';
+      }
+    }
     var sbn = $('subcard-name');
     if(sbn) sbn.textContent = code ? (isEn() ? 'Code active' : 'الكود شغال') : (isEn() ? 'No code yet' : 'مفيش كود لسه');
   }
@@ -876,6 +906,21 @@
   document.addEventListener('click', function(e){
     var t = e.target;
     if(!t || !t.closest) return;
+    var _tsp = t.closest('#segTerm span[data-t]');
+    if(_tsp && window.savantGrade){
+      e.preventDefault();
+      var _nt = parseInt(_tsp.getAttribute('data-t'), 10);
+      if(_nt === 1 || _nt === 2){
+        var _tg = window.savantGrade.get();
+        window.savantGrade.term.set(_nt);
+        try{ localStorage.setItem('savant.term_manual', JSON.stringify({ g: _tg, t: _nt, base: autoTermNow() })); }catch(err){}
+        try{ sbPatchProfile({ term: _nt }); }catch(err){}
+        var _sg = $('segTerm');
+        if(_sg)[].forEach.call(_sg.querySelectorAll('span[data-t]'), function(sp){ sp.classList.toggle('on', (+sp.getAttribute('data-t')) === _nt); });
+        var _sd2 = $('term-sd'); if(_sd2) _sd2.textContent = (_nt === 2) ? 'الترم الثاني' : 'الترم الأول';
+      }
+      return;
+    }
     if(t.closest('#row-pass')){ e.preventDefault(); passSheet(); return; }
     if(t.closest('#row-reset')){ e.preventDefault(); resetSheet(); return; }
     if(t.closest('#subcard')){ e.preventDefault(); subSheet(); return; }

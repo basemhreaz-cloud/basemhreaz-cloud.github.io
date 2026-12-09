@@ -1196,6 +1196,12 @@ html[dir="rtl"] #q .pback svg{transform:scaleX(-1)}
 
 
 
+
+/* code gate as bottom sheet */
+#codegate.on{position:fixed;inset:0;z-index:9990;display:flex!important;flex-direction:column;justify-content:flex-end;background:rgba(26,18,69,.34);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+#codegate .head{display:none!important}
+#codegate .body{flex:1 1 auto;display:flex;flex-direction:column;justify-content:flex-end;padding:0!important;background:transparent!important;min-height:0}
+#codegate .card{border-radius:26px 26px 0 0!important;padding:22px 18px 30px!important;margin:0!important;background:#FFF3E8!important;border:0!important;box-shadow:0 -12px 34px rgba(26,18,69,.22)}
 </style>
 </head>
 <body>
@@ -1277,6 +1283,7 @@ html[dir="rtl"] #q .pback svg{transform:scaleX(-1)}
 </section>
 
 <!-- ================= CODE GATE ================= -->
+
 <section id="codegate" class="screen">
   <div class="head">
     <div class="hrow">
@@ -1356,7 +1363,6 @@ html[dir="rtl"] #q .pback svg{transform:scaleX(-1)}
       <svg class="sar" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6l-6 6 6 6"/></svg>
     </a>
 
-    <div class="terms" id="terms" style="display:none"><button type="button" data-t="1">ترم ١</button><button type="button" data-t="2">ترم ٢</button></div>
     <div class="sect"><h3>وحدات صفّك (٦)</h3></div>
 
     <div class="unit" data-u="1">
@@ -1488,6 +1494,7 @@ html[dir="rtl"] #q .pback svg{transform:scaleX(-1)}
 
     <div class="card subcard" id="subcard"><span class="sic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8.5 12 4l8 4.5v7L12 20l-8-4.5Z"/></svg></span><div class="stx"><b>اشتراكك</b><span id="subcard-name">مفيش كود لسه</span></div></div>
     <div class="sect2"><h3>إعدادات الحساب</h3></div>
+    <div class="srow" id="row-term" style="display:none"><span class="si"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><span class="st">الترم<span class="sd" id="term-sd">الترم الأول</span></span><span class="seg" id="segTerm"><span data-t="1" class="on">ترم ١</span><span data-t="2">ترم ٢</span></span></div>
     <div class="srow" id="row-pass"><span class="si"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12 20 3M17 6l2 2M14 9l2 2"/></svg></span><span class="st">تغيير كلمة السر<span class="sd">كلمة سر جديدة من غير ما تحتاج المدرس</span></span><span class="chv"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6l-6 6 6 6"/></svg></span></div>
     <div class="srow" id="row-out"><span class="si"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h4v16h-4M11 8l-4 4 4 4M7 12h8"/></svg></span><span class="st">تسجيل الخروج<span class="sd">ترجع تدخل بالموبايل أو بالكود</span></span><span class="chv"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6l-6 6 6 6"/></svg></span></div>
     <div class="srow danger" id="row-reset"><span class="si"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4"/></svg></span><span class="st">تصفير التقدم<span class="sd">بيمسح كل إجاباتك في الوحدات ويرجعك من الأول</span></span><span class="chv"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6l-6 6 6 6"/></svg></span></div>
@@ -3736,7 +3743,8 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
     var first=ids[0], fu=(window.SAVANT_UNITS||{})[first]||{};
     var sub=document.querySelector('#home .head .s .ar');
     var gfull=((REG[ids[0]]||{}).gradeAr)||window.savantGrade.name(g);
-    if(sub) sub.textContent=ENX?('Hi · '+gname(g)):('مرحبا · '+gfull);
+    var _tg=window.savantGrade.term.get(g), _tn=(_tg===2?'الثاني':'الأول');
+    if(sub) sub.textContent=ENX?('Hi · '+gname(g)+' · Term '+_tg):('مرحبا · '+gfull+' · الترم '+_tn);
     var nx=document.querySelector('#home .next');
     if(nx&&first){
       var pls=nx.querySelectorAll('.pill');
@@ -3749,18 +3757,8 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
         if(fu.total){c2.addEventListener('click',function(){location.href='?s=run&u='+first+'&i=0&g='+g;});}
         else{c2.disabled=true;c2.style.opacity='.45';c2.style.pointerEvents='none';}}
     }
-    var tabs=document.getElementById('terms');
-    if(tabs){
-      var _avT=(window.savantGrade.terms?window.savantGrade.terms(g):[]);
-      if(_avT.length===1&&window.savantGrade.term.get()!==_avT[0])window.savantGrade.term.set(_avT[0]);
-      var hasT=_avT.length>1;
-      tabs.style.display=hasT?'flex':'none';
-      if(hasT){var curT=window.savantGrade.term.get(g);
-        [].forEach.call(tabs.querySelectorAll('button'),function(bt){
-          bt.classList.toggle('on',(+bt.getAttribute('data-t'))===curT);
-          bt.onclick=function(){window.savantGrade.term.set(+bt.getAttribute('data-t'));location.search='?s=home&v='+Date.now();};
-        });}
-    }
+    var _avT2=(window.savantGrade.terms?window.savantGrade.terms(g):[]);
+    if(_avT2.length===1&&window.savantGrade.term.get()!==_avT2[0])window.savantGrade.term.set(_avT2[0]);
     if(window.paintProgress)window.paintProgress();
   }
   var pathSc=document.getElementById('path');
@@ -4916,6 +4914,6 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
   [].forEach.call(document.querySelectorAll('#nav a,#home .icbtn,#home .av,#home .statcard'),function(el){el.style.cursor='pointer';});
 })();
 </script>
-<script src="savant-app.js?v=17"></script>
+<script src="savant-app.js?v=19"></script>
 </body>
 </html>
