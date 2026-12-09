@@ -2145,6 +2145,7 @@ window.pc=window.pc||function(n){return (document.documentElement.lang==='en')?(
   g5t2u2:{unitNum:"٢",gradeAr:"الصف الخامس الابتدائي",termAr:"الثاني",title:"At the Doctor's"},
   g5t2u3:{unitNum:"٣",gradeAr:"الصف الخامس الابتدائي",termAr:"الثاني",title:"Suitcase Stories"},
   g5t2u4:{unitNum:"٤",gradeAr:"الصف الخامس الابتدائي",termAr:"الثاني",title:"Jobs in the Animal Kingdom"},
+  g5t2u5:{unitNum:"٥",gradeAr:"الصف الخامس الابتدائي",termAr:"الثاني",title:"Our Solar System"},
   };
   var Q=(window.SAVANT_Q&&window.SAVANT_Q.questions)||[];
   var counts={}; Q.forEach(function(q){counts[q.u]=(counts[q.u]||0)+1;});
@@ -3344,7 +3345,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
               p3:{1:['g3t1u1','g3t1u2','g3t1u3','g3t1u4','g3t1u5','g3t1u6'],
                  2:['g3t2u1','g3t2u2','g3t2u3','g3t2u4','g3t2u5','g3t2u6']},
               p4:{1:[],2:['g4t2u1','g4t2u2','g4t2u3','g4t2u4','g4t2u5','g4t2u6']},
-              p5:{1:[],2:['g5t2u1','g5t2u2','g5t2u3']}};
+              p5:{1:[],2:['g5t2u1','g5t2u2','g5t2u3','g5t2u4','g5t2u5']}};
   var TKEY='savant.term';
   function termOf(g){try{var t=parseInt(localStorage.getItem(TKEY),10);return (t===2&&TERMS[g])?2:1;}catch(e){return 1;}}
   function setTerm(t){try{localStorage.setItem(TKEY,String(t));}catch(e){}}
@@ -3353,7 +3354,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
      keeps its numbered place, so the term never reads as finished while units are still being built. */
   var PLAN={p5:{2:[{id:'g5t2u1'},{id:'g5t2u2'},{id:'g5t2u3'},
                    {id:'g5t2u4'},
-                   {t:'Our Solar System',q:110}]}};
+                   {id:'g5t2u5'}]}};
   function planOf(g){
     var P=PLAN[g]&&PLAN[g][termOf(g)];
     if(P)return P;
