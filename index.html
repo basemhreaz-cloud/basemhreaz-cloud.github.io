@@ -3631,7 +3631,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
               p5:{1:[],2:['g5t2u1','g5t2u2','g5t2u3','g5t2u4','g5t2u5']},
               p6:{1:[],2:['g6t2u1','g6t2u2','g6t2u3','g6t2u4','g6t2u5']}};
   var TKEY='savant.term';
-  function termOf(g){try{var t=parseInt(localStorage.getItem(TKEY),10);return (t===2&&TERMS[g])?2:1;}catch(e){return 1;}}
+  function termOf(g){try{var t=parseInt(localStorage.getItem(TKEY),10);var _g=g||stored();return (t===2&&TERMS[_g])?2:1;}catch(e){return 1;}}
   function setTerm(t){try{localStorage.setItem(TKEY,String(t));}catch(e){}}
   function unitsOf(g){
     var T=TERMS[g]; if(!T)return UNITS_OF[g]||[];
@@ -4953,6 +4953,6 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
   [].forEach.call(document.querySelectorAll('#nav a,#home .icbtn,#home .av,#home .statcard'),function(el){el.style.cursor='pointer';});
 })();
 </script>
-<script src="savant-app.js?v=28"></script>
+<script src="savant-app.js?v=29"></script>
 </body>
 </html>
