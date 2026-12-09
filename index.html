@@ -485,6 +485,25 @@ html[dir="rtl"] .wph{text-align:right}
 .collab img{height:13px;width:auto;opacity:.9}
 .collab .mbh-sm{height:16px}
 .legal2{text-align:center;font-size:10px;color:var(--ink3);margin:14px 0 6px}
+#profile .body{padding-bottom:calc(130px + env(safe-area-inset-bottom,0px))}
+/* profile v2: no boxes, no lines */
+#profile .card,#profile .srow,#profile .seg{background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+#profile .srow{padding:10px 2px;margin-bottom:2px;border-radius:0}
+#profile .srow .si{width:36px;height:36px;border-radius:12px;background:var(--brand-soft)!important}
+#profile .srow .st{font-size:14px}
+#profile .srow .chv{color:var(--ink3);display:flex;flex:0 0 auto}
+#profile .seg span{padding:5px 10px}
+#profile .seg span.on{background:var(--brand)!important}
+#profile .seg{padding:0;gap:6px}
+#profile .subcard{margin:8px 0 4px;padding:10px 2px}
+.pf-id{display:flex;flex-direction:column;align-items:center;text-align:center;padding:6px 0 4px}
+.pf-av{width:76px;height:76px;border-radius:50%;background:var(--brand);color:var(--brand-ink,#FFF3E8);display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:700}
+.pf-nm{font-size:19px;font-weight:700;color:var(--ink);margin-top:10px}
+.pf-id .gr{font-size:12px;color:var(--ink3);margin-top:4px}
+.pf-trio{display:flex;gap:6px;margin:18px 0 6px}
+.pf-t{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.pf-t .pl{font-size:11px;color:var(--ink2);line-height:1.3;min-height:28px;display:flex;align-items:center}
+.pf-t .pn{font-size:21px;font-weight:700;color:var(--ink);line-height:1}
 
 /* ---------- signin v2 ---------- */
 .es-mark-lg{width:96px;height:auto;display:block}
@@ -1343,28 +1362,24 @@ html[dir="rtl"] #q .pback svg{transform:scaleX(-1)}
       <img class="pb-mbh only-dark" src="fonts/mbh-white.webp" alt="مستر باسم حريز">
       <img class="pb-badge" src="fonts/mark.webp" alt="ENGLISH SAVANT">
     </div>
-    <div class="pf-top"><h1>الملف الشخصي</h1><span class="pill v">الصف الأول الابتدائي</span></div>
+    <div class="pf-top"><h1>الملف الشخصي</h1></div>
 
-    <div class="pcard">
-      <span class="avatar">ط</span>
-      <div style="flex:1">
-        <div class="nm">طالب تجريبي</div>
-        <div class="ph num"><bdi dir="ltr">+20 100 000 0000</bdi></div>
-        <div class="gr"><span class="ar">كود الطالب ٤٨٢١٩٧ · 7% خلصت</span></div>
-      </div>
+    <div class="pf-id">
+      <span class="pf-av">ب</span>
+      <div class="pf-nm">باسم</div>
+      <div class="gr"><span class="ar">كود الطالب ٤٨٢١٩٧</span></div>
     </div>
-    <div class="pacts">
-      <button class="pact">تغيير الصورة</button>
-      <button class="pact">تعديل البيانات</button>
+    <div class="pf-trio" id="pfTrio">
+      <div class="pf-t"><span class="pl" id="pfL1">الصف</span><b class="pn" id="pfV1">—</b></div>
+      <div class="pf-t"><span class="pl">وحدات خلصتها</span><b class="pn" id="pfV2">٠</b></div>
+      <div class="pf-t"><span class="pl">نسبة التقدم</span><b class="pn" id="pfV3">٠٪</b></div>
     </div>
-
-    
 
     <div class="card subcard" id="subcard"><span class="sic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8.5 12 4l8 4.5v7L12 20l-8-4.5Z"/></svg></span><div class="stx"><b>اشتراكك</b><span>معاك كود · الفيديوهات مفتوحة</span></div></div>
     <div class="sect2"><h3>إعدادات الحساب</h3></div>
-    <div class="srow"><span class="si"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12 20 3M17 6l2 2M14 9l2 2"/></svg></span><span class="st">تغيير كلمة السر<span class="sd">كلمة سر جديدة من غير ما تحتاج المدرس</span></span></div>
-    <div class="srow"><span class="si"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h4v16h-4M11 8l-4 4 4 4M7 12h8"/></svg></span><span class="st">تسجيل الخروج<span class="sd">ترجع تدخل بالموبايل أو بالكود</span></span></div>
-    <div class="srow danger"><span class="si"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4"/></svg></span><span class="st">تصفير التقدم<span class="sd">بيمسح كل إجاباتك في الوحدات ويرجعك من الأول</span></span></div>
+    <div class="srow"><span class="si"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12 20 3M17 6l2 2M14 9l2 2"/></svg></span><span class="st">تغيير كلمة السر<span class="sd">كلمة سر جديدة من غير ما تحتاج المدرس</span></span><span class="chv"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6l-6 6 6 6"/></svg></span></div>
+    <div class="srow"><span class="si"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h4v16h-4M11 8l-4 4 4 4M7 12h8"/></svg></span><span class="st">تسجيل الخروج<span class="sd">ترجع تدخل بالموبايل أو بالكود</span></span><span class="chv"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6l-6 6 6 6"/></svg></span></div>
+    <div class="srow danger"><span class="si"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4"/></svg></span><span class="st">تصفير التقدم<span class="sd">بيمسح كل إجاباتك في الوحدات ويرجعك من الأول</span></span><span class="chv"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6l-6 6 6 6"/></svg></span></div>
 
     <div class="sect2"><h3>إعدادات المنصة</h3></div>
     <div class="srow"><span class="si"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.4"/><path d="M3.6 12h16.8M12 3.6c2.4 2.4 3.6 5.2 3.6 8.4s-1.2 6-3.6 8.4c-2.4-2.4-3.6-5.2-3.6-8.4S9.6 6 12 3.6Z"/></svg></span><span class="st">اللغة<span class="sd">عربي أو English</span></span><span class="seg"><span class="on">العربية</span><span>English</span></span></div>
@@ -4562,5 +4577,5 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
 
 
 
-<script>(function(){function load(u){return new Promise(function(res){var s=document.createElement("script");s.src="qdata/"+u+".js";s.onload=res;s.onerror=res;document.head.appendChild(s);});}window.__savantLoadQ=load;document.addEventListener("click",function(e){var el=e.target&&e.target.closest?e.target.closest("[data-u]"):null;if(!el)return;var u=el.getAttribute("data-u");if(!u||!window.SAVANT_Q_PENDING||!window.SAVANT_Q_PENDING[u])return;if(el.__rp){el.__rp=false;return;}e.preventDefault();e.stopPropagation();load(u).then(function(){el.__rp=true;el.click();});},true);})();</script></body>
+<script>(function(){function load(u){return new Promise(function(res){var s=document.createElement("script");s.src="qdata/"+u+".js";s.onload=res;s.onerror=res;document.head.appendChild(s);});}window.__savantLoadQ=load;document.addEventListener("click",function(e){var el=e.target&&e.target.closest?e.target.closest("[data-u]"):null;if(!el)return;var u=el.getAttribute("data-u");if(!u||!window.SAVANT_Q_PENDING||!window.SAVANT_Q_PENDING[u])return;if(el.__rp){el.__rp=false;return;}e.preventDefault();e.stopPropagation();load(u).then(function(){el.__rp=true;el.click();});},true);})();</script><script src="pf.js"></script></body>
 </html>
