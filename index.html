@@ -4907,6 +4907,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
     if(a){var i=[].indexOf.call(a.parentNode.children,a);var m=['home','path','progress','profile'][i];if(m){e.preventDefault();go(m);}return;}
     var d=t.closest('[data-go]');
     if(d){e.preventDefault();go(d.getAttribute('data-go'));return;}
+    if(t.closest('#ntfBell')) return;
     if(t.closest('#home .icbtn')){e.preventDefault();go('grade');return;}
     if(t.closest('#home .av')){e.preventDefault();go('profile');return;}
     if(t.closest('#home .statcard')){e.preventDefault();go('progress');return;}
@@ -4914,6 +4915,6 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
   [].forEach.call(document.querySelectorAll('#nav a,#home .icbtn,#home .av,#home .statcard'),function(el){el.style.cursor='pointer';});
 })();
 </script>
-<script src="savant-app.js?v=20"></script>
+<script src="savant-app.js?v=22"></script>
 </body>
 </html>

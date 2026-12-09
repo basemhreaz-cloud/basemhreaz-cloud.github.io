@@ -312,7 +312,12 @@
       btn.disabled = true;
       sbRedeem(code).then(function(r){
         btn.disabled = false;
-        if(!r || !r.ok){ if(er) er.textContent = en ? 'This code is not valid or already used.' : 'الكود مش صح أو مستخدم قبل كده.'; return; }
+        if(!r || !r.ok || !r.data){
+          var msg = '';
+          try{ msg = JSON.stringify((r && r.data) || ''); }catch(_){}
+          if(/too many/i.test(msg)){ if(er) er.textContent = en ? 'Too many tries. Wait a minute.' : 'جرّبت كتير. استنى دقيقة وجرب تاني.'; return; }
+          if(er) er.textContent = en ? 'This code is not valid or already used.' : 'الكود مش صح أو مستخدم قبل كده.'; return;
+        }
         try{ localStorage.setItem('savant.paid','1'); }catch(_){}
         try{ var u0 = getUser() || {}; u0.code = code; setUser(u0); }catch(_){}
         closeSheet();
@@ -1085,9 +1090,14 @@
         var h = '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px"><b style="font-size:16px;color:#1A1245">' + (en?'Notifications':'الإشعارات') + '</b><button id="savantNtfClose" style="border:0;background:rgba(75,42,140,.10);color:#4B2A8C;font-weight:800;border-radius:12px;padding:8px 12px;font-family:inherit;font-size:13px">' + (en?'Close':'اقفل') + '</button></div>';
         rows.forEach(function(x){
           var d = new Date(x.created_at).toLocaleDateString(en?'en-GB':'ar-EG', { day:'numeric', month:'short' });
-          h += '<div style="background:#fff;border:1px solid rgba(75,42,140,.10);border-radius:16px;padding:12px 14px;margin-bottom:8px">'
-            + '<div style="font-size:13.5px;color:#1A1245;font-weight:600;line-height:1.6">' + x.body + '</div>'
-            + '<div style="font-size:11px;color:#6B5CA5;margin-top:5px">' + d + '</div></div>';
+          var isNew = !x.read_at;
+          h += '<div style="background:' + (isNew ? '#FFF7F1' : '#fff') + ';border:1px solid ' + (isNew ? 'rgba(240,138,107,.38)' : 'rgba(75,42,140,.10)') + ';border-radius:16px;padding:12px 14px;margin-bottom:8px">'
+            + '<div style="display:flex;align-items:flex-start;gap:8px">'
+            + (isNew ? '<span style="flex:0 0 auto;margin-top:3px;width:7px;height:7px;border-radius:50%;background:#F08A6B"></span>' : '')
+            + '<div style="font-size:13.5px;color:#1A1245;font-weight:600;line-height:1.6;flex:1">' + x.body + '</div>'
+            + (isNew ? '<span style="flex:0 0 auto;font-size:10px;font-weight:800;color:#4B2A8C;background:rgba(75,42,140,.10);border-radius:8px;padding:2px 7px">' + (en?'new':'جديد') + '</span>' : '')
+            + '</div>'
+            + '<div style="font-size:11px;color:#6B5CA5;margin-top:5px">' + d + (isNew ? '' : (en ? ' · read' : ' · مقروء')) + '</div></div>';
         });
         box.innerHTML = h;
         ov.appendChild(box);
@@ -1099,6 +1109,7 @@
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'icbtn';
+      btn.id = 'ntfBell';
       btn.setAttribute('aria-label', en?'Notifications':'الإشعارات');
       btn.style.cssText = 'position:relative';
       btn.innerHTML = '<svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M12 22a2.2 2.2 0 0 0 2.2-2.2H9.8A2.2 2.2 0 0 0 12 22Zm7-5.3-1.6-1.7v-4.4a5.4 5.4 0 0 0-4-5.2V4.6a1.4 1.4 0 1 0-2.8 0v.8a5.4 5.4 0 0 0-4 5.2V15L5 16.7V18h14v-1.3Z"/></svg>'
