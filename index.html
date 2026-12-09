@@ -2147,7 +2147,7 @@ html[dir="rtl"] #q .pback svg{transform:scaleX(-1)}
     <div class="sechead"><b>آخر نشاط</b></div>
     <div class="grid22">
       <div class="g22"><span class="gi"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 20s-7-4.3-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 4.7-7 9-7 9Z"/></svg></span><b>الدقة</b><div class="gv num">—</div><span class="gu">لسه</span></div>
-      <div class="g22"><span class="gi"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3c3 4 5 6 5 9a5 5 0 0 1-10 0c0-3 2-5 5-9Z"/></svg></span><b>أسئلة جاوبتها</b><div class="gv num">٠</div><span class="gu">من ٦٨٥</span></div>
+      <div class="g22"><span class="gi"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3c3 4 5 6 5 9a5 5 0 0 1-10 0c0-3 2-5 5-9Z"/></svg></span><b>أسئلة جاوبتها</b><div class="gv num">٠</div><span class="gu" id="pgAnsOf">من ٦٨٥</span></div>
       <div class="g22"><span class="gi"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg></span><b>وقت المراجعة</b><div class="gv num">٠</div><span class="gu">دقيقة</span></div>
       <div class="g22"><span class="gi"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 18l5-6 4 3 6-8"/></svg></span><b>أيام ورا بعض</b><div class="gv num">٠</div><span class="gu">يوم</span></div>
     </div>
@@ -3602,6 +3602,7 @@ function paint(){
     });
     try{document.body.classList.add('nums-ready');}catch(e){}
   }
+  var _of=document.getElementById('pgAnsOf'); if(_of)_of.textContent=(en?'of ':'من ')+ar(tPlan);
   [].forEach.call(document.querySelectorAll('#progress .hn'),function(e){e.textContent=pc(term);});
   [].forEach.call(document.querySelectorAll('#progress .hb i'),function(e){e.style.width=term+'%';});
   [].forEach.call(document.querySelectorAll('#progress .hs'),function(e){
