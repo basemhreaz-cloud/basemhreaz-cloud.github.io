@@ -1242,10 +1242,6 @@ html[dir="rtl"] #q .pback svg{transform:scaleX(-1)}
           <div class="frow2"><span class="flab">رقم الموبايل</span><input class="fval num" id="si-phone" type="tel" inputmode="numeric" autocomplete="tel" dir="ltr" placeholder="01xxxxxxxxx"></div>
           <div class="frow2"><span class="flab">كلمة السر</span><input class="fval" id="si-pass" type="password" autocomplete="current-password" placeholder="••••••••"></div>
         </div>
-        <div class="ordiv"><span>أو</span></div>
-        <div class="fgroup">
-          <div class="frow2"><span class="flab">الكود اللي جالك من المدرس</span><input class="fval code num" id="si-code" type="text" inputmode="numeric" maxlength="6" dir="ltr" placeholder="٦ أرقام"></div>
-        </div>
         <button class="cta mid-cta" id="si-go" type="button">دخول
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6l-6 6 6 6"/></svg>
         </button>
@@ -1261,7 +1257,6 @@ html[dir="rtl"] #q .pback svg{transform:scaleX(-1)}
           <div class="frow2"><span class="flab">رقم الموبايل</span><input class="fval num" id="su-phone" type="tel" inputmode="numeric" autocomplete="tel" dir="ltr" placeholder="01xxxxxxxxx"></div>
           <div class="frow2"><span class="flab">اسمك زي ما تحب يظهر</span><input class="fval" id="su-name" type="text" autocomplete="name" placeholder="طالب تجريبي"></div>
           <div class="frow2"><span class="flab">كلمة السر</span><input class="fval" id="su-pass" type="password" autocomplete="new-password" placeholder="٨ حروف على الأقل"></div>
-          <div class="frow2"><span class="flab">الكود اللي جاله من المدرس</span><input class="fval code" id="su-code" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" maxlength="12" dir="ltr" placeholder="الكود"></div>
         </div>
         <button class="cta mid-cta" id="su-go" type="button">إنشاء الحساب
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6l-6 6 6 6"/></svg>
@@ -1277,6 +1272,26 @@ html[dir="rtl"] #q .pback svg{transform:scaleX(-1)}
     <div class="signin-foot">
       
       <div class="legal">الإصدار ١</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CODE GATE ================= -->
+<section id="codegate" class="screen">
+  <div class="head">
+    <div class="hrow">
+      <span style="width:38px"></span>
+      <div class="h" style="font-size:20px;font-weight:700">ادخل كود الطالب</div>
+      <span style="width:38px"></span>
+    </div>
+  </div>
+  <div class="body">
+    <div class="card" style="padding:16px;border-radius:22px">
+      <div style="font-size:13.5px;color:#6B5CA5;line-height:1.8">لو المدرس أدّاك كود، اكتبه هنا وهتفتح المنصة كلها. ولو لسه، تقدر تتخطى وتكمّل بحساب مجاني.</div>
+      <input id="cg-code" type="text" dir="ltr" autocomplete="off" autocapitalize="characters" placeholder="LUU1871234" style="width:100%;margin-top:12px;padding:14px 16px;border-radius:16px;border:1px solid rgba(75,42,140,.18);background:rgba(255,255,255,.9);font-family:inherit;font-size:16px;letter-spacing:1px;text-align:center">
+      <button id="cg-ok" type="button" style="display:block;width:100%;padding:15px;border-radius:18px;border:0;background:linear-gradient(180deg,#5A34A6,#4B2A8C);color:#FFF3E8;font-weight:700;font-size:15px;font-family:inherit;margin-top:12px">تأكيد الكود</button>
+      <button id="cg-skip" type="button" style="display:block;width:100%;padding:14px;border-radius:18px;border:1px solid rgba(75,42,140,.18);background:rgba(255,255,255,.75);color:#4B2A8C;font-weight:700;font-size:14px;font-family:inherit;margin-top:10px">تخطي</button>
+      <div id="cg-err" style="color:#B4472B;font-size:13px;margin-top:8px;min-height:18px"></div>
     </div>
   </div>
 </section>
@@ -2330,7 +2345,7 @@ var lang=q.get('lang')==='en'?'en':'ar';
 document.documentElement.lang=lang;
 document.documentElement.dir=lang==='en'?'ltr':'rtl';
 document.documentElement.dataset.theme=(q.get('t')==='dark'||(!q.get('t')&&localStorage.getItem('savant_theme')==='dark'))?'dark':'light';
-var s=(function(v){return ['grade','home','q','profile','explain','video','tf','fill','essay','order','result','path','progress','unit','picq','practice','wq','word','sent','ml','admin','onboard','signin'].indexOf(v)>-1?v:'home'})(q.get('s'));
+var s=(function(v){return ['grade','home','q','profile','explain','video','tf','fill','essay','order','result','path','progress','unit','picq','practice','wq','word','sent','ml','admin','onboard','codegate','signin'].indexOf(v)>-1?v:'home'})(q.get('s'));
 if(q.get('q')==='1'){document.getElementById('nav').classList.add('quiet');}
 if(q.get('sc')==='1'){document.body.classList.add('sc');}
 var dr=q.get('door')==='signup'?'signup':'login';
@@ -2483,7 +2498,7 @@ if(q.get('p')==='2'&&s==='q'){
   document.querySelector('#q .fb .en').textContent='This is my bag.';
 }
 var _sc=document.getElementById(s); if(_sc)_sc.classList.add('on');
-if(['q','picq','word','sent','signin','explain','video','tf','fill','essay','order','result'].indexOf(s)>-1)document.body.classList.add('noq');
+if(['q','picq','word','sent','signin','codegate','onboard','explain','video','tf','fill','essay','order','result'].indexOf(s)>-1)document.body.classList.add('noq');
 if(document.documentElement.dataset.theme==='dark'){var stg=document.getElementById('segTheme');if(stg){var sp=stg.querySelectorAll('span');sp[0].classList.remove('on');sp[1].classList.add('on')}}
 if(s==='profile'){document.querySelectorAll('#nav a').forEach(function(a,i){a.classList.toggle('on',i===3)})}
 if(s==='progress'){document.querySelectorAll('#nav a').forEach(function(a,i){a.classList.toggle('on',i===2)})}
@@ -4901,6 +4916,6 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
   [].forEach.call(document.querySelectorAll('#nav a,#home .icbtn,#home .av,#home .statcard'),function(el){el.style.cursor='pointer';});
 })();
 </script>
-<script src="savant-app.js?v=12"></script>
+<script src="savant-app.js?v=15"></script>
 </body>
 </html>

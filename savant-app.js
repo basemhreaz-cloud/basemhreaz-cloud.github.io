@@ -153,11 +153,11 @@
       var q0 = new URLSearchParams(location.search);
       var sc0 = q0.get('s') || 'home';
       if(sc0 === 'grade'){ try{ if(localStorage.getItem('savant.gl')){ location.replace(urlFor('home')); return; } }catch(e){} }
-      if(sc0 === 'onboard'){ var _nv = document.getElementById('nav'); if(_nv) _nv.style.display = 'none'; }
+      if(sc0 === 'onboard' || sc0 === 'codegate'){ var _nv = document.getElementById('nav'); if(_nv) _nv.style.display = 'none'; }
       if(!sbSess()){ if(sc0 !== 'signin' && sc0 !== 'admin'){ location.replace(urlFor('signin')); } return; }
       if(sc0 === 'signin' || sc0 === 'admin') return;
       syncAccount().then(function(p){
-        if(p && !p.grade && sc0 !== 'onboard'){ location.replace(urlFor('onboard')); }
+        if(p && !p.grade && sc0 !== 'onboard' && sc0 !== 'codegate'){ location.replace(urlFor('onboard')); }
       });
     }catch(e){}
   })();
@@ -527,7 +527,7 @@
     siGo.addEventListener('click', function(){
       var ph = digits(($('si-phone') || {}).value);
       var pw = ($('si-pass') || {}).value || '';
-      var cd = digits(($('si-code') || {}).value);
+      var cd = '';
       var en = isEn();
       if(ph.length < 10){ err('si-err', en ? 'Enter your 11-digit phone number.' : 'اكتب رقم الموبايل ١١ رقم.'); return; }
       if(pw.length < 6){ err('si-err', en ? 'Enter your password (6 characters or more).' : 'اكتب كلمة السر (٦ حروف على الأقل).'); return; }
@@ -559,7 +559,6 @@
       var ph = digits(($('su-phone') || {}).value);
       var nm = (($('su-name') || {}).value || '').trim();
       var pw = ($('su-pass') || {}).value || '';
-      var cd = (((($('su-code') || {}).value) || '')).replace(/[^0-9A-Za-z]/g, '').toUpperCase();
       var en = isEn();
       if(ph.length < 10){ err('su-err', en ? 'Phone number must be 11 digits.' : 'رقم الموبايل لازم ١١ رقم.'); return; }
       if(!nm){ err('su-err', en ? 'Write the name you want to show.' : 'اكتب الاسم اللي تحب يظهر.'); return; }
@@ -568,19 +567,41 @@
       err('su-err', '');
       suGo.disabled = true;
       sbSignUp(ph, pw, nm).then(function(){
-        if(cd.length < 6) return sbPatchProfile({ name: nm, phone: ph });
-        return sbRedeem(cd).then(function(r){
-          if(!r.ok) throw new Error(en ? 'This code is not valid or already used.' : 'الكود مش صح أو مستخدم قبل كده.');
-          return sbPatchProfile({ name: nm, phone: ph });
-        });
+        return sbPatchProfile({ name: nm, phone: ph });
       }).then(function(){
         setUser({ name: nm, phone: ph });
         paintUser();
-        go('onboard');
+        go('codegate');
       }).catch(function(e){
         err('su-err', e.message || (en ? 'Could not create the account.' : 'معرفناش نعمل الحساب.'));
       }).then(function(){ suGo.disabled = false; });
     });
+  }
+
+  /* ---------- code gate (first run after signup) ---------- */
+  var cgOk = $('cg-ok');
+  if(cgOk){
+    var cgErr = function(m){ var e = $('cg-err'); if(e) e.textContent = m || ''; };
+    var cgEnter = function(){
+      var el = $('cg-code');
+      var code = String((el && el.value) || '').replace(/[^0-9A-Za-z]/g, '').toUpperCase();
+      var en = isEn();
+      if(code.length < 6){ cgErr(en ? 'Write the full code.' : 'اكتب الكود كامل.'); return; }
+      cgOk.disabled = true;
+      sbRedeem(code).then(function(r){
+        cgOk.disabled = false;
+        if(!r || !r.ok){ cgErr(en ? 'This code is not valid or already used.' : 'الكود مش صح أو مستخدم قبل كده.'); return; }
+        cgErr('');
+        try{ localStorage.setItem('savant.paid','1'); }catch(_){}
+        try{ var u0 = getUser() || {}; u0.code = code; setUser(u0); }catch(_){}
+        go('onboard');
+      }).catch(function(){ cgOk.disabled = false; cgErr(en ? 'Something went wrong.' : 'حصلت مشكلة، جرّب تاني.'); });
+    };
+    cgOk.addEventListener('click', cgEnter);
+    var cgCode = $('cg-code');
+    if(cgCode) cgCode.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); cgEnter(); } });
+    var cgSkip = $('cg-skip');
+    if(cgSkip) cgSkip.addEventListener('click', function(){ go('onboard'); });
   }
 
   /* doors */
