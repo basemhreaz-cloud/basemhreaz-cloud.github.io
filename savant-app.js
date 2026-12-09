@@ -957,7 +957,7 @@
     var d = openSheet(
       '<div class="shhead"><b>' + (en ? 'Change password' : 'تغيير كلمة السر') + '</b><button class="sh-x" type="button" aria-label="' + (en?'Close':'إغلاق') + '">&times;</button></div>' +
       '<div class="shbody">' +
-        '<div class="frow2"><span class="flab">' + (en ? 'Current password' : 'كلمة السر الحالية') + '</span><input class="fval" id="pw0" type="password" autocomplete="current-password" placeholder="••••••••"></div>' +
+        '<div class="frow2"><span class="flab">' + (en ? 'Current password' : 'كلمة السر الحالية') + '</span><input class="fval" id="pw0" type="password" autocomplete="current-password" placeholder="' + (en?'Type your current password':'اكتب كلمة السر الحالية هنا') + '"></div>' +
         '<div class="frow2"><span class="flab">' + (en ? 'New password' : 'كلمة السر الجديدة') + '</span><input class="fval" id="pw1" type="password" autocomplete="new-password" placeholder="' + (en?'8 characters or more':'٨ حروف على الأقل') + '"></div>' +
         '<div class="frow2"><span class="flab">' + (en ? 'Repeat it' : 'كرّرها') + '</span><input class="fval" id="pw2" type="password" autocomplete="new-password"></div>' +
         '<div class="ferr" id="pw-err"></div>' +

@@ -617,6 +617,7 @@ html[data-theme="dark"] .shcard .frow2{border-bottom-color:rgba(255,255,255,.16)
 html[data-theme="dark"] .shcard input.fval{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.16);color:#F3ECFF}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--navpad) + 6px);background:var(--brand);color:var(--brand-ink);padding:10px 16px;border-radius:14px;font-size:13px;font-weight:700;z-index:90;box-shadow:0 12px 26px -16px rgba(26,18,69,.6)}
 .ferr{display:none;font-size:12px;font-weight:700;color:#C0392B;margin:8px 2px 0;line-height:1.6}
+.sh .ferr{margin-bottom:14px}
 .seg span{cursor:pointer;-webkit-user-select:none;user-select:none}
 .frow2 .fval.ph-code{color:var(--ink3);font-weight:400;letter-spacing:0}
 .doors{display:flex;gap:4px;background:var(--surface2);border:1.5px solid var(--line2);border-radius:12px;padding:4px;margin:0 0 12px}
@@ -5203,12 +5204,14 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
     var t=node.nodeValue, re=/[0-9]+/g, m, last=0, frag=null;
     while((m=re.exec(t))){
       if(!frag)frag=document.createDocumentFragment();
-      if(m.index>last)frag.appendChild(document.createTextNode(t.slice(last,m.index)));
+      /* a flex parent drops the space around a text run, so a space next to a digit
+         would glue the number to the word: hold it as a non-breaking space */
+      if(m.index>last)frag.appendChild(document.createTextNode(t.slice(last,m.index).replace(/ $/,'\u00A0')));
       var sp=document.createElement('span'); sp.className='dnum'; sp.textContent=m[0];
       frag.appendChild(sp); last=m.index+m[0].length;
     }
     if(!frag)return;
-    if(last<t.length)frag.appendChild(document.createTextNode(t.slice(last)));
+    if(last<t.length)frag.appendChild(document.createTextNode(t.slice(last).replace(/^ /,'\u00A0')));
     if(!node.parentNode)return;
     node.parentNode.replaceChild(frag,node);
   }
@@ -5296,7 +5299,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
   }catch(e){}
 })();
 </script>
-<script src="savant-app.js?v=45"></script>
+<script src="savant-app.js?v=46"></script>
 <section id="notfound" class="screen">
   <div class="sb">
     <span class="num">٩:٤١</span>
