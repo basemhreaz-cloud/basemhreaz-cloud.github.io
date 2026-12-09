@@ -127,20 +127,43 @@
         });
       });
   }
+  /* الجلسة خلصت: امسحها من الجهاز وارجع لصفحة الدخول بدل ما تفضل الصفحة مكسورة */
+  function sbSessionDead(){
+    var had = !!sbSess();
+    try{ sbSetSess(null); wipeLocal(); }catch(e){}
+    try{
+      if(!/s=signin/.test(location.search)){
+        location.replace('?s=signin&exp=1' + (/lang=en/.test(location.search)?'&lang=en':''));
+      }
+    }catch(e){}
+    return had;
+  }
+  window.savantSessionDead = sbSessionDead;
   function sbRefresh(){
     var s = sbSess();
     if(!s || !s.refresh_token) return Promise.resolve(null);
     return fetch(SB_URL + '/auth/v1/token?grant_type=refresh_token', {
       method: 'POST', headers: { 'apikey': SB_KEY, 'Content-Type': 'application/json' },
       body: JSON.stringify({ refresh_token: s.refresh_token })
-    }).then(function(r){ return r.json(); }).then(function(d){ return sbSaveSession(d); }).catch(function(){ return null; });
+    }).then(function(r){
+      if(!r.ok){ sbSessionDead(); return null; }
+      return r.json().then(function(d){ return sbSaveSession(d); });
+    }).catch(function(){ return null; });
   }
   function sbAuthed(path, o){
     var s = sbSess();
+    var again = function(){
+      return sbFetch(path, o).then(function(r){
+        if(r && r.status === 401 && sbSess()){
+          return sbRefresh().then(function(x){ return x ? sbFetch(path, o) : r; });
+        }
+        return r;
+      });
+    };
     if(s && s.expires_at && (s.expires_at - Date.now()) < 60000){
-      return sbRefresh().then(function(){ return sbFetch(path, o); });
+      return sbRefresh().then(function(x){ return x ? sbFetch(path, o) : { ok:false, status:401, data:null }; });
     }
-    return sbFetch(path, o);
+    return again();
   }
   function sbMsg(r){
     var d = r.data || {};
@@ -485,6 +508,20 @@
     el.textContent = msg || '';
     el.style.display = msg ? 'block' : 'none';
   }
+  /* وصلت هنا لأن الجلسة خلصت */
+  (function(){
+    if(!/[?&]ph=1/.test(location.search)) return;
+    var en = isEn();
+    var el = document.getElementById('si-err');
+    var ph0 = ''; try{ ph0 = localStorage.getItem('savant_phone_changed') || ''; }catch(e){}
+    if(el){ el.textContent = en ? 'Phone changed. Sign in with your new number.' : ('الرقم اتغير. ادخل بالرقم الجديد' + (ph0 ? ' (' + ph0 + ')' : '') + '.'); el.style.display = 'block'; el.style.color = '#4B2A8C'; }
+  })();
+  (function(){
+    if(!/[?&]exp=1/.test(location.search)) return;
+    var en = isEn();
+    var el = document.getElementById('si-err');
+    if(el){ el.textContent = en ? 'Your session ended. Sign in again.' : 'الجلسة خلصت، ادخل تاني.'; el.style.display = 'block'; el.style.color = '#4B2A8C'; }
+  })();
 
   var siGo = $('si-go');
   if(siGo){
@@ -600,6 +637,7 @@
         '</div>' +
         '<div class="frow2"><span class="flab">' + (en ? 'Name' : 'الاسم') + '</span><input class="fval" id="sh-name" type="text" value="' + (u.name || '').replace(/"/g,'&quot;') + '" placeholder="' + (en?'Your name':'اسمك') + '"></div>' +
         '<div class="frow2"><span class="flab">' + (en ? 'Phone' : 'رقم التليفون') + '</span><input class="fval num" id="sh-phone" type="tel" inputmode="numeric" dir="ltr" value="' + (u.phone || '') + '" placeholder="01xxxxxxxxx"></div>' +
+        '<div class="frow2"><span class="flab">' + (en ? 'Current password (only if you change the phone)' : 'كلمة السر الحالية (لو هتغيّر الرقم)') + '</span><input class="fval" id="sh-pass" type="password" autocomplete="current-password" placeholder="••••••••"></div>' +
         '<div class="ferr" id="sh-err"></div>' +
       '</div>' +
       '<div class="shfoot"><button class="cta" id="sh-save" type="button">' + (en ? 'Save' : 'حفظ') + '</button></div>'
@@ -639,8 +677,28 @@
       if(!nm){ err('sh-err', en ? 'Name cannot be empty.' : 'الاسم مش فاضي.'); return; }
       if(ph && ph.length < 10){ err('sh-err', en ? 'Phone number must be 11 digits.' : 'رقم الموبايل لازم ١١ رقم.'); return; }
       var u2 = getUser() || {};
-      u2.name = nm;
-      if(ph) u2.phone = ph;
+      var oldPh = digits(u2.phone || '');
+      var pass = (d.querySelector('#sh-pass').value || '');
+      /* تغيير رقم الموبايل = تغيير حساب الدخول: بيتعمل على السيرفر والجلسة بتتقفل */
+      if(ph && ph !== oldPh){
+        if(pass.length < 6){ err('sh-err', en ? 'Enter your current password to change the phone.' : 'اكتب كلمة السر الحالية عشان تغيّر الرقم.'); return; }
+        var b0 = d.querySelector('#sh-save'); if(b0){ b0.disabled = true; b0.textContent = en ? 'Saving…' : 'بيحفظ…'; }
+        sbAuthed('/rest/v1/rpc/change_phone', { method: 'POST', body: { p_new_phone: ph, p_password: pass } }).then(function(r){
+          if(r && r.ok && r.data && r.data.ok){
+            try{ sbSetSess(null); wipeLocal(); }catch(e){}
+            try{ localStorage.setItem('savant_phone_changed', ph); }catch(e){}
+            location.replace('?s=signin&ph=1' + (en ? '&lang=en' : ''));
+            return;
+          }
+          var m = (r && r.data && r.data.message) || '';
+          if(/wrong password/i.test(m)) err('sh-err', en ? 'The password is wrong.' : 'كلمة السر مش صح.');
+          else if(/phone taken/i.test(m)) err('sh-err', en ? 'This number is used by another account.' : 'الرقم ده مستخدم في حساب تاني.');
+          else if(/bad phone/i.test(m)) err('sh-err', en ? 'Enter a correct 11-digit number.' : 'اكتب رقم موبايل ١١ رقم صح.');
+          else err('sh-err', en ? 'Could not change the number. Try again.' : 'الرقم ماتغيرش، جرّب تاني.');
+          if(b0){ b0.disabled = false; b0.textContent = en ? 'Save' : 'حفظ'; }
+        }).catch(function(){ err('sh-err', en ? 'Could not change the number. Try again.' : 'الرقم ماتغيرش، جرّب تاني.'); if(b0){ b0.disabled = false; b0.textContent = en ? 'Save' : 'حفظ'; } });
+        return;
+      }
       setUser(u2);
       if(pendingPhoto){ store('savant_photo', pendingPhoto); pendingPhoto = null; }
       paintUser();
