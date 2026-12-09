@@ -89,7 +89,10 @@
   --spec:rgba(255,243,232,.52);
   --gshadow:0 22px 46px -12px rgba(0,0,0,.62), 0 3px 10px rgba(0,0,0,.32);
   --gshadow-q:0 10px 26px -12px rgba(0,0,0,.42)}
-:root{--r-s:12px;--r-m:18px;--r-l:32px;--r-pill:999px;--blur:6px}
+:root{--r-s:12px;--r-m:18px;--r-l:32px;--r-pill:999px;--blur:6px;
+  /* Arabic floor: below 12px the letters stop being distinguishable — the alef's tail at 11px
+     reads as a hamza, and «الابتدائي» looks like «الإبتدائي». Never set Arabic text smaller. */
+  --fs-ar-min:12px}
 
 *{box-sizing:border-box;-webkit-font-smoothing:antialiased}
 html,body{margin:0;padding:0}
