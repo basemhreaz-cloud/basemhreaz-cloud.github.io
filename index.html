@@ -1234,6 +1234,22 @@ html[dir="rtl"] #q .pback svg{transform:scaleX(-1)}
           <a href="/foundation-books/">كتب التأسيس من الصفر</a>
           <a class="en-link" href="/en/">English version</a>
         </div>
+        <div id="welPaths" style="margin:14px 0 4px;display:grid;gap:8px">
+          <div style="display:flex;align-items:stretch;gap:8px">
+            <a href="/explanation.html" style="flex:1;min-width:0;display:block;padding:11px 13px;border-radius:16px;background:rgba(255,255,255,.92);border:1px solid rgba(75,42,140,.12);text-decoration:none"><b style="display:block;font-size:13.5px;color:#1A1245">ابني ضعيف في الإنجليزي</b><span style="font-size:11.5px;color:#6B5CA5">تأسيس من الحروف والأصوات</span></a>
+            <a class="wa-path" data-wa="السلام عليكم يا مستر باسم، ابني محتاج تأسيس إنجليزي من الصفر. الصف: ... — المنطقة: ..." href="#" style="flex:0 0 auto;display:flex;align-items:center;justify-content:center;padding:0 12px;border-radius:16px;background:#1A1245;color:#FFF3E8;font-size:11.5px;font-weight:700;text-decoration:none">واتساب</a>
+          </div>
+          <div style="display:flex;align-items:stretch;gap:8px">
+            <a href="/primary-english.html" style="flex:1;min-width:0;display:block;padding:11px 13px;border-radius:16px;background:rgba(255,255,255,.92);border:1px solid rgba(75,42,140,.12);text-decoration:none"><b style="display:block;font-size:13.5px;color:#1A1245">ابني في المدرسة</b><span style="font-size:11.5px;color:#6B5CA5">شرح المنهج وتدريبات وامتحانات</span></a>
+            <a class="wa-path" data-wa="السلام عليكم يا مستر باسم، عايز متابعة منهج الإنجليزي. الصف: ... — المنطقة: ..." href="#" style="flex:0 0 auto;display:flex;align-items:center;justify-content:center;padding:0 12px;border-radius:16px;background:#1A1245;color:#FFF3E8;font-size:11.5px;font-weight:700;text-decoration:none">واتساب</a>
+          </div>
+          <div style="display:flex;align-items:stretch;gap:8px">
+            <a href="/foundation-books/" style="flex:1;min-width:0;display:block;padding:11px 13px;border-radius:16px;background:rgba(255,255,255,.92);border:1px solid rgba(75,42,140,.12);text-decoration:none"><b style="display:block;font-size:13.5px;color:#1A1245">عايز كتب التأسيس</b><span style="font-size:11.5px;color:#6B5CA5">سلسلة الكتب من الصفر</span></a>
+            <a class="wa-path" data-wa="السلام عليكم يا مستر باسم، عايز أعرف تفاصيل كتب التأسيس. الصف: ... — المنطقة: ..." href="#" style="flex:0 0 auto;display:flex;align-items:center;justify-content:center;padding:0 12px;border-radius:16px;background:#1A1245;color:#FFF3E8;font-size:11.5px;font-weight:700;text-decoration:none">واتساب</a>
+          </div>
+        </div>
+        <p style="margin:10px 2px 0;font-size:11.5px;line-height:1.7;color:#6B5CA5">الحساب المجاني بيفتح أول ٤ أسئلة من كل وحدة وفيديو الوحدة الأولى. الكود من المدرس بيفتح كل الأسئلة والفيديوهات.</p>
+        <p style="margin:6px 2px 0;font-size:11.5px"><a href="/privacy.html" style="color:#4B2A8C">الخصوصية والبيانات</a></p>
       </div>
       <h1>ادخل على حسابك</h1>
       <p class="lead">دروسك ونتايجك وتقدمك كله جوه حسابك. من غير حساب مفيش حاجة بتفتح.</p>
@@ -2662,6 +2678,15 @@ function playFeedback(kind,opts){
     if(v){ v.classList.remove('vflash'); void v.offsetWidth; v.classList.add('vflash'); }
   }
 }
+/* مسارات ولي الأمر: كل زر واتساب بيجهّز رسالة فيها الصف والمنطقة */
+(function(){
+  var t=[].slice.call(document.querySelectorAll('.wa-path'));
+  t.forEach(function(a){
+    var msg=a.getAttribute('data-wa')||'';
+    a.setAttribute('href','https://wa.me/201156176205?text='+encodeURIComponent(msg));
+    a.setAttribute('target','_blank'); a.setAttribute('rel','noopener');
+  });
+})();
 function tapSound(){var ui=SND.ui||{};if(!ui.tap)return;try{var a=new Audio(ui.tap);a.volume=1;var p=a.play();if(p&&p.catch)p.catch(function(){});}catch(e){}}
 document.addEventListener('click',function(e){
   var t=e.target.closest&&e.target.closest('.cta,.pact,.tfrow,.orow,.oitem,button');
@@ -4924,6 +4949,6 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
   [].forEach.call(document.querySelectorAll('#nav a,#home .icbtn,#home .av,#home .statcard'),function(el){el.style.cursor='pointer';});
 })();
 </script>
-<script src="savant-app.js?v=34"></script>
+<script src="savant-app.js?v=35"></script>
 </body>
 </html>
