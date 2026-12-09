@@ -147,6 +147,15 @@
       body: { email: phone + SB_DOMAIN, password: pass } })
       .then(function(r){ if(!r.ok) throw new Error(sbMsg(r)); sbSaveSession(r.data); return r.data; });
   }
+  /* require a session: no session -> sign-in screen (admin has its own login) */
+  (function(){
+    try{
+      var q0 = new URLSearchParams(location.search);
+      var sc0 = q0.get('s') || 'home';
+      if(!sbSess() && sc0 !== 'signin' && sc0 !== 'admin'){ location.replace(urlFor('signin')); }
+    }catch(e){}
+  })();
+
   function sbSignInEmail(email, pass){
     return sbFetch('/auth/v1/token?grant_type=password', { method: 'POST', noauth: true,
       body: { email: email, password: pass } })
@@ -210,8 +219,8 @@
             '<span style="display:flex;align-items:center;gap:8px"><span style="font-size:11px;font-weight:700;color:#6b6480;background:rgba(75,42,140,.08);border-radius:8px;padding:2px 6px">' + (c.seq || '—') + '</span>' +
             '<span dir="ltr" style="font-weight:800;font-size:17px;letter-spacing:1.5px;color:#1A1245">' + c.code + '</span></span>' +
             '<span style="font-size:12px;font-weight:700;color:' + col + '">' + st + '</span></div>' +
-          '<div style="font-size:12.5px;color:#6b6480;margin-top:6px">' + c.days + (isEn()?' days':' يوم') + ' · ' +
-            (isEn()?'used ':'استخدم ') + c.uses + (isEn()?' of ':' من ') + c.max_uses + ' · ' + admDate(c.created_at) +
+          '<div style="font-size:12.5px;color:#6b6480;margin-top:6px">' +
+            (isEn()?'used ':'استخدم ') + c.uses + (isEn()?' of ':' من ') + c.max_uses + ' · ' + ((c.days >= 30000) ? (isEn()?'no expiry':'من غير انتهاء') : (c.days + (isEn()?' days':' يوم'))) +
             (who ? ('<br>' + (isEn()?'by ':'استخدمه ') + who) : '') + '</div>' +
           '<button data-copy="' + c.code + '" style="margin-top:8px;padding:8px 14px;border-radius:12px;border:0;background:rgba(75,42,140,.10);color:#4B2A8C;font-weight:700;font-size:13px;font-family:inherit">' +
             (isEn()?'Copy':'انسخ') + '</button></div>';
@@ -273,6 +282,7 @@
         var ok = !!(p && p.role === 'teacher');
         var si = $('adm-signin'); if(si) si.style.display = ok ? 'none' : 'block';
         var mt = $('adm-mint'); if(mt) mt.style.display = ok ? '' : 'none';
+        var dt = $('adm-data'); if(dt) dt.style.display = ok ? 'block' : 'none';
         if(!ok){
           var b = $('adm-list'); if(b) b.innerHTML = '';
           var d = $('adm-students'); if(d) d.innerHTML = '';
