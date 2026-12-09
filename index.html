@@ -1989,7 +1989,8 @@ window.cntTxt=function(i,pool,label){
 
 <script src="img/manifest.js"></script>
 <script src="qdata.js"></script>
-<script src="qdata-u4.js"></script>
+<script>if(window.SAVANT_Q_PENDING){var _u=new URLSearchParams(location.search).get("u");if(_u&&window.SAVANT_Q_PENDING[_u]){document.write('<scr'+'ipt src="qdata/'+_u+'.js"></scr'+'ipt>');}}</script>
+
 <script>
 /* ===== multi-object art rule =====
    An image whose scene names several things may never sit in a question where one of
@@ -2123,7 +2124,7 @@ window.pc=window.pc||function(n){return (document.documentElement.lang==='en')?(
   g1.forEach(function(u,ix){
     reg[u.id]={unitNum:ARD[ix+1]||String(ix+1),gradeAr:'الصف الأول الابتدائي',termAr:'الأول',title:u.title};
   });
-  Object.keys(reg).forEach(function(id){reg[id].total=counts[id]||0;});
+  Object.keys(reg).forEach(function(id){reg[id].total=counts[id]||((window.SAVANT_Q_N||{})[id]||0);});
   window.SAVANT_UNITS=reg;
   window.paintUnitHead=function(sc,u){
     var r=reg[u]; if(!sc||!r)return;
@@ -4561,5 +4562,5 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
 
 
 
-</body>
+<script>(function(){function load(u){return new Promise(function(res){var s=document.createElement("script");s.src="qdata/"+u+".js";s.onload=res;s.onerror=res;document.head.appendChild(s);});}window.__savantLoadQ=load;document.addEventListener("click",function(e){var el=e.target&&e.target.closest?e.target.closest("[data-u]"):null;if(!el)return;var u=el.getAttribute("data-u");if(!u||!window.SAVANT_Q_PENDING||!window.SAVANT_Q_PENDING[u])return;if(el.__rp){el.__rp=false;return;}e.preventDefault();e.stopPropagation();load(u).then(function(){el.__rp=true;el.click();});},true);})();</script></body>
 </html>
