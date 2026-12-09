@@ -193,6 +193,13 @@
         var changed = (curG !== p.grade) || (p.term && curT !== p.term);
         window.savantGrade.set(p.grade);
         if(p.term) window.savantGrade.term.set(p.term);
+        /* a grade whose content lives in one term only: force that term */
+        var avT = (window.savantGrade.terms ? window.savantGrade.terms(p.grade) : []);
+        if(avT.length === 1 && window.savantGrade.term.get() !== avT[0]){
+          window.savantGrade.term.set(avT[0]);
+          changed = true;
+          sbPatchProfile({ term: avT[0] });
+        }
         try{ localStorage.setItem('savant.gl','1'); }catch(e){}
         if(changed){
           try{
