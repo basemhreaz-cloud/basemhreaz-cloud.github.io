@@ -1,5 +1,7 @@
 User-agent: *
+Allow: /
 Disallow: /admin/
 Disallow: /admin
 
 Sitemap: https://basemhreaz-cloud.github.io/sitemap.xml
+Sitemap: https://basemhreaz-cloud.github.io/image-sitemap.xml
