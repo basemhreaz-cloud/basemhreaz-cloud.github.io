@@ -29,8 +29,13 @@
     $('app').classList.toggle('hide',!ok);
     $('logout').classList.toggle('hide',!ok);
   }
+  /* who is asking: the profile row plus whether the database says this account owns the platform.
+     The owner runs the place, so ownership opens the panel even when the row says something else. */
   function me(){var s=sess();if(!s||!s.user_id)return Promise.resolve(null);
-    return authed('/rest/v1/profiles?id=eq.'+s.user_id+'&select=name,role').then(function(r){return (r.ok&&r.data&&r.data[0])||null;}).catch(function(){return null;});}
+    var prof=authed('/rest/v1/profiles?id=eq.'+s.user_id+'&select=name,role').then(function(r){return (r.ok&&r.data&&r.data[0])||null;}).catch(function(){return null;});
+    var own=authed('/rest/v1/rpc/is_owner',{method:'POST',body:{}}).then(function(r){return !!(r.ok&&r.data===true);}).catch(function(){return false;});
+    return Promise.all([prof,own]).then(function(a){var p=a[0];if(p)p.owner=a[1];return p;});}
+  function canAdmin(p){return !!(p&&(p.role==='teacher'||p.owner));}
 
   function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
   function loadCodes(){
@@ -146,7 +151,7 @@
     var s=sess();
     if(!s){show(false);return;}
     me().then(function(p){
-      if(p&&p.role==='teacher'){show(true);loadCodes();loadStudents();}
+      if(canAdmin(p)){show(true);loadCodes();loadStudents();}
       else{setSess(null);show(false);}
     });
   }
@@ -161,7 +166,7 @@
       save(r.data);
       return me().then(function(p){
         $('loginBtn').disabled=false;
-        if(!p||p.role!=='teacher'){setSess(null);err($('loginErr'),'الحساب ده مش حساب إدارة.');return;}
+        if(!canAdmin(p)){setSess(null);err($('loginErr'),'الحساب ده مش حساب إدارة.');return;}
         show(true);loadCodes();loadStudents();
       });
     }).catch(function(){$('loginBtn').disabled=false;err($('loginErr'),'حصلت مشكلة، جرّب تاني.');});
@@ -216,7 +221,7 @@
             if(!d||!d.access_token){err($('recErr'),'اتحفظت. ادخل بيها من الشاشة الأولى.');$('recCard').classList.add('hide');$('loginCard').classList.remove('hide');return;}
             save(d);
             return me().then(function(pr){
-              if(!pr||pr.role!=='teacher'){setSess(null);err($('recErr'),'اتحفظت، بس الحساب ده مش حساب إدارة.');$('recCard').classList.add('hide');$('loginCard').classList.remove('hide');return;}
+              if(!canAdmin(pr)){setSess(null);err($('recErr'),'اتحفظت، بس الحساب ده مش حساب إدارة.');$('recCard').classList.add('hide');$('loginCard').classList.remove('hide');return;}
               show(true);loadCodes();loadStudents();
             });
           });

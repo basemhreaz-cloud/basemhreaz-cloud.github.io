@@ -340,7 +340,7 @@
             if(Date.now() - last > 5000){ sessionStorage.setItem(k, String(Date.now())); location.replace(location.href); }
           }catch(e){}
         }
-        if(p.role === 'teacher'){ try{ localStorage.setItem('savant.paid','1'); }catch(e){} }
+        if(p.role === 'teacher' || window.SAVANT_OWNER){ try{ localStorage.setItem('savant.paid','1'); }catch(e){} }
         else { sbHasCode().then(function(paid){ try{ localStorage.setItem('savant.paid', paid ? '1' : '0'); }catch(e){} }); }
       }
       return sbMergeAnswers().then(function(added){
@@ -376,6 +376,12 @@
       body: { email: email, password: pass } })
       .then(function(r){ if(!r.ok) throw new Error(sbMsg(r)); sbSaveSession(r.data); return r.data; });
   }
+  /* the owner runs the platform: ask the database once per page and remember the answer */
+  window.SAVANT_OWNER=false;
+  function sbOwner(){ return sbFetch('/rest/v1/rpc/is_owner',{method:'POST',body:{}})
+    .then(function(r){ window.SAVANT_OWNER=!!(r&&r.ok&&r.data===true); return window.SAVANT_OWNER; })
+    .catch(function(){ return false; }); }
+  if(sbSess()) sbOwner();
   function sbProfile(){
     var s0 = sbSess(); if(!s0 || !s0.user_id) return Promise.resolve(null);
     return sbAuthed('/rest/v1/profiles?id=eq.' + s0.user_id + '&select=name,phone,photo,role,grade,term,onboarded', {}).then(function(r){
@@ -545,7 +551,7 @@
   var admRow = $('row-admin');
   if(admRow){
     admRow.addEventListener('click', function(e){ e.preventDefault(); location.href = '/admin/'; });
-    if(sbSess()) sbProfile().then(function(p){ if(p && p.role === 'teacher') admRow.style.display = ''; });
+    if(sbSess()) Promise.all([sbProfile(),sbOwner()]).then(function(a){ var p=a[0]; if(p && (p.role === 'teacher' || a[1])) admRow.style.display = ''; });
   }
   if((new URLSearchParams(location.search).get('s') || '') === 'admin'){ location.replace('/admin/'); }
 
