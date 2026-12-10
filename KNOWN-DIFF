@@ -1,0 +1,12 @@
+# Differences between build.py output and the live site that are accepted on purpose
+
+Measured with a clean clone of the published repo, `build.py` run from scratch, compared line
+by line with nothing stripped from either side.
+
+## 404.html - 4 lines
+The `/english-savant` redirect script sits at the end of `<head>` in the generated page and at
+the top of `<head>` in the live file. It runs before `<body>` either way, so the behaviour is
+the same. Accepted by Basem on 2026-12-08. Do not move it to make a diff go away.
+
+## Everything else
+Zero. If a file appears in a diff and is not listed here, it is a fault.
