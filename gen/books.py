@@ -28,19 +28,19 @@ BOOKS_EN = [
       "Four units, each closing with a review and an exam.",
       "Simple Arabic instructions beside each task, with the words in English.",
       "A certificate at the end of the book."],
-     "Ages 3-5 · 120 pages · B5", "cover-l1-420.webp", "book-l1.html"),
+     "Ages 3-4 · 120 pages · B5", "cover-l1-420.webp", "book-l1.html"),
     ("LEVEL 2", "Phonics", "Phonics · sounds and words",
      ["38 sounds: short and long vowels, digraphs, and blends at the start and end of words.",
       "For every sound: a blending table, a words page, tracing, writing, and two practice pages.",
       "A review after each set of sounds.",
       "No answer key inside, so the book stays with the child."],
-     "Ages 4-6 · 254 pages · B5", "cover-l2-420.webp", "book-l2.html"),
+     "Ages 4-5 · 254 pages · B5", "cover-l2-420.webp", "book-l2.html"),
     ("LEVEL 3", "Sentences", "My First Sentences · from word to sentence",
      ["From a word to a sentence: short sentences first, then a full idea.",
       "Present simple step by step: the affirmative, then simple negation.",
       "One goal per unit, with an Arabic translation beside every sentence.",
       "Practice on every rule, and a review after every three units."],
-     "After phonics · 176 pages · B5", "cover-l3-420.webp", "book-l3.html"),
+     "Ages 5-6 · 176 pages · B5", "cover-l3-420.webp", "book-l3.html"),
 ]
 
 
