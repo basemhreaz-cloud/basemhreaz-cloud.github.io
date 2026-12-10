@@ -2255,6 +2255,7 @@ window.cntTxt=function(i,pool,label,scope){
   if(scope==='pool'){ _tot=(pool||[]).length||_den; _den=_tot; }   /* a mode that serves a subset counts its own subset */
   var _free=false; try{_free=localStorage.getItem('savant.paid')!=='1';}catch(err){_free=true;}
   var _inExam=false; try{_inExam=!!new URLSearchParams(location.search).get('ex');}catch(err){}
+  if(!_inExam){try{var _ex3=JSON.parse(localStorage.getItem('savant_ex')||'null'); if(_ex3&&_ex3.id&&!_ex3.posted)_inExam=true;}catch(err){}}
   var _note=(!_inExam&&_free&&_den<_tot)?(e?' free':' متاحين مجاناً'):'';
   var rp=new URLSearchParams(location.search).get('run');
   if(rp!==null){
@@ -3153,7 +3154,14 @@ function paint(){
     var q=list[n];
     var same=all.filter(function(x){return x.u===u&&keyOf(x)===keyOf(q);});
     var idx=same.indexOf(q);
-    return '?s='+keyOf(q)+'&u='+u+'&i='+idx+'&run='+n+(lang==='en'?'&lang=en':'')+'&v='+Date.now();
+    var _u='?s='+keyOf(q)+'&u='+u+'&i='+idx+'&run='+n+(lang==='en'?'&lang=en':'')+'&v='+Date.now();
+    /* inside an exam every step must carry the exam, or the run turns back into free practice:
+       the counter starts advertising the free tier again and the last question hits the code gate */
+    try{
+      var _e=JSON.parse(localStorage.getItem('savant_ex')||'null');
+      if(_e&&_e.id&&_e.unit===u&&!_e.posted){ _u+='&ex='+encodeURIComponent(_e.id)+'&lim='+(_e.lim||0)+'&min=0'; }
+    }catch(e){}
+    return _u;
   };
   var s=qs.get('s');
 
@@ -3968,6 +3976,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
     /* an exam belongs to the teacher and is scored on the server: the free-tier lock is for practice only,
        so a student inside an exam always reaches the last question and the result screen */
     try{ if(new URLSearchParams(location.search).get('ex')) return false; }catch(e){}
+    try{ var _e2=JSON.parse(localStorage.getItem('savant_ex')||'null'); if(_e2&&_e2.id&&!_e2.posted) return false; }catch(e){}
     return (i>=4);
   };
   window.savantUnlockDate=function(id){
