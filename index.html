@@ -1275,6 +1275,23 @@ html[dir="rtl"] #q .pback svg{transform:scaleX(-1)}
 #codegate .head{display:none!important}
 #codegate .body{flex:1 1 auto;display:flex;flex-direction:column;justify-content:flex-end;padding:0!important;background:transparent!important;min-height:0}
 #codegate .card{border-radius:26px 26px 0 0!important;padding:22px 18px 30px!important;margin:0!important;background:#FFF3E8!important;border:0!important;box-shadow:0 -12px 34px rgba(26,18,69,.22)}
+
+/* ===== one layout rule: the main block fills the space between the header and the pinned action ===== */
+#practice .pmid{justify-content:space-evenly;padding-top:6px;padding-bottom:0}
+#wq .pmid,#order .pmid{justify-content:space-between;padding-top:6px;padding-bottom:14px}
+#wq .wmark:not(.on),#order .wmark:not(.on){display:none}
+#practice .popts{margin:14px 0 0}
+#wq .wimg{width:min(100%,260px)}
+#wq .wkick{margin-bottom:0}
+#wq .war{margin:10px 0 0}
+#wq .wslots{margin:10px 0 0}
+#wq .wpool{margin:10px 0 0}
+#wq .wmark{margin:8px 0 0}
+#order .wkick{margin-bottom:0}
+#order .ortray{flex:1 1 auto;max-height:300px;min-height:120px}
+#order .orpool{margin:12px 0 0}
+/* an empty state has nothing to fill the space: the message sits at the top of it, the action stays pinned */
+#practice.pempty .pmid{justify-content:flex-start;padding-top:26px}
 </style>
 </head>
 <body>
@@ -4199,22 +4216,20 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
     var anyPic=Q.some(function(x){return x.u===u&&x.img&&IMG[x.img];});
     var _mtxt;
     if(_wrongOnly){ _mtxt=(en()?'No wrong answers in this unit yet.':'مفيش أسئلة غلط في الوحدة دي — كل اللي جاوبته صح.'); }
-    else { _mtxt=anyPic?(en()?"This unit's pictures are inside the questions":'صور الوحدة دي موجودة جوه الأسئلة'):(en()?'No pictures for this unit yet':'لسه مفيش صور للوحدة دي'); }
+    else { _mtxt=anyPic?(en()?'The pictures in this unit are inside the questions':'الصور اللي في الوحدة دي موجودة جوه الأسئلة'):(en()?'No pictures for this unit yet':'لسه مفيش صور للوحدة دي'); }
     if(q0){q0.textContent=_mtxt;q0.classList.add('en');q0.style.fontSize='19px';q0.style.opacity='.55';}
     /* a unit with no pictures used to end here: a dead screen and nothing to practise. If the unit
        has real questions, hand the student straight to them on the screen that can show them. */
+    /* the action lives in the screen's own footer, in the same place as every other action button */
+    var _hasQ=false;
     if(!_wrongOnly){
-      var _hasQ=Q.some(function(x){return x.u===u&&x.ans&&(x.t==='mcq'||x.t==='typein'||x.t==='tf'||x.t==='reorder'||x.t==='unscramble');});
-      if(_hasQ&&q0){
-        var _go=document.createElement('button');
-        _go.type='button'; _go.className='ebtn';
-        _go.style.cssText='margin:20px auto 0;display:inline-flex;align-items:center;justify-content:center;height:52px;padding:0 26px;border:0;border-radius:16px;background:var(--cta);color:var(--cta-ink);font-family:\'PlexAr\',sans-serif;font-size:16px;font-weight:700;cursor:pointer';
-        _go.textContent=en()?'Practise the questions':'ابدأ التمرين بالأسئلة';
-        _go.addEventListener('click',function(){
-          var url=(window.savantRunUrl&&window.savantRunUrl(u,0))||('?s=q&u='+encodeURIComponent(u)+'&i=0'+(en()?'&lang=en':''));
-          location.href=url;
+      _hasQ=Q.some(function(x){return x.u===u&&x.ans&&(x.t==='mcq'||x.t==='typein'||x.t==='tf'||x.t==='reorder'||x.t==='unscramble');});
+      var _pnx=document.getElementById('pnext');
+      if(_hasQ&&_pnx){
+        _pnx.textContent=en()?'Practise the questions':'ابدأ التمرين بالأسئلة';
+        _pnx.addEventListener('click',function(){
+          location.href=(window.savantRunUrl&&window.savantRunUrl(u,0))||('?s=q&u='+encodeURIComponent(u)+'&i=0'+(en()?'&lang=en':''));
         });
-        q0.parentNode.insertBefore(_go,q0.nextSibling);
       }
     }
     if(k0)k0.textContent=_wrongOnly?(en()?'Review your mistakes':'راجع غلطاتك'):'';
@@ -4222,7 +4237,8 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
     var _bk2=document.querySelector('#practice .pback');
     if(_bk2&&_bk2.parentNode){var _nb=_bk2.cloneNode(true);_bk2.parentNode.replaceChild(_nb,_bk2);
       _nb.addEventListener('click',function(){location.href='?s=unit&u='+encodeURIComponent(u)+(en()?'&lang=en':'');});}
-    var _ft=document.querySelector('#practice .pfoot'); if(_ft)_ft.style.display='none';  /* no question: no dead "next" */
+    var _psec=document.getElementById('practice'); if(_psec)_psec.classList.add('pempty');
+    var _ft=document.querySelector('#practice .pfoot'); if(_ft&&!_hasQ)_ft.style.display='none';  /* nothing to practise: no dead "next" */
     return;}
   var i=parseInt(p.get('i')||'0',10); if(!(i>=0))i=0; if(i>=pool.length&&!(window.savantFreeLocked&&window.savantFreeLocked(u,i)))i=0;
   var cur=pool[i];window.__curQ=cur;
