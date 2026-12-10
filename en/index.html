@@ -237,6 +237,12 @@
 }
 </script>
 <script>document.documentElement.className+=' js';window.__rvT=setTimeout(function(){document.documentElement.classList.add('reveal-fallback');},1200);</script>
+<style>
+/* The hero note wraps to two lines and the flex bullet centred on the row,
+   so it hung between them like a stray dot. Pin it to the first line. */
+.hero-note{align-items:flex-start}
+.hero-note::before{margin-top:.55em}
+</style>
 </head>
 <body>
 <script>
