@@ -486,3 +486,26 @@ html[dir="rtl"] .menu-head,html[dir="rtl"] .foot h2,html[dir="rtl"] .panel h3,ht
   .menu-btn{display:none}
 }
 .nf-more a{display:inline-block;padding-block:10px;margin-block:-10px}
+
+/* ---------- compact footer on phones (10 Dec 2026) ----------
+   The footer reached 1081px at 360 wide: nine links stacked at 44px each.
+   On phones the page links sit in three columns and the contact block runs as
+   one wrapped row. Tap targets are 32px, the agreed floor, and the space
+   between links comes from line-height instead of min-height. */
+@media (max-width:480px){
+  .foot{grid-template-columns:1fr;gap:4px;padding:10px 0 8px}
+  .foot>*{grid-column:1/-1;min-width:0}
+  .foot-brand{margin-bottom:2px}
+  .foot-brand img{height:24px}
+  .foot-brand strong,.foot-brand span{font-size:11px}
+  .foot p{font-size:12px;line-height:1.35;margin:0}
+  .foot h2{margin:0 0 2px;font-size:11.5px}
+  .foot-links{gap:0}
+  .foot-links a{min-height:32px;line-height:1.05;font-size:12.5px}
+  .foot>div:nth-child(2) .foot-links{display:grid;grid-template-columns:1fr 1fr 1fr;
+    grid-template-rows:repeat(3,auto);grid-auto-flow:column;gap:0 8px}
+  .foot>div:nth-child(3) .foot-links{display:flex;flex-wrap:wrap;align-items:center;gap:0 14px}
+  .foot-links a.foot-group{min-height:32px;padding:4px 10px;font-size:12px;flex:0 0 auto}
+  .foot-addr{flex:1 1 100%;margin-top:0;font-size:12px}
+  .foot-copy{padding:6px 0 8px;font-size:11.5px;gap:4px}
+}
