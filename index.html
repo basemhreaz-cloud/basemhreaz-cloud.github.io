@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-build="b20" lang="ar" dir="rtl" data-theme="light">
+<html data-build="b21" lang="ar" dir="rtl" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -3250,20 +3250,25 @@ function paint(){
   }
   if(s==='home'){
     /* the home card button says just "كمّل" and its own handler starts the unit at question 1.
-       Take the tap in the capture phase so the student lands on the question they were on. */
-    [].forEach.call(document.querySelectorAll('#home .cta'),function(b){
-      var t=(b.textContent||'').trim();
-      if(!/^(كمّل|ابدأ|Continue|Start)/.test(t))return;
+       A clone drops that handler, and a capture listener on window runs before anything on
+       document, so the tap lands on the question the student was actually on. */
+    var _hb=[].filter.call(document.querySelectorAll('#home .cta'),function(x){return /^(كمّل|ابدأ|Continue|Start)/.test((x.textContent||'').trim())})[0];
+    if(_hb){
       var _last=null; try{_last=JSON.parse(localStorage.getItem('savant_last')||'null');}catch(e){}
-      if(!_last||!_last.u||!(_last.i>=0)){b.style.display='none';return;}
-      var _n=parseInt(_last.i,10)+1;
-      var _lbl=(lang==='en')?'Continue from question '+_n+' ':'كمّل من سؤال '+String(_n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];})+' ';
-      if(b.firstChild&&b.firstChild.nodeType===3)b.firstChild.nodeValue=_lbl;
-      b.addEventListener('click',function(e){
-        e.preventDefault(); e.stopImmediatePropagation();
-        location.href='?s=q&u='+encodeURIComponent(_last.u)+'&i='+_last.i+(lang==='en'?'&lang=en':'');
-      },true);
-    });
+      if(!_last||!_last.u||!(_last.i>=0)){_hb.style.display='none';}
+      else{
+        var _n=parseInt(_last.i,10)+1;
+        var _lbl=(lang==='en')?'Continue from question '+_n+' ':'كمّل من سؤال '+String(_n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];})+' ';
+        var _hc=_hb.cloneNode(true);
+        if(_hc.firstChild&&_hc.firstChild.nodeType===3)_hc.firstChild.nodeValue=_lbl;
+        _hb.parentNode.replaceChild(_hc,_hb);
+        window.addEventListener('click',function(e){
+          if(!e.target||!e.target.closest||!e.target.closest('#home .cta'))return;
+          e.preventDefault(); e.stopPropagation();
+          location.href='?s=q&u='+encodeURIComponent(_last.u)+'&i='+_last.i+(lang==='en'?'&lang=en':'');
+        },true);
+      }
+    }
   }
   if(s==='unit'){
     [].forEach.call(document.querySelectorAll('#'+s+' .cta'),function(b){
