@@ -3143,6 +3143,17 @@ function paint(){
   /* one resolver for "which screen shows question n of this unit". The run screen uses it, and so does
      every question screen's next button — so moving to the next question no longer goes through an
      extra ?s=run page load. Same ordering, same limits, same type index as the run screen. */
+  /* the exam query string, so every step of an exam stays an exam (free-tier lock and its wording
+     must never reach an exam the teacher made) */
+  window.savantExamQS=function(){
+    try{
+      var p2=new URLSearchParams(location.search), ex=p2.get('ex');
+      if(ex) return '&ex='+encodeURIComponent(ex)+'&lim='+(parseInt(p2.get('lim')||'0',10)||'')+'&min='+(parseInt(p2.get('min')||'0',10)||'');
+      var e2=JSON.parse(localStorage.getItem('savant_ex')||'null');
+      if(e2&&e2.id&&!e2.posted) return '&ex='+encodeURIComponent(e2.id)+'&lim='+(e2.lim||'')+'&min=0';
+    }catch(err){}
+    return '';
+  };
   window.savantRunUrl=function(u,i){
     var list=unitList(u);
     if(!list.length)return null;
@@ -4417,7 +4428,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
     if(run!==null){
       var r=parseInt(run,10)+1;
       if(n>=pool.length){var _nu3=(window.savantRunUrl?window.savantRunUrl(u,r):null);location.href=_nu3||('?s=run&u='+u+'&i='+r+L);return;}
-      location.href='?s=wq&u='+u+'&i='+n+'&run='+r+L;return;
+      location.href='?s=wq&u='+u+'&i='+n+'&run='+r+(window.savantExamQS?window.savantExamQS():'')+L;return;
     }
     if(n>=pool.length){location.href='?s=result&u='+u+L;return;}
     location.href='?s=wq&u='+u+'&i='+n+L;
@@ -4584,7 +4595,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
       if(run!==null){var _nr=parseInt(run,10)+1,_nu=(window.savantRunUrl?window.savantRunUrl(u,_nr):null);location.href=_nu||('?s=run&u='+u+'&i='+_nr+L);return;}
       location.href='?s=result&u='+u+L;return;
     }
-    if(run!==null){location.href='?s=fill&u='+u+'&i='+n+'&run='+(parseInt(run,10)+1)+L;return;}
+    if(run!==null){location.href='?s=fill&u='+u+'&i='+n+'&run='+(parseInt(run,10)+1)+(window.savantExamQS?window.savantExamQS():'')+L;return;}
     location.href='?s=fill&u='+u+'&i='+n+L;
   });
   inp.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();if(answered)next.click();else check();}});
@@ -4683,7 +4694,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
       if(run!==null){var _nr=parseInt(run,10)+1,_nu=(window.savantRunUrl?window.savantRunUrl(u,_nr):null);location.href=_nu||('?s=run&u='+u+'&i='+_nr+L);return;}
       location.href='?s=result&u='+u+L;return;
     }
-    location.href='?s=order&u='+u+'&i='+n+(run!==null?'&run='+(parseInt(run,10)+1):'')+L;
+    location.href='?s=order&u='+u+'&i='+n+(run!==null?'&run='+(parseInt(run,10)+1):'')+(window.savantExamQS?window.savantExamQS():'')+L;
   });
   var back=document.getElementById('orback');
   if(back)back.addEventListener('click',function(){location.href='?s=unit&u='+u+(en()?'&lang=en':'');});
@@ -4849,7 +4860,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
       if(run!==null){var _nr=parseInt(run,10)+1,_nu=(window.savantRunUrl?window.savantRunUrl(u,_nr):null);location.href=_nu||('?s=run&u='+u+'&i='+_nr+L);return;}
       location.href='?s=result&u='+u+L;return;
     }
-    location.href='?s=q&u='+u+'&i='+n+(run!==null?'&run='+(parseInt(run,10)+1):'')+L;
+    location.href='?s=q&u='+u+'&i='+n+(run!==null?'&run='+(parseInt(run,10)+1):'')+(window.savantExamQS?window.savantExamQS():'')+L;
   });
   var back=document.getElementById('qback');
   if(back)back.addEventListener('click',function(){location.href='?s=unit&u='+u+(en()?'&lang=en':'');});
