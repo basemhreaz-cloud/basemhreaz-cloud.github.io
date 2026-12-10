@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-build="b17" lang="ar" dir="rtl" data-theme="light">
+<html data-build="b18" lang="ar" dir="rtl" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -1279,6 +1279,8 @@ html[data-theme="dark"] #qpsg .pso.bad{background:rgba(240,120,100,.14)}
 #q .wnext{width:100%;height:54px;border:0;border-radius:18px;background:var(--cta);color:var(--cta-ink);
   font-family:'PlexAr',sans-serif;font-size:17px;font-weight:700;opacity:.42;transition:opacity .18s}
 #q .wnext.on{opacity:1}
+#q .qneed{margin:12px 0 0;text-align:center;font-size:13.5px;font-weight:600;color:#B4573A;opacity:0;transition:opacity .2s}
+#q .qneed.on{opacity:1}
 #q .pback{position:absolute;top:42px;inset-inline-start:10px;width:40px;height:40px;border:0;background:transparent;
   color:var(--ink3);display:flex;align-items:center;justify-content:center;padding:0}
 html[dir="rtl"] #q .pback svg{transform:scaleX(-1)}
@@ -3238,14 +3240,25 @@ function paint(){
     return;
   }
 
-  /* entry points: home + unit start a unit session */
+  /* entry points: home + unit start a unit session. This used to jump to a hardcoded
+     unit 1 / question 39 no matter where the student was: read the last question the
+     student actually opened, and if there is none, do not show a button that lies. */
+  if(s==='q'&&p.get('p')===null){
+    try{var _lu=p.get('u'),_li=parseInt(p.get('i')||'0',10);
+      if(_lu&&_li>=0)localStorage.setItem('savant_last',JSON.stringify({u:_lu,i:_li}));}catch(e){}
+  }
   if(s==='home'||s==='unit'){
     [].forEach.call(document.querySelectorAll('#'+s+' .cta'),function(b){
       var t=(b.textContent||'').trim();
       if(/ابدأ الدرس|كمّل من|Start lesson|Continue from/.test(t)){
+        var _last=null; try{_last=JSON.parse(localStorage.getItem('savant_last')||'null');}catch(e){}
+        if(!_last||!_last.u||!(_last.i>=0)){b.style.display='none';return;}
+        var _n=parseInt(_last.i,10)+1;
+        var _lbl=(lang==='en')?'Continue from question '+_n+' ':'كمّل من سؤال '+String(_n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];})+' ';
+        if(b.firstChild&&b.firstChild.nodeType===3)b.firstChild.nodeValue=_lbl;
         b.addEventListener('click',function(e){
           e.preventDefault();
-          location.search='?s=run&u=u1&i=38'+(lang==='en'?'&lang=en':'')+'&v='+Date.now();
+          location.search='?s=q&u='+encodeURIComponent(_last.u)+'&i='+_last.i+(lang==='en'?'&lang=en':'')+'&v='+Date.now();
         });
       }
     });
@@ -4909,10 +4922,13 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
   next.addEventListener('click',function(){
     /* a button that does nothing reads as a frozen phone: say what is missing and take the eye there */
     if(!done&&!passMode){
-      var _t=document.createElement('div'); _t.className='toast';
-      _t.textContent=en()?'Choose an answer first':'اختار إجابة الأول';
-      document.body.appendChild(_t);
-      setTimeout(function(){if(_t.parentNode)_t.parentNode.removeChild(_t);},1900);
+      var _h=document.getElementById('qneed');
+      if(!_h){_h=document.createElement('div');_h.id='qneed';_h.className='qneed';
+        if(box&&box.parentNode)box.parentNode.insertBefore(_h,box);}
+      _h.textContent=en()?'Choose an answer first':'اختار إجابة الأول';
+      _h.classList.add('on');
+      clearTimeout(window.__qneedT);
+      window.__qneedT=setTimeout(function(){_h.classList.remove('on');},3000);
       try{if(box&&box.offsetParent)box.scrollIntoView({behavior:'smooth',block:'center'});}catch(e){}
       return;
     }
