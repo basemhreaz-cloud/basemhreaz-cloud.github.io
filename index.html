@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-build="b21" lang="ar" dir="rtl" data-theme="light">
+<html data-build="b22" lang="ar" dir="rtl" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -1193,10 +1193,11 @@ body.passagemode #qpsg{display:block;width:100%}
 #qpsg .psgbox>summary::before, #tfpsg .psgbox>summary::before{content:'';width:6px;height:6px;border-right:1.7px solid currentColor;
   border-bottom:1.7px solid currentColor;transform:rotate(45deg);transition:transform .18s;flex:0 0 auto}
 #qpsg .psgbox[open]>summary::before, #tfpsg .psgbox[open]>summary::before{transform:rotate(-135deg)}
-/* no inner scroll in the text itself: one scroller per screen. A finger swipe over the text
-   moves the question area, never a box inside a box. */
+/* a long text is capped at 40% of the screen with its own scroll, so the question and its options
+   stay on the same screen under it; a short text keeps its natural height and never scrolls. */
 #qpsg .psgtext, #tfpsg .psgtext{font-size:14px;line-height:1.9;color:var(--ink);margin-top:9px;
-  direction:ltr;text-align:left;unicode-bidi:isolate}
+  direction:ltr;text-align:left;unicode-bidi:isolate;max-height:40vh;overflow-y:auto;
+  -webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 /* a text above the question makes the column taller than the screen: centering it would push the
    first lines above the top edge, where nothing can scroll to them. Start at the top instead. */
 #q .pmid:has(#qpsg .psgbox),#q .pmid.haspsg{justify-content:flex-start;overflow-y:auto;-webkit-overflow-scrolling:touch}
