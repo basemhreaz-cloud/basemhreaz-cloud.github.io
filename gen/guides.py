@@ -1,5 +1,7 @@
 # -*- coding: utf-8 -*-
 """Intent pages. Reached from search only: nothing on the site links to them."""
+import os, re
+
 from shared import wa, WA, BOOKS
 
 PORTRAIT = ('<div class="page-portrait"><img src="/assets/portrait-4x5-520.webp" '
@@ -7,7 +9,8 @@ PORTRAIT = ('<div class="page-portrait"><img src="/assets/portrait-4x5-520.webp"
             'loading="eager" decoding="async"></div>')
 
 
-def _body(h1, lead, blocks, faq):
+def _body(h1, lead, blocks, faq, faq_glue=False):
+    sep = "" if faq_glue else "\n    "
     items = "".join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q, a in faq)
     faq_html = ('<div class="sec-head"><span class="kicker">أسئلة</span>'
                 '<h2>أسئلة بتتكرر</h2></div>\n    '
@@ -29,8 +32,7 @@ def _body(h1, lead, blocks, faq):
 
 <section class="sec">
   <div class="wrap">
-    {blocks}
-    {faq_html}
+    {blocks}{sep}{faq_html}
   </div>
 </section>
 """
@@ -271,6 +273,49 @@ FOUNDATION = {"ar": {
         FOUNDATION_FAQ)}}
 
 
+# ---------------------------------------------------------------- unit index
+# The unit pages are written by hand, so the index is built from them: the
+# heading comes from the group below, the link text is each page's own <h1>.
+_HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+_UNIT_GROUPS = [
+    ("أولى ابتدائي", ["english-g1-u%d" % i for i in range(1, 7)]),
+    ("تانية ابتدائي", ["english-g2-t1-u%d" % i for i in range(1, 7)]
+                    + ["english-g2-t2-u%d" % i for i in range(1, 7)]),
+    ("أولى ابتدائي", ["english-g1-t2-u%d" % i for i in range(1, 7)]),
+    ("تالتة ابتدائي", ["english-g3-t1-u%d" % i for i in range(1, 7)]
+                    + ["english-g3-t2-u%d" % i for i in range(1, 7)]),
+    ("رابعة ابتدائي", ["english-g4-t2-u%d" % i for i in range(1, 7)]),
+    ("خامسة ابتدائي", ["english-g5-t2-u%d" % i for i in range(1, 6)]),
+    ("سادسة ابتدائي", ["english-g6-t2-u%d" % i for i in range(1, 6)]),
+]
+
+
+def _unit_index():
+    """Sections linking every unit page, grouped by grade."""
+    out = []
+    for kicker, slugs in _UNIT_GROUPS:
+        items = []
+        for slug in slugs:
+            path = os.path.join(_HERE, slug + ".html")
+            if not os.path.exists(path):
+                continue
+            with open(path, encoding="utf-8") as fh:
+                page = fh.read()
+            m = re.search(r"<h1[^>]*>(.*?)</h1>", page, re.S)
+            if not m:
+                continue
+            label = re.sub(r"<[^>]+>", "", m.group(1)).strip()
+            items.append('<li><a class="link" href="/%s.html">%s</a></li>' % (slug, label))
+        if items:
+            out.append(
+                '<div class="sec-head"><span class="kicker">%s</span>'
+                '<h2>وحدات %s بالتفصيل</h2></div><ul>%s</ul>'
+                % (kicker, kicker, "".join(items))
+            )
+    return "\n    " + "".join(out)
+
+
 # ---------------------------------------------------------------- شرح ابتدائي
 PRIMARY = {"ar": {
     "title": "إنجليزي ابتدائي | شرح ومراجعة واختبار من أولى لسادسة ابتدائي",
@@ -299,8 +344,9 @@ PRIMARY = {"ar": {
 
     <div class="sec-head"><span class="kicker">فين</span><h2>الشرح فين؟</h2></div>
     <p>على المنصة من أولى لـ سادسة ابتدائي، وفي الحصص والمجموعات في الشرقية. واللي محتاج يبدأ من الأساس قبل منهج
-    صفه، بيبدأ من كتب التأسيس.</p>""",
-        PRIMARY_FAQ)}}
+    صفه، بيبدأ من كتب التأسيس.</p>"""
+        + _unit_index(),
+        PRIMARY_FAQ, faq_glue=True)}}
 
 
 # ---------------------------------------------------------------- تدريبات ابتدائي
