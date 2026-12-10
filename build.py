@@ -2,7 +2,7 @@
 import os, sys, re, datetime, glob, json, html, hashlib, subprocess
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)) + "/gen")
 
-from shared import BASE, PAGES, ld, person_org, web_page, breadcrumb, head, header, footer, cta_band, BOOKS, wa
+from shared import BASE, PAGES, ld, person_org, web_page, breadcrumb, head, header, footer, cta_band, BOOKS, wa, EXTRA_HEAD
 from home import HOME
 from books import BOOKS_PAGE, BOOKS_AR, BOOKS_EN
 from platform import PLATFORM_PAGE
@@ -234,13 +234,70 @@ def graph(lang, page, name, desc, faq=None):
     return ld({"@context": "https://schema.org", "@graph": nodes})
 
 
+# Pages that moved: they are kept only as a one-line hop to the real page.
+REDIRECTS = {
+    "who": "/mister-basem-hreaz.html",
+    "explainer": "/explanation.html",
+}
+
+# index.html is hand-written. The build never writes it, and the lock below
+# stops a silent regeneration from replacing it.
+NOT_GENERATED = {"index.html"}
+
+
+def redirect_stub(target):
+    title = "الصفحة اتنقلت | مستر باسم حريز"
+    return f"""<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="{BASE}{target}">
+<meta http-equiv="refresh" content="0; url={target}">
+<script>location.replace('{target}'+location.search+location.hash);</script>
+</head>
+<body>
+<p><a href="{target}">دوس هنا لو ما اتنقلتش لوحدها</a></p>
+</body>
+</html>
+"""
+
+
+def lock_index():
+    """Refuse to go on if the hand-written index.html changed under us."""
+    lock = os.path.join(OUT, "index.lock")
+    path = os.path.join(OUT, "index.html")
+    sha = hashlib.sha256(open(path, "rb").read()).hexdigest()
+    if not os.path.exists(lock):
+        open(lock, "w").write(sha + "  index.html\n")
+        return "index.lock written"
+    want = open(lock).read().split()[0]
+    if sha != want:
+        raise SystemExit(
+            "index.html changed and it is not generated. If the change is intended, "
+            "run: python3 -c \"import hashlib;open('index.lock','w').write("
+            "hashlib.sha256(open('index.html','rb').read()).hexdigest()+'  index.html\\n')\"")
+    return "index.html matches its lock"
+
+
 def build_page(lang, page):
+    if page in REDIRECTS:
+        path = os.path.join(OUT, PAGES[page]["file_" + lang])
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(redirect_stub(REDIRECTS[page]))
+        return path, os.path.getsize(path)
     c = CONTENT[page][lang]
     body = c["body"] + related(lang, page) + cta_band(lang, *CTA[lang]) + "</main>\n"
-    html = (head(lang, page, c["title"], c["desc"], graph(lang, page, c["h1"], c["desc"], c.get("faq")))
+    html = (head(lang, page, c["title"], c["desc"], graph(lang, page, c["h1"], c["desc"], c.get("faq")),
+                  extra=EXTRA_HEAD.get(page, ""))
             + header(lang, page) + body + footer(lang, page))
     html = add_reveals(html)
     path = os.path.join(OUT, PAGES[page]["file_" + lang])
+    if os.path.basename(path) in NOT_GENERATED:
+        print(f"{os.path.basename(path):24} {'left out (hand-written)':>7}")
+        return path, 0
     os.makedirs(os.path.dirname(path), exist_ok=True) if os.path.dirname(path) else None
     html = finalize(html, "ar" if "/en/" not in path else "en")
     with open(path, "w", encoding="utf-8") as f:
@@ -316,11 +373,17 @@ def robots():
         f.write(txt)
 
 
+NOTFOUND_JS = """<script>/* old platform paths still live in posts and reels: send every one of them to the app entry */
+(function(){try{var p=location.pathname||'';if(p.indexOf('/english-savant')===0){location.replace('https://basemhreaz-cloud.github.io/');}}catch(e){}})();</script>
+"""
+
+
 def notfound():
     h = head("ar", "home", "الصفحة مش موجودة | مستر باسم حريز",
              "الصفحة اللي بتدور عليها مش موجودة على موقع مستر باسم حريز. من هنا توصل للرئيسية، والمنصة التعليمية، وكتب التأسيس، أو كلّم مستر على واتساب.",
              ld({"@context": "https://schema.org",
-                                                    "@type": "WebPage", "name": "404"}))
+                                                    "@type": "WebPage", "name": "404"}),
+             extra=NOTFOUND_JS)
     h = h.replace('<meta name="robots" content="index,follow,max-image-preview:large">',
                   '<meta name="robots" content="noindex,follow">')
     body = """<main id="main">
@@ -347,6 +410,7 @@ def notfound():
 
 
 if __name__ == "__main__":
+    print(lock_index())
     subset_fonts()
     for page in ("home", "books", "platform"):
         for lang in ("ar", "en"):
