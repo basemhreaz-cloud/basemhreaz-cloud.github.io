@@ -46,3 +46,14 @@ A test student account must only ever see its own rows: check that before trusti
 - **Signup without a phone number fails with 500.** `profiles_phone_key` is unique and the signup
   trigger writes an empty phone, so a second empty-phone profile collides. The site always sends a
   number; any script that creates accounts must send one too.
+
+## sitemap.xml is generated, not hand-edited
+`python3 generate-sitemap.py` rebuilds it by scanning every `.html` file: pages with
+`<meta name="robots" content="noindex">` or a meta-refresh redirect are left out, the
+`index-prev*` copies and the `admin/`, `old/`, `english-savant/` trees are skipped, and
+duplicate URLs are dropped. `build.py` calls it too, so a build cannot list a page that
+must not be indexed or forget a page that was just added. Run it before every push;
+`python3 generate-sitemap.py --check` says whether the file on disk is stale.
+
+Never put `Disallow` in robots.txt for a page that relies on `noindex`: a disallowed URL
+is not crawled, so the noindex is never read and the page stays in the index.
