@@ -177,7 +177,29 @@ def font_url(name):
     return "/fonts/" + name + (("?v=" + v) if v else "")
 
 
-def head(lang, page, title, desc, jsonld):
+EXTRA_HEAD = {
+    # The hero note wraps to two lines and the flex bullet centred on the row,
+    # so it hung between them like a stray dot. Pin it to the first line.
+    "home": """<style>
+/* The hero note wraps to two lines and the flex bullet centred on the row,
+   so it hung between them like a stray dot. Pin it to the first line. */
+.hero-note{align-items:flex-start}
+.hero-note::before{margin-top:.55em}
+</style>
+""",
+    # The unit rows on this page wrap to two lines. The flex arrow was centred on
+    # the whole row, so it hung between the lines; align it to the first line.
+    "primary": """<style>
+/* The unit rows on this page wrap to two lines. The flex arrow was centred on
+   the whole row, so it hung between the lines; align it to the first line. */
+.link{align-items:flex-start}
+.link::after{margin-top:3px}
+</style>
+""",
+}
+
+
+def head(lang, page, title, desc, jsonld, extra=""):
     p = PAGES[page]
     canon = BASE + p[lang]
     ar_url = BASE + p["ar"]
@@ -228,7 +250,7 @@ def head(lang, page, title, desc, jsonld):
 {jsonld}
 </script>
 {HEAD_JS}
-</head>
+{extra}</head>
 <body>
 {INTRO_JS}
 <a class="skip" href="#main">{'تخطَّ إلى المحتوى' if lang == 'ar' else 'Skip to content'}</a>
@@ -348,7 +370,7 @@ def footer(lang, page):
         </div>
       </div>
     </div>
-    <div class="foot-copy"><span>{copy}</span><span lang="en"><bdi dir="ltr">{tag}</bdi></span></div>
+    <div class="foot-copy"><span>{copy}</span></div>
   </div>
 </footer>
 <script>
