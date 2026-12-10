@@ -1165,12 +1165,16 @@
     function rd(){ try{ return JSON.parse(localStorage.getItem(KEY)||'null'); }catch(e){ return null; } }
     function wr(v){ try{ if(v===null) localStorage.removeItem(KEY); else localStorage.setItem(KEY, JSON.stringify(v)); }catch(e){} }
     var ex = rd(), exId = qh.get('ex');
-    if(exId && (!ex || ex.id !== exId)){
+    /* the result screen carries ex= too: it must never create an exam state, or a finished exam
+       leaves a phantom "exam in progress" behind on the home screen */
+    if(exId && qh.get('s') !== 'result' && (!ex || ex.id !== exId)){
       ex = { id: exId, unit: qh.get('u')||'', lim: parseInt(qh.get('lim')||'0',10)||10,
              end: (parseInt(qh.get('min')||'0',10)>0 ? Date.now()+parseInt(qh.get('min'),10)*60000 : 0), ans: 0, ok: 0, posted: false, list: {} };
       wr(ex);
     }
     if(!ex || !ex.id) return;
+    /* an unanswered question must not walk the run past the exam's last question: end it here */
+    try{ var _rp = parseInt(qh.get('run')||'-1',10); if(_rp >= 0 && ex.lim && _rp >= ex.lim){ setTimeout(finish, 150); return; } }catch(e0){}
     /* the score is computed on the server from the answers themselves; the client never sends a score */
     function post(cb){
       var e = rd(); if(!e || !e.id){ if(cb) cb(true); return; }

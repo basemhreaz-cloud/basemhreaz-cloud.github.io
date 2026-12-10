@@ -1249,6 +1249,11 @@ html[data-theme="dark"] #qpsg .pso.bad{background:rgba(240,120,100,.14)}
 #q .qopts.pics{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:22px}
 #q .oqo.pic{height:auto;padding:7px;display:flex;align-items:center;justify-content:center;overflow:hidden}
 #q .oqo.pic img{width:100%;height:92px;object-fit:contain;display:block}
+/* exam: question + pictures take the free space and sit centred in it; pictures fill the width */
+.inexam #q .qcard{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center}
+.inexam #q .qwrap{padding-left:12px;padding-right:12px;height:calc(100dvh - 92px)}
+.inexam #q .oqo.pic{padding:6px}
+.inexam #q .oqo.pic img{height:clamp(110px,25vh,196px)}
 #q .oqo.pic .mk{top:5px;right:5px;transform:none;background:var(--surface);border-radius:50%;padding:2px}
 #q .oqo.pic .mk svg{width:13px;height:13px}
 #q .oqo .mk{position:absolute;top:50%;right:14px;transform:translateY(-50%);display:none;line-height:0}
@@ -2315,6 +2320,8 @@ try{
   var _inEx=false;
   try{ _inEx=!!new URLSearchParams(location.search).get("ex"); }catch(e){}
   if(!_inEx){ try{ var _exj=JSON.parse(localStorage.getItem("savant_ex")||"null"); if(_exj&&_exj.id&&!_exj.posted)_inEx=true; }catch(e){} }
+  /* the exam screen has its own layout: question and pictures centred in the free space */
+  try{ if(_inEx)document.documentElement.classList.add('inexam'); }catch(e){}
   if(!_paid&&!_inEx&&Array.isArray(l)&&l.length<=4&&(_i>=4||_r>=4)){location.replace("?s=codegate");}
 }catch(e){}
 })();</script>
