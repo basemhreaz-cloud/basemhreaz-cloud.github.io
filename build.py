@@ -253,11 +253,19 @@ def sitemap():
 
     generate-sitemap.py skips pages that carry noindex or only redirect, and
     drops duplicates, so a page that must not be indexed never lands here and a
-    newly added page is never forgotten.
+    newly added page is never forgotten. The --check pass afterwards fails the
+    build if the file on disk is not exactly what the scan says, so nothing else
+    can quietly write a different sitemap.
     """
-    r = subprocess.run([sys.executable, os.path.join(OUT, "generate-sitemap.py")],
-                       cwd=OUT, capture_output=True, text=True)
+    gen = os.path.join(OUT, "generate-sitemap.py")
+    r = subprocess.run([sys.executable, gen], cwd=OUT, capture_output=True, text=True)
     print(r.stdout.strip() or r.stderr.strip())
+    if r.returncode != 0:
+        sys.exit("sitemap.xml could not be generated")
+    chk = subprocess.run([sys.executable, gen, "--check"], cwd=OUT, capture_output=True, text=True)
+    print(chk.stdout.strip() or chk.stderr.strip())
+    if chk.returncode != 0:
+        sys.exit("sitemap.xml is stale right after generation - something else wrote it")
 
 
 def image_sitemap():
