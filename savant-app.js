@@ -1175,6 +1175,21 @@
       wr(ex);
     }
     if(!ex || !ex.id) return;
+    /* coming back to a run already in progress: land on the question the student stopped at,
+       not back at question one. The clock is not restarted; it keeps running from the same end. */
+    if(exId && qh.get('s') !== 'result' && ex.id === exId && !ex.posted){
+      try{
+        var _cur2 = parseInt(qh.get('i') || '-1', 10);
+        var _run2 = parseInt(qh.get('run') || '-1', 10);
+        if(_cur2 >= 0){
+          if((ex.ans || 0) > 0 && _run2 === 0 && typeof ex.pos === 'number' && ex.pos !== _cur2){
+            var _ru = new URL(location.href); _ru.searchParams.set('i', String(ex.pos));
+            location.replace(_ru.toString()); return;
+          }
+          if(ex.pos !== _cur2){ ex.pos = _cur2; wr(ex); }
+        }
+      }catch(eRs){}
+    }
     /* an unanswered question must not walk the run past the exam's last question: end it here */
     try{ var _rp = parseInt(qh.get('run')||'-1',10); if(_rp >= 0 && ex.lim && _rp >= ex.lim){ setTimeout(finish, 150); return; } }catch(e0){}
     /* the score is computed on the server from the answers themselves; the client never sends a score */
