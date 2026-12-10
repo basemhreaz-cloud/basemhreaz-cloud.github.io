@@ -1182,11 +1182,14 @@
         var _cur2 = parseInt(qh.get('i') || '-1', 10);
         var _run2 = parseInt(qh.get('run') || '-1', 10);
         if(_cur2 >= 0){
-          if((ex.ans || 0) > 0 && _run2 === 0 && typeof ex.pos === 'number' && ex.pos !== _cur2){
-            var _ru = new URL(location.href); _ru.searchParams.set('i', String(ex.pos));
+          if(typeof ex.start !== 'number'){ ex.start = _cur2; wr(ex); }
+          var _resume = ex.start + (ex.ans || 0);
+          if((ex.ans || 0) > 0 && _run2 === 0 && _cur2 !== _resume && (!ex.lim || (ex.ans || 0) < ex.lim)){
+            var _ru = new URL(location.href); _ru.searchParams.set('i', String(_resume));
+            /* the counter reads run, so it has to carry how many are already answered or it says «1 of 4» */
+            _ru.searchParams.set('run', String(ex.ans || 0));
             location.replace(_ru.toString()); return;
           }
-          if(ex.pos !== _cur2){ ex.pos = _cur2; wr(ex); }
         }
       }catch(eRs){}
     }
