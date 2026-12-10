@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-build="b9" lang="ar" dir="rtl" data-theme="light">
+<html data-build="b10" lang="ar" dir="rtl" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -1250,13 +1250,15 @@ html[data-theme="dark"] #qpsg .pso.bad{background:rgba(240,120,100,.14)}
 #q .oqo.pic{height:auto;padding:7px;display:flex;align-items:center;justify-content:center;overflow:hidden}
 #q .oqo.pic img{width:100%;height:92px;object-fit:contain;display:block}
 /* exam: question + pictures take the free space and sit centred in it; pictures fill the width */
-.inexam #q .pw{padding-left:6px;padding-right:6px;height:calc(100dvh - 92px)}
-.inexam #q .pmid{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center}
+.inexam #q .pw{padding-left:6px;padding-right:6px;height:calc(100dvh - 92px);position:relative;justify-content:center}
+.inexam #q .pmid{flex:0 0 auto;display:flex;flex-direction:column;justify-content:center}
+.inexam #q .wfoot{position:absolute;left:0;right:0;bottom:0}
+.inexam #q .qopts.pics{grid-template-columns:repeat(2,1fr)}
 .inexam #q .oqo.pic{padding:6px;height:auto;align-self:start}
 .inexam #q .oqo.pic img{width:100%;height:auto;aspect-ratio:1;object-fit:cover}
 /* the exam's next button was in the DOM but invisible: give it a real face */
-.inexam #q .wfoot{position:relative;z-index:2;padding:6px 6px 14px}
-.inexam #q .wfoot .wnext{display:block;width:100%;height:52px;border-radius:16px;border:0;opacity:1;background:linear-gradient(180deg,#5A34A6,#4B2A8C);color:#FFF3E8;font-weight:700;font-size:15px;font-family:inherit}
+.inexam #q .wfoot{z-index:2;padding:6px 6px 14px}
+.inexam #q .wfoot .wnext{display:block;width:100%;height:52px;border-radius:16px;border:0;background:linear-gradient(180deg,#5A34A6,#4B2A8C);color:#FFF3E8;font-weight:700;font-size:15px;font-family:inherit}
 #q .oqo.pic .mk{top:5px;right:5px;transform:none;background:var(--surface);border-radius:50%;padding:2px}
 #q .oqo.pic .mk svg{width:13px;height:13px}
 #q .oqo .mk{position:absolute;top:50%;right:14px;transform:translateY(-50%);display:none;line-height:0}
