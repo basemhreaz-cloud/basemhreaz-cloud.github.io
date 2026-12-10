@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-build="b18" lang="ar" dir="rtl" data-theme="light">
+<html data-build="b19" lang="ar" dir="rtl" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -3243,9 +3243,10 @@ function paint(){
   /* entry points: home + unit start a unit session. This used to jump to a hardcoded
      unit 1 / question 39 no matter where the student was: read the last question the
      student actually opened, and if there is none, do not show a button that lies. */
-  if(s==='q'&&p.get('p')===null){
-    try{var _lu=p.get('u'),_li=parseInt(p.get('i')||'0',10);
-      if(_lu&&_li>=0)localStorage.setItem('savant_last',JSON.stringify({u:_lu,i:_li}));}catch(e){}
+  if(s==='q'){
+    try{var _q0=new URLSearchParams(location.search);
+      if(_q0.get('p')===null){var _lu=_q0.get('u'),_li=parseInt(_q0.get('i')||'0',10);
+        if(_lu&&_li>=0)localStorage.setItem('savant_last',JSON.stringify({u:_lu,i:_li}));}}catch(e){}
   }
   if(s==='home'||s==='unit'){
     [].forEach.call(document.querySelectorAll('#'+s+' .cta'),function(b){
@@ -3385,9 +3386,15 @@ function paint(){
       +'</div></div>';
     document.body.appendChild(sec);
     [].forEach.call(document.querySelectorAll('.screen'),function(x){if(x!==sec)x.classList.remove('on');});
-    document.getElementById('cbtn').addEventListener('click',function(){
+    /* a paid student was already checked on the server (rpc/redeem_code + redemptions):
+       asking for a code this screen cannot verify teaches the student the field is decorative */
+    var _paid0=false; try{_paid0=localStorage.getItem('savant.paid')==='1';}catch(e){}
+    var _vu=(function(){try{var _l=JSON.parse(localStorage.getItem('savant_last')||'null');if(_l&&_l.u)return _l.u;}catch(e){}
+      var _q3=new URLSearchParams(location.search);return _q3.get('u')||'u1';})();
+    if(_paid0){location.replace('?s=video&u='+encodeURIComponent(_vu)+(lang==='en'?'&lang=en':''));}
+    else document.getElementById('cbtn').addEventListener('click',function(){
       var v=(document.getElementById('cf').value||'').trim();
-      /* a real subscription only: any four characters used to unlock the subscriber video */
+      /* the subscription flag is set by the server, never by this screen */
       var ok=false; try{ok=localStorage.getItem('savant.paid')==='1';}catch(e){}
       var box=document.getElementById('cfb');
       box.style.display='block';
@@ -3396,7 +3403,7 @@ function paint(){
       vd.classList.add(ok?'ok':'no');
       if(ok){
         localStorage.setItem('savant_code','1');
-        setTimeout(function(){ location.search='?s=video&u=u6'+(lang==='en'?'&lang=en':''); },600);
+        setTimeout(function(){ location.search='?s=video&u='+encodeURIComponent(_vu)+(lang==='en'?'&lang=en':''); },600);
       }
     });
   }
