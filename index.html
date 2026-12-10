@@ -4658,7 +4658,12 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
   var en=function(){return document.documentElement.lang==='en';};
   var ad=function(n){return en()?String(n):String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];});};
   var u=p.get('u')||(window.savantUParam?window.savantUParam():'u1');
-  var pool=Q.filter(function(x){return x.u===u&&x.t==='mcq'&&x.opts&&x.opts.length>1&&x.ans&&!window.qBanned(x);});
+  /* this screen answers every question whose own screen is this one: multiple choice AND picture
+     choice. It used to take mcq only, so the picture rows were dropped from the pool and the
+     index the run resolver handed us pointed at a different question - the same two questions
+     came round twice and the picture questions were never shown. */
+  var pool=Q.filter(function(x){return x.u===u&&x.ans&&!window.qBanned(x)&&
+    (x.t==='picpick'?(!!(x.img&&IMG[x.img])):(x.t==='mcq'&&x.opts&&x.opts.length>1));});
   var cnt=document.getElementById('qcount'), kick=document.getElementById('qkick'),
       qel=document.getElementById('qq'), box=document.getElementById('qopts'),
       mark=document.getElementById('qmark'), next=document.getElementById('qnext'),
@@ -4755,6 +4760,16 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
       if(others.indexOf(x.img)<0)others.push(x.img);
     });
     if(cur.pair&&IMG[cur.pair]){ others=others.filter(function(z){return z!==cur.pair;}); }
+    /* a free account is served a four-question sample, so the same-category rule can leave a picture
+       question with no distractor at all and a single tile to click. Fill up from the unit's own art
+       before giving up: a real choice beats a one-tile question. */
+    if(!cur.pair&&others.length<2){
+      Q.forEach(function(x){
+        if(!x.img||!IMG[x.img]||x.img===cur.img||x.ans===cur.ans||x.u!==u)return;
+        if(others.indexOf(x.img)>-1)return;
+        others.push(x.img);
+      });
+    }
     var sd=0; for(var ci=0;ci<cur.img.length;ci++)sd=(sd*31+cur.img.charCodeAt(ci))>>>0;
     var tiles=[cur.img];
     if(cur.pair&&IMG[cur.pair]&&cur.pair!==cur.img)tiles.push(cur.pair);
