@@ -2307,7 +2307,12 @@ try{
   var _i=parseInt(new URLSearchParams(location.search).get("i")||"0",10);
   var _paid=false; try{_paid=localStorage.getItem("savant.paid")==="1";}catch(e){}
   var _r=parseInt(new URLSearchParams(location.search).get("run")||"0",10);
-  if(!_paid&&Array.isArray(l)&&l.length<=4&&(_i>=4||_r>=4)){location.replace("?s=codegate");}
+  /* the free-tier stop belongs to practice: an exam run (ex= in the URL, or an exam still open in
+     savant_ex) must reach its last question and its result, code or no code */
+  var _inEx=false;
+  try{ _inEx=!!new URLSearchParams(location.search).get("ex"); }catch(e){}
+  if(!_inEx){ try{ var _exj=JSON.parse(localStorage.getItem("savant_ex")||"null"); if(_exj&&_exj.id&&!_exj.posted)_inEx=true; }catch(e){} }
+  if(!_paid&&!_inEx&&Array.isArray(l)&&l.length<=4&&(_i>=4||_r>=4)){location.replace("?s=codegate");}
 }catch(e){}
 })();</script>
 

@@ -444,8 +444,15 @@
     }).catch(function(){ return false; });
   }
   window.savantPaid = function(){ try{ return localStorage.getItem('savant.paid') === '1'; }catch(e){ return false; } };
+  /* this file loads after index.html and its definition is the one that wins, so the exam exemption
+     has to live here: an exam the teacher made is scored on the server and always reaches its result */
   window.savantFreeLocked = function(u, i){
     if(window.savantPaid()) return false;
+    try{
+      if(new URLSearchParams(location.search).get('ex')) return false;
+      var e2 = JSON.parse(localStorage.getItem('savant_ex') || 'null');
+      if(e2 && e2.id && !e2.posted) return false;
+    }catch(e){}
     return (i >= 4);
   };
   window.savantCodeSheet = function(){
