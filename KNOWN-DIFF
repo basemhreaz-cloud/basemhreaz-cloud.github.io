@@ -10,3 +10,10 @@ the same. Accepted by Basem on 2026-12-08. Do not move it to make a diff go away
 
 ## Everything else
 Zero. If a file appears in a diff and is not listed here, it is a fault.
+
+## /foundation-books/index.html - the path belongs to another repository
+The build writes a hop from `/foundation-books/` to `/books.html`. That path is not served from this
+repository: it belongs to the separate `basemhreaz-cloud/foundation-books` project site, which is
+still live and still updated. So the file exists in the build output and never reaches the live path.
+It stays on purpose (Basem, 2026-12-10), because anyone holding the old link should still land on the
+books page if that project site ever goes away. Do not treat it as a fault in a comparison.
