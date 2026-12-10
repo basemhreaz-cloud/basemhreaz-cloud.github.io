@@ -4201,6 +4201,22 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
     if(_wrongOnly){ _mtxt=(en()?'No wrong answers in this unit yet.':'مفيش أسئلة غلط في الوحدة دي — كل اللي جاوبته صح.'); }
     else { _mtxt=anyPic?(en()?"This unit's pictures are inside the questions":'صور الوحدة دي موجودة جوه الأسئلة'):(en()?'No pictures for this unit yet':'لسه مفيش صور للوحدة دي'); }
     if(q0){q0.textContent=_mtxt;q0.classList.add('en');q0.style.fontSize='19px';q0.style.opacity='.55';}
+    /* a unit with no pictures used to end here: a dead screen and nothing to practise. If the unit
+       has real questions, hand the student straight to them on the screen that can show them. */
+    if(!_wrongOnly){
+      var _hasQ=Q.some(function(x){return x.u===u&&x.ans&&(x.t==='mcq'||x.t==='typein'||x.t==='tf'||x.t==='reorder'||x.t==='unscramble');});
+      if(_hasQ&&q0){
+        var _go=document.createElement('button');
+        _go.type='button'; _go.className='ebtn';
+        _go.style.cssText='margin:18px auto 0;display:block';
+        _go.textContent=en()?'Practise the questions':'ابدأ التمرين بالأسئلة';
+        _go.addEventListener('click',function(){
+          var url=(window.savantRunUrl&&window.savantRunUrl(u,0))||('?s=q&u='+encodeURIComponent(u)+'&i=0'+(en()?'&lang=en':''));
+          location.href=url;
+        });
+        q0.parentNode.insertBefore(_go,q0.nextSibling);
+      }
+    }
     if(k0)k0.textContent=_wrongOnly?(en()?'Review your mistakes':'راجع غلطاتك'):'';
     if(c0)c0.textContent='';
     var _bk2=document.querySelector('#practice .pback');
