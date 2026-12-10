@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-build="b10" lang="ar" dir="rtl" data-theme="light">
+<html data-build="b12" lang="ar" dir="rtl" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -1254,6 +1254,8 @@ html[data-theme="dark"] #qpsg .pso.bad{background:rgba(240,120,100,.14)}
 .inexam #q .pmid{flex:0 0 auto;display:flex;flex-direction:column;justify-content:center}
 .inexam #q .wfoot{position:absolute;left:0;right:0;bottom:0}
 .inexam #q .qopts.pics{grid-template-columns:repeat(2,1fr)}
+/* three pictures: the odd one spans the row and centres under the pair instead of leaving a hole */
+.inexam #q .qopts.pics>*:nth-child(3):last-child{grid-column:1/-1;width:calc(50% - 4.5px);margin:0 auto}
 .inexam #q .oqo.pic{padding:6px;height:auto;align-self:start}
 .inexam #q .oqo.pic img{width:100%;height:auto;aspect-ratio:1;object-fit:cover}
 /* the exam's next button was in the DOM but invisible: give it a real face */
