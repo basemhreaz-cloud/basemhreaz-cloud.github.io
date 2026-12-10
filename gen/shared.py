@@ -63,7 +63,7 @@ NAV = {
 # the crawl graph even though they are the pages that answer the searches.
 FOOTER_MORE_AR = [("foundation", "تأسيس من الصفر"), ("his_books", "كتب مستر باسم"),
                   ("teacher", "مدرس إنجليزي"), ("lesson", "شرح الدروس"),
-                  ("practice", "تدريبات ابتدائي")]
+                  ("practice", "تدريبات ابتدائي"), ("who_full", "مستر باسم حريز")]
 
 ASSETS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets")
 
