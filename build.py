@@ -401,6 +401,30 @@ def image_sitemap():
              ("/notes.html", portrait), ("/explanation.html", portrait), ("/kg.html", portrait)]
     for page in GUIDES:
         pages.append((PAGES[page]["ar"], portrait))
+    # Every page in the URL sitemap that actually carries his portrait gets an
+    # image entry too. The hand-picked list above only covered 18 pages; the
+    # portrait sits on all of them, and the image sitemap is how search engines
+    # learn about it. Read the sitemap we just wrote, then look for the file.
+    seen = {u for u, _ in pages}
+    sm = os.path.join(OUT, "sitemap.xml")
+    if os.path.exists(sm):
+        with open(sm, encoding="utf-8") as fh:
+            for full in re.findall(r"<loc>([^<]+)</loc>", fh.read()):
+                if not full.startswith(BASE):
+                    continue
+                u = full[len(BASE):] or "/"
+                if u in seen:
+                    continue
+                rel = ("index.html" if u == "/"
+                       else (u.lstrip("/") + "index.html" if u.endswith("/") else u.lstrip("/")))
+                path = os.path.join(OUT, rel)
+                if not os.path.exists(path):
+                    continue
+                with open(path, encoding="utf-8", errors="ignore") as fh:
+                    page_html = fh.read()
+                if "portrait-4x5-520.webp" in page_html or "portrait-4x5-760.webp" in page_html:
+                    pages.append((u, portrait))
+                    seen.add(u)
     rows = "".join(f'  <url>\n    <loc>{BASE + u}</loc>{imgs}\n  </url>' for u, imgs in pages)
     xml = ('<?xml version="1.0" encoding="UTF-8"?>\n'
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
