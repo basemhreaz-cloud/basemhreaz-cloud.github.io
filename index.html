@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-build="b12" lang="ar" dir="rtl" data-theme="light">
+<html data-build="b13" lang="ar" dir="rtl" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -1291,6 +1291,8 @@ html[dir="rtl"] #q .pback svg{transform:scaleX(-1)}
 /* ===== one layout rule: the main block fills the space between the header and the pinned action ===== */
 #practice .pmid{justify-content:space-evenly;padding-top:6px;padding-bottom:0}
 #wq .pmid,#order .pmid{justify-content:space-between;padding-top:6px;padding-bottom:14px}
+#fill .pmid,#tf .pmid,#fill .pmid.noimg,#tf .pmid.noimg{justify-content:flex-end;padding-top:6px;padding-bottom:24px}
+#tf .war,#tf .tfbtns,#tf .wmark{flex:0 0 auto}
 #wq .wmark:not(.on),#order .wmark:not(.on){display:none}
 #practice .popts{margin:14px 0 0}
 #wq .wimg{width:min(100%,260px)}
@@ -5543,7 +5545,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
   }catch(e){}
 })();
 </script>
-<script src="savant-app.js?v=46"></script>
+<script src="savant-app.js?v=47"></script>
 <section id="notfound" class="screen">
   <div class="sb">
     <span class="num">٩:٤١</span>

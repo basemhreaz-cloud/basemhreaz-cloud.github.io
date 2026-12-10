@@ -690,7 +690,9 @@
       }).then(function(){
         setUser({ name: nm, phone: ph });
         paintUser();
-        go('codegate');
+        /* a brand-new student does not know their grade yet: pick grade + term first,
+           and the code is only asked for when they open something paid */
+        go('onboard');
       }).catch(function(e){
         err('su-err', e.message || (en ? 'Could not create the account.' : 'معرفناش نعمل الحساب.'));
       }).then(function(){ suGo.disabled = false; });
