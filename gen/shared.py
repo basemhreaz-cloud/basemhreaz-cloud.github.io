@@ -370,7 +370,7 @@ def footer(lang, page):
         </div>
       </div>
     </div>
-    <div class="foot-copy"><span>{copy}</span></div>
+    <div class="foot-copy"><span dir="ltr">{copy}</span></div>
   </div>
 </footer>
 <script>
