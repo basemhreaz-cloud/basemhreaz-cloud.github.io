@@ -305,7 +305,7 @@ def footer(lang, page):
         pages_h = "الصفحات"
         contact_h = "التواصل"
         addr = "قراجة، كفر صقر، الشرقية، مصر"
-        copy = "© ٢٠٢٦ ENGLISH SAVANT · كل الحقوق محفوظة"
+        copy = "© 2026 ENGLISH SAVANT · كل الحقوق محفوظة"
         made = "مستر باسم حريز — مدرس لغة إنجليزية"
         wa_txt = 'واتساب · <span dir="ltr">01156176205</span>'
         group_label = "انضم لجروب الواتساب"
