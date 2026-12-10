@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-build="b14" lang="ar" dir="rtl" data-theme="light">
+<html data-build="b15" lang="ar" dir="rtl" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -1180,18 +1180,21 @@ body.passagemode #qpsg{display:block;width:100%}
 /* a question that carries a text shows it here; one that carries none leaves the slot empty and hidden */
 #q #qpsg{display:block;width:100%;flex:0 0 auto}
 #q #qpsg:empty{display:none}
+#tf #tfpsg{display:block;width:100%;flex:0 0 auto}
+#tf #tfpsg:empty{display:none}
+#tf .pmid:has(#tfpsg .psgbox){justify-content:flex-start;overflow-y:auto;-webkit-overflow-scrolling:touch}
 /* the text a question belongs to: above the question, open by default, long text scrolls inside */
-#qpsg .psgbox{width:100%;box-sizing:border-box;background:rgba(255,255,255,.74);border:1px solid rgba(75,42,140,.14);
+#qpsg .psgbox, #tfpsg .psgbox{width:100%;box-sizing:border-box;background:rgba(255,255,255,.74);border:1px solid rgba(75,42,140,.14);
   border-radius:18px;padding:10px 14px 12px;margin:0 0 12px}
-#qpsg .psgbox>summary{font-size:12px;font-weight:700;color:var(--brand);cursor:pointer;list-style:none;
+#qpsg .psgbox>summary, #tfpsg .psgbox>summary{font-size:12px;font-weight:700;color:var(--brand);cursor:pointer;list-style:none;
   display:flex;align-items:center;gap:7px;outline:none}
-#qpsg .psgbox>summary::-webkit-details-marker{display:none}
-#qpsg .psgbox>summary::before{content:'';width:6px;height:6px;border-right:1.7px solid currentColor;
+#qpsg .psgbox>summary::-webkit-details-marker, #tfpsg .psgbox>summary::-webkit-details-marker{display:none}
+#qpsg .psgbox>summary::before, #tfpsg .psgbox>summary::before{content:'';width:6px;height:6px;border-right:1.7px solid currentColor;
   border-bottom:1.7px solid currentColor;transform:rotate(45deg);transition:transform .18s;flex:0 0 auto}
-#qpsg .psgbox[open]>summary::before{transform:rotate(-135deg)}
+#qpsg .psgbox[open]>summary::before, #tfpsg .psgbox[open]>summary::before{transform:rotate(-135deg)}
 /* no inner scroll in the text itself: one scroller per screen. A finger swipe over the text
    moves the question area, never a box inside a box. */
-#qpsg .psgtext{font-size:14px;line-height:1.9;color:var(--ink);margin-top:9px;
+#qpsg .psgtext, #tfpsg .psgtext{font-size:14px;line-height:1.9;color:var(--ink);margin-top:9px;
   direction:ltr;text-align:left;unicode-bidi:isolate}
 /* a text above the question makes the column taller than the screen: centering it would push the
    first lines above the top edge, where nothing can scroll to them. Start at the top instead. */
@@ -1776,6 +1779,7 @@ html[dir="rtl"] #q .pback svg{transform:scaleX(-1)}
   <div class="pw">
     <div class="pcount" id="tfcount"></div>
     <div class="pmid">
+      <div id="tfpsg"></div>
       <div class="wimg hide" id="tfimg"><img alt=""></div>
       <div class="war tfq" id="tfq" dir="ltr" lang="en"></div>
       <div class="tfbtns" id="tfbtns">
@@ -2291,6 +2295,7 @@ window.savantFreeLocked=window.savantFreeLocked||function(u,i){try{if(localStora
 <script src="savant-t1.js?v=44"></script>
 <script src="savant-videos.js?v=45"></script>
 <script src="savant-counts.js?v=1"></script>
+<script src="savant-passages.js?v=1"></script>
 
 <script>(function(){
 /* unit questions come from the server; this runs before the quiz code so a direct ?u= link has its questions */
@@ -3568,6 +3573,8 @@ window.paintUnitMeta=function(){
   var mt=document.querySelector('#home .next .meta b'); if(mt)mt.textContent=ad(Math.max(t1-d1,0));
   if(window.paintPassages)window.paintPassages();
 };
+/* the text a question carries, normalised so the same text matches itself everywhere */
+window.psgBody=function(x){return (x&&typeof x.passage==='string')?x.passage.replace(/\s+/g,' ').trim():'';};
 /* the texts of the unit: one row per text, opens that text with all its questions */
 window.paintPassages=function(){
   var host=document.querySelector('#unit .qwrap'); if(!host)return;
@@ -3585,8 +3592,8 @@ window.paintPassages=function(){
   h.textContent=(en?'Texts and their questions':'القطع وأسئلتها')+' · '+window.arc(keys.length,{one:'قطعة واحدة',two:'قطعتان',few:'قطع',many:'قطعة'});
   box.appendChild(h);
   keys.forEach(function(k,ix){
-    var lab=k.slice(u.length+1);
-    var n=Q.filter(function(x){return x.u===u&&x.src&&((x.src.pre||'')+' '+(x.src.ar||'')).replace(/\s+/g,' ').trim()===lab&&(x.t==='mcq'||x.t==='tf'||x.t==='essay');}).length;
+    var body=PS[k].body||'';
+    var n=(typeof PS[k].n==='number')?PS[k].n:Q.filter(function(x){return x.u===u&&window.psgBody(x)===body&&(x.t==='mcq'||x.t==='tf'||x.t==='essay');}).length;
     var row=document.createElement('div'); row.className='upsgr';
     var t=document.createElement('span'); t.className='t'; t.textContent=PS[k].title; row.appendChild(t);
     var c2=document.createElement('span'); c2.className='c'; c2.textContent=window.arc(n,window.ARF.qs); row.appendChild(c2);
@@ -4921,9 +4928,12 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
     var IOK='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17.5 19 7"/></svg>';
     var INO='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>';
     var items=Q.filter(function(x){
-      if(x.u!==u||!x.src)return false;
+      if(x.u!==u)return false;
+      if(x.t!=='mcq'&&x.t!=='tf'&&x.t!=='essay')return false;
+      if(window.psgBody(x)===pg.body)return true;
+      if(!x.src)return false;
       var lab=((x.src.pre||'')+' '+(x.src.ar||'')).replace(/\s+/g,' ').trim();
-      return lab===label&&(x.t==='mcq'||x.t==='tf'||x.t==='essay');
+      return lab===label;
     });
     items.sort(function(x,y){return (x.ord||0)-(y.ord||0);});
     var wrap=document.getElementById('qpsg');
@@ -5028,6 +5038,17 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
   if(!pool.length){qel.textContent=en()?'No true or false questions here yet':'لسه مفيش أسئلة صح وغلط في الوحدة دي';btns.style.display='none';next.style.display='none';return;}
   var i=parseInt(p.get('i')||'0',10); if(!(i>=0))i=0; if(i>=pool.length&&!(window.savantFreeLocked&&window.savantFreeLocked(u,i)))i=0;
   var cur=pool[i], answered=false;window.__curQ=cur;
+  /* the text this statement belongs to: same box as the question screen */
+  (function(){
+    var host=document.getElementById('tfpsg'); if(!host)return;
+    host.innerHTML='';
+    var psg=window.psgBody?window.psgBody(cur):'';
+    if(!psg)return;
+    var d=document.createElement('details'); d.className='psgbox'; d.open=true;
+    var sm=document.createElement('summary'); sm.textContent=en()?'Read the text':'القطعة';
+    var bd=document.createElement('div'); bd.className='psgtext'; bd.textContent=psg;
+    d.appendChild(sm); d.appendChild(bd); host.appendChild(d);
+  })();
   var OK='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17.5 19 7"/></svg>';
   var NO='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>';
   var ansv=(cur.ans===true||cur.ans==='true')?'true':'false';
