@@ -2254,7 +2254,8 @@ window.cntTxt=function(i,pool,label,scope){
   var _tot=_reg.total||_den;
   if(scope==='pool'){ _tot=(pool||[]).length||_den; _den=_tot; }   /* a mode that serves a subset counts its own subset */
   var _free=false; try{_free=localStorage.getItem('savant.paid')!=='1';}catch(err){_free=true;}
-  var _note=(_free&&_den<_tot)?(e?' free':' متاحين مجاناً'):'';
+  var _inExam=false; try{_inExam=!!new URLSearchParams(location.search).get('ex');}catch(err){}
+  var _note=(!_inExam&&_free&&_den<_tot)?(e?' free':' متاحين مجاناً'):'';
   var rp=new URLSearchParams(location.search).get('run');
   if(rp!==null){
     var pos=parseInt(rp,10)+1;
@@ -3964,6 +3965,9 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
   /* free tier: first 4 questions of each unit until a code is redeemed (savant-app.js refreshes the flag) */
   window.savantFreeLocked=function(u,i){
     try{ if(localStorage.getItem('savant.paid')==='1') return false; }catch(e){}
+    /* an exam belongs to the teacher and is scored on the server: the free-tier lock is for practice only,
+       so a student inside an exam always reaches the last question and the result screen */
+    try{ if(new URLSearchParams(location.search).get('ex')) return false; }catch(e){}
     return (i>=4);
   };
   window.savantUnlockDate=function(id){

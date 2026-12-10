@@ -1198,10 +1198,15 @@
     if(window.savantAns && typeof window.savantAns.rec === 'function'){
       var _r = window.savantAns.rec.bind(window.savantAns);
       window.savantAns.rec = function(u,k,ok){
+        var e = rd();
+        /* inside an exam the answer belongs to the exam (scored on the server), not to the practice
+           pointer: recording it there moved the home card to «your next question: 5» after an exam */
+        if(e && e.id){
+          e.ans = (e.ans||0)+1; e.ok = (e.ok||0)+(ok?1:0); wr(e);
+          if(e.ans >= (e.lim||0)) setTimeout(finish, 600);
+          return;
+        }
         _r(u,k,ok);
-        var e = rd(); if(!e || !e.id) return;
-        e.ans = (e.ans||0)+1; e.ok = (e.ok||0)+(ok?1:0); wr(e);
-        if(e.ans >= (e.lim||0)) setTimeout(finish, 600);
       };
     }
     window.addEventListener('beforeunload', post);
