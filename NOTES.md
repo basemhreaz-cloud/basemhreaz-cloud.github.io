@@ -57,3 +57,31 @@ must not be indexed or forget a page that was just added. Run it before every pu
 
 Never put `Disallow` in robots.txt for a page that relies on `noindex`: a disallowed URL
 is not crawled, so the noindex is never read and the page stays in the index.
+
+## The page HTML is generated, and the live site is the reference
+`build.py` writes the pages from `gen/`. The HTML that is live is what students see, so when
+the generator and the live file disagree, work out which one is right before touching either.
+Two of these disagreements today were the generator being behind the live page.
+
+Rules that came out of getting this wrong:
+
+- **Measure the difference from a clean clone, with nothing stripped.** Clone the published
+  repo, run `build.py`, compare line by line. Removing `?v=` or hashes from the comparison is
+  what hid a real difference once. The diff that counts has nothing removed.
+- **A number computed from a local file is not evidence about the published file.** The
+  `style.css?v=` value is the md5 of the file that is served. Read it from the live file
+  (`curl -s https://basemhreaz-cloud.github.io/style.css | md5sum`), never from a working copy
+  that a build step may have rewritten.
+- **A 200 from an upload means "received", not "correct".** After any publish, rebuild from a
+  clean clone and compare again.
+- **`index.html` is hand-written.** The build never writes it, and `index.lock` holds its
+  sha256. If the build stops with "index.html changed", the change has to be recorded on
+  purpose:
+      python3 -c "import hashlib;open('index.lock','w').write(hashlib.sha256(open('index.html','rb').read()).hexdigest()+'  index.html\n')"
+- **Fonts keep their cache-busters.** `subset_fonts()` leaves `fonts/versions.json` and
+  `style.css` alone if any font fails to subset, because a partial run records a few versions
+  and strips the rest. `check_fonts()` stops the build on an empty versions file and
+  `check_font_links()` stops it if any page ships a font URL without `?v=`. Both run inside
+  `build.py`; they are not optional scripts someone has to remember.
+- **`KNOWN-DIFF` lists the differences accepted on purpose.** A file that is not listed there
+  is a fault, not a known difference.
