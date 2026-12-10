@@ -4359,7 +4359,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
     var _psec=document.getElementById('practice'); if(_psec)_psec.classList.add('pempty');
     var _ft=document.querySelector('#practice .pfoot'); if(_ft&&!_hasQ)_ft.style.display='none';  /* nothing to practise: no dead "next" */
     return;}
-  var i=parseInt(p.get('i')||'0',10); if(!(i>=0))i=0; if(i>=pool.length&&!(window.savantFreeLocked&&window.savantFreeLocked(u,i)))i=0;
+  function RQ(i,first){
   var cur=pool[i];window.__curQ=cur;
   var BLOCK={'g2t1u5.sleep':['g2t1u5.bed'],'g2t1u5.bed':['g2t1u5.sleep'],
              'g2t1u5.sit':['g2t1u5.chair'],'g2t1u5.chair':['g2t1u5.sit']};
@@ -4385,6 +4385,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
   var kick=document.getElementById('pkick'), qq=document.getElementById('pqq'),
       cnt=document.getElementById('pcount'), box=document.getElementById('popts'),
       next=document.getElementById('pnext');
+  next.classList.remove('on'); box.removeAttribute('data-done');
   kick.textContent=cur.ar?(en()?'Choose the answer':'اختار الإجابة'):(en()?'Choose the right picture':'اختار الصورة الصح');
   qq.textContent=cur.ar||W(cur.ans);
   qq.classList.toggle('en',!cur.ar);
@@ -4414,21 +4415,35 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
     if(!good){var rt=box.querySelector('[data-ok="1"]'); if(rt)rt.classList.add('reveal');}
     next.classList.add('on');
   }
-  box.addEventListener('click',function(e){
+  box.onclick=function(e){
     var b=e.target.closest&&e.target.closest('.po'); if(b)choose(b);
-  });
-  next.addEventListener('click',function(){
+  };
+  next.onclick=function(){
     var n=i+1;
     if(window.savantFreeLocked&&window.savantFreeLocked(u,n)){location.href='?s=codegate'+(en()?'&lang=en':'');return;}
     if(n>=pool.length){location.href='?s=result&u='+u+(en()?'&lang=en':'');return;}
-    location.href='?s=practice&u='+u+'&i='+n+(en()?'&lang=en':'');
-  });
+    /* every question is already in this page: draw the next one here, no new document, no white screen */
+    try{history.pushState(null,'','?s=practice&u='+u+'&i='+n+(en()?'&lang=en':''));}catch(e){}
+    RQ(n,false); window.scrollTo(0,0);
+  };
+  if(first){
   var a=p.get('a');
   if(a==='1'||a==='2'){
     var t=box.querySelector('[data-ok="1"]');
     if(a==='2'){var bad=[].filter.call(box.querySelectorAll('.po'),function(x){return x.getAttribute('data-ok')!=='1';})[0]; t=bad||t;}
     if(t)choose(t);
   }
+  }
+  }
+  var _i0=parseInt(p.get('i')||'0',10); if(!(_i0>=0))_i0=0;
+  if(_i0>=pool.length&&!(window.savantFreeLocked&&window.savantFreeLocked(u,_i0)))_i0=0;
+  RQ(_i0,true);
+  window.addEventListener('popstate',function(){
+    var _sp=new URLSearchParams(location.search);
+    if(_sp.get('s')!=='practice')return;
+    var _ii=parseInt(_sp.get('i')||'0',10); if(!(_ii>=0))_ii=0;
+    RQ(_ii,false); window.scrollTo(0,0);
+  });
 })();
 </script>
 
@@ -4464,12 +4479,14 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
   var u=p.get('u')||(window.savantUParam?window.savantUParam():'u1');
   var pool=Q.filter(function(x){return x.u===u&&x.t==='unscramble'&&x.ans&&x.letters&&x.letters.indexOf('_')<0&&x.letters.length===x.ans.length&&!window.qBanned(x);});
   if(!pool.length){document.getElementById('wqar').textContent=en()?'No words yet':'لسه مفيش كلمات';return;}
-  var i=parseInt(p.get('i')||'0',10); if(!(i>=0))i=0; if(i>=pool.length&&!(window.savantFreeLocked&&window.savantFreeLocked(u,i)))i=0;
+  function RQ(i,first){
+  if(!(i>=0))i=0; if(i>=pool.length&&!(window.savantFreeLocked&&window.savantFreeLocked(u,i)))i=0;
   var cur=pool[i], ans=String(cur.ans).toLowerCase();window.__curQ=cur;
   var cnt=document.getElementById('wqcount'), ar=document.getElementById('wqar'),
       box=document.getElementById('wqslots'), bank=document.getElementById('wqpool'),
       mark=document.getElementById('wqmark'), next=document.getElementById('wqnext'),
       wi=document.getElementById('wqimg');
+  mark.classList.remove('on'); next.classList.remove('on');
   cnt.textContent=window.cntTxt(i,pool);
   ar.textContent=cur.ar||'';
   var kk=document.getElementById('wqkick'); if(kk)kk.textContent=en()?'Put the letters in order':'رتّب الحروف';
@@ -4517,20 +4534,24 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
   }
 
   var run=p.get('run');
-  next.addEventListener('click',function(){
+  next.onclick=function(){
     var n=i+1, L=en()?'&lang=en':'';
     if(window.savantFreeLocked&&window.savantFreeLocked(u,n)){location.href='?s=codegate'+L;return;}
     if(run!==null){
       var r=parseInt(run,10)+1;
       if(n>=pool.length){var _nu3=(window.savantRunUrl?window.savantRunUrl(u,r):null);location.href=_nu3||('?s=run&u='+u+'&i='+r+L);return;}
-      location.href='?s=wq&u='+u+'&i='+n+'&run='+r+(window.savantExamQS?window.savantExamQS():'')+L;return;
+      /* next word draws in place: no second document, no white screen */
+      history.pushState(null,'','?s=wq&u='+u+'&i='+n+'&run='+r+(window.savantExamQS?window.savantExamQS():'')+L);
+      RQ(n,false); window.scrollTo(0,0); return;
     }
     if(n>=pool.length){location.href='?s=result&u='+u+L;return;}
-    location.href='?s=wq&u='+u+'&i='+n+L;
-  });
+    history.pushState(null,'','?s=wq&u='+u+'&i='+n+L);
+    RQ(n,false); window.scrollTo(0,0);
+  };
   var back=document.getElementById('wqback');
-  if(back)back.addEventListener('click',function(){location.href='?s=unit&u='+u+(en()?'&lang=en':'');});
+  if(back)back.onclick=function(){location.href='?s=unit&u='+u+(en()?'&lang=en':'');};
 
+  if(first){
   var a=p.get('a');
   if(a==='1'||a==='2'){
     var target=(a==='1')?ans.split(''):(function(){var s2=ans.split('');s2.reverse();if(s2.join('')===ans)s2.push('');return s2;})();
@@ -4544,6 +4565,17 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
     }
     if(slots.indexOf(null)<0)check();
   }
+  }
+  }
+  var _i0=parseInt(p.get('i')||'0',10); if(!(_i0>=0))_i0=0;
+  if(_i0>=pool.length&&!(window.savantFreeLocked&&window.savantFreeLocked(u,_i0)))_i0=0;
+  RQ(_i0,true);
+  window.addEventListener('popstate',function(){
+    var _sp=new URLSearchParams(location.search);
+    if(_sp.get('s')!=='wq')return;
+    var _ii=parseInt(_sp.get('i')||'0',10); if(!(_ii>=0))_ii=0;
+    RQ(_ii,false); window.scrollTo(0,0);
+  });
 })();
 </script>
 <script>
@@ -4821,9 +4853,14 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
       qel=document.getElementById('qq'), box=document.getElementById('qopts'),
       mark=document.getElementById('qmark'), next=document.getElementById('qnext'),
       wi=document.getElementById('qimg');
-  if(p.get('p')!==null){passageMode();return;}
+  var _pm=(p.get('p')!==null);
   if(!pool.length){kick.textContent='';qel.innerHTML=en()?'<div class="empty"><span class="eic"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#4B2A8C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15.5H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 18.5V5.5"/><path d="M8.5 7.5h6"/></svg></span><b>This unit is being prepared</b><span>Mr Basem is preparing its questions right now. Try another unit or go back home.</span><a class="ebtn" href="?s=home&lang=en">Back to home</a></div>':'<div class="empty"><span class="eic"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#4B2A8C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15.5H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 18.5V5.5"/><path d="M8.5 7.5h6"/></svg></span><b>الوحدة دي لسه بتتجهز</b><span>مستر باسم بيجهّز أسئلة الوحدة دي دلوقتي. جرّب وحدة تانية أو ارجع للرئيسية.</span><a class="ebtn" href="?s=home">رجوع للرئيسية</a></div>';qel.classList.add('en');next.style.display='none';return;}
-  var i=parseInt(p.get('i')||'0',10); if(!(i>=0))i=0; if(i>=pool.length&&!(window.savantFreeLocked&&window.savantFreeLocked(u,i)))i=0;
+  function RQ(i,first){
+  if(!(i>=0))i=0; if(i>=pool.length&&!(window.savantFreeLocked&&window.savantFreeLocked(u,i)))i=0;
+  box.innerHTML=''; box.classList.remove('pics'); mark.innerHTML=''; mark.classList.remove('on');
+  next.classList.remove('on'); if(kick)kick.style.display='';
+  var _qn=document.getElementById('qneed'); if(_qn)_qn.classList.remove('on');
+  if(_pm){passageMode();return;}
   var cur=pool[i], done=false, passMode=false;window.__curQ=cur;
   if(window.savantFreeLocked && window.savantFreeLocked(u, i)){
     cnt.textContent=''; kick.textContent='';
@@ -4948,7 +4985,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
       box.appendChild(b);
     });
   })();
-  next.addEventListener('click',function(){
+  next.onclick=function(){
     /* a button that does nothing reads as a frozen phone: say what is missing and take the eye there */
     if(!done&&!passMode){
       var _h=document.getElementById('qneed');
@@ -4967,10 +5004,12 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
       if(run!==null){var _nr=parseInt(run,10)+1,_nu=(window.savantRunUrl?window.savantRunUrl(u,_nr):null);location.href=_nu||('?s=run&u='+u+'&i='+_nr+L);return;}
       location.href='?s=result&u='+u+L;return;
     }
-    location.href='?s=q&u='+u+'&i='+n+(run!==null?'&run='+(parseInt(run,10)+1):'')+(window.savantExamQS?window.savantExamQS():'')+L;
-  });
+    /* every question is already in this page: draw the next one here, no new document, no white screen */
+    try{history.pushState(null,'','?s=q&u='+u+'&i='+n+(run!==null?'&run='+(parseInt(run,10)+1):'')+(window.savantExamQS?window.savantExamQS():'')+L);}catch(e){}
+    RQ(n,false); window.scrollTo(0,0);
+  };
   var back=document.getElementById('qback');
-  if(back)back.addEventListener('click',function(){location.href='?s=unit&u='+u+(en()?'&lang=en':'');});
+  if(back)back.onclick=function(){location.href='?s=unit&u='+u+(en()?'&lang=en':'');};
   var a=p.get('a');
   /* ---- one page per text: the whole text on top, every question of it below ---- */
   function passageMode(){
@@ -5069,10 +5108,22 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
     });
     next.textContent=en()?'Back to the unit':'رجوع للوحدة';
     next.classList.add('on');
-    next.addEventListener('click',function(){location.href='?s=unit&u='+u+(en()?'&lang=en':'');});
+    next.onclick=function(){location.href='?s=unit&u='+u+(en()?'&lang=en':'');};
   }
+  if(first){
   if(a==='1'){var t=[].filter.call(box.children,function(el){return el.getAttribute('data-ok')==='1';})[0];if(t)choose(t);}
   else if(a==='2'){var bad=[].filter.call(box.children,function(el){return el.getAttribute('data-ok')!=='1';})[0];if(bad)choose(bad);}
+  }
+  }
+  var _i0=parseInt(p.get('i')||'0',10); if(!(_i0>=0))_i0=0;
+  if(_i0>=pool.length&&!(window.savantFreeLocked&&window.savantFreeLocked(u,_i0)))_i0=0;
+  RQ(_i0,true);
+  window.addEventListener('popstate',function(){
+    var _sp=new URLSearchParams(location.search);
+    if(_sp.get('s')!=='q')return;
+    var _ii=parseInt(_sp.get('i')||'0',10); if(!(_ii>=0))_ii=0;
+    RQ(_ii,false); window.scrollTo(0,0);
+  });
 })();
 </script>
 <script>
