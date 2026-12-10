@@ -102,13 +102,24 @@ def finalize(html, lang="ar"):
 
 
 def add_reveals(html):
+    # <!--norv-->...<!--/norv--> keeps hand-written markup exactly as it is:
+    # the markers are stripped and nothing inside gets the reveal class.
+    kept = []
+
+    def keep(m):
+        kept.append(m.group(1))
+        return "\x00%d\x00" % (len(kept) - 1)
+
+    html = re.sub(r"<!--norv-->(.*?)<!--/norv-->", keep, html, flags=re.S)
+
     def fix(m):
         cls = m.group(1)
         toks = cls.split()
         if "rv" not in toks and any(t in RV_TOKENS for t in toks):
             return 'class="%s rv"' % cls
         return m.group(0)
-    return re.sub(r'class="([^"]*)"', fix, html)
+    html = re.sub(r'class="([^"]*)"', fix, html)
+    return re.sub("\\x00(\\\\d+)\\x00", lambda m: kept[int(m.group(1))], html)
 
 CTA = {
     "ar": ("جاهز تبدأ؟",
