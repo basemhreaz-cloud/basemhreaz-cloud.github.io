@@ -66,9 +66,10 @@ AR = {
   <nav class="crumbs" aria-label="مسار الصفحة"><a href="/">الرئيسية</a><span class="sep">/</span><span>المنصة التعليمية</span></nav>
   <div class="page-head">
     <h1>المنصة التعليمية</h1>
-    <p class="lead">المنصة بتتبني من جديد. لحد ما تخلص، تقدر تشوف الكتب <a href="/foundation-books/">من هنا</a>، أو تكلّمني على <a href="https://wa.me/201156176205" target="_blank" rel="noopener">واتساب</a>.</p>
+    <p class="lead">المنصة شغالة على الموبايل والكمبيوتر: شرح ومراجعة واختبار لكل وحدة، بتصحيح فوري. افتحها من غير ما تنزّل حاجة، وفيها جزء مفتوح تجربه قبل الكود، ولو حابب تبدأ بالكتب المطبوعة فيه <a href="/books.html">صفحة الكتب</a>، أو كلّمني على <a href="https://wa.me/201156176205" target="_blank" rel="noopener">واتساب</a>.</p>
     <p class="lead">تعلّم إنجليزي أونلاين مع مستر باسم حريز: من KG١ لإعدادي على المنهج المصري، تأسيس من الصفر، ومسار للكبار. شرح واضح، تدريب بتصحيح فوري، واختبارات تعرف منها مستواك.</p>
     <div class="page-actions">
+      <a class="btn btn-peach" href="/">افتح المنصة</a>
       <a class="btn btn-ghost" href="/books.html">كتب التأسيس</a>
     </div>
   </div>
