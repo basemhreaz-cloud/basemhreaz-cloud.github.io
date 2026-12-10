@@ -515,3 +515,8 @@ html[dir="rtl"] .menu-head,html[dir="rtl"] .foot h2,html[dir="rtl"] .panel h3,ht
 @media (max-width:480px){
   html[lang="en"] .foot>div:nth-child(2) .foot-links{grid-auto-flow:row;grid-template-rows:none}
 }
+
+/* Touch targets stay 32px visually but reach 44px of tappable area. */
+@media (max-width:480px){
+  .foot-links a{padding-block:6px;margin-block:-6px}
+}
