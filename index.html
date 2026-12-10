@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-build="b16" lang="ar" dir="rtl" data-theme="light">
+<html data-build="b17" lang="ar" dir="rtl" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -1277,8 +1277,8 @@ html[data-theme="dark"] #qpsg .pso.bad{background:rgba(240,120,100,.14)}
 #q .wmark.on{opacity:1}
 #q .wfoot{flex:0 0 auto;padding:8px 0 26px}
 #q .wnext{width:100%;height:54px;border:0;border-radius:18px;background:var(--cta);color:var(--cta-ink);
-  font-family:'PlexAr',sans-serif;font-size:17px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .18s}
-#q .wnext.on{opacity:1;pointer-events:auto}
+  font-family:'PlexAr',sans-serif;font-size:17px;font-weight:700;opacity:.42;transition:opacity .18s}
+#q .wnext.on{opacity:1}
 #q .pback{position:absolute;top:42px;inset-inline-start:10px;width:40px;height:40px;border:0;background:transparent;
   color:var(--ink3);display:flex;align-items:center;justify-content:center;padding:0}
 html[dir="rtl"] #q .pback svg{transform:scaleX(-1)}
@@ -4782,7 +4782,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
   if(p.get('p')!==null){passageMode();return;}
   if(!pool.length){kick.textContent='';qel.innerHTML=en()?'<div class="empty"><span class="eic"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#4B2A8C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15.5H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 18.5V5.5"/><path d="M8.5 7.5h6"/></svg></span><b>This unit is being prepared</b><span>Mr Basem is preparing its questions right now. Try another unit or go back home.</span><a class="ebtn" href="?s=home&lang=en">Back to home</a></div>':'<div class="empty"><span class="eic"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#4B2A8C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15.5H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 18.5V5.5"/><path d="M8.5 7.5h6"/></svg></span><b>الوحدة دي لسه بتتجهز</b><span>مستر باسم بيجهّز أسئلة الوحدة دي دلوقتي. جرّب وحدة تانية أو ارجع للرئيسية.</span><a class="ebtn" href="?s=home">رجوع للرئيسية</a></div>';qel.classList.add('en');next.style.display='none';return;}
   var i=parseInt(p.get('i')||'0',10); if(!(i>=0))i=0; if(i>=pool.length&&!(window.savantFreeLocked&&window.savantFreeLocked(u,i)))i=0;
-  var cur=pool[i], done=false;window.__curQ=cur;
+  var cur=pool[i], done=false, passMode=false;window.__curQ=cur;
   if(window.savantFreeLocked && window.savantFreeLocked(u, i)){
     cnt.textContent=''; kick.textContent='';
     qel.innerHTML = en()
@@ -4907,6 +4907,15 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
     });
   })();
   next.addEventListener('click',function(){
+    /* a button that does nothing reads as a frozen phone: say what is missing and take the eye there */
+    if(!done&&!passMode){
+      var _t=document.createElement('div'); _t.className='toast';
+      _t.textContent=en()?'Choose an answer first':'اختار إجابة الأول';
+      document.body.appendChild(_t);
+      setTimeout(function(){if(_t.parentNode)_t.parentNode.removeChild(_t);},1900);
+      try{if(box&&box.offsetParent)box.scrollIntoView({behavior:'smooth',block:'center'});}catch(e){}
+      return;
+    }
     var n=i+1, L=en()?'&lang=en':'', run=p.get('run');
     if(window.savantFreeLocked&&window.savantFreeLocked(u,n)){location.href='?s=codegate'+L;return;}
     if(n>=pool.length){
@@ -4920,6 +4929,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
   var a=p.get('a');
   /* ---- one page per text: the whole text on top, every question of it below ---- */
   function passageMode(){
+    passMode=true;
     document.body.classList.add('passagemode');
     var PS=window.SAVANT_PASSAGES||{};
     var keys=Object.keys(PS).filter(function(k){return k.indexOf(u+'|')===0;});
