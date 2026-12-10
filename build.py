@@ -49,7 +49,7 @@ def subset_fonts():
     tfile = os.path.join(OUT, ".charset.txt")
     with open(tfile, "w", encoding="utf-8") as f:
         f.write(_charset())
-    versions = {}
+    versions, failed = {}, []
     for name in sorted(os.listdir(src)):
         if not name.endswith(".woff2"):
             continue
@@ -59,9 +59,16 @@ def subset_fonts():
                             "--text-file=" + tfile], capture_output=True)
         if r.returncode:
             print("subset failed", name, r.stderr.decode()[:200])
+            failed.append(name)
             continue
         with open(out, "rb") as f:
             versions[name] = hashlib.md5(f.read()).hexdigest()[:8]
+    if failed or not versions:
+        # A partial run is worse than none: it would record versions for a few
+        # fonts and rewrite the stylesheet with the rest stripped. Leave the
+        # recorded versions and style.css exactly as they are.
+        print("subset incomplete (%d failed), fonts left alone" % len(failed))
+        return
     with open(os.path.join(dst, "versions.json"), "w", encoding="utf-8") as f:
         json.dump(versions, f, indent=1)
 
@@ -99,6 +106,37 @@ def finalize(html, lang="ar"):
         return m.group(1) + inner + '<span class="sr-only">%s</span></a>' % cue
     html = re.sub(r'(<a\b[^>]*target="_blank"[^>]*>)(.*?)</a>', add, html, flags=re.S)
     return html
+
+
+def check_fonts():
+    """Stop the build if the font versions went missing."""
+    path = os.path.join(OUT, "fonts", "versions.json")
+    try:
+        with open(path, encoding="utf-8") as f:
+            versions = json.load(f)
+    except Exception as e:
+        raise SystemExit("fonts/versions.json is unreadable (%s). Building now would send every "
+                         "font without a cache-buster." % e)
+    if not versions:
+        raise SystemExit("fonts/versions.json is empty. The font tool is missing or failed, and "
+                         "every font link would go out without a cache-buster. Restore it with "
+                         "git checkout -- fonts/versions.json, or install the font tool.")
+    return "fonts: %d versions" % len(versions)
+
+
+def check_font_links():
+    """No page may ship a font URL without its cache-buster."""
+    bad = []
+    for pat in ("*.html", "en/*.html"):
+        for f in glob.glob(os.path.join(OUT, pat)):
+            txt = open(f, encoding="utf-8").read()
+            for m in re.finditer(r'/fonts/[^"\']+?\.woff2(?!\?v=)', txt):
+                bad.append(os.path.basename(f))
+    if bad:
+        raise SystemExit("font links without a cache-buster in %d places (%s). Refusing to leave "
+                         "a build that quietly drops the font versions."
+                         % (len(bad), ", ".join(sorted(set(bad))[:4])))
+    return "font links: every one cache-busted"
 
 
 def add_reveals(html):
@@ -423,6 +461,7 @@ def notfound():
 if __name__ == "__main__":
     print(lock_index())
     subset_fonts()
+    print(check_fonts())
     for page in ("home", "books", "platform"):
         for lang in ("ar", "en"):
             p, n = build_page(lang, page)
@@ -438,4 +477,5 @@ if __name__ == "__main__":
     robots()
     notfound()
     open(os.path.join(OUT, ".nojekyll"), "w").close()
+    print(check_font_links())
     print("sitemap.xml, image-sitemap.xml, robots.txt, 404.html, .nojekyll written")
