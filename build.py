@@ -249,120 +249,15 @@ def build_page(lang, page):
 
 
 def sitemap():
-    """URL sitemap: every page, no images (those live in image-sitemap.xml)."""
-    rows = []
-    for page in ("home", "books", "platform"):
-        for lang in ("ar", "en"):
-            url = BASE + PAGES[page][lang]
-            alts = "".join(
-                f'\n    <xhtml:link rel="alternate" hreflang="{l2}" href="{BASE + PAGES[page][l2]}"/>'
-                for l2 in ("ar", "en"))
-            alts += f'\n    <xhtml:link rel="alternate" hreflang="x-default" href="{BASE + PAGES[page]["ar"]}"/>'
-            pri = "1.0" if page == "home" and lang == "ar" else ("0.8" if page != "home" else "0.9")
-            rows.append(f'  <url>\n    <loc>{url}</loc>\n    <lastmod>{TODAY}</lastmod>{alts}'
-                        f'\n    <changefreq>monthly</changefreq>\n    <priority>{pri}</priority>\n  </url>')
-    for page in ("notes", "explain", "kg"):
-        rows.append(f'  <url>\n    <loc>{BASE + PAGES[page]["ar"]}</loc>\n    <lastmod>{TODAY}</lastmod>'
-                    f'\n    <changefreq>monthly</changefreq>\n    <priority>0.7</priority>\n  </url>')
-    for page in GUIDES:
-        rows.append(f'  <url>\n    <loc>{BASE + PAGES[page]["ar"]}</loc>\n    <lastmod>{TODAY}</lastmod>'
-                    f'\n    <changefreq>monthly</changefreq>\n    <priority>0.6</priority>\n  </url>')
-    xml = ('<?xml version="1.0" encoding="UTF-8"?>\n'
-           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
-           'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "\n".join(rows) + "\n</urlset>\n")
-    with open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8") as f:
-        f.write(xml)
+    """URL sitemap, built by scanning the .html files on disk.
+
+    generate-sitemap.py skips pages that carry noindex or only redirect, and
+    drops duplicates, so a page that must not be indexed never lands here and a
+    newly added page is never forgotten.
+    """
+    r = subprocess.run([sys.executable, os.path.join(OUT, "generate-sitemap.py")],
+                       cwd=OUT, capture_output=True, text=True)
+    print(r.stdout.strip() or r.stderr.strip())
 
 
-def image_sitemap():
-    """Image sitemap: his portrait on every page, the hero stills and the book covers."""
-    OG = BASE + "/assets/og-portrait-1200x630.jpg"
-
-    def entry(loc, title, caption):
-        return (f"\n    <image:image>\n      <image:loc>{loc}</image:loc>"
-                f"\n      <image:title>{title}</image:title>"
-                f"\n      <image:caption>{caption}</image:caption>\n    </image:image>")
-
-    portrait = entry(OG, "مستر باسم حريز، مدرس إنجليزي",
-                     "صورة مستر باسم حريز، مدرس لغة إنجليزية وصاحب ENGLISH SAVANT")
-    hero = (entry(BASE + "/assets/portrait-4x5-760.webp", "مستر باسم حريز",
-                  "مستر باسم حريز، الصورة الرسمية على موقع ENGLISH SAVANT")
-            + entry(BASE + "/assets/portrait-square-760.webp", "مستر باسم حريز",
-                    "صورة مربعة لمستر باسم حريز، مدرس إنجليزي"))
-    covers = (entry(BASE + "/assets/cover-l1-420.webp", "كتاب تأسيس الحروف",
-                    "المستوى الأول: الحروف من A لـ Z")
-              + entry(BASE + "/assets/cover-l2-420.webp", "كتاب تأسيس الأصوات",
-                      "المستوى الثاني: الأصوات والكلمات")
-              + entry(BASE + "/assets/cover-l3-420.webp", "كتاب تأسيس الجمل",
-                      "المستوى الثالث: من الكلمة للجملة"))
-    pages = [("/", portrait + hero), ("/en/", portrait + hero),
-             ("/books.html", covers), ("/en/books.html", covers),
-             ("/platform.html", portrait), ("/en/platform.html", portrait),
-             ("/notes.html", portrait), ("/explanation.html", portrait), ("/kg.html", portrait)]
-    for page in GUIDES:
-        pages.append((PAGES[page]["ar"], portrait))
-    rows = "".join(f'  <url>\n    <loc>{BASE + u}</loc>{imgs}\n  </url>' for u, imgs in pages)
-    xml = ('<?xml version="1.0" encoding="UTF-8"?>\n'
-           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
-           'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'
-           + rows + "\n</urlset>\n")
-    with open(os.path.join(OUT, "image-sitemap.xml"), "w", encoding="utf-8") as f:
-        f.write(xml)
-
-
-def robots():
-    txt = ("User-agent: *\nAllow: /\n\n"
-           f"Sitemap: {BASE}/sitemap.xml\n"
-           f"Sitemap: {BASE}/image-sitemap.xml\n")
-    with open(os.path.join(OUT, "robots.txt"), "w", encoding="utf-8") as f:
-        f.write(txt)
-
-
-def notfound():
-    h = head("ar", "home", "الصفحة مش موجودة | مستر باسم حريز",
-             "الصفحة اللي بتدور عليها مش موجودة على موقع مستر باسم حريز. من هنا توصل للرئيسية، والمنصة التعليمية، وكتب التأسيس، أو كلّم مستر على واتساب.",
-             ld({"@context": "https://schema.org",
-                                                    "@type": "WebPage", "name": "404"}))
-    h = h.replace('<meta name="robots" content="index,follow,max-image-preview:large">',
-                  '<meta name="robots" content="noindex,follow">')
-    body = """<main id="main">
-<section class="sec">
-  <div class="wrap nf">
-    <img src="/assets/logo-ar-black.webp" alt="مستر باسم حريز" width="98" height="100">
-    <h1>الصفحة مش موجودة</h1>
-    <p class="lead">يمكن اللينك قديم أو فيه غلطة. من هنا توصل لكل حاجة:</p>
-    <div class="page-actions">
-      <a class="btn btn-primary" href="/">الرئيسية</a>
-      <a class="btn btn-ghost" href="/platform.html">المنصة</a>
-      <a class="btn btn-ghost" href="/books.html">الكتب</a>
-      <a class="btn btn-ghost" href="WALINK" target="_blank" rel="noopener">كلّم مستر على واتساب</a>
-    </div>
-    <p class="nf-more">أو ابدأ من: <a href="/notes.html">مذكرة تأسيس إنجليزي</a> · <a href="/explanation.html">شرح إنجليزي للأطفال</a> · <a href="/kg.html">إنجليزي كي جي</a></p>
-  </div>
-</section>
-</main>
-"""
-    body = body.replace("WALINK", wa("السلام عليكم مستر باسم، وصلت لصفحة مش موجودة وعايز أسأل."))
-    page404 = finalize(h + header("ar", "home") + body + footer("ar", "home"), "ar")
-    with open(os.path.join(OUT, "404.html"), "w", encoding="utf-8") as f:
-        f.write(page404)
-
-
-if __name__ == "__main__":
-    subset_fonts()
-    for page in ("home", "books", "platform"):
-        for lang in ("ar", "en"):
-            p, n = build_page(lang, page)
-            print(f"{p.replace(OUT + '/', ''):24} {n:>7} bytes")
-    for page in ("notes", "explain", "kg"):
-        p, n = build_page("ar", page)
-        print(f"{p.replace(OUT + '/', ''):24} {n:>7} bytes")
-    for page in GUIDES:
-        p, n = build_page("ar", page)
-        print(f"{p.replace(OUT + '/', ''):24} {n:>7} bytes")
-    sitemap()
-    image_sitemap()
-    robots()
-    notfound()
-    open(os.path.join(OUT, ".nojekyll"), "w").close()
-    print("sitemap.xml, image-sitemap.xml, robots.txt, 404.html, .nojekyll written")
+11352
