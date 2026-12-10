@@ -289,12 +289,6 @@ REDIRECTS = {
     "explainer": "/explanation.html",
 }
 
-# Old paths that posts, reels and the hand-written home page still link to.
-# Each one becomes a hop to the page that replaced it.
-REDIRECT_PATHS = {
-    "foundation-books/index.html": "/books.html",
-}
-
 # index.html is hand-written. The build never writes it, and the lock below
 # stops a silent regeneration from replacing it.
 NOT_GENERATED = {"index.html"}
@@ -482,12 +476,6 @@ if __name__ == "__main__":
     image_sitemap()
     robots()
     notfound()
-    for rel, target in REDIRECT_PATHS.items():
-        path = os.path.join(OUT, rel)
-        os.makedirs(os.path.dirname(path), exist_ok=True)
-        with open(path, "w", encoding="utf-8") as f:
-            f.write(redirect_stub(target))
-        print(f"{rel:24} hop to {target}")
     open(os.path.join(OUT, ".nojekyll"), "w").close()
     print(check_font_links())
     print("sitemap.xml, image-sitemap.xml, robots.txt, 404.html, .nojekyll written")
