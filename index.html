@@ -635,6 +635,7 @@ html[data-theme="dark"] .shcard input.fval{background:rgba(255,255,255,.07);bord
 .frow2 .fval.ph-code{color:var(--ink3);font-weight:400;letter-spacing:0}
 .doors{display:flex;gap:4px;background:var(--surface2);border:1.5px solid var(--line2);border-radius:12px;padding:4px;margin:0 0 12px}
 .doors .door{flex:1;border:0;background:none;font-family:inherit;font-size:13px;font-weight:700;color:var(--ink2);padding:8px 0;border-radius:12px;cursor:pointer}
+@media (max-width:480px){.doors .door{min-height:44px}.fval{min-height:44px}a[href="/privacy.html"]{display:inline-flex;align-items:center;min-height:44px}}
 .doors .door.on{background:var(--brand);color:var(--brand-ink)}
 .ordiv{display:flex;align-items:center;gap:10px;margin:0 0 12px;color:var(--ink3);font-size:12px;font-weight:600}
 .ordiv:before,.ordiv:after{content:"";flex:1;height:1px;background:var(--line)}
@@ -3418,7 +3419,6 @@ function paint(){
 .qsrc{display:block;font-family:'PlexAr',sans-serif;font-size:12.5px;font-weight:600;line-height:1.5;letter-spacing:0;color:rgba(26,18,69,.52);margin:0 0 10px;text-align:center}
 #tf .qsrc,#q .qsrc,#fill .qsrc,#wq .qsrc,#order .qsrc,#practice .qsrc{font-size:12.5px;font-weight:600;color:rgba(26,18,69,.52);display:block;margin:0 0 10px;text-align:center}
 html[data-theme="dark"] .qsrc{color:rgba(255,243,232,.78)}
-@media (max-width:480px){.doors .door{min-height:44px}.fval{min-height:44px}a[href="/privacy.html"]{display:inline-flex;align-items:center;min-height:44px}}
 </style>
 <script>
 (function(){
