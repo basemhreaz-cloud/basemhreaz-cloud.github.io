@@ -41,7 +41,7 @@ PAGES = {
     "notes":    {"ar": "/notes.html",                                            "file_ar": "notes.html"},
     "explain":  {"ar": "/explanation.html",                                      "file_ar": "explanation.html"},
     "kg":       {"ar": "/kg.html",                                               "file_ar": "kg.html"},
-    # intent pages: search-entry only, never linked from the site itself
+    # intent pages: reached from the Arabic footer (FOOTER_MORE_AR), not the menu
     "who":       {"ar": "/mister-basem.html",          "file_ar": "mister-basem.html"},
     "who_full":  {"ar": "/mister-basem-hreaz.html",    "file_ar": "mister-basem-hreaz.html"},
     "teacher":   {"ar": "/english-teacher.html",       "file_ar": "english-teacher.html"},
@@ -57,6 +57,13 @@ NAV = {
     "ar": [("home", "الرئيسية"), ("platform", "المنصة"), ("books", "الكتب")],
     "en": [("home", "Home"), ("platform", "Platform"), ("books", "Books")],
 }
+
+# Footer-only links on Arabic pages. The header menu keeps NAV as it is; these
+# five pages used to be reachable from nowhere at all, which left them out of
+# the crawl graph even though they are the pages that answer the searches.
+FOOTER_MORE_AR = [("foundation", "تأسيس من الصفر"), ("his_books", "كتب مستر باسم"),
+                  ("teacher", "مدرس إنجليزي"), ("lesson", "شرح الدروس"),
+                  ("practice", "تدريبات ابتدائي")]
 
 ASSETS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets")
 
@@ -312,6 +319,8 @@ def footer(lang, page):
         wa_txt = 'WhatsApp · <span dir="ltr">01156176205</span>'
         group_label = "Join the WhatsApp group"
     links = "".join(f'<a href="{PAGES[k][lang]}">{t}</a>' for k, t in NAV[lang])
+    if lang == "ar":
+        links += "".join(f'<a href="{PAGES[k]["ar"]}">{t}</a>' for k, t in FOOTER_MORE_AR)
     LBL = {"whatsapp": "WhatsApp", "facebook": "Facebook", "instagram": "Instagram", "tiktok": "TikTok", "youtube": "YouTube"}
     soc = "".join(f'<a href="{u}" target="_blank" rel="noopener" lang="en">{LBL[n]}</a>'
                   for n, u in SOCIAL if n != "whatsapp")
