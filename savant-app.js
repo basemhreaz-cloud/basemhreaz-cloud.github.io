@@ -1185,8 +1185,17 @@
                      'Authorization': 'Bearer ' + s.access_token },
           body: JSON.stringify({ p_exam_id: e.id, p_answers: ans })
         }).then(function(r){
-          if(r && r.ok){ var e2 = rd(); if(e2){ e2.posted = true; e2.postedN = keys.length; wr(e2); } if(cb) cb(true); }
-          else if(cb) cb(false);
+          return r.text().then(function(txt){
+            var j = null; try{ j = txt ? JSON.parse(txt) : null; }catch(e3){}
+            if(r && r.ok){
+              /* the server scored it: keep the score for the exam result screen */
+              if(j && typeof j.score !== 'undefined'){
+                try{ localStorage.setItem('savant_exres', JSON.stringify({ id: e.id, score: j.score, total: (j.total || keys.length), at: Date.now() })); }catch(e4){}
+              }
+              var e2 = rd(); if(e2){ e2.posted = true; e2.postedN = keys.length; wr(e2); }
+              if(cb) cb(true);
+            } else { if(cb) cb(false); }
+          });
         }).catch(function(){ if(cb) cb(false); });
       }catch(err){ if(cb) cb(false); }
     }
@@ -1194,7 +1203,7 @@
       var e = rd(); if(!e) return;
       post(function(ok){
         if(ok){ try{ localStorage.removeItem(KEY); }catch(err){} }
-        location.href = '?s=result&u=' + (e.unit||'') + (isEn()?'&lang=en':'');
+        location.href = '?s=result&u=' + (e.unit||'') + '&ex=' + encodeURIComponent(e.id||'') + (isEn()?'&lang=en':'');
       });
     }
     /* the quiz tells us which question was answered and whether it was right */

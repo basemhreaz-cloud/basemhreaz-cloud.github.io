@@ -2256,6 +2256,9 @@ window.cntTxt=function(i,pool,label,scope){
   var _free=false; try{_free=localStorage.getItem('savant.paid')!=='1';}catch(err){_free=true;}
   var _inExam=false; try{_inExam=!!new URLSearchParams(location.search).get('ex');}catch(err){}
   if(!_inExam){try{var _ex3=JSON.parse(localStorage.getItem('savant_ex')||'null'); if(_ex3&&_ex3.id&&!_ex3.posted)_inExam=true;}catch(err){}}
+  /* inside an exam the count is the exam's own questions, never the unit's */
+  var _exLim=0; try{_exLim=parseInt(new URLSearchParams(location.search).get('lim')||'0',10)||0;}catch(err){}
+  if(_inExam&&_exLim>0){_den=_exLim;_tot=_exLim;}
   var _note=(!_inExam&&_free&&_den<_tot)?(e?' free':' متاحين مجاناً'):'';
   var rp=new URLSearchParams(location.search).get('run');
   if(rp!==null){
@@ -3143,6 +3146,9 @@ function paint(){
   /* the unit drill follows the book's exam order: every question carries an explicit ord */
   function unitList(u){var a=all.filter(function(x){return x.u===u;});
     a.sort(function(p,q){var o1=(p.ord==null?1e9:p.ord),o2=(q.ord==null?1e9:q.ord);return o1-o2;});
+    /* an exam run is the exam, not the unit: its own length and its own order */
+    try{var _p=new URLSearchParams(location.search),_l=parseInt(_p.get('lim')||'0',10)||0;
+        if(_p.get('ex')&&_l>0&&_l<a.length)a=a.slice(0,_l);}catch(e){}
     return a;}
   function ad(n){n=String(n);return (lang==='en')?n:n.replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];});}
   /* one resolver for "which screen shows question n of this unit". The run screen uses it, and so does
@@ -3677,6 +3683,26 @@ function paint(){
   });
   (function(){
     var uq=(new URLSearchParams(location.search)).get('u')||'';
+    var _exr=null; try{_exr=JSON.parse(localStorage.getItem('savant_exres')||'null');}catch(e){}
+    var _isEx=false; try{_isEx=!!new URLSearchParams(location.search).get('ex');}catch(e){}
+    if(_isEx&&_exr&&(+_exr.total)>0){
+      var _er=+_exr.score||0, _et=+_exr.total||0, _ew=_et-_er;
+      var _sec=document.querySelector('#result');
+      if(_sec){
+        var _ring=_sec.querySelector('.rring circle:nth-of-type(2)');
+        if(_ring){var _C=2*Math.PI*60;_ring.setAttribute('stroke-dasharray',(_C*(_et?_er/_et:0)).toFixed(1)+' '+_C.toFixed(1));}
+        var _rb=_sec.querySelector('.rin b'); if(_rb)_rb.textContent=en?String(_er):ar(_er);
+        var _rs=_sec.querySelector('.rin span'); if(_rs)_rs.textContent=(en?'of ':'من ')+(en?String(_et):ar(_et));
+        var _tb=_sec.querySelectorAll('.rtiles b');
+        if(_tb.length===3){_tb[0].textContent=en?String(_er):ar(_er);_tb[1].textContent=en?String(_ew):ar(_ew);_tb[2].textContent=pc(_et?Math.round(_er/_et*100):0);}
+        var _tt=_sec.querySelector('.rtitle'); if(_tt)_tt.textContent=en?'Your exam result':'نتيجة الامتحان';
+        var _nt=_sec.querySelector('.rnote'); if(_nt)_nt.textContent=en?('you answered '+_et+' questions'):('جاوبت '+ar(_et)+' من '+arc(_et,ARF.qs));
+        var _rn=_sec.querySelector('#rnext');
+        if(_rn){_rn.textContent=en?'Back home':'رجوع للرئيسية';_rn.addEventListener('click',function(){location.href='?s=home'+(en?'&lang=en':'');});}
+        var _rw=_sec.querySelector('#rwrong'); if(_rw)_rw.style.display='none';
+      }
+      return;
+    }
     var n=(uq&&unitNumOf(uq))||PROG.order[0];
     var tot=PROG.total[n],dn=PROG.done[n],wr=PROG.wrong[n]||0,right=dn-wr;
     [].forEach.call(document.querySelectorAll('#result'),function(sec){
@@ -5334,6 +5360,8 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
     return;
   }
   if(sp==='result'){
+    /* an exam has its own result, painted above: the unit figures must not overwrite it */
+    var _exMode=false; try{_exMode=!!qs.get('ex')&&(+((JSON.parse(localStorage.getItem('savant_exres')||'null')||{}).total)>0);}catch(e){}
     var rs=document.getElementById('result'); if(!rs)return;
     var u1r=qs.get('u')||(window.savantUParam?window.savantUParam():'u1'), r1=REG[u1r]||null;
     var lst=(window.SAVANT_Q&&window.SAVANT_Q.questions)||[];
@@ -5342,16 +5370,16 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
     var ids1=(window.savantGrade&&window.savantGrade.units(gk1))||[];
     var head=rs.querySelector('.qtop .ttl b');
     if(head&&r1)head.textContent=en?('Grade '+(+gk1.slice(1))):r1.gradeAr;
-    var rin=rs.querySelector('.rin span'); if(rin)rin.textContent=(en?'of ':'من ')+(en?String(cnt1):ad(cnt1));
+    var rin=rs.querySelector('.rin span'); if(rin&&!_exMode)rin.textContent=(en?'of ':'من ')+(en?String(cnt1):ad(cnt1));
     var rn=document.getElementById('rnext');
-    if(rn){
+    if(rn&&!_exMode){
       var ix=ids1.indexOf(u1r), nxt=(ix>-1&&ix<ids1.length-1)?ids1[ix+1]:null;
       var rn2=rn.cloneNode(true); rn.parentNode.replaceChild(rn2,rn);
       rn2.childNodes[0].textContent=nxt?((en?'Next: unit ':'الوحدة اللي بعدها ')+((REG[nxt]||{}).unitNum||'')):(en?'Back home':'رجوع للرئيسية');
       rn2.addEventListener('click',function(){location.href=nxt?('?s=unit&u='+nxt+(en?'&lang=en':'')):('?s=home'+(en?'&lang=en':''));});
     }
     var rw=document.getElementById('rwrong');
-    if(rw){var rw2=rw.cloneNode(true); rw.parentNode.replaceChild(rw2,rw);
+    if(rw&&!_exMode){var rw2=rw.cloneNode(true); rw.parentNode.replaceChild(rw2,rw);
       rw2.addEventListener('click',function(){location.href='?s=practice&u='+u1r+'&i=0&wrong=1'+(en?'&lang=en':'');});}
     return;
   }
