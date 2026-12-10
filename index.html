@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-build="b19" lang="ar" dir="rtl" data-theme="light">
+<html data-build="b20" lang="ar" dir="rtl" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -1276,9 +1276,9 @@ html[data-theme="dark"] #qpsg .pso.bad{background:rgba(240,120,100,.14)}
   font-size:13px;font-weight:600;color:var(--ink2);opacity:0;transition:opacity .18s}
 #q .wmark.on{opacity:1}
 #q .wfoot{flex:0 0 auto;padding:8px 0 26px}
-#q .wnext{width:100%;height:54px;border:0;border-radius:18px;background:var(--cta);color:var(--cta-ink);
-  font-family:'PlexAr',sans-serif;font-size:17px;font-weight:700;opacity:.42;transition:opacity .18s}
-#q .wnext.on{opacity:1}
+#q .wnext{width:100%;height:54px;border:0;border-radius:18px;background:#E3DEED;color:#8B84A3;
+  font-family:'PlexAr',sans-serif;font-size:17px;font-weight:700;transition:background .18s,color .18s}
+#q .wnext.on{background:var(--cta);color:var(--cta-ink)}
 #q .qneed{margin:12px 0 0;text-align:center;font-size:13.5px;font-weight:600;color:#B4573A;opacity:0;transition:opacity .2s}
 #q .qneed.on{opacity:1}
 #q .pback{position:absolute;top:42px;inset-inline-start:10px;width:40px;height:40px;border:0;background:transparent;
@@ -3248,7 +3248,24 @@ function paint(){
       if(_q0.get('p')===null){var _lu=_q0.get('u'),_li=parseInt(_q0.get('i')||'0',10);
         if(_lu&&_li>=0)localStorage.setItem('savant_last',JSON.stringify({u:_lu,i:_li}));}}catch(e){}
   }
-  if(s==='home'||s==='unit'){
+  if(s==='home'){
+    /* the home card button says just "كمّل" and its own handler starts the unit at question 1.
+       Take the tap in the capture phase so the student lands on the question they were on. */
+    [].forEach.call(document.querySelectorAll('#home .cta'),function(b){
+      var t=(b.textContent||'').trim();
+      if(!/^(كمّل|ابدأ|Continue|Start)/.test(t))return;
+      var _last=null; try{_last=JSON.parse(localStorage.getItem('savant_last')||'null');}catch(e){}
+      if(!_last||!_last.u||!(_last.i>=0)){b.style.display='none';return;}
+      var _n=parseInt(_last.i,10)+1;
+      var _lbl=(lang==='en')?'Continue from question '+_n+' ':'كمّل من سؤال '+String(_n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];})+' ';
+      if(b.firstChild&&b.firstChild.nodeType===3)b.firstChild.nodeValue=_lbl;
+      b.addEventListener('click',function(e){
+        e.preventDefault(); e.stopImmediatePropagation();
+        location.href='?s=q&u='+encodeURIComponent(_last.u)+'&i='+_last.i+(lang==='en'?'&lang=en':'');
+      },true);
+    });
+  }
+  if(s==='unit'){
     [].forEach.call(document.querySelectorAll('#'+s+' .cta'),function(b){
       var t=(b.textContent||'').trim();
       if(/ابدأ الدرس|كمّل من|Start lesson|Continue from/.test(t)){
