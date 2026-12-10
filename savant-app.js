@@ -343,10 +343,34 @@
         if(p.role === 'teacher'){ try{ localStorage.setItem('savant.paid','1'); }catch(e){} }
         else { sbHasCode().then(function(paid){ try{ localStorage.setItem('savant.paid', paid ? '1' : '0'); }catch(e){} }); }
       }
-      return p;
+      return sbMergeAnswers().then(function(added){
+        if(added){
+          try{
+            if(!sessionStorage.getItem('savant.syncAns')){ sessionStorage.setItem('savant.syncAns','1'); location.replace(location.href); }
+          }catch(e){}
+        }
+        return p;
+      });
     });
   }
 
+  /* الإجابات محفوظة على السيرفر كمان؛ من غير السحب ده الطالب اللي بيدخل من جهاز تاني بيشوف صفر تقدم */
+  function sbMergeAnswers(){
+    var s = sbSess(); if(!s || !s.user_id) return Promise.resolve(0);
+    return sbAuthed('/rest/v1/answers?select=unit,qkey,ok&user_id=eq.' + s.user_id + '&limit=5000', {}).then(function(r){
+      if(!r || !r.ok || !r.data || !r.data.length) return 0;
+      var store = {}; try{ store = JSON.parse(localStorage.getItem('savant_ans') || '{}') || {}; }catch(e){ store = {}; }
+      var added = 0;
+      r.data.forEach(function(row){
+        var u = row.unit, k = row.qkey; if(!u || !k) return;
+        if(!store[u]) store[u] = {};
+        if(!(k in store[u])){ store[u][k] = row.ok ? 1 : 0; added++; }
+      });
+      if(added){ try{ localStorage.setItem('savant_ans', JSON.stringify(store)); }catch(e){} }
+      return added;
+    }).catch(function(){ return 0; });
+  }
+  window.savantMergeAnswers = sbMergeAnswers;
   function sbSignInEmail(email, pass){
     return sbFetch('/auth/v1/token?grant_type=password', { method: 'POST', noauth: true,
       body: { email: email, password: pass } })
