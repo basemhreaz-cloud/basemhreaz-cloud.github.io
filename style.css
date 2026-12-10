@@ -526,3 +526,4 @@ html[dir="rtl"] .menu-head,html[dir="rtl"] .foot h2,html[dir="rtl"] .panel h3,ht
 /* Long page titles wrapped to three lines with a dash stranded at the end
    of the second. Balancing keeps the lines even. */
 h1{text-wrap:balance}
+@media (max-width:480px){.door[data-door]{min-height:44px}.fval{min-height:44px;font-size:16px}a[href="/privacy.html"]{display:inline-flex;align-items:center;min-height:44px}}
