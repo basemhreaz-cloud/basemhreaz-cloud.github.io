@@ -119,7 +119,7 @@ def add_reveals(html):
             return 'class="%s rv"' % cls
         return m.group(0)
     html = re.sub(r'class="([^"]*)"', fix, html)
-    return re.sub("\\x00(\\\\d+)\\x00", lambda m: kept[int(m.group(1))], html)
+    return re.sub("\\x00(\\d+)\\x00", lambda m: kept[int(m.group(1))], html)
 
 CTA = {
     "ar": ("جاهز تبدأ؟",
