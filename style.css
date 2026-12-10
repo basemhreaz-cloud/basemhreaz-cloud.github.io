@@ -522,3 +522,7 @@ html[dir="rtl"] .menu-head,html[dir="rtl"] .foot h2,html[dir="rtl"] .panel h3,ht
   .foot-links a{position:relative}
   .foot-links a::after{content:"";position:absolute;left:0;right:0;top:-6px;bottom:-6px}
 }
+
+/* Long page titles wrapped to three lines with a dash stranded at the end
+   of the second. Balancing keeps the lines even. */
+h1{text-wrap:balance}
