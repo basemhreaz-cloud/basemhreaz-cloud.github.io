@@ -4338,7 +4338,9 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
       t.classList.remove('used'); });
     box.appendChild(sl); slots.push(null);
   }
-  var letters=String(cur.letters).toLowerCase().split('');
+  /* letters arrive in two shapes from the data: a plain string ('tis') and a per-letter array
+     (['s','t','t','e','a']). String() on the array gives 's,t,t,e,a', so the commas became tiles. */
+  var letters=(Array.isArray(cur.letters)?cur.letters.join(''):String(cur.letters)).toLowerCase().split('');
   letters.forEach(function(ch){
     var b=document.createElement('button'); b.className='wtile'; b.textContent=ch;
     b.addEventListener('click',function(){
