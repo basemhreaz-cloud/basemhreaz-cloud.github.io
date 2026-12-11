@@ -2299,8 +2299,11 @@ window.cntTxt=function(i,pool,label,scope){
   var _exLim=0; try{_exLim=parseInt(new URLSearchParams(location.search).get('lim')||'0',10)||0;}catch(err){}
   if(_inExam&&_exLim>0){_den=_exLim;_tot=_exLim;}
   var _note=(!_inExam&&_free&&_den<_tot)?(e?' free':' متاحين مجاناً'):'';
+  /* one source of truth: the index the question was drawn from. run= in the URL is a copy of an
+     older index, and reading it froze the counter at 2 while the question kept advancing. */
   var rp=new URLSearchParams(location.search).get('run');
-  if(rp!==null){
+  var _hasI=(typeof i==='number'&&isFinite(i)&&i>=0);
+  if(rp!==null&&!_hasI){
     var pos=parseInt(rp,10)+1;
     return e?('Question '+pos+' of '+_den+_note+' · '+nm[1]):('سؤال '+ad(pos)+' من '+ad(_den)+_note+' · '+nm[0]);
   }
@@ -4568,7 +4571,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
     var n=i+1, L=en()?'&lang=en':'';
     if(window.savantFreeLocked&&window.savantFreeLocked(u,n)){location.href='?s=codegate'+L;return;}
     if(run!==null){
-      var r=parseInt(run,10)+1;
+      var r=parseInt(new URLSearchParams(location.search).get('run')||'0',10)+1;
       if(n>=pool.length){var _nu3=(window.savantRunUrl?window.savantRunUrl(u,r):null);location.href=_nu3||('?s=run&u='+u+'&i='+r+L);return;}
       /* next word draws in place: no second document, no white screen */
       history.pushState(null,'','?s=wq&u='+u+'&i='+n+'&run='+r+(window.savantExamQS?window.savantExamQS():'')+L);
@@ -4885,14 +4888,14 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
       wi=document.getElementById('qimg');
   var _pm=(p.get('p')!==null);
   if(!pool.length){kick.textContent='';qel.innerHTML=en()?'<div class="empty"><span class="eic"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#4B2A8C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15.5H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 18.5V5.5"/><path d="M8.5 7.5h6"/></svg></span><b>This unit is being prepared</b><span>Mr Basem is preparing its questions right now. Try another unit or go back home.</span><a class="ebtn" href="?s=home&lang=en">Back to home</a></div>':'<div class="empty"><span class="eic"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#4B2A8C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15.5H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 18.5V5.5"/><path d="M8.5 7.5h6"/></svg></span><b>الوحدة دي لسه بتتجهز</b><span>مستر باسم بيجهّز أسئلة الوحدة دي دلوقتي. جرّب وحدة تانية أو ارجع للرئيسية.</span><a class="ebtn" href="?s=home">رجوع للرئيسية</a></div>';qel.classList.add('en');next.style.display='none';return;}
-  function RQ(i,first){
+  function RQ(i,first,force){
   if(!(i>=0))i=0; if(i>=pool.length&&!(window.savantFreeLocked&&window.savantFreeLocked(u,i)))i=0;
   box.innerHTML=''; box.classList.remove('pics'); mark.innerHTML=''; mark.classList.remove('on');
   next.classList.remove('on'); if(kick)kick.style.display='';
   var _qn=document.getElementById('qneed'); if(_qn)_qn.classList.remove('on');
   if(_pm){passageMode();return;}
   var cur=pool[i], done=false, passMode=false;window.__curQ=cur;
-  if(window.savantFreeLocked && window.savantFreeLocked(u, i)){
+  if(!force && window.savantFreeLocked && window.savantFreeLocked(u, i)){
     cnt.textContent=''; kick.textContent='';
     qel.innerHTML = en()
       ? '<div class="empty"><span class="eic"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#4B2A8C" stroke-width="1.6" stroke-linecap="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"/></svg></span><b>Free account</b><span>You can try the first 4 questions of each unit. Enter your code to open the rest.</span><button class="ebtn" type="button" onclick="window.savantCodeSheet&&window.savantCodeSheet()">Enter code</button></div>'
@@ -5035,8 +5038,24 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
       location.href='?s=result&u='+u+L;return;
     }
     /* every question is already in this page: draw the next one here, no new document, no white screen */
-    try{history.pushState(null,'','?s=q&u='+u+'&i='+n+(run!==null?'&run='+(parseInt(run,10)+1):'')+(window.savantExamQS?window.savantExamQS():'')+L);}catch(e){}
+    var _lr=new URLSearchParams(location.search).get('run');
+    try{history.pushState(null,'','?s=q&u='+u+'&i='+n+(_lr!==null?'&run='+(parseInt(_lr,10)+1):'')+(window.savantExamQS?window.savantExamQS():'')+L);}catch(e){}
     RQ(n,false); window.scrollTo(0,0);
+  };
+  /* the review line's handle: draw question n and read the counter from the same state the draw
+     used, so a counter that stops moving shows up in one call. force=1 (the default here) skips
+     the free gate, which exists in the UI only - every question is already in this page. */
+  window.savantDrawQ=function(n,force){
+    n=parseInt(n,10); if(!(n>=0&&n<pool.length))return null;
+    window.__savantQi=n;
+    RQ(n,false,force!==0);
+    var _c=document.getElementById('qcount'), _q=document.getElementById('qq');
+    return {i:n, of:pool.length, counter:(_c&&_c.textContent)||'', question:(_q&&_q.textContent)||''};
+  };
+  window.savantNextQ=function(){
+    var cur=(typeof window.__savantQi==='number')?window.__savantQi:parseInt(new URLSearchParams(location.search).get('i')||'0',10);
+    var nx=cur+1; if(!(nx<pool.length))return {end:true,i:cur,of:pool.length};
+    return window.savantDrawQ(nx,1);
   };
   var back=document.getElementById('qback');
   if(back)back.onclick=function(){location.href='?s=unit&u='+u+(en()?'&lang=en':'');};
