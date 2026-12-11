@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-build="b34" lang="ar" dir="rtl" data-theme="light">
+<html data-build="b35" lang="ar" dir="rtl" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -2311,6 +2311,7 @@ window.cntTxt=function(i,pool,label,scope){
 </script>
 
 <script src="img/manifest.js"></script>
+<script src="savant-words.js?v=1"></script>
 <script>/* free-tier lock available to the router (defined again later for the UI) */
 window.savantFreeLocked=window.savantFreeLocked||function(u,i){try{if(localStorage.getItem("savant.paid")==="1")return false;}catch(e){}return i>=4;};</script>
 
@@ -5323,10 +5324,13 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
     if(uf.length>=2){var _tn2=(_rg&&_rg.total)||n;uf[0].textContent=en?('answered '+_dn+' of '+_tn2+' questions'):('جاوبت '+ad(_dn)+' من '+arc(_tn2,ARF.qs));
       uf[1].innerHTML='<bdi dir="ltr">'+pc(_pv)+'</bdi>';}
     var words=[],seen={};
-    list.forEach(function(x){ if(words.length>=6)return; var im=x.img; if(!im||!IMG[im]||seen[im])return; seen[im]=1; words.push({im:im,w:(x.ans||''),ar:(x.ar||''),ex:(x.example||'')}); });
+    var SW=(window.SAVANT_WORDS||{})[u];
+    if(SW&&SW.length){ SW.forEach(function(o){ words.push({im:(o.im||''),w:(o.w||''),ar:(o.ar||''),ex:(o.ex||'')}); }); }
+    else list.forEach(function(x){ if(words.length>=6)return; var im=x.img; if(!im||!IMG[im]||seen[im])return; seen[im]=1; words.push({im:im,w:(x.ans||''),ar:(x.ar||''),ex:(x.example||'')}); });
     var uw=sc.querySelector('.uwords');
     if(uw){ var esc=function(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');};
-      uw.innerHTML=words.map(function(o){return '<div class="uwt"><img src="'+IMG[o.im]+'" alt=""><span>'+esc(o.w)+'</span>'+(o.ar?'<i class="uwa">'+esc(o.ar)+'</i>':'')+(o.ex?'<i class="uwex">'+esc(o.ex)+'</i>':'')+'</div>';}).join('');
+      uw.innerHTML=words.map(function(o){var src=(o.im&&IMG[o.im])?IMG[o.im]:'';
+        return '<div class="uwt">'+(src?'<img src="'+src+'" alt="" loading="lazy" decoding="async">':'')+'<span>'+esc(o.w)+'</span>'+(o.ar?'<i class="uwa">'+esc(o.ar)+'</i>':'')+(o.ex?'<i class="uwex">'+esc(o.ex)+'</i>':'')+'</div>';}).join('');
       if(!words.length)uw.style.display='none'; }
     var uv=sc.querySelector('.uvid');
     if(uv){ uv.style.display=vd?'':'none';
