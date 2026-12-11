@@ -5616,13 +5616,15 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
 
 </script>
 <script>
-/* one numeral style: every digit shown anywhere becomes 0-9 (Arabic-Indic zero is a dot,
-   which reads as a bullet at small sizes). Runs on the parsed markup and on anything
-   a screen paints later. */
+/* one numeral style per language: the Arabic site shows Arabic-Indic digits everywhere, the
+   English one shows 0-9. Runs on the parsed markup and on anything a screen paints later.
+   English text keeps its own digits - a sentence or a clock time is not a count. */
 (function(){
   var MAP='٠١٢٣٤٥٦٧٨٩';
-  function cv(t){return t.replace(/[٠-٩]/g,function(d){return MAP.indexOf(d);}).replace(/٪/g,'%');}
-  function needs(t){return /[٠-٩٪]/.test(t);}
+  var LATIN=(document.documentElement.lang==='en');
+  var ENCTX='[dir="ltr"],[lang="en"],.en,.psgtext,.psqq,.qq,.oqo,.w,.fq,.far,bdi';
+  function cv(t){return LATIN?t.replace(/[٠-٩]/g,function(d){return MAP.indexOf(d);}).replace(/٪/g,'%'):t.replace(/[0-9]/g,function(d){return MAP[+d];}).replace(/%/g,'٪');}
+  function needs(t){return LATIN?/[٠-٩٪]/.test(t):/[0-9%]/.test(t);}
   function wrapDigits(node){
     var t=node.nodeValue, re=/[0-9]+/g, m, last=0, frag=null;
     while((m=re.exec(t))){
@@ -5647,11 +5649,13 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
     var _pn=t.parentNode;
     if(_pn&&_pn.closest&&_pn.closest('[data-keep]'))return;
     var v=t.nodeValue;
+    if(!LATIN&&t.parentNode&&t.parentNode.closest&&t.parentNode.closest(ENCTX))return;
     if(needs(v))v=cv(v);
     var named=false;
     v=v.replace(NAME,function(m,w,d){named=true;return w+' '+d.replace(/[0-9]/g,function(x){return MAP[+x];});});
     if(v!==t.nodeValue)t.nodeValue=v;
     if(named)return;
+    if(!LATIN)return;                 /* Arabic-Indic digits are the style: no Latin digit spans */
     var p=t.parentNode;
     if(p&&p.classList&&p.classList.contains('dnum'))return;
     if(/[0-9]/.test(v))wrapDigits(t);
