@@ -91,3 +91,7 @@ Rules that came out of getting this wrong:
 When a `questions.payload.passage` string contains a newline, the first line is the passage title. The app renders the passage as one paragraph, so a title that repeats the opening words of the text reads twice on screen ("Ras Mohamed Ras Mohamed is a famous...").
 
 Rule for every import or build: if the first line of a passage is a prefix of the text that follows it, drop that first line and keep the rest as the passage. Applied on 2026-12-11 to 106 rows in 4 units (g6t1u1 21, m1t1u3 21, m2t1u4 22, m3t1u4 42). Do not strip a first line that is a real heading and is not repeated in the text.
+
+## أرقام الأصول (?v=)
+`index.html` بيحمّل ملفات JS/CSS محلية بأرقام نسخة. **الرقم لازم يتغيّر مع كل تعديل في الملف، وإلا المتصفح بيفضل يعرض النسخة القديمة** — حصلت مرة مع `savant-words.js` (كان ?v=1 ثابت، فالمعاني الجديدة مش وصلت للطالب).
+الحل: `node build/stamp-assets.mjs` بيحسب hash من محتوى كل ملف ويحطه، و`node build/stamp-assets.mjs --check` بيرجع exit 1 لو أي ملف من غير hash مطابق. **شغّل --check قبل كل push.**
