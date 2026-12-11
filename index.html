@@ -1206,6 +1206,7 @@ body.passagemode #qpsg{display:block;width:100%}
 /* a long text is capped at 40% of the screen with its own scroll, so the question and its options
    stay on the same screen under it; a short text keeps its natural height and never scrolls. */
 #qpsg .psgtext, #tfpsg .psgtext{font-size:14px;line-height:1.9;color:var(--ink);margin-top:9px;
+  white-space:pre-line;
   direction:ltr;text-align:left;unicode-bidi:isolate;max-height:40vh;overflow-y:auto;
   -webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 /* a text above the question makes the column taller than the screen: centering it would push the
@@ -1215,6 +1216,7 @@ body.passagemode #qpsg{display:block;width:100%}
 #q .pmid{overflow-y:auto;-webkit-overflow-scrolling:touch}
 #qpsg .pstitle{font-family:'Bricolage';font-size:17px;font-weight:600;color:var(--ink);text-align:center;margin:2px 0 9px}
 #qpsg .pstxt{background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;
+  white-space:pre-line;
   font-size:14.5px;line-height:1.85;color:var(--ink);box-shadow:none;
   direction:ltr;text-align:left}
 #qpsg .psqq b.gap{display:inline-block;min-width:70px;height:20px;vertical-align:-4px;border-bottom:3px solid #7E68B8;
@@ -3629,7 +3631,11 @@ window.paintUnitMeta=function(){
   if(window.paintPassages)window.paintPassages();
 };
 /* the text a question carries, normalised so the same text matches itself everywhere */
-window.psgBody=function(x){return (x&&typeof x.passage==='string')?x.passage.replace(/\s+/g,' ').trim():'';};
+/* keep the line breaks: a passage title or a paragraph break is a line, not a space. Only runs of
+   spaces and tabs inside a line are collapsed, and each line is trimmed. */
+window.psgBody=function(x){if(!(x&&typeof x.passage==='string'))return '';return x.passage.split(/\r?\n/).map(function(l){return l.replace(/[ \t]+/g,' ').trim();}).filter(function(l,i,a){return l!==''||(i>0&&i<a.length-1);}).join('\n').trim();};
+/* comparison key: the file stores passages on one line, the DB may keep line breaks */
+window.psgKey=function(x){return window.psgBody(x).replace(/\s+/g,' ').trim();};
 /* the texts of the unit: one row per text, opens that text with all its questions */
 window.paintPassages=function(){
   var host=document.querySelector('#unit .qwrap'); if(!host)return;
@@ -3648,7 +3654,7 @@ window.paintPassages=function(){
   box.appendChild(h);
   keys.forEach(function(k,ix){
     var body=PS[k].body||'';
-    var n=(typeof PS[k].n==='number')?PS[k].n:Q.filter(function(x){return x.u===u&&window.psgBody(x)===body&&(x.t==='mcq'||x.t==='tf'||x.t==='essay');}).length;
+    var n=(typeof PS[k].n==='number')?PS[k].n:Q.filter(function(x){return x.u===u&&window.psgKey(x)===body&&(x.t==='mcq'||x.t==='tf'||x.t==='essay');}).length;
     var row=document.createElement('div'); row.className='upsgr';
     var t=document.createElement('span'); t.className='t'; t.textContent=PS[k].title; row.appendChild(t);
     var c2=document.createElement('span'); c2.className='c'; c2.textContent=window.arc(n,window.ARF.qs); row.appendChild(c2);
@@ -5038,7 +5044,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
     var items=Q.filter(function(x){
       if(x.u!==u)return false;
       if(x.t!=='mcq'&&x.t!=='tf'&&x.t!=='essay')return false;
-      if(window.psgBody(x)===pg.body)return true;
+      if(window.psgKey(x)===pg.body)return true;
       if(!x.src)return false;
       var lab=((x.src.pre||'')+' '+(x.src.ar||'')).replace(/\s+/g,' ').trim();
       return lab===label;
