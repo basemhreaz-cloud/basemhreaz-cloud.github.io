@@ -85,3 +85,9 @@ Rules that came out of getting this wrong:
   `build.py`; they are not optional scripts someone has to remember.
 - **`KNOWN-DIFF` lists the differences accepted on purpose.** A file that is not listed there
   is a fault, not a known difference.
+
+## Passages: the first line is a title, never part of the text
+
+When a `questions.payload.passage` string contains a newline, the first line is the passage title. The app renders the passage as one paragraph, so a title that repeats the opening words of the text reads twice on screen ("Ras Mohamed Ras Mohamed is a famous...").
+
+Rule for every import or build: if the first line of a passage is a prefix of the text that follows it, drop that first line and keep the rest as the passage. Applied on 2026-12-11 to 106 rows in 4 units (g6t1u1 21, m1t1u3 21, m2t1u4 22, m3t1u4 42). Do not strip a first line that is a real heading and is not repeated in the text.
