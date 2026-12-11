@@ -92,6 +92,7 @@ input:focus,select:focus{outline:2px solid rgba(75,42,140,.25);border-color:rgba
       <button data-tab="dates">المواعيد</button>
       <button data-tab="hw">الواجب</button>
       <button data-tab="exams">الامتحانات</button>
+      <button data-tab="content">المحتوى</button>
     </div>
 
     <div id="tab-codes">
@@ -214,9 +215,59 @@ input:focus,select:focus{outline:2px solid rgba(75,42,140,.25);border-color:rgba
         <div class="muted" id="stuEmpty"></div>
       </div>
     </div>
+
+    <div id="tab-content" class="hide">
+      <div class="card">
+        <label for="ctUnit">الوحدة</label>
+        <input id="ctUnit" type="text" dir="ltr" list="ctUnitList" placeholder="g4t1u5">
+        <datalist id="ctUnitList"></datalist>
+        <div class="row">
+          <div><label for="ctType">نوع السؤال</label>
+            <select id="ctType">
+              <option value="mcq">اختيار من متعدد</option>
+              <option value="tf">صح / غلط</option>
+              <option value="fill">أكمل الفراغ</option>
+              <option value="order">رتّب</option>
+              <option value="wq">سؤال بكلام</option>
+              <option value="essay">مقالي</option>
+              <option value="picq">صورة + سؤال</option>
+            </select>
+          </div>
+          <div><label for="ctOrd">رقم السؤال</label><input id="ctOrd" type="number" inputmode="numeric" dir="ltr" placeholder="آخر الوحدة"></div>
+        </div>
+        <label for="ctQ">نص السؤال</label>
+        <input id="ctQ" type="text" dir="ltr" placeholder="He ___ to school every day.">
+        <label for="ctOpts">الاختيارات (كل اختيار في سطر)</label>
+        <textarea id="ctOpts" rows="4" dir="ltr" style="width:100%;padding:13px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.92);font-size:16px;font-family:inherit;color:var(--ink)"></textarea>
+        <label for="ctAns">الإجابة الصحيحة</label>
+        <input id="ctAns" type="text" dir="ltr">
+        <label for="ctAr">التلميح بالعربي</label>
+        <input id="ctAr" type="text">
+        <label for="ctLt">الدرس</label>
+        <input id="ctLt" type="text" dir="ltr" placeholder="l1">
+        <label for="ctPsg">القطعة (اختياري)</label>
+        <textarea id="ctPsg" rows="4" dir="ltr" style="width:100%;padding:13px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.92);font-size:16px;font-family:inherit;color:var(--ink)"></textarea>
+        <button class="btn" id="ctSave" style="margin-top:12px">انشر السؤال</button>
+        <button class="btn ghost" id="ctPrevBtn" type="button">معاينة</button>
+        <button class="btn ghost hide" id="ctCancel" type="button">إلغاء التعديل</button>
+        <div class="ok" id="ctOk"></div>
+        <div class="err" id="ctErr"></div>
+      </div>
+      <div class="card" id="ctPrevCard" style="display:none">
+        <div class="muted" style="margin-bottom:8px">معاينة زي شاشة الطالب</div>
+        <div id="ctPrev"></div>
+      </div>
+      <div class="card">
+        <div class="scroll"><table class="tbl" id="ctTbl">
+          <thead><tr><th>#</th><th>النوع</th><th>السؤال</th><th></th></tr></thead>
+          <tbody></tbody>
+        </table></div>
+        <div class="muted" id="ctEmpty"></div>
+      </div>
+    </div>
   </div>
 </div>
 
-<script src="admin.js?v=45" defer></script>
+<script src="admin.js?v=46" defer></script>
 </body>
 </html>

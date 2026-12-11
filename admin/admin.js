@@ -255,10 +255,12 @@
       $('tab-dates').classList.toggle('hide',t!=='dates');
       $('tab-hw').classList.toggle('hide',t!=='hw');
       $('tab-exams').classList.toggle('hide',t!=='exams');
+      $('tab-content').classList.toggle('hide',t!=='content');
       if(t==='students'){loadStudents();loadNtf();}
       else if(t==='dates')loadTerms();
       else if(t==='hw')loadHw();
       else if(t==='exams')loadExams();
+      else if(t==='content')loadContent();
       else loadCodes();
     });
   });
@@ -408,6 +410,106 @@
       $('hwOk').textContent='اتعمل ✓';setTimeout(function(){$('hwOk').textContent='';},2500);
       loadHw();
     }).catch(function(){$('hwGo').disabled=false;err($('hwErr'),'حصلت مشكلة، جرّب تاني.');});
+  });
+
+  /* ---------- content tool: enter one question, preview it as the student sees it, publish ---------- */
+  var ctEdit=null;
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function ctPayload(){
+    var t=$('ctType').value,q=($('ctQ').value||'').trim(),ans=($('ctAns').value||'').trim();
+    var p={t:t,q:q,ans:ans};
+    var ar=($('ctAr').value||'').trim(); if(ar)p.ar=ar;
+    var lt=($('ctLt').value||'').trim(); if(lt)p.lt=lt;
+    var psg=($('ctPsg').value||'').trim(); if(psg)p.passage=psg;
+    var opts=($('ctOpts').value||'').split('\n').map(function(x){return x.trim();}).filter(function(x){return x;});
+    if(opts.length)p.opts=opts;
+    return p;
+  }
+  function ctRender(){
+    var p=ctPayload(),h='';
+    if(p.passage)h+='<details open style="background:rgba(255,255,255,.74);border:1px solid rgba(75,42,140,.14);border-radius:18px;padding:10px 14px 12px;margin:0 0 12px"><summary style="font-size:12px;font-weight:700;color:var(--violet)">القطعة</summary><div style="font-size:14px;line-height:1.9;direction:ltr;text-align:left;margin-top:9px">'+esc(p.passage)+'</div></details>';
+    h+='<div style="text-align:center;font-size:12px;font-weight:700;color:var(--muted);margin:6px 0 10px">اختار الإجابة</div>';
+    h+='<div style="font-size:18px;font-weight:700;text-align:center;line-height:1.7;direction:ltr">'+esc(p.q).replace(/___/g,'<span style="display:inline-block;min-width:90px;height:20px;vertical-align:-4px;border-bottom:3px solid #7E68B8"></span>')+'</div>';
+    if(p.opts&&p.opts.length){
+      h+='<div style="margin-top:14px">';
+      p.opts.forEach(function(o){
+        var right=String(o).toLowerCase()===String(p.ans).toLowerCase();
+        h+='<div style="padding:14px;border-radius:16px;margin-bottom:8px;text-align:center;font-weight:700;direction:ltr;'+(right?'background:rgba(75,42,140,.12);border:1.5px solid rgba(75,42,140,.4)':'background:rgba(255,255,255,.9);border:1px solid var(--line)')+'">'+esc(o)+'</div>';
+      });
+      h+='</div>';
+    }else{
+      h+='<div style="margin-top:14px;padding:14px;border-radius:16px;background:rgba(255,255,255,.9);border:1px solid var(--line);text-align:center;font-weight:700;direction:ltr">'+esc(p.ans)+'</div>';
+    }
+    $('ctPrev').innerHTML=h;
+    $('ctPrevCard').style.display='';
+  }
+  function ctReset(){
+    ctEdit=null;
+    $('ctQ').value='';$('ctOpts').value='';$('ctAns').value='';$('ctAr').value='';$('ctLt').value='';$('ctPsg').value='';$('ctOrd').value='';
+    $('ctSave').textContent='انشر السؤال';
+    $('ctCancel').classList.add('hide');
+    $('ctPrevCard').style.display='none';
+    err($('ctErr'),'');
+  }
+  function ctLoad(unit){
+    var tb=$('ctTbl').querySelector('tbody'); tb.innerHTML='';
+    $('ctEmpty').textContent='';
+    if(!unit){$('ctEmpty').textContent='اكتب رقم الوحدة الأول.';return Promise.resolve();}
+    return authed('/rest/v1/rpc/q_list',{method:'POST',body:{p_unit:unit}}).then(function(r){
+      if(!r.ok){err($('ctErr'),'مش قادر أقرأ أسئلة الوحدة. اتأكد إنك داخل بحساب المدرس.');return;}
+      var rows=Array.isArray(r.data)?r.data:[];
+      if(!rows.length){$('ctEmpty').textContent='الوحدة دي مفيهاش أسئلة لسه.';return;}
+      rows.forEach(function(row){
+        var p=row.payload||{};
+        var tr=document.createElement('tr');
+        tr.innerHTML='<td>'+ad2(row.ord)+'</td><td>'+esc(p.t||'')+'</td><td style="max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"><bdi>'+esc(p.q||'')+'</bdi></td><td><button class="copy" data-edit="'+row.id+'">تعديل</button></td>';
+        tb.appendChild(tr);
+      });
+      [].forEach.call(tb.querySelectorAll('[data-edit]'),function(b){
+        b.addEventListener('click',function(){
+          var id=b.getAttribute('data-edit');
+          var row=rows.filter(function(x){return String(x.id)===String(id);})[0]; if(!row)return;
+          var p=row.payload||{};
+          ctEdit=row;
+          $('ctType').value=p.t||'mcq'; $('ctOrd').value=row.ord; $('ctQ').value=p.q||'';
+          $('ctOpts').value=(p.opts||[]).join('\n'); $('ctAns').value=p.ans||'';
+          $('ctAr').value=p.ar||''; $('ctLt').value=p.lt||''; $('ctPsg').value=p.passage||'';
+          $('ctSave').textContent='احفظ التعديل'; $('ctCancel').classList.remove('hide');
+          ctRender();
+          window.scrollTo({top:0,behavior:'smooth'});
+        });
+      });
+    }).catch(function(){err($('ctErr'),'حصلت مشكلة في القراءة، جرّب تاني.');});
+  }
+  function loadContent(){
+    var dl=$('ctUnitList');
+    if(dl&&!dl.options.length){
+      var ids=[];
+      Object.keys(UNITS).forEach(function(g){[1,2].forEach(function(t){(UNITS[g][String(t)]||[]).forEach(function(id){ids.push(id);});});});
+      ['m1','m2','m3'].forEach(function(g){['t1','t2'].forEach(function(t){for(var i=1;i<=6;i++)ids.push(g+t+'u'+i);});});
+      ['g4','g5','g6'].forEach(function(g){for(var i=1;i<=6;i++)ids.push(g+'t1u'+i);});
+      dl.innerHTML=ids.map(function(x){return '<option value="'+x+'"></option>';}).join('');
+    }
+    return ctLoad(($('ctUnit').value||'').trim().toLowerCase());
+  }
+  $('ctPrevBtn').addEventListener('click',ctRender);
+  $('ctCancel').addEventListener('click',ctReset);
+  $('ctUnit').addEventListener('change',function(){ctReset();ctLoad(($('ctUnit').value||'').trim().toLowerCase());});
+  $('ctSave').addEventListener('click',function(){
+    err($('ctErr'),'');$('ctOk').textContent='';
+    var unit=($('ctUnit').value||'').trim().toLowerCase(),p=ctPayload();
+    if(!unit){err($('ctErr'),'اكتب رقم الوحدة.');return;}
+    if(!p.q){err($('ctErr'),'السؤال فاضي.');return;}
+    if((p.t==='mcq'||p.t==='order'||p.t==='picq')&&(!p.opts||p.opts.length<2)){err($('ctErr'),'لازم اختيارين على الأقل.');return;}
+    if(!p.ans){err($('ctErr'),'الإجابة الصحيحة فاضية.');return;}
+    var ord=parseInt($('ctOrd').value,10); if(!(ord>0))ord=null;
+    $('ctSave').disabled=true;
+    authed('/rest/v1/rpc/q_save',{method:'POST',body:{p_id:ctEdit?ctEdit.id:null,p_unit:unit,p_ord:ord,p_payload:p}}).then(function(r){
+      $('ctSave').disabled=false;
+      if(!r.ok){err($('ctErr'),'مش قادر أنشر. اتأكد إنك داخل بحساب المدرس.');return;}
+      $('ctOk').textContent='اتنشر ✓';setTimeout(function(){$('ctOk').textContent='';},2500);
+      ctReset(); ctLoad(unit);
+    }).catch(function(){$('ctSave').disabled=false;err($('ctErr'),'حصلت مشكلة، جرّب تاني.');});
   });
 
   boot();
