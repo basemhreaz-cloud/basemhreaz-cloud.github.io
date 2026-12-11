@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-build="b26" lang="ar" dir="rtl" data-theme="light">
+<html data-build="b30" lang="ar" dir="rtl" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -4896,7 +4896,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
   (function(){
     var host=document.getElementById('qpsg'); if(!host)return;
     host.innerHTML='';
-    var psg=(cur&&typeof cur.passage==='string')?cur.passage.replace(/\s+/g,' ').trim():'';
+    var psg=window.psgBody?window.psgBody(cur):((cur&&typeof cur.passage==='string')?cur.passage:'');
     if(!psg)return;
     var mid=document.getElementById('qmid'); if(mid)mid.classList.add('haspsg');
     var d=document.createElement('details'); d.className='psgbox'; d.open=true;
