@@ -247,6 +247,10 @@ input:focus,select:focus{outline:2px solid rgba(75,42,140,.25);border-color:rgba
         <input id="ctLt" type="text" dir="ltr" placeholder="l1">
         <label for="ctPsg">القطعة (اختياري)</label>
         <textarea id="ctPsg" rows="4" dir="ltr" style="width:100%;padding:13px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.92);font-size:16px;font-family:inherit;color:var(--ink)"></textarea>
+        <label for="ctImg">الصورة (مطلوبة لنوع «صورة + سؤال»)</label>
+        <input id="ctImg" type="text" dir="ltr" list="ctImgList" placeholder="g3t1u6.goal" autocomplete="off">
+        <datalist id="ctImgList"></datalist>
+        <div class="muted" id="ctImgPrev" style="margin-top:6px"></div>
         <button class="btn" id="ctSave" style="margin-top:12px">انشر السؤال</button>
         <button class="btn ghost" id="ctPrevBtn" type="button">معاينة</button>
         <button class="btn ghost hide" id="ctCancel" type="button">إلغاء التعديل</button>
@@ -264,10 +268,15 @@ input:focus,select:focus{outline:2px solid rgba(75,42,140,.25);border-color:rgba
         </table></div>
         <div class="muted" id="ctEmpty"></div>
       </div>
+      <div class="card">
+        <div class="muted" style="margin-bottom:8px">أسئلة «صورة + سؤال» من غير صورة</div>
+        <div id="ctMiss"></div>
+      </div>
     </div>
   </div>
 </div>
 
-<script src="admin.js?v=46" defer></script>
+<script src="/img/manifest.js"></script>
+<script src="admin.js?v=47" defer></script>
 </body>
 </html>

@@ -421,12 +421,32 @@
     var ar=($('ctAr').value||'').trim(); if(ar)p.ar=ar;
     var lt=($('ctLt').value||'').trim(); if(lt)p.lt=lt;
     var psg=($('ctPsg').value||'').trim(); if(psg)p.passage=psg;
+    var im=($('ctImg').value||'').trim(); if(im)p.img=im;
     var opts=($('ctOpts').value||'').split('\n').map(function(x){return x.trim();}).filter(function(x){return x;});
     if(opts.length)p.opts=opts;
     return p;
   }
+  function imgUrl(k){
+    var u=window.SAVANT_IMAGES&&window.SAVANT_IMAGES[k];
+    if(!u)return '';
+    return u.charAt(0)==='/'?u:'/'+u.replace(/^\.\//,'');
+  }
+  function ctImgShow(key){
+    var box=$('ctImgPrev'); if(!box)return;
+    var u=imgUrl(key);
+    box.innerHTML=!key?'':(u?'<img src="'+esc(u)+'" alt="" style="max-width:120px;border-radius:12px;display:block">':'<span class="err">المفتاح ده مش في مكتبة الصور.</span>');
+  }
+  function ctImgCheck(p,cb){
+    if(p.t!=='picq')return cb(true);
+    var u=imgUrl(p.img); if(!u)return cb(false);
+    var im=new Image(); im.onload=function(){cb(true);}; im.onerror=function(){cb(false);}; im.src=u;
+  }
   function ctRender(){
     var p=ctPayload(),h='';
+    if(p.img){
+      var iu=imgUrl(p.img);
+      h+='<div style="margin:0 0 12px;text-align:center">'+(iu?'<img src="'+esc(iu)+'" alt="" style="max-width:100%;max-height:260px;border-radius:16px;display:block;margin:0 auto">':'<div class="err">الصورة «'+esc(p.img)+'» مش في مكتبة الصور.</div>')+'</div>';
+    }
     if(p.passage)h+='<details open style="background:rgba(255,255,255,.74);border:1px solid rgba(75,42,140,.14);border-radius:18px;padding:10px 14px 12px;margin:0 0 12px"><summary style="font-size:12px;font-weight:700;color:var(--violet)">القطعة</summary><div style="font-size:14px;line-height:1.9;direction:ltr;text-align:left;margin-top:9px">'+esc(p.passage)+'</div></details>';
     h+='<div style="text-align:center;font-size:12px;font-weight:700;color:var(--muted);margin:6px 0 10px">اختار الإجابة</div>';
     h+='<div style="font-size:18px;font-weight:700;text-align:center;line-height:1.7;direction:ltr">'+esc(p.q).replace(/___/g,'<span style="display:inline-block;min-width:90px;height:20px;vertical-align:-4px;border-bottom:3px solid #7E68B8"></span>')+'</div>';
@@ -445,7 +465,7 @@
   }
   function ctReset(){
     ctEdit=null;
-    $('ctQ').value='';$('ctOpts').value='';$('ctAns').value='';$('ctAr').value='';$('ctLt').value='';$('ctPsg').value='';$('ctOrd').value='';
+    $('ctQ').value='';$('ctOpts').value='';$('ctAns').value='';$('ctAr').value='';$('ctLt').value='';$('ctPsg').value='';$('ctOrd').value='';$('ctImg').value='';ctImgShow('');
     $('ctSave').textContent='انشر السؤال';
     $('ctCancel').classList.add('hide');
     $('ctPrevCard').style.display='none';
@@ -465,6 +485,19 @@
         tr.innerHTML='<td>'+ad2(row.ord)+'</td><td>'+esc(p.t||'')+'</td><td style="max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"><bdi>'+esc(p.q||'')+'</bdi></td><td><button class="copy" data-edit="'+row.id+'">تعديل</button></td>';
         tb.appendChild(tr);
       });
+      /* the unit's image library, and the «صورة + سؤال» rows that carry no image */
+      var man=window.SAVANT_IMAGES||{},keys=Object.keys(man).filter(function(k){return k.indexOf(unit+'.')===0;});
+      if(!keys.length)keys=Object.keys(man);
+      var dl=$('ctImgList'); if(dl)dl.innerHTML=keys.slice(0,400).map(function(k){return '<option value="'+k+'"></option>';}).join('');
+      var miss=rows.filter(function(r){var p=r.payload||{};return p.t==='picq'&&!p.img;});
+      var mb=$('ctMiss');
+      if(mb){
+        if(!miss.length){mb.innerHTML='<div class="ok">مفيش ولا سؤال «صورة + سؤال» ناقص صورة في الوحدة دي.</div>';}
+        else{
+          mb.innerHTML='<div class="err" style="margin-bottom:8px">'+miss.length+' سؤال «صورة + سؤال» من غير صورة:</div>'+miss.map(function(r){var p=r.payload||{};return '<div style="display:flex;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)"><b style="min-width:34px">'+ad2(r.ord)+'</b><span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"><bdi>'+esc(p.q||'')+'</bdi></span><button class="copy" data-fix="'+r.id+'">ظبطها</button></div>';}).join('');
+          [].forEach.call(mb.querySelectorAll('[data-fix]'),function(b){b.addEventListener('click',function(){var ed=tb.querySelector('[data-edit="'+b.getAttribute('data-fix')+'"]'); if(ed)ed.click();});});
+        }
+      }
       [].forEach.call(tb.querySelectorAll('[data-edit]'),function(b){
         b.addEventListener('click',function(){
           var id=b.getAttribute('data-edit');
@@ -474,6 +507,7 @@
           $('ctType').value=p.t||'mcq'; $('ctOrd').value=row.ord; $('ctQ').value=p.q||'';
           $('ctOpts').value=(p.opts||[]).join('\n'); $('ctAns').value=p.ans||'';
           $('ctAr').value=p.ar||''; $('ctLt').value=p.lt||''; $('ctPsg').value=p.passage||'';
+          $('ctImg').value=p.img||''; ctImgShow(p.img||'');
           $('ctSave').textContent='احفظ التعديل'; $('ctCancel').classList.remove('hide');
           ctRender();
           window.scrollTo({top:0,behavior:'smooth'});
@@ -493,6 +527,8 @@
     return ctLoad(($('ctUnit').value||'').trim().toLowerCase());
   }
   $('ctPrevBtn').addEventListener('click',ctRender);
+  $('ctImg').addEventListener('input',function(){ctImgShow(($('ctImg').value||'').trim());});
+  $('ctType').addEventListener('change',function(){if($('ctType').value==='picq'&&!($('ctImg').value||'').trim())err($('ctErr'),'النوع ده محتاج صورة: اختار مفتاح صورة من القائمة.');else err($('ctErr'),'');});
   $('ctCancel').addEventListener('click',ctReset);
   $('ctUnit').addEventListener('change',function(){ctReset();ctLoad(($('ctUnit').value||'').trim().toLowerCase());});
   $('ctSave').addEventListener('click',function(){
@@ -502,14 +538,21 @@
     if(!p.q){err($('ctErr'),'السؤال فاضي.');return;}
     if((p.t==='mcq'||p.t==='order'||p.t==='picq')&&(!p.opts||p.opts.length<2)){err($('ctErr'),'لازم اختيارين على الأقل.');return;}
     if(!p.ans){err($('ctErr'),'الإجابة الصحيحة فاضية.');return;}
+    if(p.t==='picq'){
+      if(!p.img){err($('ctErr'),'نوع «صورة + سؤال» ما ينفعش يتحفظ من غير صورة. اختار مفتاح صورة من القائمة.');return;}
+      if(!(window.SAVANT_IMAGES&&window.SAVANT_IMAGES[p.img])){err($('ctErr'),'الصورة «'+p.img+'» مش في مكتبة الصور. اختار واحدة من القائمة.');return;}
+    }
     var ord=parseInt($('ctOrd').value,10); if(!(ord>0))ord=null;
     $('ctSave').disabled=true;
-    authed('/rest/v1/rpc/q_save',{method:'POST',body:{p_id:ctEdit?ctEdit.id:null,p_unit:unit,p_ord:ord,p_payload:p}}).then(function(r){
-      $('ctSave').disabled=false;
-      if(!r.ok){err($('ctErr'),'مش قادر أنشر. اتأكد إنك داخل بحساب المدرس.');return;}
-      $('ctOk').textContent='اتنشر ✓';setTimeout(function(){$('ctOk').textContent='';},2500);
-      ctReset(); ctLoad(unit);
-    }).catch(function(){$('ctSave').disabled=false;err($('ctErr'),'حصلت مشكلة، جرّب تاني.');});
+    ctImgCheck(p,function(ok){
+      if(!ok){$('ctSave').disabled=false;err($('ctErr'),'الصورة مش بتفتح. اتأكد من مفتاح الصورة الأول.');return;}
+      authed('/rest/v1/rpc/q_save',{method:'POST',body:{p_id:ctEdit?ctEdit.id:null,p_unit:unit,p_ord:ord,p_payload:p}}).then(function(r){
+        $('ctSave').disabled=false;
+        if(!r.ok){err($('ctErr'),'مش قادر أنشر. اتأكد إنك داخل بحساب المدرس.');return;}
+        $('ctOk').textContent='اتنشر ✓';setTimeout(function(){$('ctOk').textContent='';},2500);
+        ctReset(); ctLoad(unit);
+      }).catch(function(){$('ctSave').disabled=false;err($('ctErr'),'حصلت مشكلة، جرّب تاني.');});
+    });
   });
 
   boot();
