@@ -6,11 +6,11 @@ from shared import BASE, PAGES, ld, person_org, web_page, breadcrumb, head, head
 from home import HOME
 from books import BOOKS_PAGE, BOOKS_AR, BOOKS_EN
 from platform import PLATFORM_PAGE
-from notes import NOTES, EXPLAIN, KG
+from notes import NOTES, EXPLAIN, KG, PHONICS
 from guides import GUIDES
 
 CONTENT = {"home": HOME, "books": BOOKS_PAGE, "platform": PLATFORM_PAGE,
-           "notes": NOTES, "explain": EXPLAIN, "kg": KG}
+           "notes": NOTES, "explain": EXPLAIN, "kg": KG, "phonics": PHONICS}
 CONTENT.update(GUIDES)
 OUT = os.path.dirname(os.path.abspath(__file__))
 TODAY = "2026-12-08"
@@ -490,7 +490,7 @@ if __name__ == "__main__":
         for lang in ("ar", "en"):
             p, n = build_page(lang, page)
             print(f"{p.replace(OUT + '/', ''):24} {n:>7} bytes")
-    for page in ("notes", "explain", "kg"):
+    for page in ("notes", "explain", "kg", "phonics"):
         p, n = build_page("ar", page)
         print(f"{p.replace(OUT + '/', ''):24} {n:>7} bytes")
     for page in GUIDES:
