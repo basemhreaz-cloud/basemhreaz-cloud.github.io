@@ -446,14 +446,14 @@ def robots():
         f.write(txt)
 
 
-NOTFOUND_JS = """<script>/* old platform paths still live in posts and reels: send every one of them to the app entry */
-(function(){try{var p=location.pathname||'';if(p.indexOf('/english-savant')===0){location.replace('https://basemhreaz-cloud.github.io/');}}catch(e){}})();</script>
+NOTFOUND_JS = """<!-- no automatic redirect: a soft redirect hides the page from the visitor and
+Google treats it as a soft 404. The page stays a real 404 and helps from here. -->
 """
 
 
 def notfound():
     h = head("ar", "home", "الصفحة مش موجودة | مستر باسم حريز",
-             "الصفحة اللي بتدور عليها مش موجودة على موقع مستر باسم حريز. من هنا توصل للرئيسية، والمنصة التعليمية، وكتب التأسيس، أو كلّم مستر على واتساب.",
+             "الصفحة دي مش موجودة على موقع مستر باسم حريز، ويمكن تكون من صفحات المنصة القديمة اللي اتشالت. من هنا توصل للمنصة، أو للصفحة الرئيسية، أو تكتب لمستر على واتساب.",
              ld({"@context": "https://schema.org",
                                                     "@type": "WebPage", "name": "404"}),
              extra=NOTFOUND_JS)
@@ -464,14 +464,12 @@ def notfound():
   <div class="wrap nf">
     <img src="/assets/logo-ar-black.webp" alt="مستر باسم حريز" width="98" height="100">
     <h1>الصفحة مش موجودة</h1>
-    <p class="lead">يمكن اللينك قديم أو فيه غلطة. من هنا توصل لكل حاجة:</p>
+    <p class="lead">يمكن اللينك قديم، أو الصفحة دي كانت على المنصة القديمة واتشالت لما المنصة اتجددت. من هنا توصل لكل حاجة:</p>
     <div class="page-actions">
-      <a class="btn btn-primary" href="/">الرئيسية</a>
-      <a class="btn btn-ghost" href="/platform.html">المنصة</a>
-      <a class="btn btn-ghost" href="/books.html">الكتب</a>
-      <a class="btn btn-ghost" href="WALINK" target="_blank" rel="noopener">كلّم مستر على واتساب</a>
+      <a class="btn btn-primary" href="/platform.html">المنصة</a>
+      <a class="btn btn-ghost" href="/hub/">الصفحة الرئيسية</a>
     </div>
-    <p class="nf-more">أو ابدأ من: <a href="/notes.html">مذكرة تأسيس إنجليزي</a> · <a href="/explanation.html">شرح إنجليزي للأطفال</a> · <a href="/kg.html">إنجليزي كي جي</a></p>
+    <p class="nf-more">أو ابدأ من: <a href="/books.html">كتب التأسيس</a> · <a href="/notes.html">مذكرة تأسيس إنجليزي</a> · <a href="/explanation.html">شرح إنجليزي للأطفال</a> · <a href="/kg.html">إنجليزي كي جي</a> · <a href="WALINK" target="_blank" rel="noopener">كلّم مستر على واتساب</a></p>
   </div>
 </section>
 </main>
