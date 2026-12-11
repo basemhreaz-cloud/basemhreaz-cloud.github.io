@@ -459,6 +459,9 @@ def notfound():
              extra=NOTFOUND_JS)
     h = h.replace('<meta name="robots" content="index,follow,max-image-preview:large">',
                   '<meta name="robots" content="noindex,follow">')
+    # a 404 that declares a canonical is a contradiction: "I am the home page" and
+    # "I do not exist" at once. noindex is the whole signal a 404 needs.
+    h = re.sub(r'<link rel="canonical"[^>]*>\n?', '', h)
     body = """<main id="main">
 <section class="sec">
   <div class="wrap nf">
