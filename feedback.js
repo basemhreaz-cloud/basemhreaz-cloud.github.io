@@ -17,7 +17,6 @@
     ],
     w1:[
       {ar:'معلش، مش دي. شوف الإجابة الصح.',en:'Not quite. Look at the right answer.'},
-      {ar:'قربت يا بطل، الإجابة الصح تحت.',en:'Close, the right answer is below.'},
       {ar:'مش صح، بس متزعلش. بص على الإجابة الصح.',en:'Not right, but do not worry. Check the answer.'}
     ],
     w2:[
