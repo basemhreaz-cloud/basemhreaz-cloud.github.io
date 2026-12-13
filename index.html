@@ -4553,7 +4553,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
       if(answered||b.classList.contains('used'))return;
       var free=slots.indexOf(null); if(free<0)return;
       slots[free]=b; box.children[free].textContent=ch; box.children[free].classList.add('filled');
-      b.classList.add('used'); if(slots.indexOf(null)<0)check();
+      b.classList.add('used'); if(slots.indexOf(null)<0){ if(window.savantAsk)window.savantAsk(check); else check(); }
     });
     bank.appendChild(b); tiles.push(b);
   });
@@ -4601,7 +4601,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
       if(!tile)break;
       slots[q]=tile; box.children[q].textContent=tile.textContent; box.children[q].classList.add('filled'); tile.classList.add('used');
     }
-    if(slots.indexOf(null)<0)check();
+    if(slots.indexOf(null)<0){ if(window.savantAsk)window.savantAsk(check); else check(); }
   }
   }
   }
@@ -4753,7 +4753,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
     next.textContent=en()?'Next question':'السؤال اللي بعده'; next.classList.add('on');
   }
   next.addEventListener('click',function(){
-    if(!answered){check();return;}
+    if(!answered){ if(window.savantAsk)window.savantAsk(check); else check(); return;}
     var n=i+1, L=en()?'&lang=en':'', run=p.get('run');
     if(window.savantFreeLocked&&window.savantFreeLocked(u,n)){location.href='?s=codegate'+L;return;}
     if(n>=pool.length){
@@ -4763,7 +4763,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
     if(run!==null){location.href='?s=fill&u='+u+'&i='+n+'&run='+(parseInt(run,10)+1)+(window.savantExamQS?window.savantExamQS():'')+L;return;}
     location.href='?s=fill&u='+u+'&i='+n+L;
   });
-  inp.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();if(answered)next.click();else check();}});
+  inp.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();if(answered)next.click();else { if(window.savantAsk)window.savantAsk(check); else check(); }}});
   inp.addEventListener('input',function(){if(!answered&&inp.value.trim())next.classList.add('on');});
   var back=document.getElementById('flback');
   if(back)back.addEventListener('click',function(){location.href='?s=unit&u='+u+(en()?'&lang=en':'');});
@@ -4830,7 +4830,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
       var used=left[w]?1:0; if(used)left[w]--;
       if(used)b.classList.add('used');
       b.addEventListener('click',function(){if(done||b.classList.contains('used'))return;placed.push(w);paint();
-        if(placed.length===words.length)check();});
+        if(placed.length===words.length){ if(window.savantAsk)window.savantAsk(check); else check(); }});
       bank.appendChild(b);
     });
   }
@@ -4852,7 +4852,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
     paint();
   }
   next.addEventListener('click',function(){
-    if(!done){check();return;}
+    if(!done){ if(window.savantAsk)window.savantAsk(check); else check(); return;}
     var n=i+1, L=en()?'&lang=en':'', run=p.get('run');
     if(window.savantFreeLocked&&window.savantFreeLocked(u,n)){location.href='?s=codegate'+L;return;}
     if(n>=pool.length){
@@ -5763,5 +5763,8 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
   document.querySelectorAll('#nav a').forEach(function(a){a.classList.remove('on');});
 })();
 </script>
+<link rel="stylesheet" href="feedback.css?v=1">
+<script src="audio/fb/manifest.js?v=1"></script>
+<script src="feedback.js?v=1" defer></script>
 </body>
 </html>
