@@ -17,7 +17,8 @@
     ],
     w1:[
       {ar:'معلش، مش دي. شوف الإجابة الصح.',en:'Not quite. Look at the right answer.'},
-      {ar:'مش صح، بس متزعلش. بص على الإجابة الصح.',en:'Not right, but do not worry. Check the answer.'}
+      {ar:'مش صح، بس متزعلش. بص على الإجابة الصح.',en:'Not right, but do not worry. Check the answer.'},
+      {ar:'شوف الإجابة الصح اللي تحت.',en:'Look at the right answer below.'}
     ],
     w2:[
       {ar:'تاني يا نجم؟ ركّز في السؤال.',en:'Again? Focus on the question.'},
