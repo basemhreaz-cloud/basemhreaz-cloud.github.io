@@ -15,6 +15,10 @@ import os, re, sys, subprocess, datetime
 ROOT = os.path.dirname(os.path.abspath(__file__))
 BASE = "https://basemhreaz-cloud.github.io"
 OUT = os.path.join(ROOT, "sitemap.xml")
+# The old platform's sitemap path is still in Search Console and 404s, which reads there as
+# "Couldn't fetch" forever. Serve the same file there too, written from the same string on every
+# run, so the two cannot drift apart.
+MIRRORS = ["english-savant/sitemap.xml"]
 SKIP_DIRS = {".git", "node_modules", "assets", "audio", "fonts", "fonts-src",
              "sage", "build", "gen", "videos", "admin", "old", "english-savant"}
 SKIP_FILES = {"404.html"}
@@ -124,6 +128,11 @@ def main():
     if "--check" in sys.argv:
         current = open(OUT, encoding="utf-8").read() if os.path.exists(OUT) else ""
         same = re.findall(r"<loc>([^<]+)</loc>", current) == re.findall(r"<loc>([^<]+)</loc>", xml)
+        for mirror in MIRRORS:
+            mp = os.path.join(ROOT, mirror)
+            if not os.path.exists(mp) or open(mp, encoding="utf-8").read() != xml:
+                print(f"  mirror {mirror} is STALE")
+                same = False
         print(f"{len(found)} pages, {len(skipped)} left out, sitemap "
               f"{'matches' if same else 'is STALE'}")
         for rel, why in skipped:
@@ -131,6 +140,11 @@ def main():
         sys.exit(0 if same else 1)
     open(OUT, "w", encoding="utf-8").write(xml)
     print(f"wrote sitemap.xml: {len(found)} pages, {len(skipped)} left out")
+    for mirror in MIRRORS:
+        mp = os.path.join(ROOT, mirror)
+        os.makedirs(os.path.dirname(mp), exist_ok=True)
+        open(mp, "w", encoding="utf-8").write(xml)
+        print(f"  mirrored to {mirror}")
     for rel, why in skipped:
         print(f"  left out: {rel} ({why})")
 
