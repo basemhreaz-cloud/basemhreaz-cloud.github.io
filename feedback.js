@@ -10,11 +10,6 @@
       {ar:'إيه الشطارة دي؟ صح عليك.',en:'Look at that! Correct.'},
       {ar:'تمام يا بطل، كده صح.',en:'Well done, that is right.'}
     ],
-    streak:[
-      {ar:'تلاتة ورا بعض! إنت جامد.',en:'Three in a row! Great job.'},
-      {ar:'ماشاء الله عليك، صح ورا صح.',en:'Amazing, right after right.'},
-      {ar:'إنت شغال زي الصاروخ، كمّل.',en:'You are on fire, keep going.'}
-    ],
     back:[
       {ar:'أهو كده! رجعت جبتها صح.',en:'There it is! You got it this time.'},
       {ar:'شاطر، ماسيبتش نفسك وطلعتها صح.',en:'Nice, you did not give up and got it right.'},
@@ -66,7 +61,6 @@
     var r;
     if(ok){
       if(o.w>0) r=pick('back',o);
-      else if(o.c>=2) r=pick('streak',o);
       else r=pick('first',o);
       o.c=(o.c||0)+1; o.w=0;
     }else{
