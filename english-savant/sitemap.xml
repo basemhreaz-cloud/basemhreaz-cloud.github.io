@@ -352,6 +352,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://basemhreaz-cloud.github.io/foundation-book-guide.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://basemhreaz-cloud.github.io/foundation-english.html</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
@@ -359,7 +365,7 @@
   </url>
   <url>
     <loc>https://basemhreaz-cloud.github.io/hub/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
