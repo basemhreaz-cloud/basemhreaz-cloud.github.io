@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-build="b74" lang="ar" dir="rtl" data-theme="light">
+<html data-build="b75" lang="ar" dir="rtl" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -5781,15 +5781,6 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
     if(t.closest('#home .statcard')){e.preventDefault();go('progress');return;}
   });
   [].forEach.call(document.querySelectorAll('#nav a,#home .icbtn,#home .av,#home .statcard'),function(el){el.style.cursor='pointer';});
-  /* the term bank row belongs to grade one: it is the only grade whose book has no unit sections */
-  (function(){
-    var c=document.getElementById('termBank'); if(!c)return;
-    var paint=function(){
-      var g=''; try{ g=(window.savantGrade&&window.savantGrade.get())||localStorage.getItem('savant.grade')||''; }catch(e){}
-      c.style.display=(g==='g1')?'':'none';
-    };
-    paint(); setInterval(paint,1500);
-  })();
   var _rc=document.getElementById('row-code');
   if(_rc)_rc.addEventListener('click',function(){go('codegate');});
   /* dark mode: the setting was remembered and never applied, and where it did paint the text went
@@ -5855,5 +5846,17 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
 <link rel="stylesheet" href="feedback.css?v=f0285ecc">
 <script src="audio/fb/manifest.js?v=5fdf15b8"></script>
 <script src="feedback.js?v=ed3db500" defer></script>
+<script>
+/* the term bank row belongs to grade one: it is the only grade whose book has no unit sections */
+(function(){
+  function paint(){
+    var c=document.getElementById('termBank'); if(!c)return;
+    var g=''; try{ g=(window.savantGrade&&window.savantGrade.get())||localStorage.getItem('savant.grade')||''; }catch(e){}
+    c.style.display=(g==='g1')?'':'none';
+  }
+  paint(); document.addEventListener('DOMContentLoaded',paint);
+  setInterval(paint,1200);
+})();
+</script>
 </body>
 </html>
