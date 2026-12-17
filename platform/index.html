@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-build="b57" lang="ar" dir="rtl" data-theme="light">
+<html data-build="b58" lang="ar" dir="rtl" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -2819,22 +2819,6 @@ function ansKey(){
   var NO=['معلش، الإجابة مش دي'];
   var EN_OK=['Correct!','Nice one!','That is right!','Well done!','Spot on!'];
   var EN_NO=['Not quite.','Not this one, look at the answer.','That is not right, check the answer.'];
-  /* الردود المتدرجة: حسب حالة الطالب في السؤال، مش صح/غلط ثابتة */
-  var T1=['برافو يا بطل! أول مرة كده؟ عاش.','إيه الجمال ده! صح من أول مرة.','تمام أوي! صح على طول.','شاطر، من أول محاولة.','كده بالظبط! صح من أول مرة.','ماشاء الله، مفيش غلطة واحدة.'];
-  var T2=['أهو كده! ماسيبتش الفكرة تفوتك.','صح! المحاولة التانية أحلى.','برافو على إصرارك، جبتها.','تمام، اللي بيحاول تاني بيوصل.','شاطر، رجعت وجبتها صح.','صح! ده اسمه تركيز.'];
-  var T3=['معلش، مش دي. شوف الإجابة الصح وكمّل.','قربت بس مش دي، الإجابة الصح تحت.','لا مش مشكلة، بص على الصح وخد بالك.','غلطة بسيطة، شوف الصح وكمّل.','معلش، شوف الإجابة الصح وكمّل.','مش دي، بس عادي، اتعلم منها.'];
-  var T4=['تاني؟ ركّز شوية واقرا السؤال تاني.','لازم تركز أكتر، السؤال بيقول حاجة معينة.','خد نفسك، اقرا السؤال بهدوء وجاوب.','مرتين غلط… يبقى مستعجل. بالراحة.','راجع السؤال تاني قبل ما تختار.','شكلنا محتاجين نراجع الجزء ده تاني.'];
-  var T5=['تلات مرات غلط… ارجع للدرس وبعدها نكمل.','خلاص، ذاكر الدرس ده وارجع تاني.','أنا زعلان شوية، الكلمة دي في الدرس. راجعها.','لازم تذاكر الدرس قبل ما نكمّل.','مش عايز أزعجك، بس ارجع للشرح الأول.','كفاية كده، ذاكر الجزء ده وارجع.'];
-  /* عدد المحاولات الغلط لكل سؤال، محفوظ على الجهاز عشان يفضل لو الطالب رجع للسؤال تاني */
-  function svTries(){ try{ return JSON.parse(localStorage.getItem('savant.tries')||'{}')||{}; }catch(e){ return {}; } }
-  function svTriesSave(o){ try{ localStorage.setItem('savant.tries', JSON.stringify(o)); }catch(e){} }
-  function svQKey(){ try{ var q=window.__curQ||{}; var u=new URLSearchParams(location.search).get('u')||''; return u+'|'+(q.ord!=null?q.ord:(q.img||q.ans||'')); }catch(e){ return 'k'; } }
-  window.SVgraded=function(ok){
-    var en=isEnMode(), k=svQKey(), t=svTries(), n=t[k]||0;
-    if(ok){ delete t[k]; svTriesSave(t); window.__tier=n>0?2:1; return en? pick(EN_OK) : pick(n>0?T2:T1); }
-    n++; t[k]=n; svTriesSave(t); window.__tier=(n===1?3:(n===2?4:5));
-    return en? pick(EN_NO) : pick(n===1?T3:(n===2?T4:T5));
-  };
   var lastI=-1, streak=0;
   function pick(a){
     var i; var guard=0;
@@ -2870,14 +2854,14 @@ function ansKey(){
     ok:function(){
       streak++;
       var en=isEnMode();
-      var line = en? pick(EN_OK) : (window.__tier===2? pick(T2) : (streak>=3? pick(OK3) : pick(OK)));
+      var line = en? pick(EN_OK) : (streak>=3? pick(OK3) : pick(OK));
       if(streak>=3) streak=0;
       return { line:line, spoken:speak(line) };
     },
     no:function(){
       streak=0;
       var en=isEnMode();
-      var line = en? pick(EN_NO) : (window.__tier===4? pick(T4) : (window.__tier===5? pick(T5) : pick(T3)));
+      var line = en? pick(EN_NO) : pick(NO);
       return { line:line, spoken:speak(line) };
     },
     stop:function(){ try{ window.speechSynthesis.cancel(); }catch(e){} }
@@ -4006,7 +3990,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
     });
     var ok=!chosen||chosen===q.img;
     var v=sc.querySelector('.fb .verdict');
-    v.textContent=ok?window.SVgraded(true):window.SVgraded(false);
+    v.textContent=ok?window.SVphrase(true):window.SVphrase(false);
     v.classList.add(ok?'ok':'no');
     card();
   }
@@ -4780,7 +4764,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
     var good=(got===norm(ans))||(cur.alt||[]).some(function(x){return got===norm(x);});
     box.classList.add(good?'ok':'bad');
     inp.readOnly=true;
-    mark.innerHTML=(good?OK:NO)+'<span>'+(good?window.SVgraded(true):window.SVgraded(false))+'</span>';
+    mark.innerHTML=(good?OK:NO)+'<span>'+(good?window.SVphrase(true):window.SVphrase(false))+'</span>';
     mark.classList.add('on');
     if(!good){
       var showAns=(isCount&&!en())?String(cur.ans).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];}):cur.ans;
@@ -4879,7 +4863,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
     var good=(got===want)||(got.replace(/[.?!]+$/,'')===want.replace(/[.?!]+$/,''));
     tray.dataset.good=good?'1':'0';
     tray.classList.add('on');
-    mark.innerHTML=(good?OK:NO)+'<span>'+(good?window.SVgraded(true):window.SVgraded(false))+'</span>';
+    mark.innerHTML=(good?OK:NO)+'<span>'+(good?window.SVphrase(true):window.SVphrase(false))+'</span>';
     mark.classList.add('on');
     bank.classList.add('hide');
     if(!good){sol.innerHTML=OK+'<span>'+(en()?'The answer: ':'الإجابة الصح: ')+'<b dir="ltr" lang="en">'+cur.ans+'</b>'+(cur.ar?(' · '+cur.ar):'')+'</span>';sol.classList.add('on');}
@@ -4990,7 +4974,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
       else el.classList.add('dim');
       el.disabled=true;
     });
-    mark.innerHTML=(good?OK:NO)+'<span>'+(good?window.SVgraded(true):window.SVgraded(false))+'</span>';
+    mark.innerHTML=(good?OK:NO)+'<span>'+(good?window.SVphrase(true):window.SVphrase(false))+'</span>';
     if(!good){
       var _a=(cur&&cur.ans)?cur.ans:((box.querySelector('[data-ok="1"]')||{}).textContent||'');
       var _q=(cur&&cur.q)?cur.q:'';
@@ -5145,7 +5129,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
           else if(b===btn)b.classList.add('bad');
           else b.classList.add('dim');});
         var mk=document.createElement('div'); mk.className='psmk';
-        mk.innerHTML=(good?IOK:INO)+'<span>'+(good?window.SVgraded(true):window.SVgraded(false))+'</span>';
+        mk.innerHTML=(good?IOK:INO)+'<span>'+(good?window.SVphrase(true):window.SVphrase(false))+'</span>';
         card.appendChild(mk);
         if(!good){var so=document.createElement('div'); so.className='pssol';
           so.innerHTML=IOK+(window.ansHTML?window.ansHTML(txt):'<span>'+(en()?'The answer: ':'الإجابة الصح: ')+'<b>'+txt+'</b></span>'); card.appendChild(so);}
@@ -5268,7 +5252,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
       right.innerHTML=(en()?right.textContent:right.textContent)+OK;
       if(!ok){b.classList.add('wrong');b.innerHTML=b.textContent+NO;}
       bt.forEach(function(x){if(x!==b&&x!==right)x.classList.add('dim');});
-      mark.innerHTML=(ok?OK:NO)+'<span>'+(ok?window.SVgraded(true):window.SVgraded(false))+'</span>';
+      mark.innerHTML=(ok?OK:NO)+'<span>'+(ok?window.SVphrase(true):window.SVphrase(false))+'</span>';
       mark.classList.add('on'); next.classList.add('on');
       if(!ok&&window.savantExplain)window.savantExplain(mark, ansv==='true'?(en()?'True':'صح'):(en()?'False':'غلط'), '', cur.ar);
       if(window.playFeedback)window.playFeedback(ok?'correct':'wrong',{answer:ansv,explain:!ok});
