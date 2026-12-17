@@ -700,9 +700,10 @@
       }).then(function(){
         setUser({ name: nm, phone: ph });
         paintUser();
-        /* a brand-new student does not know their grade yet: pick grade + term first,
-           and the code is only asked for when they open something paid */
-        go('onboard');
+        /* the code comes before the grade: a student who already has one must be asked
+           for it, otherwise a paid code sits unused while the account stays free.
+           "تخطي" on that screen sends them to the grade picker. */
+        go('codegate');
       }).catch(function(e){
         err('su-err', e.message || (en ? 'Could not create the account.' : 'معرفناش نعمل الحساب.'));
       }).then(function(){ suGo.disabled = false; });
