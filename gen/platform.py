@@ -69,7 +69,7 @@ AR = {
     <p class="lead">المنصة شغالة على الموبايل والكمبيوتر: شرح ومراجعة واختبار لكل وحدة، بتصحيح فوري. افتحها من غير ما تنزّل حاجة، وفيها جزء مفتوح تجربه قبل الكود، ولو حابب تبدأ بالكتب المطبوعة فيه <a href="/books.html">صفحة الكتب</a>، أو كلّمني على <a href="https://wa.me/201156176205" target="_blank" rel="noopener">واتساب<span class="sr-only"> (يفتح في تبويب جديد)</span></a>.</p>
     <p class="lead">تعلّم إنجليزي أونلاين مع مستر باسم حريز: من KG١ لإعدادي على المنهج المصري، تأسيس من الصفر، ومسار للكبار. شرح واضح، تدريب بتصحيح فوري، واختبارات تعرف منها مستواك.</p>
     <div class="page-actions">
-      <a class="btn btn-peach" href="/">افتح المنصة</a>
+      <a class="btn btn-peach" href="/platform/?s=signin">ادخل المنصة</a>
       <a class="btn btn-ghost" href="/books.html">كتب التأسيس</a>
     </div>
   </div>
@@ -179,7 +179,7 @@ EN = {
     <p class="lead">The platform works on your phone and on your computer: an explanation, revision and a test for every unit, with instant marking.</p>
     <p class="lead">Learn English online with Mr. Basem Hreaz: KG1 to prep 3 on the Egyptian curriculum, a foundation path from zero, and a path for adults. Clear lessons, practice marked as you go, and tests that tell you where you stand.</p>
     <div class="page-actions">
-      <a class="btn btn-peach" href="/">Open the platform</a>
+      <a class="btn btn-peach" href="/platform/?s=signin">Open the platform</a>
       <a class="btn btn-ghost" href="/en/books.html">Foundation books</a>
     </div>
     <p class="lead">Questions? <a href="https://wa.me/201156176205" target="_blank" rel="noopener">Message me on WhatsApp<span class="sr-only"> (opens in a new tab)</span></a>.</p>

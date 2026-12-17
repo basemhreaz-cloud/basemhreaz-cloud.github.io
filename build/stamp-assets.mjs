@@ -10,7 +10,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const HTML = resolve(root, 'index.html');
+const HTML = resolve(root, 'platform/index.html');
 const checkOnly = process.argv.includes('--check');
 const ATTR = /(\s(?:src|href)=")([^"]+)(")/g;
 
@@ -21,7 +21,7 @@ let out = html.replace(ATTR, (m, pre, url, post) => {
   if (/^(https?:)?\/\//.test(url) || url.startsWith('data:') || url.startsWith('#') || url.startsWith('mailto:')) return m;
   const [path, query] = url.split('?');
   if (!/\.(js|css)$/i.test(path)) return m;
-  const abs = resolve(root, path.replace(/^\//, ''));
+  const abs = path.startsWith('/') ? resolve(root, path.slice(1)) : resolve(root, 'platform', path);
   if (!existsSync(abs)) { problems.push(`missing file: ${path}`); return m; }
   const hash = createHash('sha1').update(readFileSync(abs)).digest('hex').slice(0, 8);
   const want = `?v=${hash}`;
