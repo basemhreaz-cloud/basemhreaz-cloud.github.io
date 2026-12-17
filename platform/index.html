@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-build="b58" lang="ar" dir="rtl" data-theme="light">
+<html data-build="b59" lang="ar" dir="rtl" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -5754,6 +5754,22 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
   }catch(e){}
 })();
 </script>
+<script>
+/* نسخة الصفحة نفسها: لو الملف على السيرفر أحدث من اللي المتصفح ماسكه، نعيد التحميل بنسخة جديدة */
+(function(){
+  try{
+    var cur=document.documentElement.getAttribute('data-build')||'';
+    if(!cur) return;
+    fetch('/platform/version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){
+      if(!d||!d.build||d.build===cur) return;
+      var u=new URL(location.href);
+      if(u.searchParams.get('v')===d.build) return;
+      u.searchParams.set('v',d.build);
+      location.replace(u.toString());
+    }).catch(function(){});
+  }catch(e){}
+})();
+</script>
 <script src="savant-app.js?v=767c08fd"></script>
 <section id="notfound" class="screen">
   <div class="sb">
@@ -5786,6 +5802,6 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
 </script>
 <link rel="stylesheet" href="feedback.css?v=f0285ecc">
 <script src="audio/fb/manifest.js?v=5fdf15b8"></script>
-<script src="feedback.js?v=04f87bdd" defer></script>
+<script src="feedback.js?v=ed3db500" defer></script>
 </body>
 </html>

@@ -103,9 +103,17 @@
       var scr=document.querySelector('.screen.on'); if(!scr)return;
       var m=scr.querySelector('#qmark,#tfmark,#flmark,#ormark,#wqmark,#esmark,.psmk');
       if(!m)return;
-      if((m.textContent||'').indexOf(p.text)>-1)return;
-      var s=document.createElement('span'); s.className='fbline'; s.textContent=p.text;
-      m.appendChild(s); m.classList.add('on');
+      /* one line only: the mark keeps its icon, and the old phrase is replaced, not stacked under */
+      var s=m.querySelector('.fbline');
+      if(!s){
+        [].slice.call(m.childNodes).forEach(function(n){
+          if(n.nodeType===3) m.removeChild(n);
+          else if(n.nodeType===1 && !/^(svg|img)$/i.test(n.tagName)) m.removeChild(n);
+        });
+        s=document.createElement('span'); s.className='fbline'; m.appendChild(s);
+      }
+      if(s.textContent===p.text){ m.classList.add('on'); return; }
+      s.textContent=p.text; m.classList.add('on');
     }catch(e){}
   }
 
