@@ -402,6 +402,8 @@
   function sbRedeem(code){
     return sbAuthed('/rest/v1/rpc/redeem_code', { method: 'POST', body: { p_code: code } });
   }
+  /* the code screen in index.html asks the server through this, never on its own */
+  window.savantRedeemCode = function(code){ return sbRedeem(code); };
   function refreshEntitlement(){
     var s = sbSess(); if(!s) return Promise.resolve(false);
     return sbAuthed('/rest/v1/redemptions?select=code,expires_at,redeemed_at&user_id=eq.' + s.user_id + '&or=(expires_at.is.null,expires_at.gt.' + encodeURIComponent(new Date().toISOString()) + ')&order=redeemed_at.desc&limit=1').then(function(r){

@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-build="b54" lang="ar" dir="rtl" data-theme="light">
+<html data-build="b55" lang="ar" dir="rtl" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -3447,18 +3447,38 @@ function paint(){
       var _q3=new URLSearchParams(location.search);return _q3.get('u')||'u1';})();
     if(_paid0){location.replace('?s=video&u='+encodeURIComponent(_vu)+(lang==='en'?'&lang=en':''));}
     else document.getElementById('cbtn').addEventListener('click',function(){
-      var v=(document.getElementById('cf').value||'').trim();
-      /* the subscription flag is set by the server, never by this screen */
-      var ok=false; try{ok=localStorage.getItem('savant.paid')==='1';}catch(e){}
+      /* the code is checked on the server (rpc/redeem_code); this screen never decides on its own */
+      var v=(document.getElementById('cf').value||'').replace(/[^0-9A-Za-z]/g,'').toUpperCase();
       var box=document.getElementById('cfb');
       box.style.display='block';
       var vd=box.querySelector('.verdict');
-      vd.textContent=ok?((lang==='en')?'Code accepted':'الكود شغال'):((lang==='en')?'Code not recognised':'الكود مش مظبوط');
-      vd.classList.add(ok?'ok':'no');
-      if(ok){
-        localStorage.setItem('savant_code','1');
-        setTimeout(function(){ location.search='?s=video&u='+encodeURIComponent(_vu)+(lang==='en'?'&lang=en':''); },600);
-      }
+      var btn=document.getElementById('cbtn');
+      vd.className='verdict';
+      if(v.length<6){ vd.textContent=(lang==='en')?'Write the full code.':'اكتب الكود كامل.'; vd.classList.add('no'); return; }
+      var fn=window.savantRedeemCode;
+      if(typeof fn!=='function'){ vd.textContent=(lang==='en')?'Something went wrong. Try again.':'حصلت مشكلة، جرّب تاني.'; vd.classList.add('no'); return; }
+      btn.disabled=true;
+      vd.textContent=(lang==='en')?'Checking...':'بنتأكد...';
+      fn(v).then(function(r){
+        btn.disabled=false;
+        if(r && r.ok && r.data){
+          try{ localStorage.setItem('savant.paid','1'); localStorage.setItem('savant_code','1'); }catch(e){}
+          vd.textContent=(lang==='en')?'Code accepted':'الكود شغال';
+          vd.classList.add('ok');
+          setTimeout(function(){ location.search='?s=video&u='+encodeURIComponent(_vu)+(lang==='en'?'&lang=en':''); },700);
+          return;
+        }
+        var msg=''; try{ msg=JSON.stringify((r&&r.data)||''); }catch(e){}
+        if(/too many/i.test(msg)){ vd.textContent=(lang==='en')?'Too many tries. Wait a minute.':'جرّبت كتير. استنى دقيقة وجرب تاني.'; }
+        else if(/expired/i.test(msg)){ vd.textContent=(lang==='en')?'This code has expired.':'الكود ده انتهت صلاحيته.'; }
+        else if(/not signed in/i.test(msg)){ vd.textContent=(lang==='en')?'Sign in first.':'سجّل دخول الأول.'; }
+        else { vd.textContent=(lang==='en')?'This code is not valid or already used.':'الكود مش صح أو مستخدم قبل كده.'; }
+        vd.classList.add('no');
+      }).catch(function(){
+        btn.disabled=false;
+        vd.textContent=(lang==='en')?'Something went wrong. Try again.':'حصلت مشكلة، جرّب تاني.';
+        vd.classList.add('no');
+      });
     });
   }
 })();
@@ -5734,7 +5754,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
   }catch(e){}
 })();
 </script>
-<script src="savant-app.js?v=2fbdf9c1"></script>
+<script src="savant-app.js?v=773bf14f"></script>
 <section id="notfound" class="screen">
   <div class="sb">
     <span class="num">٩:٤١</span>
