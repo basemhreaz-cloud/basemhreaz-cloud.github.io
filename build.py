@@ -7,10 +7,12 @@ from home import HOME
 from books import BOOKS_PAGE, BOOKS_AR, BOOKS_EN
 from platform import PLATFORM_PAGE
 from notes import NOTES, EXPLAIN, KG, PHONICS
+from book_guide import BOOK_GUIDE, FOUNDATION_BOOKS
 from guides import GUIDES
 
 CONTENT = {"home": HOME, "books": BOOKS_PAGE, "platform": PLATFORM_PAGE,
-           "notes": NOTES, "explain": EXPLAIN, "kg": KG, "phonics": PHONICS}
+           "notes": NOTES, "explain": EXPLAIN, "kg": KG, "phonics": PHONICS,
+           "book_guide": BOOK_GUIDE}
 CONTENT.update(GUIDES)
 OUT = os.path.dirname(os.path.abspath(__file__))
 TODAY = "2026-12-08"
@@ -206,12 +208,36 @@ def books_list(lang):
             "itemListElement": items}
 
 
+def foundation_books_list():
+    """Book schema for the five printed levels, as the store states them."""
+    items = []
+    for i, b in enumerate(FOUNDATION_BOOKS, 1):
+        img, label, ar, en, pages = b[0], b[1], b[2], b[3], b[4]
+        items.append({"@type": "ListItem", "position": i, "item": {
+            "@type": "Book",
+            "name": ar,
+            "alternateName": en,
+            "numberOfPages": pages,
+            "bookFormat": "https://schema.org/Paperback",
+            "inLanguage": "ar",
+            "image": BASE + "/assets/" + img,
+            "url": BOOKS + "foundation.html",
+            "author": {"@id": BASE + "/#person"},
+            "publisher": {"@id": BASE + "/#organization"},
+        }})
+    return {"@type": "ItemList",
+            "@id": BASE + "/foundation-book-guide.html#books",
+            "numberOfItems": len(items),
+            "itemListElement": items}
+
+
 REL_TEXT = {
     "ar": {
         "head": "اقرأ كمان",
         "title": "صفحات تخص تأسيس الإنجليزي",
         "items": [
-            ("/books.html", "كتب التأسيس", "ثلاثة مستويات مطبوعة: الحروف، بعدها الأصوات، بعدها الجمل."),
+            ("/foundation-book-guide.html", "كتاب إنجليزي للتأسيس", "الخمس كتب بالترتيب: صفحات كل مستوى، ومين يناسبه، وإزاي تطلب."),
+            ("/books.html", "كتب التأسيس", "السلسلة المطبوعة وإزاي تطلبها من المتجر."),
             ("/notes.html", "مذكرة تأسيس إنجليزي", "الترتيب الكامل من أول حرف لحد الجملة."),
             ("/explanation.html", "شرح إنجليزي للأطفال", "طريقة الشرح خطوة بخطوة بالعربي."),
             ("/kg.html", "إنجليزي كي جي", "KG1 وKG2: الحروف وأصواتها وكلمات بسيطة."),
@@ -272,6 +298,8 @@ def graph(lang, page, name, desc, faq=None):
         nodes.append(breadcrumb(lang, page, name))
     if page == "books":
         nodes.append(books_list(lang))
+    if page == "book_guide":
+        nodes.append(foundation_books_list())
     if faq:
         nodes.append({
             "@type": "FAQPage",
@@ -491,7 +519,7 @@ if __name__ == "__main__":
         for lang in ("ar", "en"):
             p, n = build_page(lang, page)
             print(f"{p.replace(OUT + '/', ''):24} {n:>7} bytes")
-    for page in ("notes", "explain", "kg", "phonics"):
+    for page in ("notes", "explain", "kg", "phonics", "book_guide"):
         p, n = build_page("ar", page)
         print(f"{p.replace(OUT + '/', ''):24} {n:>7} bytes")
     for page in GUIDES:

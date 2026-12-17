@@ -42,6 +42,7 @@ PAGES = {
     "explain":  {"ar": "/explanation.html",                                      "file_ar": "explanation.html"},
     "kg":       {"ar": "/kg.html",                                               "file_ar": "kg.html"},
     "phonics":  {"ar": "/phonics.html",                                          "file_ar": "phonics.html"},
+    "book_guide": {"ar": "/foundation-book-guide.html",                            "file_ar": "foundation-book-guide.html"},
     # intent pages: reached from the Arabic footer (FOOTER_MORE_AR), not the menu
     "who":       {"ar": "/mister-basem.html",          "file_ar": "mister-basem.html"},
     "who_full":  {"ar": "/mister-basem-hreaz.html",    "file_ar": "mister-basem-hreaz.html"},
