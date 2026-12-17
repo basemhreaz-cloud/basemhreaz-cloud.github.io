@@ -7,39 +7,37 @@ from shared import wa, BOOKS
 
 # (file, level label, Arabic title, English title, pages, inside, who, next)
 FOUNDATION_BOOKS = [
-    ("foundation-book-letters.webp", "LEVEL 1", "حروف اللغة الإنجليزية", "Letters A-Z", 118,
+    ("foundation-book-letters.webp", "LEVEL 1", "حروف اللغة الإنجليزية", "Letters A-Z",
      ["كل حرف من A لـ Z: شكله، صوته، وإزاي يتكتب.",
       "تتبّع وكتابة وأنشطة لكل حرف.",
       "مراجعة بعد كل مجموعة حروف، وامتحانات في آخر الكتاب."],
      "للطفل اللي لسه مايعرفش شكل الحروف ولا أصواتها.",
      "بيخلص لما الطفل يكتب الحرف لوحده ويسمع صوته في أول الكلمة."),
-    ("foundation-book-short-vowels.webp", "LEVEL 2", "أصوات الحروف القصيرة", "Short Vowels", 119,
+    ("foundation-book-short-vowels.webp", "LEVEL 2", "أصوات الحروف القصيرة", "Short Vowels",
      ["الحركات القصيرة a e i o u، واحدة واحدة.",
       "الدمج بين الحروف وتكوين كلمات من تلات حروف.",
       "كلمات محفوظة لكل صوت، مع صور وتمارين."],
      "للطفل اللي عارف شكل الحروف واسمها، وبيقف عند أول كلمة جديدة.",
      "بيخلص لما الطفل يقرا كلمة قصيرة ماشافهاش قبل كده."),
-    ("foundation-book-long-vowels.webp", "LEVEL 3", "الأصوات الطويلة والتراكيب", "Long Vowels & Digraphs", 140,
+    ("foundation-book-long-vowels.webp", "LEVEL 3", "الأصوات الطويلة والتراكيب", "Long Vowels & Digraphs",
      ["المدود الطويلة والتراكيب زي ee و oa و ai.",
       "sh و ch و th، والدمج بينها وبين الحركات.",
       "قراءة كلمات أطول وجمل قصيرة."],
      "للطفل اللي بيقرا كلمات قصيرة وعايز يقرا كلام أطول.",
      "بيخلص لما الطفل يقرا جملة قصيرة كاملة لوحده."),
-    ("foundation-book-sentences.webp", "LEVEL 4", "من الكلمة للجملة", "My First Sentences", 73,
+    ("foundation-book-sentences.webp", "LEVEL 4", "من الكلمة للجملة", "My First Sentences",
      ["الطفل يكوّن جملة كاملة من الكلمات اللي اتعلمها.",
       "المضارع البسيط خطوة خطوة: الإثبات، وبعده النفي.",
       "تدريبات على كل قاعدة، ومعاها صور."],
      "للطفل اللي بيقرا كلمات بس لسه ما بيكوّنش جملة.",
      "بيخلص لما الطفل يكوّن جملة بنفسه ويكتبها."),
-    ("foundation-book-grammar.webp", "LEVEL 5", "قواعد الإنجليزي من الأول", "Grammar from the Start", 85,
+    ("foundation-book-grammar.webp", "LEVEL 5", "قواعد الإنجليزي من الأول", "Grammar from the Start",
      ["قواعد الأساسيات مرتبة، وحدة ورا وحدة.",
       "شرح بالعربي وأمثلة بالإنجليزي.",
       "تدريب على كل قاعدة قبل اللي بعدها."],
      "للطفل اللي بيكوّن جمل وعايز يفهم القواعد ورا بعضها.",
      "بيخلص لما الطفل يعرف يشرح القاعدة بنفسه ويطبّقها في جملة."),
 ]
-
-PAGES_TOTAL = sum(b[4] for b in FOUNDATION_BOOKS)
 
 _FAQ = [
     ("كتاب إنجليزي للتأسيس بيتكوّن من كام كتاب؟",
@@ -60,7 +58,7 @@ _FAQ = [
 
 
 def _card(b):
-    img, label, ar, en, pages, bullets, who, done = b
+    img, label, ar, en, bullets, who, done = b
     lis = "".join(f"<li>{x}</li>" for x in bullets)
     return f"""      <article class="book">
         <div class="book-media"><img src="/assets/{img}" alt="غلاف كتاب إنجليزي للتأسيس — المستوى {label[-1]}: {ar}" width="186" height="262" loading="lazy" decoding="async"></div>
@@ -69,7 +67,7 @@ def _card(b):
           <h2>{ar}</h2>
           <p class="sub" lang="en" dir="ltr">{en}</p>
           <ul>{lis}</ul>
-          <p class="meta"><strong>{pages} صفحة</strong> · مقاس A4</p>
+          <p class="meta">مقاس A4</p>
           <p class="sub">{who}</p>
           <p class="sub">{done}</p>
         </div>
@@ -83,7 +81,7 @@ _FAQ_HTML = "\n".join(
 BOOK_GUIDE = {"ar": {
     "title": "كتاب إنجليزي للتأسيس: الخمس مستويات وصفحات كل واحد | مستر باسم",
     "desc": "سلسلة كتاب إنجليزي للتأسيس من مستر باسم حريز: خمس كتب مطبوعة مقاس A4 من الحروف للقواعد،"
-            " 118 و119 و140 و73 و85 صفحة، الشرح بالعربي والكلمات بالإنجليزي، والطلب على واتساب.",
+            " الشرح بالعربي والكلمات بالإنجليزي، والطلب على واتساب.",
     "h1": "كتاب إنجليزي للتأسيس: الخمس كتب بالترتيب",
     "faq": _FAQ,
     "body": f"""<main id="main">
@@ -102,7 +100,7 @@ BOOK_GUIDE = {"ar": {
 <section class="sec">
   <div class="wrap">
     <div class="sec-head"><span class="kicker">الكتب</span><h2>الخمس كتب، وكل واحد بيعمل إيه</h2></div>
-    <p>مجموع الخمس كتب {PAGES_TOTAL} صفحة. الأرقام دي من الكتب نفسها، مش تقديرات.</p>
+    <p>خمس كتب، كل واحد مستوى، وكل واحد بيكمل اللي قبله.</p>
     <div class="books">
 {_CARDS}
     </div>

@@ -179,11 +179,6 @@ ORG = {
 DIGITS = str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789")
 
 
-def pages_in(spec):
-    m = re.search(r"(\d+)\s*(?:صفحة|pages)", spec.translate(DIGITS))
-    return int(m.group(1)) if m else None
-
-
 def books_list(lang):
     rows = BOOKS_AR if lang == "ar" else BOOKS_EN
     items = []
@@ -199,9 +194,6 @@ def books_list(lang):
             "author": {"@id": BASE + "/#person"},
             "publisher": {"@id": BASE + "/#organization"},
         }
-        n = pages_in(r[4])
-        if n:
-            book["numberOfPages"] = n
         items.append({"@type": "ListItem", "position": i, "item": book})
     return {"@type": "ItemList",
             "@id": BASE + PAGES["books"][lang] + "#books",
@@ -213,12 +205,11 @@ def foundation_books_list():
     """Book schema for the five printed levels, as the store states them."""
     items = []
     for i, b in enumerate(FOUNDATION_BOOKS, 1):
-        img, label, ar, en, pages = b[0], b[1], b[2], b[3], b[4]
+        img, label, ar, en = b[0], b[1], b[2], b[3]
         items.append({"@type": "ListItem", "position": i, "item": {
             "@type": "Book",
             "name": ar,
             "alternateName": en,
-            "numberOfPages": pages,
             "bookFormat": "https://schema.org/Paperback",
             "inLanguage": "ar",
             "image": BASE + "/assets/" + img,
@@ -238,7 +229,7 @@ REL_TEXT = {
         "title": "صفحات تخص تأسيس الإنجليزي",
         "items": [
             ("/foundation-book-guide.html", "كتاب إنجليزي للتأسيس", "الخمس كتب بالترتيب: صفحات كل مستوى، ومين يناسبه، وإزاي تطلب."),
-            ("/books.html", "كتب تأسيس إنجليزي", "خمس كتب مطبوعة مقاس A4، من الحروف للقواعد، 535 صفحة."),
+            ("/books.html", "كتب تأسيس إنجليزي", "خمس كتب مطبوعة مقاس A4، من الحروف للقواعد."),
             ("/notes.html", "مذكرة تأسيس إنجليزي", "الترتيب الكامل من أول حرف لحد الجملة."),
             ("/explanation.html", "شرح إنجليزي للأطفال", "طريقة الشرح خطوة بخطوة بالعربي."),
             ("/kg.html", "إنجليزي كي جي", "KG1 وKG2: الحروف وأصواتها وكلمات بسيطة."),
@@ -433,7 +424,7 @@ def image_sitemap():
     for page in GUIDES:
         pages.append((PAGES[page]["ar"], portrait))
     # Every page in the URL sitemap that actually carries his portrait gets an
-    # image entry too. The hand-picked list above only covered 18 pages; the
+    # image entry too. The hand-picked list above only covered some of them; the
     # portrait sits on all of them, and the image sitemap is how search engines
     # learn about it. Read the sitemap we just wrote, then look for the file.
     seen = {u for u, _ in pages}

@@ -8,27 +8,27 @@ BOOKS_AR = [
      ["كل حرف من A لـ Z: شكله، صوته، وإزاي يتكتب.",
       "تتبّع وكتابة وأنشطة لكل حرف.",
       "مراجعة بعد كل مجموعة حروف، وامتحانات في آخر الكتاب."],
-     "118 صفحة · A4", "foundation-book-letters.webp", "foundation.html"),
+     "مقاس A4", "foundation-book-letters.webp", "foundation.html"),
     ("LEVEL 2", "أصوات الحروف القصيرة", "Short Vowels",
      ["الحركات القصيرة a e i o u، واحدة واحدة.",
       "الدمج بين الحروف وتكوين كلمات من تلات حروف.",
       "كلمات محفوظة لكل صوت، مع صور وتمارين."],
-     "119 صفحة · A4", "foundation-book-short-vowels.webp", "foundation.html"),
+     "مقاس A4", "foundation-book-short-vowels.webp", "foundation.html"),
     ("LEVEL 3", "الأصوات الطويلة والتراكيب", "Long Vowels & Digraphs",
      ["المدود الطويلة والتراكيب زي ee و oa و ai.",
       "sh و ch و th، والدمج بينها وبين الحركات.",
       "قراءة كلمات أطول وجمل قصيرة."],
-     "140 صفحة · A4", "foundation-book-long-vowels.webp", "foundation.html"),
+     "مقاس A4", "foundation-book-long-vowels.webp", "foundation.html"),
     ("LEVEL 4", "من الكلمة للجملة", "My First Sentences",
      ["الطفل يكوّن جملة كاملة من الكلمات اللي اتعلمها.",
       "المضارع البسيط خطوة خطوة: الإثبات، وبعده النفي.",
       "تدريبات على كل قاعدة، ومعاها صور."],
-     "73 صفحة · A4", "foundation-book-sentences.webp", "foundation.html"),
+     "مقاس A4", "foundation-book-sentences.webp", "foundation.html"),
     ("LEVEL 5", "قواعد الإنجليزي من الأول", "Grammar from the Start",
      ["قواعد الأساسيات مرتبة، وحدة ورا وحدة.",
       "شرح بالعربي وأمثلة بالإنجليزي.",
       "تدريب على كل قاعدة قبل اللي بعدها."],
-     "85 صفحة · A4", "foundation-book-grammar.webp", "foundation.html"),
+     "مقاس A4", "foundation-book-grammar.webp", "foundation.html"),
 ]
 
 BOOKS_EN = [
@@ -36,27 +36,27 @@ BOOKS_EN = [
      ["Every letter from A to Z: shape, sound, handwriting.",
       "Tracing, writing and activities for each letter.",
       "A review after each letter group, exams at the end."],
-     "118 pages · A4", "foundation-book-letters.webp", "foundation.html"),
+     "A4 format", "foundation-book-letters.webp", "foundation.html"),
     ("LEVEL 2", "Short vowel sounds", "Short Vowels",
      ["The short vowels a e i o u, one by one.",
       "Blending letters into short words.",
       "Words to memorise for each sound, with pictures and exercises."],
-     "119 pages · A4", "foundation-book-short-vowels.webp", "foundation.html"),
+     "A4 format", "foundation-book-short-vowels.webp", "foundation.html"),
     ("LEVEL 3", "Long vowels and digraphs", "Long Vowels & Digraphs",
      ["Long vowels and digraphs such as ee, oa, ai.",
       "sh, ch, th and blending them with vowels.",
       "Reading longer words and short sentences."],
-     "140 pages · A4", "foundation-book-long-vowels.webp", "foundation.html"),
+     "A4 format", "foundation-book-long-vowels.webp", "foundation.html"),
     ("LEVEL 4", "From word to sentence", "My First Sentences",
      ["The child builds a full sentence from the words learned.",
       "The simple present, step by step: affirmative, then negative.",
       "Practice on every rule, with pictures."],
-     "73 pages · A4", "foundation-book-sentences.webp", "foundation.html"),
+     "A4 format", "foundation-book-sentences.webp", "foundation.html"),
     ("LEVEL 5", "Grammar from the start", "Grammar from the Start",
      ["The grammar basics, unit by unit.",
       "Explained in Arabic with English examples.",
       "Practice on each rule before the next."],
-     "85 pages · A4", "foundation-book-grammar.webp", "foundation.html"),
+     "A4 format", "foundation-book-grammar.webp", "foundation.html"),
 ]
 
 
@@ -83,14 +83,14 @@ def cards(rows, lang):
 
 AR = {
     "title": "كتب تأسيس إنجليزي A4 | خمس كتب من الحروف للقواعد | مستر باسم حريز",
-    "desc": "سلسلة تأسيس إنجليزي: خمس كتب مطبوعة مقاس A4، 535 صفحة، من الحروف للقواعد، الشرح بالعربي والكلمات بالإنجليزي. الطلب على واتساب.",
+    "desc": "سلسلة تأسيس إنجليزي: خمس كتب مطبوعة مقاس A4، من الحروف للقواعد، الشرح بالعربي والكلمات بالإنجليزي. الطلب على واتساب.",
     "h1": "كتب تأسيس إنجليزي — خمس كتب A4",
     "body": f"""<main id="main">
 <div class="wrap">
   <nav class="crumbs" aria-label="مسار الصفحة"><a href="/">الرئيسية</a><span class="sep">/</span><span>كتب تأسيس إنجليزي</span></nav>
   <div class="page-head">
     <h1>كتب تأسيس إنجليزي — خمس كتب A4</h1>
-    <p class="lead">خمس كتب مطبوعة بمقاس A4، كل كتاب مستوى، والطفل بيمشي فيهم بالترتيب: الحروف، بعدها الأصوات القصيرة، بعدها الأصوات الطويلة والتراكيب، بعدها الجمل، وفي الآخر القواعد. مجموعهم 535 صفحة، والشرح بالعربي والكلمات والجمل بالإنجليزي.</p>
+    <p class="lead">خمس كتب مطبوعة بمقاس A4، كل كتاب مستوى، والطفل بيمشي فيهم بالترتيب: الحروف، بعدها الأصوات القصيرة، بعدها الأصوات الطويلة والتراكيب، بعدها الجمل، وفي الآخر القواعد. الشرح بالعربي والكلمات والجمل بالإنجليزي.</p>
     <div class="page-actions">
       <a class="btn btn-primary" href="{BOOKS}" target="_blank" rel="noopener">افتح متجر الكتب</a>
       <a class="btn btn-ghost" href="{wa('عايز أطلب كتب التأسيس (الحروف / الأصوات / الجمل / القواعد). ممكن السعر وتفاصيل التوصيل؟')}" target="_blank" rel="noopener">اطلب على واتساب</a>
@@ -154,14 +154,14 @@ AR = {
 
 EN = {
     "title": "Foundation English books, five A4 levels | Mr. Basem Hreaz",
-    "desc": "The foundation series: five printed A4 books, 535 pages in total, from letters to grammar, explained in Arabic with the words in English. Order on WhatsApp.",
+    "desc": "The foundation series: five printed A4 books, from letters to grammar, explained in Arabic with the words in English. Order on WhatsApp.",
     "h1": "Foundation English books — five A4 levels",
     "body": f"""<main id="main">
 <div class="wrap">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/en/">Home</a><span class="sep">/</span><span>Books</span></nav>
   <div class="page-head">
     <h1>Foundation English books — five A4 levels</h1>
-    <p class="lead">Five printed A4 books, one level each, taken in order: letters, then short vowels, then long vowels and digraphs, then sentences, and finally grammar. 535 pages in total, explained in Arabic with the words and sentences in English.</p>
+    <p class="lead">Five printed A4 books, one level each, taken in order: letters, then short vowels, then long vowels and digraphs, then sentences, and finally grammar. Explained in Arabic with the words and sentences in English.</p>
     <div class="page-actions">
       <a class="btn btn-primary" href="{BOOKS}" target="_blank" rel="noopener">Open the books store</a>
       <a class="btn btn-ghost" href="{wa('I would like to order the foundation books (letters / sounds / sentences / grammar). Could you send the price and the delivery details?')}" target="_blank" rel="noopener">Order on WhatsApp</a>
