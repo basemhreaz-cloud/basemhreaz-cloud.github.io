@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-build="b69" lang="ar" dir="rtl" data-theme="light">
+<html data-build="b70" lang="ar" dir="rtl" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -4429,8 +4429,15 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
     var _psec=document.getElementById('practice'); if(_psec)_psec.classList.add('pempty');
     var _ft=document.querySelector('#practice .pfoot'); if(_ft&&!_hasQ)_ft.style.display='none';  /* nothing to practise: no dead "next" */
     return;}
+  /* four questions to a session: the counter names the session, the unit progress sits beside it,
+     and the last question of the session hands the student the next four instead of ending the unit */
+  var SESSION=4;
+  var _from=parseInt(p.get('from')||'0',10); if(!(_from>=0))_from=0; if(_from>=pool.length)_from=0;
+  var sess=pool.slice(_from,_from+SESSION); if(!sess.length)sess=pool.slice(0,SESSION);
+  var _reg0=(window.SAVANT_UNITS||{})[u]||{};
+  var _unitTotal=_reg0.total||0;
   function RQ(i,first){
-  var cur=pool[i];window.__curQ=cur;
+  var cur=sess[i]||pool[_from+i]||pool[0];window.__curQ=cur;
   var BLOCK={'g2t1u5.sleep':['g2t1u5.bed'],'g2t1u5.bed':['g2t1u5.sleep'],
              'g2t1u5.sit':['g2t1u5.chair'],'g2t1u5.chair':['g2t1u5.sit']};
   var ban=BLOCK[cur.img]||[], tg=GRP[cur.img]||'';
@@ -4459,7 +4466,10 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
   kick.textContent=cur.ar?(en()?'Choose the answer':'اختار الإجابة'):(en()?'Choose the right picture':'اختار الصورة الصح');
   qq.textContent=cur.ar||W(cur.ans);
   qq.classList.toggle('en',!cur.ar);
-  cnt.textContent=window.cntTxt(i,pool,['اختيار الصورة','picture choice'],'pool');
+  var _un=(cur&&cur.ord!=null)?cur.ord:(_from+i+1);
+  cnt.textContent=(en()?('Question '+(i+1)+' of '+sess.length):('سؤال '+ad(i+1)+' من '+ad(sess.length)))
+    +(_unitTotal?(en()?(' · unit progress '+_un+' of '+_unitTotal):(' · تقدّم الوحدة '+ad(_un)+' من '+ad(_unitTotal))):'');
+  next.textContent=(i>=sess.length-1)?(en()?'Continue':'كمّل'):(en()?'Next question':'السؤال اللي بعده');
   box.innerHTML='';
   var OK='<svg class="i-ok" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17.5 19 7"/></svg>';
   var NO='<svg class="i-no" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>';
@@ -4493,7 +4503,14 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
   next.onclick=function(){
     var n=i+1;
     if(window.savantFreeLocked&&window.savantFreeLocked(u,n)){location.href='?s=codegate'+(en()?'&lang=en':'');return;}
-    if(n>=pool.length){location.href='?s=result&u='+u+(en()?'&lang=en':'');return;}
+    if(n>=sess.length){
+      /* the four are done: continue with the next four pictures, or with the unit's other questions */
+      if(_from+SESSION<pool.length){
+        location.href='?s=practice&u='+encodeURIComponent(u)+'&from='+(_from+SESSION)+(en()?'&lang=en':'');return;
+      }
+      location.href=(window.savantRunUrl&&window.savantRunUrl(u,0))||('?s=q&u='+encodeURIComponent(u)+'&i=0'+(en()?'&lang=en':''));
+      return;
+    }
     /* every question is already in this page: draw the next one here, no new document, no white screen */
     try{history.pushState(null,'','?s=practice&u='+u+'&i='+n+(en()?'&lang=en':''));}catch(e){}
     RQ(n,false); window.scrollTo(0,0);
@@ -4508,7 +4525,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
   }
   }
   var _i0=parseInt(p.get('i')||'0',10); if(!(_i0>=0))_i0=0;
-  if(_i0>=pool.length&&!(window.savantFreeLocked&&window.savantFreeLocked(u,_i0)))_i0=0;
+  if(_i0>=sess.length&&!(window.savantFreeLocked&&window.savantFreeLocked(u,_i0)))_i0=0;
   RQ(_i0,true);
   window.addEventListener('popstate',function(){
     var _sp=new URLSearchParams(location.search);
