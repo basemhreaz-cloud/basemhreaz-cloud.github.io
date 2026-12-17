@@ -54,6 +54,9 @@ PAGES = {
     "lesson":    {"ar": "/lesson-explanation.html",    "file_ar": "lesson-explanation.html"},
     "his_books": {"ar": "/mr-basem-books.html", "file_ar": "mr-basem-books.html"},
     # ملخص انجليزي cluster: one page per grade, only grades with real material
+    # purchase-intent cluster: prices and buying
+    "buy_prices": {"ar": "/books-prices.html",   "file_ar": "books-prices.html"},
+    "buy_sale":   {"ar": "/books-for-sale.html", "file_ar": "books-for-sale.html"},
     "sum_g1":    {"ar": "/summary-english-g1.html",    "file_ar": "summary-english-g1.html"},
     "sum_g2":    {"ar": "/summary-english-g2.html",    "file_ar": "summary-english-g2.html"},
     "sum_g3":    {"ar": "/summary-english-g3.html",    "file_ar": "summary-english-g3.html"},

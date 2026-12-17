@@ -9,12 +9,14 @@ from platform import PLATFORM_PAGE
 from notes import NOTES, EXPLAIN, KG, PHONICS
 from book_guide import BOOK_GUIDE, FOUNDATION_BOOKS
 from guides import GUIDES
+from buy import PRICES_PAGE, SALE_PAGE
 from summaries import SUMMARY_G1, SUMMARY_G2, SUMMARY_G3, SUMMARY_G4, SUMMARY_G5, SUMMARY_G6
 
 CONTENT = {"home": HOME, "books": BOOKS_PAGE, "platform": PLATFORM_PAGE,
            "notes": NOTES, "explain": EXPLAIN, "kg": KG, "phonics": PHONICS,
            "book_guide": BOOK_GUIDE}
 CONTENT.update(GUIDES)
+CONTENT.update({"buy_prices": PRICES_PAGE, "buy_sale": SALE_PAGE})
 CONTENT.update({"sum_g1": SUMMARY_G1, "sum_g2": SUMMARY_G2, "sum_g3": SUMMARY_G3,
                 "sum_g4": SUMMARY_G4, "sum_g5": SUMMARY_G5, "sum_g6": SUMMARY_G6})
 OUT = os.path.dirname(os.path.abspath(__file__))
@@ -526,7 +528,7 @@ if __name__ == "__main__":
         for lang in ("ar", "en"):
             p, n = build_page(lang, page)
             print(f"{p.replace(OUT + '/', ''):24} {n:>7} bytes")
-    for page in ("notes", "explain", "kg", "phonics", "book_guide", "sum_g1", "sum_g2", "sum_g3", "sum_g4", "sum_g5", "sum_g6"):
+    for page in ("notes", "explain", "kg", "phonics", "book_guide", "buy_prices", "buy_sale", "sum_g1", "sum_g2", "sum_g3", "sum_g4", "sum_g5", "sum_g6"):
         p, n = build_page("ar", page)
         print(f"{p.replace(OUT + '/', ''):24} {n:>7} bytes")
     for page in GUIDES:

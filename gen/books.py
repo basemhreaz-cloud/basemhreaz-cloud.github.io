@@ -114,6 +114,7 @@ AR = {
       {cards(BOOKS_AR, 'ar')}
     </div>
     <p class="sub" style="margin-top:14px">الشحن مجاني عند طلب أكتر من ٣ كتب أو المجموعة الكاملة.</p>
+    <p style="margin-top:10px"><a class="link" href="/books-prices.html">اسعار الكتب بالتفصيل</a> · <a class="link" href="/books-for-sale.html">كتب انجليزي للبيع</a></p>
   </div>
 </section>
 

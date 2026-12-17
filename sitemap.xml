@@ -19,6 +19,18 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://basemhreaz-cloud.github.io/books-for-sale.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://basemhreaz-cloud.github.io/books-prices.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://basemhreaz-cloud.github.io/books.html</loc>
     <lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="ar" href="https://basemhreaz-cloud.github.io/books.html"/>
@@ -409,6 +421,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://basemhreaz-cloud.github.io/platform/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://basemhreaz-cloud.github.io/primary-english.html</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
@@ -470,7 +488,7 @@
   </url>
   <url>
     <loc>https://basemhreaz-cloud.github.io/en/platform.html</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
