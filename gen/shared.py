@@ -52,7 +52,8 @@ PAGES = {
     "primary":   {"ar": "/primary-english.html",       "file_ar": "primary-english.html"},
     "practice":  {"ar": "/primary-practice.html",      "file_ar": "primary-practice.html"},
     "lesson":    {"ar": "/lesson-explanation.html",    "file_ar": "lesson-explanation.html"},
-    "his_books": {"ar": "/mr-basem-books.html", "file_ar": "mr-basem-books.html"},
+    # this page restates the books page, so it canonicals to it (as it does live)
+    "his_books": {"ar": "/mr-basem-books.html", "file_ar": "mr-basem-books.html", "canon": "/books.html"},
 }
 
 NAV = {
@@ -204,8 +205,8 @@ EXTRA_HEAD = {
 
 def head(lang, page, title, desc, jsonld, extra=""):
     p = PAGES[page]
-    canon = BASE + p[lang]
-    ar_url = BASE + p["ar"]
+    canon = BASE + p.get("canon", p[lang])
+    ar_url = BASE + p.get("canon", p["ar"])
     en_url = (BASE + p["en"]) if "en" in p else None
     alts = f'<link rel="alternate" hreflang="ar" href="{ar_url}">\n'
     if en_url:

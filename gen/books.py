@@ -64,15 +64,15 @@ def cards(rows, lang):
 
 
 AR = {
-    "title": "كتب تأسيس إنجليزي للأطفال | سلسلة مستر باسم حريز",
-    "desc": "كتب تأسيس إنجليزي للأطفال من مستر باسم حريز: ٣ كتب مطبوعة بالترتيب — الحروف، بعدها الأصوات، بعدها الجمل — من KG لحد الابتدائي. الطلب على واتساب.",
-    "h1": "كتب مستر باسم حريز",
+    "title": "كتب تأسيس إنجليزي B5 للأطفال من ٣ لـ ٦ سنين | مستر باسم حريز",
+    "desc": "نسخة B5 المطبوعة من سلسلة تأسيس إنجليزي: ٣ كتب — الحروف، الأصوات، الجمل — من ٣ لـ ٦ سنين. والسلسلة الكاملة خمس كتب A4 من الحروف للقواعد. الطلب على واتساب.",
+    "h1": "كتب تأسيس إنجليزي — نسخة B5",
     "body": f"""<main id="main">
 <div class="wrap">
   <nav class="crumbs" aria-label="مسار الصفحة"><a href="/">الرئيسية</a><span class="sep">/</span><span>كتب تأسيس إنجليزي للأطفال</span></nav>
   <div class="page-head">
-    <h1>كتب تأسيس إنجليزي للأطفال</h1>
-    <p class="lead">كتب مستر باسم: تلات كتب مطبوعة بتوصل الطالب من أول حرف لأول جملة، بالترتيب: الحروف، بعدها الأصوات، بعدها الجمل. كل كتاب بيبني على اللي قبله من غير ما يعيد نفس الحاجة.</p>
+    <h1>كتب تأسيس إنجليزي B5 للأطفال (٣–٦ سنين)</h1>
+    <p class="lead">دي نسخة B5 المطبوعة من سلسلة تأسيس إنجليزي: تلات كتب بتوصل الطفل من أول حرف لأول جملة، بالترتيب: الحروف، بعدها الأصوات، بعدها الجمل. للمرحلة الأولى من ٣ لـ ٦ سنين، وكل كتاب بيبني على اللي قبله. والسلسلة الكاملة خمس كتب A4، من الحروف للقواعد.</p>
     <div class="page-actions">
       <a class="btn btn-primary" href="{BOOKS}" target="_blank" rel="noopener">افتح متجر الكتب</a>
       <a class="btn btn-ghost" href="{wa('عايز أطلب كتب التأسيس (الحروف / الأصوات / الجمل). ممكن السعر وتفاصيل التوصيل؟')}" target="_blank" rel="noopener">اطلب على واتساب</a>
@@ -84,6 +84,16 @@ AR = {
   <div class="wrap">
     <div class="books">
       {cards(BOOKS_AR, 'ar')}
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head"><span class="kicker">السلسلة الكاملة</span><h2>دي نسخة B5 — والسلسلة الكاملة خمس كتب A4</h2></div>
+    <p>التلات كتب اللي فوق هي النسخة المطبوعة بمقاس B5، للمرحلة الأولى من ٣ لـ ٦ سنين. السلسلة الكاملة خمس كتب بمقاس A4، من الحروف للقواعد، وكل مستوى فيه صفحاته وتفاصيله.</p>
+    <div class="next-link">
+      <a class="btn btn-primary" href="/foundation-book-guide.html">كتاب إنجليزي للتأسيس: الخمس كتب</a>
     </div>
   </div>
 </section>
@@ -125,15 +135,15 @@ AR = {
 }
 
 EN = {
-    "title": "Foundation English books for kids | Mr. Basem Hreaz",
-    "desc": "Foundation English books by Mr. Basem Hreaz: three printed books in order, letters, then sounds, then sentences, from KG through primary. Order on WhatsApp.",
-    "h1": "Books by Mr. Basem Hreaz",
+    "title": "Foundation English books, B5 edition, ages 3-6 | Mr. Basem Hreaz",
+    "desc": "The B5 printed edition of the foundation series: three books, letters then sounds then sentences, for ages 3-6. The full series is five A4 books, letters to grammar. Order on WhatsApp.",
+    "h1": "Foundation English books — B5 edition",
     "body": f"""<main id="main">
 <div class="wrap">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/en/">Home</a><span class="sep">/</span><span>Books</span></nav>
   <div class="page-head">
-    <h1>Books by Mr. Basem Hreaz</h1>
-    <p class="lead">Three printed books that take a student from the first letter to the first sentence, in order: letters, then sounds, then sentences. Each book starts where the last one ended, without repeating the same ground.</p>
+    <h1>Foundation English books — B5 edition</h1>
+    <p class="lead">This is the B5 printed edition: three books that take a child from the first letter to the first sentence, in order, for ages 3-6. The full series is five A4 books, from letters to grammar.</p>
     <div class="page-actions">
       <a class="btn btn-primary" href="{BOOKS}" target="_blank" rel="noopener">Open the books store</a>
       <a class="btn btn-ghost" href="{wa('I would like to order the foundation books (letters / sounds / sentences). Could you send the price and the delivery details?')}" target="_blank" rel="noopener">Order on WhatsApp</a>
@@ -145,6 +155,16 @@ EN = {
   <div class="wrap">
     <div class="books">
       {cards(BOOKS_EN, 'en')}
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head"><span class="kicker">The full series</span><h2>This is the B5 edition — the full series is five A4 books</h2></div>
+    <p>The three books above are the printed B5 edition for ages 3-6. The full series is five A4 books, from letters to grammar, each with its own pages and details.</p>
+    <div class="next-link">
+      <a class="btn btn-primary" href="/foundation-book-guide.html" hreflang="ar" lang="ar">كتاب إنجليزي للتأسيس — the five-book series (in Arabic)</a>
     </div>
   </div>
 </section>
