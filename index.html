@@ -1331,6 +1331,7 @@ html[dir="rtl"] #q .pback svg{transform:scaleX(-1)}
 <body>
 <section id="public-home" dir="rtl" lang="ar">
 <style>
+body:has(.screen.on:not(#signin)) #public-home{display:none}
 #public-home{background:var(--bg,#FBF7F1);color:var(--ink,#1A1245);font-family:PlexAr,system-ui,sans-serif;padding:22px 16px 34px;border-bottom:1px solid var(--line,#E7DFD2)}
 #public-home .ph-wrap{max-width:1060px;margin:0 auto}
 #public-home .ph-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:26px}
