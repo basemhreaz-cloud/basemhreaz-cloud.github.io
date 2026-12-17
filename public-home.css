@@ -23,3 +23,6 @@ body:has(.screen.on:not(#signin)) #public-home{display:none!important}
 #public-home .ph-btn.ghost{background:transparent!important;color:var(--brand,#4B2A8C)!important}
 #public-home .ph-more{font-size:15px!important;line-height:1.9!important;color:#4A4166!important;margin:0!important;display:block!important}
 #public-home .ph-more a{color:var(--brand,#4B2A8C)!important;font-weight:600!important;text-decoration:none!important}
+
+#public-home .ph-cta .ph-btn{flex:0 0 auto!important;position:relative!important;z-index:2!important}
+#public-home .ph-cta{gap:12px!important}

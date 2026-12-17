@@ -176,7 +176,8 @@ def _page(key):
     <div class="sec-head"><span class="kicker">كمان</span><h2>صفحات تانية تفيدك</h2></div>
     <p>{other_links}</p>
     <p><a class="btn btn-ghost" href="/explanation.html">شرح الإنجليزي من الأول</a>
-       <a class="btn btn-ghost" href="/lesson-explanation.html">شرح الدرس خطوة خطوة</a></p>
+       <a class="btn btn-ghost" href="/lesson-explanation.html">شرح الدرس خطوة خطوة</a>
+       <a class="btn btn-ghost" href="/platform.html">منصة انجليزي اونلاين</a></p>
   </div>
 </section>
 """}}

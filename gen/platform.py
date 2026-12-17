@@ -58,14 +58,14 @@ def steps(lang):
 
 
 AR = {
-    "title": "منصة إنجليزي أونلاين | شرح واختبارات مع مستر باسم حريز",
-    "desc": "شرح إنجليزي للأطفال على منصة مستر باسم حريز: إنجليزي كي جي والابتدائي والإعدادي على المنهج المصري، تأسيس من الصفر، تدريب واختبارات بتصحيح فوري، ومكتبة فيديو.",
-    "h1": "المنصة التعليمية",
+    "title": "منصة انجليزي أونلاين: شرح انجليزي واختبارات انجليزي لكل صف | مستر باسم حريز",
+    "desc": "منصة انجليزي اونلاين لمستر باسم حريز: شرح انجليزي لكل وحدة على منهج كي جي والابتدائي والإعدادي، اختبارات انجليزي بتصحيح فوري، وتأسيس من الصفر.",
+    "h1": "منصة انجليزي اونلاين — شرح واختبارات",
     "body": f"""<main id="main">
 <div class="wrap">
-  <nav class="crumbs" aria-label="مسار الصفحة"><a href="/">الرئيسية</a><span class="sep">/</span><span>المنصة التعليمية</span></nav>
+  <nav class="crumbs" aria-label="مسار الصفحة"><a href="/">الرئيسية</a><span class="sep">/</span><span>منصة انجليزي اونلاين</span></nav>
   <div class="page-head">
-    <h1>المنصة التعليمية</h1>
+    <h1>منصة انجليزي اونلاين — شرح واختبارات</h1>
     <p class="lead">المنصة شغالة على الموبايل والكمبيوتر: شرح ومراجعة واختبار لكل وحدة، بتصحيح فوري. افتحها من غير ما تنزّل حاجة، وفيها جزء مفتوح تجربه قبل الكود، ولو حابب تبدأ بالكتب المطبوعة فيه <a href="/books.html">صفحة الكتب</a>، أو كلّمني على <a href="https://wa.me/201156176205" target="_blank" rel="noopener">واتساب<span class="sr-only"> (يفتح في تبويب جديد)</span></a>.</p>
     <p class="lead">تعلّم إنجليزي أونلاين مع مستر باسم حريز: من KG١ لإعدادي على المنهج المصري، تأسيس من الصفر، ومسار للكبار. شرح واضح، تدريب بتصحيح فوري، واختبارات تعرف منها مستواك.</p>
     <div class="page-actions">
@@ -83,6 +83,31 @@ AR = {
     </div>
     <div class="features">
       {features('ar')}
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">لكل صف</span>
+      <h2>اللي جواه على المنصة، صف صف</h2>
+      <p class="lead">كل صف ليه وحداته وأسئلته. الأرقام اللي تحت هي عدد الوحدات المفتوحة على المنصة دلوقتي، والملخصات اللي جنبها بتراجع منها قبل الامتحان.</p>
+    </div>
+    <div class="table-wrap">
+    <table class="tbl">
+      <thead><tr><th>الصف</th><th>اللي جواه</th><th>الوحدات</th><th>الملخص</th></tr></thead>
+      <tbody>
+        <tr><td data-label="الصف"><b>كي جي</b></td><td data-label="اللي جواه">حروف وأصوات وكلمات أولى، وتمهيد قبل القراءة</td><td data-label="الوحدات">مسار تأسيس</td><td data-label="الملخص"><a class="link" href="/kg.html">صفحة الكي جي</a></td></tr>
+        <tr><td data-label="الصف"><b>أولى ابتدائي</b></td><td data-label="اللي جواه">شرح كل وحدة وتمارين عليها، والقراءة من الحروف</td><td data-label="الوحدات">١٢</td><td data-label="الملخص"><a class="link" href="/summary-english-g1.html">ملخص أولى</a></td></tr>
+        <tr><td data-label="الصف"><b>تانية ابتدائي</b></td><td data-label="اللي جواه">شرح وتمارين، والقراءة والجمع وأصوات الحروف</td><td data-label="الوحدات">١٢</td><td data-label="الملخص"><a class="link" href="/summary-english-g2.html">ملخص تانية</a></td></tr>
+        <tr><td data-label="الصف"><b>تالتة ابتدائي</b></td><td data-label="اللي جواه">شرح وتمارين، والماضي البسيط والقراءة</td><td data-label="الوحدات">١٢</td><td data-label="الملخص"><a class="link" href="/summary-english-g3.html">ملخص تالتة</a></td></tr>
+        <tr><td data-label="الصف"><b>رابعة ابتدائي</b></td><td data-label="اللي جواه">شرح وتمارين، والقواعد من المضارع للصفات</td><td data-label="الوحدات">٦</td><td data-label="الملخص"><a class="link" href="/summary-english-g4.html">ملخص رابعة</a></td></tr>
+        <tr><td data-label="الصف"><b>خامسة ابتدائي</b></td><td data-label="اللي جواه">شرح وتمارين، وقواعد المقارنة والأفعال المساعدة</td><td data-label="الوحدات">٥</td><td data-label="الملخص"><a class="link" href="/summary-english-g5.html">ملخص خامسة</a></td></tr>
+        <tr><td data-label="الصف"><b>سادسة ابتدائي</b></td><td data-label="اللي جواه">شرح وتمارين، والمضارع التام والشرط الأول</td><td data-label="الوحدات">٥</td><td data-label="الملخص"><a class="link" href="/summary-english-g6.html">ملخص سادسة</a></td></tr>
+        <tr><td data-label="الصف"><b>إعدادي وثانوي</b></td><td data-label="اللي جواه">قواعد وقراءة وكتابة، وأسئلة على شكل الامتحان</td><td data-label="الوحدات">بالمنهج</td><td data-label="الملخص"><a class="link" href="/explanation.html">شرح من الأول</a></td></tr>
+      </tbody>
+    </table>
     </div>
   </div>
 </section>
@@ -117,6 +142,18 @@ AR = {
         <li><span>كبار</span><strong>مسار بيبدأ من الأساس وبسرعة تناسبك.</strong></li>
       </ul>
     </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head"><span class="kicker">الدخول</span><h2>إزاي الطالب يدخل</h2></div>
+    <ol>
+      <li>افتح <a href="/">الصفحة الرئيسية</a>، وادخل على حسابك لو عندك واحد.</li>
+      <li>لو أول مرة، اختار صفك من داخل المنصة، وابدأ من أول وحدة في المنهج.</li>
+      <li>كل وحدة فيها الشرح والأسئلة، والتصحيح فوري، فتعرف غلطك قبل ما تقفل.</li>
+      <li>مش عارف تبدأ منين؟ ابعت على واتساب وحدد الصف والمستوى، وهنقولك نقطة البداية.</li>
+    </ol>
   </div>
 </section>
 
