@@ -484,7 +484,7 @@ def llms():
     """
     books = []
     for label, title, sub, bullets, meta, cover, link, price in BOOKS_AR:
-        books.append(f"- {title} ({sub}) — level {label[-1]} — {price} EGP — {BASE}{BOOKS}{link}")
+        books.append(f"- {title} ({sub}) — level {label[-1]} — {price} EGP — {BOOKS}{link}")
     txt = f"""# مستر باسم حريز — ENGLISH SAVANT
 
 > English-language foundation books and a learning platform for Egyptian

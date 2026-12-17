@@ -17,11 +17,11 @@ long vowels and digraphs, sentences, then grammar. Prices are per level in
 Egyptian pounds, and shipping is free on orders of more than three books or the
 full set.
 
-- حروف اللغة الإنجليزية (Letters A-Z) — level 1 — 100 EGP — https://basemhreaz-cloud.github.iohttps://basemhreaz-cloud.github.io/foundation-books/foundation.html
-- أصوات الحروف القصيرة (Short Vowels) — level 2 — 120 EGP — https://basemhreaz-cloud.github.iohttps://basemhreaz-cloud.github.io/foundation-books/foundation.html
-- الأصوات الطويلة والتراكيب (Long Vowels & Digraphs) — level 3 — 120 EGP — https://basemhreaz-cloud.github.iohttps://basemhreaz-cloud.github.io/foundation-books/foundation.html
-- من الكلمة للجملة (My First Sentences) — level 4 — 100 EGP — https://basemhreaz-cloud.github.iohttps://basemhreaz-cloud.github.io/foundation-books/foundation.html
-- قواعد الإنجليزي من الأول (Grammar from the Start) — level 5 — 100 EGP — https://basemhreaz-cloud.github.iohttps://basemhreaz-cloud.github.io/foundation-books/foundation.html
+- حروف اللغة الإنجليزية (Letters A-Z) — level 1 — 100 EGP — https://basemhreaz-cloud.github.io/foundation-books/foundation.html
+- أصوات الحروف القصيرة (Short Vowels) — level 2 — 120 EGP — https://basemhreaz-cloud.github.io/foundation-books/foundation.html
+- الأصوات الطويلة والتراكيب (Long Vowels & Digraphs) — level 3 — 120 EGP — https://basemhreaz-cloud.github.io/foundation-books/foundation.html
+- من الكلمة للجملة (My First Sentences) — level 4 — 100 EGP — https://basemhreaz-cloud.github.io/foundation-books/foundation.html
+- قواعد الإنجليزي من الأول (Grammar from the Start) — level 5 — 100 EGP — https://basemhreaz-cloud.github.io/foundation-books/foundation.html
 
 - Books page with samples: https://basemhreaz-cloud.github.io/books.html
 - Prices: https://basemhreaz-cloud.github.io/books-prices.html
