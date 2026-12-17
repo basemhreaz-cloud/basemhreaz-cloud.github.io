@@ -60,6 +60,10 @@ BOOKS_EN = [
 ]
 
 
+SHIP_AR = "الشحن مجاني عند طلب أكتر من ٣ كتب أو المجموعة الكاملة."
+SHIP_EN = "Free shipping on orders of more than 3 books or the full set."
+
+
 def cards(rows, lang):
     out = []
     for label, title, sub, bullets, meta, cover, link, price in rows:
@@ -67,9 +71,9 @@ def cards(rows, lang):
         detail = "تفاصيل الكتاب" if lang == "ar" else "Book details"
         alt = (f"غلاف كتاب إنجليزي للتأسيس — المستوى {label[-1]}: {title}" if lang == "ar"
                else f"Foundation English book cover — level {label[-1]}: {title}")
-        order = (f"عايز أطلب المستوى {label[-1]} — {title}، {price} جنيه."
+        order = (f"عايز أطلب المستوى {label[-1]} — {title}، {price} جنيه. " + SHIP_AR
                  if lang == "ar" else
-                 f"I would like to order level {label[-1]} — {title}, EGP {price}.")
+                 f"I would like to order level {label[-1]} — {title}, EGP {price}. " + SHIP_EN)
         order_label = "اطلب على واتساب" if lang == "ar" else "Order on WhatsApp"
         out.append(f"""<article class="book">
         <div class="book-media"><img src="/assets/{cover}" alt="{alt}" width="186" height="262" loading="lazy" decoding="async"></div>
@@ -109,6 +113,7 @@ AR = {
     <div class="books">
       {cards(BOOKS_AR, 'ar')}
     </div>
+    <p class="sub" style="margin-top:14px">الشحن مجاني عند طلب أكتر من ٣ كتب أو المجموعة الكاملة.</p>
   </div>
 </section>
 
@@ -180,6 +185,7 @@ EN = {
     <div class="books">
       {cards(BOOKS_EN, 'en')}
     </div>
+    <p class="sub" style="margin-top:14px">Free shipping on orders of more than 3 books or the full set.</p>
   </div>
 </section>
 

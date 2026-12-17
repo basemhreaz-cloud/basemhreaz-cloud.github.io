@@ -69,7 +69,7 @@ def _card(b):
           <ul>{lis}</ul>
           <p class="meta">مقاس A4</p>
           <p style="font-size:18px;font-weight:700;margin-top:12px">{price} ج.م</p>
-          <a class="btn btn-ghost btn-sm" href="{wa(f"عايز أطلب المستوى {label[-1]} — {ar}، {price} جنيه.")}" target="_blank" rel="noopener">اطلب على واتساب</a>
+          <a class="btn btn-ghost btn-sm" href="{wa(f"عايز أطلب المستوى {label[-1]} — {ar}، {price} جنيه. الشحن مجاني عند طلب أكتر من ٣ كتب أو المجموعة الكاملة.")}" target="_blank" rel="noopener">اطلب على واتساب</a>
           <p class="sub">{who}</p>
           <p class="sub">{done}</p>
         </div>
@@ -106,6 +106,7 @@ BOOK_GUIDE = {"ar": {
     <div class="books">
 {_CARDS}
     </div>
+    <p class="sub" style="margin-top:14px">الشحن مجاني عند طلب أكتر من ٣ كتب أو المجموعة الكاملة.</p>
   </div>
 </section>
 
