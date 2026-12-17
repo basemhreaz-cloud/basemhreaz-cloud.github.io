@@ -242,7 +242,7 @@
       if(!sbSess()){ if(sc0 !== 'signin' && sc0 !== 'admin'){ location.replace(urlFor('signin')); } return; }
       if(sc0 === 'signin' || sc0 === 'admin') return;
       syncAccount().then(function(p){
-        if(p && !p.grade && sc0 !== 'onboard' && sc0 !== 'codegate'){ location.replace(urlFor('onboard')); }
+        if(p && !p.grade && sc0 !== 'onboard' && sc0 !== 'codegate' && sc0 !== 'code'){ location.replace(urlFor('onboard')); }
       });
     }catch(e){}
   })();
