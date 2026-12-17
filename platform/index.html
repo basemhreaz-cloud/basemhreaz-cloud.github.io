@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-build="b71" lang="ar" dir="rtl" data-theme="light">
+<html data-build="b72" lang="ar" dir="rtl" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -4471,8 +4471,9 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
     var _ix=cur?_all.indexOf(cur):-1;
     return (_ix>=0?_ix+1:(_from+i+1));
   })();
+  var _allN=Q.filter(function(x){return x.u===u;}).length;
   cnt.textContent=(en()?('Question '+(i+1)+' of '+sess.length):('سؤال '+ad(i+1)+' من '+ad(sess.length)))
-    +(_unitTotal?(en()?(' · unit progress '+_un+' of '+_unitTotal):(' · تقدّم الوحدة '+ad(_un)+' من '+ad(_unitTotal))):'');
+    +((_allN>sess.length)?(en()?(' · unit progress '+_un+' of '+_allN):(' · تقدّم الوحدة '+ad(_un)+' من '+ad(_allN))):'');
   next.textContent=(i>=sess.length-1)?(en()?'Continue':'كمّل'):(en()?'Next question':'السؤال اللي بعده');
   box.innerHTML='';
   var OK='<svg class="i-ok" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17.5 19 7"/></svg>';
