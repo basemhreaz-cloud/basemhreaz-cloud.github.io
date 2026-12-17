@@ -8,27 +8,27 @@ BOOKS_AR = [
      ["كل حرف من A لـ Z: شكله، صوته، وإزاي يتكتب.",
       "تتبّع وكتابة وأنشطة لكل حرف.",
       "مراجعة بعد كل مجموعة حروف، وامتحانات في آخر الكتاب."],
-     "مقاس A4", "foundation-book-letters.webp", "foundation.html"),
+     "مقاس A4", "foundation-book-letters.webp", "foundation.html", "100"),
     ("LEVEL 2", "أصوات الحروف القصيرة", "Short Vowels",
      ["الحركات القصيرة a e i o u، واحدة واحدة.",
       "الدمج بين الحروف وتكوين كلمات من تلات حروف.",
       "كلمات محفوظة لكل صوت، مع صور وتمارين."],
-     "مقاس A4", "foundation-book-short-vowels.webp", "foundation.html"),
+     "مقاس A4", "foundation-book-short-vowels.webp", "foundation.html", "120"),
     ("LEVEL 3", "الأصوات الطويلة والتراكيب", "Long Vowels & Digraphs",
      ["المدود الطويلة والتراكيب زي ee و oa و ai.",
       "sh و ch و th، والدمج بينها وبين الحركات.",
       "قراءة كلمات أطول وجمل قصيرة."],
-     "مقاس A4", "foundation-book-long-vowels.webp", "foundation.html"),
+     "مقاس A4", "foundation-book-long-vowels.webp", "foundation.html", "120"),
     ("LEVEL 4", "من الكلمة للجملة", "My First Sentences",
      ["الطفل يكوّن جملة كاملة من الكلمات اللي اتعلمها.",
       "المضارع البسيط خطوة خطوة: الإثبات، وبعده النفي.",
       "تدريبات على كل قاعدة، ومعاها صور."],
-     "مقاس A4", "foundation-book-sentences.webp", "foundation.html"),
+     "مقاس A4", "foundation-book-sentences.webp", "foundation.html", "100"),
     ("LEVEL 5", "قواعد الإنجليزي من الأول", "Grammar from the Start",
      ["قواعد الأساسيات مرتبة، وحدة ورا وحدة.",
       "شرح بالعربي وأمثلة بالإنجليزي.",
       "تدريب على كل قاعدة قبل اللي بعدها."],
-     "مقاس A4", "foundation-book-grammar.webp", "foundation.html"),
+     "مقاس A4", "foundation-book-grammar.webp", "foundation.html", "100"),
 ]
 
 BOOKS_EN = [
@@ -36,37 +36,41 @@ BOOKS_EN = [
      ["Every letter from A to Z: shape, sound, handwriting.",
       "Tracing, writing and activities for each letter.",
       "A review after each letter group, exams at the end."],
-     "A4 format", "foundation-book-letters.webp", "foundation.html"),
+     "A4 format", "foundation-book-letters.webp", "foundation.html", "100"),
     ("LEVEL 2", "Short vowel sounds", "Short Vowels",
      ["The short vowels a e i o u, one by one.",
       "Blending letters into short words.",
       "Words to memorise for each sound, with pictures and exercises."],
-     "A4 format", "foundation-book-short-vowels.webp", "foundation.html"),
+     "A4 format", "foundation-book-short-vowels.webp", "foundation.html", "120"),
     ("LEVEL 3", "Long vowels and digraphs", "Long Vowels & Digraphs",
      ["Long vowels and digraphs such as ee, oa, ai.",
       "sh, ch, th and blending them with vowels.",
       "Reading longer words and short sentences."],
-     "A4 format", "foundation-book-long-vowels.webp", "foundation.html"),
+     "A4 format", "foundation-book-long-vowels.webp", "foundation.html", "120"),
     ("LEVEL 4", "From word to sentence", "My First Sentences",
      ["The child builds a full sentence from the words learned.",
       "The simple present, step by step: affirmative, then negative.",
       "Practice on every rule, with pictures."],
-     "A4 format", "foundation-book-sentences.webp", "foundation.html"),
+     "A4 format", "foundation-book-sentences.webp", "foundation.html", "100"),
     ("LEVEL 5", "Grammar from the start", "Grammar from the Start",
      ["The grammar basics, unit by unit.",
       "Explained in Arabic with English examples.",
       "Practice on each rule before the next."],
-     "A4 format", "foundation-book-grammar.webp", "foundation.html"),
+     "A4 format", "foundation-book-grammar.webp", "foundation.html", "100"),
 ]
 
 
 def cards(rows, lang):
     out = []
-    for label, title, sub, bullets, meta, cover, link in rows:
+    for label, title, sub, bullets, meta, cover, link, price in rows:
         lis = "".join(f"<li>{b}</li>" for b in bullets)
         detail = "تفاصيل الكتاب" if lang == "ar" else "Book details"
         alt = (f"غلاف كتاب إنجليزي للتأسيس — المستوى {label[-1]}: {title}" if lang == "ar"
                else f"Foundation English book cover — level {label[-1]}: {title}")
+        order = (f"عايز أطلب المستوى {label[-1]} — {title}، {price} جنيه شامل الشحن."
+                 if lang == "ar" else
+                 f"I would like to order level {label[-1]} — {title}, EGP {price} including shipping.")
+        order_label = "اطلب على واتساب" if lang == "ar" else "Order on WhatsApp"
         out.append(f"""<article class="book">
         <div class="book-media"><img src="/assets/{cover}" alt="{alt}" width="186" height="262" loading="lazy" decoding="async"></div>
         <div class="book-body">
@@ -75,6 +79,8 @@ def cards(rows, lang):
           <p class="sub">{sub}</p>
           <ul>{lis}</ul>
           <p class="meta">{meta}</p>
+          <p style="font-size:18px;font-weight:700;margin-top:12px">{price} ج.م <span style="font-size:12px;font-weight:400;color:var(--ink-2)">شامل الشحن</span></p>
+          <a class="btn btn-ghost btn-sm" href="{wa(order)}" target="_blank" rel="noopener">{order_label}</a>
           <a class="link" href="{BOOKS}{link}">{detail}</a>
         </div>
       </article>""")
@@ -93,7 +99,7 @@ AR = {
     <p class="lead">خمس كتب مطبوعة بمقاس A4، كل كتاب مستوى، والطفل بيمشي فيهم بالترتيب: الحروف، بعدها الأصوات القصيرة، بعدها الأصوات الطويلة والتراكيب، بعدها الجمل، وفي الآخر القواعد. الشرح بالعربي والكلمات والجمل بالإنجليزي.</p>
     <div class="page-actions">
       <a class="btn btn-primary" href="{BOOKS}" target="_blank" rel="noopener">افتح متجر الكتب</a>
-      <a class="btn btn-ghost" href="{wa('عايز أطلب كتب التأسيس (الحروف / الأصوات / الجمل / القواعد). ممكن السعر وتفاصيل التوصيل؟')}" target="_blank" rel="noopener">اطلب على واتساب</a>
+      <a class="btn btn-ghost" href="{wa('عايز أطلب كتب التأسيس (الحروف / الأصوات / الجمل / القواعد). ممكن تفاصيل التوصيل؟')}" target="_blank" rel="noopener">اطلب على واتساب</a>
     </div>
   </div>
 </div>
@@ -129,7 +135,7 @@ AR = {
       <ul class="facts">
         <li><span>١</span><strong>اختار المستوى اللي طفلك محتاجه، أو خد السلسلة كلها.</strong></li>
         <li><span>٢</span><strong>دوس «اطلب على واتساب» وهتفتح رسالة مكتوبة فيها اسم السلسلة، زوّد اسم المستوى اللي عايزه وابعت.</strong></li>
-        <li><span>٣</span><strong>بنرد عليك بالسعر وتفاصيل التوصيل، وبعد موافقتك بنأكد الطلب.</strong></li>
+        <li><span>٣</span><strong>السعر مكتوب على كارت كل كتاب وشامل الشحن، وبنأكد الطلب على واتساب.</strong></li>
         <li><span>٤</span><strong>مش عارف تبدأ بأنهي مستوى؟ ابعت سن الطفل وهو بيعرف إيه، ونقولك الكتاب المناسب.</strong></li>
       </ul>
     </div>
@@ -200,7 +206,7 @@ EN = {
       <ul class="facts">
         <li><span>1</span><strong>Pick the level your child needs, or take the whole series.</strong></li>
         <li><span>2</span><strong>Tap “Order on WhatsApp” and a message opens with the series name.</strong></li>
-        <li><span>3</span><strong>We reply with the price and delivery details, and confirm once you agree.</strong></li>
+        <li><span>3</span><strong>Every card shows its price, shipping included, and we confirm the order on WhatsApp.</strong></li>
         <li><span>4</span><strong>Not sure which level to start with? Send the child's age and what they already know.</strong></li>
       </ul>
     </div>

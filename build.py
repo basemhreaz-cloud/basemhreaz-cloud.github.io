@@ -189,6 +189,11 @@ def books_list(lang):
             "alternateName": r[2],
             "url": BOOKS + r[6],
             "image": BASE + "/assets/" + r[5],
+            "offers": {"@type": "Offer",
+                       "price": r[7],
+                       "priceCurrency": "EGP",
+                       "availability": "https://schema.org/InStock",
+                       "url": BOOKS + r[6]},
             "bookFormat": "https://schema.org/Paperback",
             "inLanguage": "ar" if lang == "ar" else "en",
             "author": {"@id": BASE + "/#person"},
@@ -205,7 +210,7 @@ def foundation_books_list():
     """Book schema for the five printed levels, as the store states them."""
     items = []
     for i, b in enumerate(FOUNDATION_BOOKS, 1):
-        img, label, ar, en = b[0], b[1], b[2], b[3]
+        img, label, ar, en, price = b[0], b[1], b[2], b[3], b[7]
         items.append({"@type": "ListItem", "position": i, "item": {
             "@type": "Book",
             "name": ar,
@@ -214,6 +219,11 @@ def foundation_books_list():
             "inLanguage": "ar",
             "image": BASE + "/assets/" + img,
             "url": BOOKS + "foundation.html",
+            "offers": {"@type": "Offer",
+                       "price": price,
+                       "priceCurrency": "EGP",
+                       "availability": "https://schema.org/InStock",
+                       "url": BOOKS + "foundation.html"},
             "author": {"@id": BASE + "/#person"},
             "publisher": {"@id": BASE + "/#organization"},
         }})
