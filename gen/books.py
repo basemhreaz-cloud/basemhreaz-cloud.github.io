@@ -67,9 +67,9 @@ def cards(rows, lang):
         detail = "تفاصيل الكتاب" if lang == "ar" else "Book details"
         alt = (f"غلاف كتاب إنجليزي للتأسيس — المستوى {label[-1]}: {title}" if lang == "ar"
                else f"Foundation English book cover — level {label[-1]}: {title}")
-        order = (f"عايز أطلب المستوى {label[-1]} — {title}، {price} جنيه شامل الشحن."
+        order = (f"عايز أطلب المستوى {label[-1]} — {title}، {price} جنيه."
                  if lang == "ar" else
-                 f"I would like to order level {label[-1]} — {title}, EGP {price} including shipping.")
+                 f"I would like to order level {label[-1]} — {title}, EGP {price}.")
         order_label = "اطلب على واتساب" if lang == "ar" else "Order on WhatsApp"
         out.append(f"""<article class="book">
         <div class="book-media"><img src="/assets/{cover}" alt="{alt}" width="186" height="262" loading="lazy" decoding="async"></div>
@@ -79,7 +79,7 @@ def cards(rows, lang):
           <p class="sub">{sub}</p>
           <ul>{lis}</ul>
           <p class="meta">{meta}</p>
-          <p style="font-size:18px;font-weight:700;margin-top:12px">{price} ج.م <span style="font-size:12px;font-weight:400;color:var(--ink-2)">شامل الشحن</span></p>
+          <p style="font-size:18px;font-weight:700;margin-top:12px">{price} ج.م</p>
           <a class="btn btn-ghost btn-sm" href="{wa(order)}" target="_blank" rel="noopener">{order_label}</a>
           <a class="link" href="{BOOKS}{link}">{detail}</a>
         </div>
@@ -135,7 +135,7 @@ AR = {
       <ul class="facts">
         <li><span>١</span><strong>اختار المستوى اللي طفلك محتاجه، أو خد السلسلة كلها.</strong></li>
         <li><span>٢</span><strong>دوس «اطلب على واتساب» وهتفتح رسالة مكتوبة فيها اسم السلسلة، زوّد اسم المستوى اللي عايزه وابعت.</strong></li>
-        <li><span>٣</span><strong>السعر مكتوب على كارت كل كتاب وشامل الشحن، وبنأكد الطلب على واتساب.</strong></li>
+        <li><span>٣</span><strong>السعر مكتوب على كارت كل كتاب، </strong></li>
         <li><span>٤</span><strong>مش عارف تبدأ بأنهي مستوى؟ ابعت سن الطفل وهو بيعرف إيه، ونقولك الكتاب المناسب.</strong></li>
       </ul>
     </div>
@@ -206,7 +206,7 @@ EN = {
       <ul class="facts">
         <li><span>1</span><strong>Pick the level your child needs, or take the whole series.</strong></li>
         <li><span>2</span><strong>Tap “Order on WhatsApp” and a message opens with the series name.</strong></li>
-        <li><span>3</span><strong>Every card shows its price, shipping included, and we confirm the order on WhatsApp.</strong></li>
+        <li><span>3</span><strong>Every card shows its price.</strong></li>
         <li><span>4</span><strong>Not sure which level to start with? Send the child's age and what they already know.</strong></li>
       </ul>
     </div>
