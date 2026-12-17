@@ -347,7 +347,13 @@ _UNIT_GROUPS = [
 def _summary_links():
     """Links to the ملخص pages that exist, so the grade index is never an orphan."""
     items = []
-    for slug, label in (("summary-english-g1", "ملخص انجليزي أولى ابتدائي"),
+    for slug, label in (("lessons-english-g1", "شرح دروس أولى ابتدائي"),
+                        ("lessons-english-g2", "شرح دروس تانية ابتدائي"),
+                        ("lessons-english-g3", "شرح دروس تالتة ابتدائي"),
+                        ("lessons-english-g4", "شرح دروس رابعة ابتدائي"),
+                        ("lessons-english-g5", "شرح دروس خامسة ابتدائي"),
+                        ("lessons-english-g6", "شرح دروس سادسة ابتدائي"),
+                        ("summary-english-g1", "ملخص انجليزي أولى ابتدائي"),
                         ("summary-english-g2", "ملخص انجليزي تانية ابتدائي"),
                         ("summary-english-g3", "ملخص انجليزي تالتة ابتدائي"),
                         ("summary-english-g4", "ملخص انجليزي رابعة ابتدائي"),

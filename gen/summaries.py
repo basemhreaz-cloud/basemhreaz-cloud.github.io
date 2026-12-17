@@ -177,7 +177,8 @@ def _page(key):
     <p>{other_links}</p>
     <p><a class="btn btn-ghost" href="/explanation.html">شرح الإنجليزي من الأول</a>
        <a class="btn btn-ghost" href="/lesson-explanation.html">شرح الدرس خطوة خطوة</a>
-       <a class="btn btn-ghost" href="/platform.html">منصة انجليزي اونلاين</a></p>
+       <a class="btn btn-ghost" href="/platform.html">منصة انجليزي اونلاين</a>
+       <a class="btn btn-ghost" href="/lessons-english-{key}.html">شرح دروس {g['name']}</a></p>
   </div>
 </section>
 """}}
@@ -189,3 +190,104 @@ SUMMARY_G3 = _page("g3")
 SUMMARY_G4 = _page("g4")
 SUMMARY_G5 = _page("g5")
 SUMMARY_G6 = _page("g6")
+
+# ---------------------------------------------------------------- دروس (lessons)
+LESSON_NAMES = {
+    "g1": "أولى ابتدائي", "g2": "تانية ابتدائي", "g3": "تالتة ابتدائي",
+    "g4": "رابعة ابتدائي", "g5": "خامسة ابتدائي", "g6": "سادسة ابتدائي",
+}
+
+
+def _lesson_rows(units):
+    out = []
+    for term, n, lessons, grammar, link in units:
+        out.append(f"""      <tr>
+        <td data-label="الترم">{term}</td>
+        <td data-label="الوحدة"><b>{n}</b></td>
+        <td data-label="الدروس">{lessons}</td>
+        <td data-label="اللي بتثبته">{grammar}</td>
+        <td data-label="الشرح"><a class="link" href="/{link}">شرح الوحدة</a></td>
+      </tr>""")
+    return "\n".join(out)
+
+
+def _lessons_page(key):
+    g = DATA[key]
+    terms = "الترم الأول والثاني" if len({u[0] for u in g["units"]}) > 1 else "الترم الثاني"
+    others = "".join(
+        f'<a class="btn btn-ghost" href="/lessons-english-{o}.html">دروس {LESSON_NAMES[o]}</a>'
+        for o in g["others"] if o in LESSON_NAMES)
+    answer = (f"شرح دروس انجليزي {g['name']} {terms}: كل وحدة بدروسها بالترتيب، وكل درس وشرحه على صفحة الوحدة، "
+              f"والقاعدة اللي الدرس بيثبتها. الدروس ماشية على منهج {g['long']} نفسه، "
+              "وبعد كل وحدة أسئلة على المنصة بتصحيح فوري.")
+    return {"ar": {
+        "answer": answer,
+        "title": f"شرح دروس انجليزي {g['name']} {terms} — درس درس | مستر باسم حريز",
+        "desc": f"شرح دروس انجليزي {g['name']} {terms}: دروس كل وحدة بالترتيب، والقاعدة اللي كل درس بيثبتها، "
+                f"ولينك شرح كل وحدة على المنصة، وأسئلة بتصحيح فوري.",
+        "h1": f"شرح دروس انجليزي {g['name']} — {terms}",
+        "faq": [
+            (f"دروس انجليزي {g['name']} بتتشرح إزاي؟",
+             "كل وحدة ليها صفحة فيها دروسها واحد واحد بالترتيب، والشرح بالمصري والكلمات بالإنجليزي، "
+             "وبعد كل وحدة أسئلة على المنصة بتصحيح فوري."),
+            ("أذاكر الدرس إزاي عشان مينساش؟",
+             "اقرا الدرس مرة بتركيز، وبعدها حل أسئلة الوحدة على المنصة في نفس اليوم. الغلط بيظهر فورًا، "
+             "فراجع الدرس اللي غلطت فيه بس، مش الوحدة كلها."),
+            ("لازم أمشي على ترتيب الدروس؟",
+             "أيوه. كل درس بياخد من اللي قبله، وخصوصًا دروس الأصوات والقواعد. لو قفزت درس، "
+             "اللي بعده هيبقى أصعب من غير داعي."),
+            ("فيه شرح لكل درس لوحده ولا الوحدة كلها مع بعض؟",
+             "الوحدة كاملة في صفحة واحدة، ودروسها جوّاها واحد ورا التاني. تقدر تفتح الدرس اللي محتاجه "
+             "من نفس الصفحة."),
+        ],
+        "body": f"""<main id="main">
+<div class="wrap">
+  <nav class="crumbs" aria-label="مسار الصفحة"><a href="/">الرئيسية</a><span class="sep">/</span><a href="/primary-english.html">ابتدائي</a><span class="sep">/</span><span>دروس {g['name']}</span></nav>
+  <div class="page-head">
+    <h1>شرح دروس انجليزي {g['name']} — {terms}</h1>
+    <p class="answer">{answer}</p>
+    <div class="page-actions">
+      <a class="btn btn-primary" href="/primary-practice.html">حل أسئلة الدروس</a>
+      <a class="btn btn-ghost" href="/summary-english-{key}.html">ملخص {g['name']}</a>
+    </div>
+  </div>
+</div>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head"><span class="kicker">الدروس</span><h2>دروس كل وحدة، واللي بتثبته</h2></div>
+    <div class="table-wrap">
+    <table class="tbl">
+      <thead><tr><th>الترم</th><th>الوحدة</th><th>الدروس</th><th>اللي بتثبته</th><th>الشرح</th></tr></thead>
+      <tbody>
+{_lesson_rows(g['units'])}
+      </tbody>
+    </table>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--paper">
+  <div class="wrap">
+    <div class="sec-head"><span class="kicker">المذاكرة</span><h2>إزاي تذاكر الدرس صح</h2></div>
+    <ol>
+      <li>افتح صفحة الوحدة، واقرا الدرس مرة واحدة من غير ما تحل.</li>
+      <li>حل أسئلة الوحدة على المنصة في نفس اليوم. التصحيح فوري.</li>
+      <li>ارجع للدرس اللي غلطت فيه بس، واقرا الجزء ده تاني.</li>
+      <li>قبل الامتحان، راجع من <a href="/summary-english-{key}.html">ملخص {g['name']}</a> بدل ما تعيد كل حاجة.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head"><span class="kicker">كمان</span><h2>صفحات تانية</h2></div>
+    <p>{others}</p>
+    <p><a class="btn btn-ghost" href="/lesson-explanation.html">شرح الدرس خطوة خطوة</a>
+       <a class="btn btn-ghost" href="/platform.html">منصة انجليزي اونلاين</a></p>
+  </div>
+</section>
+"""}}
+
+
+LESSONS_PAGES = {k: _lessons_page(k) for k in DATA}

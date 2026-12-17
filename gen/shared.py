@@ -57,6 +57,12 @@ PAGES = {
     # purchase-intent cluster: prices and buying
     "buy_prices": {"ar": "/books-prices.html",   "file_ar": "books-prices.html"},
     "buy_sale":   {"ar": "/books-for-sale.html", "file_ar": "books-for-sale.html"},
+    "les_g1": {"ar": "/lessons-english-g1.html", "file_ar": "lessons-english-g1.html"},
+    "les_g2": {"ar": "/lessons-english-g2.html", "file_ar": "lessons-english-g2.html"},
+    "les_g3": {"ar": "/lessons-english-g3.html", "file_ar": "lessons-english-g3.html"},
+    "les_g4": {"ar": "/lessons-english-g4.html", "file_ar": "lessons-english-g4.html"},
+    "les_g5": {"ar": "/lessons-english-g5.html", "file_ar": "lessons-english-g5.html"},
+    "les_g6": {"ar": "/lessons-english-g6.html", "file_ar": "lessons-english-g6.html"},
     "sum_g1":    {"ar": "/summary-english-g1.html",    "file_ar": "summary-english-g1.html"},
     "sum_g2":    {"ar": "/summary-english-g2.html",    "file_ar": "summary-english-g2.html"},
     "sum_g3":    {"ar": "/summary-english-g3.html",    "file_ar": "summary-english-g3.html"},
