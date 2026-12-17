@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-build="b56" lang="ar" dir="rtl" data-theme="light">
+<html data-build="b57" lang="ar" dir="rtl" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -2825,12 +2825,14 @@ function ansKey(){
   var T3=['معلش، مش دي. شوف الإجابة الصح وكمّل.','قربت بس مش دي، الإجابة الصح تحت.','لا مش مشكلة، بص على الصح وخد بالك.','غلطة بسيطة، شوف الصح وكمّل.','معلش، شوف الإجابة الصح وكمّل.','مش دي، بس عادي، اتعلم منها.'];
   var T4=['تاني؟ ركّز شوية واقرا السؤال تاني.','لازم تركز أكتر، السؤال بيقول حاجة معينة.','خد نفسك، اقرا السؤال بهدوء وجاوب.','مرتين غلط… يبقى مستعجل. بالراحة.','راجع السؤال تاني قبل ما تختار.','شكلنا محتاجين نراجع الجزء ده تاني.'];
   var T5=['تلات مرات غلط… ارجع للدرس وبعدها نكمل.','خلاص، ذاكر الدرس ده وارجع تاني.','أنا زعلان شوية، الكلمة دي في الدرس. راجعها.','لازم تذاكر الدرس قبل ما نكمّل.','مش عايز أزعجك، بس ارجع للشرح الأول.','كفاية كده، ذاكر الجزء ده وارجع.'];
-  var _tries={};
+  /* عدد المحاولات الغلط لكل سؤال، محفوظ على الجهاز عشان يفضل لو الطالب رجع للسؤال تاني */
+  function svTries(){ try{ return JSON.parse(localStorage.getItem('savant.tries')||'{}')||{}; }catch(e){ return {}; } }
+  function svTriesSave(o){ try{ localStorage.setItem('savant.tries', JSON.stringify(o)); }catch(e){} }
   function svQKey(){ try{ var q=window.__curQ||{}; var u=new URLSearchParams(location.search).get('u')||''; return u+'|'+(q.ord!=null?q.ord:(q.img||q.ans||'')); }catch(e){ return 'k'; } }
   window.SVgraded=function(ok){
-    var en=isEnMode(), k=svQKey(), n=_tries[k]||0;
-    if(ok){ delete _tries[k]; window.__tier=n>0?2:1; return en? pick(EN_OK) : pick(n>0?T2:T1); }
-    n++; _tries[k]=n; window.__tier=(n===1?3:(n===2?4:5));
+    var en=isEnMode(), k=svQKey(), t=svTries(), n=t[k]||0;
+    if(ok){ delete t[k]; svTriesSave(t); window.__tier=n>0?2:1; return en? pick(EN_OK) : pick(n>0?T2:T1); }
+    n++; t[k]=n; svTriesSave(t); window.__tier=(n===1?3:(n===2?4:5));
     return en? pick(EN_NO) : pick(n===1?T3:(n===2?T4:T5));
   };
   var lastI=-1, streak=0;
