@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-build="b70" lang="ar" dir="rtl" data-theme="light">
+<html data-build="b71" lang="ar" dir="rtl" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -4466,7 +4466,11 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
   kick.textContent=cur.ar?(en()?'Choose the answer':'اختار الإجابة'):(en()?'Choose the right picture':'اختار الصورة الصح');
   qq.textContent=cur.ar||W(cur.ans);
   qq.classList.toggle('en',!cur.ar);
-  var _un=(cur&&cur.ord!=null)?cur.ord:(_from+i+1);
+  var _un=(function(){
+    var _all=Q.filter(function(x){return x.u===u;});
+    var _ix=cur?_all.indexOf(cur):-1;
+    return (_ix>=0?_ix+1:(_from+i+1));
+  })();
   cnt.textContent=(en()?('Question '+(i+1)+' of '+sess.length):('سؤال '+ad(i+1)+' من '+ad(sess.length)))
     +(_unitTotal?(en()?(' · unit progress '+_un+' of '+_unitTotal):(' · تقدّم الوحدة '+ad(_un)+' من '+ad(_unitTotal))):'');
   next.textContent=(i>=sess.length-1)?(en()?'Continue':'كمّل'):(en()?'Next question':'السؤال اللي بعده');
