@@ -192,7 +192,8 @@ def books_list(lang):
             "@type": "Book",
             "name": r[1],
             "alternateName": r[2],
-            "url": BOOKS + r[5],
+            "url": BOOKS + r[6],
+            "image": BASE + "/assets/" + r[5],
             "bookFormat": "https://schema.org/Paperback",
             "inLanguage": "ar" if lang == "ar" else "en",
             "author": {"@id": BASE + "/#person"},
@@ -237,7 +238,7 @@ REL_TEXT = {
         "title": "صفحات تخص تأسيس الإنجليزي",
         "items": [
             ("/foundation-book-guide.html", "كتاب إنجليزي للتأسيس", "الخمس كتب بالترتيب: صفحات كل مستوى، ومين يناسبه، وإزاي تطلب."),
-            ("/books.html", "كتب تأسيس إنجليزي B5", "النسخة المطبوعة للمرحلة الأولى (٣ كتب، من ٣ لـ ٦ سنين)."),
+            ("/books.html", "كتب تأسيس إنجليزي", "خمس كتب مطبوعة مقاس A4، من الحروف للقواعد، 535 صفحة."),
             ("/notes.html", "مذكرة تأسيس إنجليزي", "الترتيب الكامل من أول حرف لحد الجملة."),
             ("/explanation.html", "شرح إنجليزي للأطفال", "طريقة الشرح خطوة بخطوة بالعربي."),
             ("/kg.html", "إنجليزي كي جي", "KG1 وKG2: الحروف وأصواتها وكلمات بسيطة."),
@@ -315,6 +316,8 @@ def graph(lang, page, name, desc, faq=None):
 REDIRECTS = {
     "who": "/mister-basem-hreaz.html",
     "explainer": "/explanation.html",
+    # the books page now carries the whole series, so this one only points at it
+    "his_books": "/books.html",
 }
 
 # index.html is hand-written. The build never writes it, and the lock below

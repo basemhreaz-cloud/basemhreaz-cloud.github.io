@@ -52,8 +52,7 @@ PAGES = {
     "primary":   {"ar": "/primary-english.html",       "file_ar": "primary-english.html"},
     "practice":  {"ar": "/primary-practice.html",      "file_ar": "primary-practice.html"},
     "lesson":    {"ar": "/lesson-explanation.html",    "file_ar": "lesson-explanation.html"},
-    # this page restates the books page, so it canonicals to it (as it does live)
-    "his_books": {"ar": "/mr-basem-books.html", "file_ar": "mr-basem-books.html", "canon": "/books.html"},
+    "his_books": {"ar": "/mr-basem-books.html", "file_ar": "mr-basem-books.html"},
 }
 
 NAV = {
