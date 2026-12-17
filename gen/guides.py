@@ -317,6 +317,19 @@ _UNIT_GROUPS = [
 ]
 
 
+def _summary_links():
+    """Links to the ملخص pages that exist, so the grade index is never an orphan."""
+    items = []
+    for slug, label in (("summary-english-g4", "ملخص انجليزي رابعة ابتدائي"),
+                        ("summary-english-g6", "ملخص انجليزي سادسة ابتدائي")):
+        if os.path.exists(os.path.join(_HERE, slug + ".html")):
+            items.append('<li><a class="link" href="/%s.html">%s — الترم الثاني</a></li>' % (slug, label))
+    if not items:
+        return ""
+    return ('\n    <div class="sec-head"><span class="kicker">ملخصات</span>'
+            '<h2>ملخص انجليزي لكل صف</h2></div><ul>%s</ul>' % "".join(items))
+
+
 def _unit_index():
     """Sections linking every unit page, grouped by grade."""
     out = []
@@ -339,7 +352,7 @@ def _unit_index():
                 '<h2>وحدات %s بالتفصيل</h2></div><ul>%s</ul>'
                 % (kicker, kicker, "".join(items))
             )
-    return "\n    " + "".join(out)
+    return "\n    " + _summary_links() + "".join(out)
 
 
 # ---------------------------------------------------------------- شرح ابتدائي

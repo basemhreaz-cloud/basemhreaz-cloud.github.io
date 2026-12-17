@@ -53,6 +53,9 @@ PAGES = {
     "practice":  {"ar": "/primary-practice.html",      "file_ar": "primary-practice.html"},
     "lesson":    {"ar": "/lesson-explanation.html",    "file_ar": "lesson-explanation.html"},
     "his_books": {"ar": "/mr-basem-books.html", "file_ar": "mr-basem-books.html"},
+    # ملخص انجليزي cluster: one page per grade, only grades with real material
+    "sum_g4":    {"ar": "/summary-english-g4.html",    "file_ar": "summary-english-g4.html"},
+    "sum_g6":    {"ar": "/summary-english-g6.html",    "file_ar": "summary-english-g6.html"},
 }
 
 NAV = {

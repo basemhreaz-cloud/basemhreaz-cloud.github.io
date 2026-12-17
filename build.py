@@ -9,11 +9,13 @@ from platform import PLATFORM_PAGE
 from notes import NOTES, EXPLAIN, KG, PHONICS
 from book_guide import BOOK_GUIDE, FOUNDATION_BOOKS
 from guides import GUIDES
+from summaries import SUMMARY_G4, SUMMARY_G6
 
 CONTENT = {"home": HOME, "books": BOOKS_PAGE, "platform": PLATFORM_PAGE,
            "notes": NOTES, "explain": EXPLAIN, "kg": KG, "phonics": PHONICS,
            "book_guide": BOOK_GUIDE}
 CONTENT.update(GUIDES)
+CONTENT.update({"sum_g4": SUMMARY_G4, "sum_g6": SUMMARY_G6})
 OUT = os.path.dirname(os.path.abspath(__file__))
 TODAY = "2026-12-08"
 
@@ -523,7 +525,7 @@ if __name__ == "__main__":
         for lang in ("ar", "en"):
             p, n = build_page(lang, page)
             print(f"{p.replace(OUT + '/', ''):24} {n:>7} bytes")
-    for page in ("notes", "explain", "kg", "phonics", "book_guide"):
+    for page in ("notes", "explain", "kg", "phonics", "book_guide", "sum_g4", "sum_g6"):
         p, n = build_page("ar", page)
         print(f"{p.replace(OUT + '/', ''):24} {n:>7} bytes")
     for page in GUIDES:
