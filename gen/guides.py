@@ -320,7 +320,11 @@ _UNIT_GROUPS = [
 def _summary_links():
     """Links to the ملخص pages that exist, so the grade index is never an orphan."""
     items = []
-    for slug, label in (("summary-english-g4", "ملخص انجليزي رابعة ابتدائي"),
+    for slug, label in (("summary-english-g1", "ملخص انجليزي أولى ابتدائي"),
+                        ("summary-english-g2", "ملخص انجليزي تانية ابتدائي"),
+                        ("summary-english-g3", "ملخص انجليزي تالتة ابتدائي"),
+                        ("summary-english-g4", "ملخص انجليزي رابعة ابتدائي"),
+                        ("summary-english-g5", "ملخص انجليزي خامسة ابتدائي"),
                         ("summary-english-g6", "ملخص انجليزي سادسة ابتدائي")):
         if os.path.exists(os.path.join(_HERE, slug + ".html")):
             items.append('<li><a class="link" href="/%s.html">%s — الترم الثاني</a></li>' % (slug, label))
