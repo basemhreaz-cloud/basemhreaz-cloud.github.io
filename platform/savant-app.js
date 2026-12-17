@@ -483,6 +483,8 @@
           var msg = '';
           try{ msg = JSON.stringify((r && r.data) || ''); }catch(_){}
           if(/too many/i.test(msg)){ if(er) er.textContent = en ? 'Too many tries. Wait a minute.' : 'جرّبت كتير. استنى دقيقة وجرب تاني.'; return; }
+          if(/expired/i.test(msg)){ if(er) er.textContent = en ? 'This code has expired. Message Mr Basem.' : 'الكود ده انتهت مدته، كلّم مستر باسم.'; return; }
+          if(/not signed in/i.test(msg)){ if(er) er.textContent = en ? 'Sign in first.' : 'سجّل دخول الأول.'; return; }
           if(er) er.textContent = en ? 'This code is not valid or already used.' : 'الكود مش صح أو مستخدم قبل كده.'; return;
         }
         try{ localStorage.setItem('savant.paid','1'); }catch(_){}
