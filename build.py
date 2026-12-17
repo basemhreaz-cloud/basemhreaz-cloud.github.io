@@ -2,7 +2,7 @@
 import os, sys, re, datetime, glob, json, html, hashlib, subprocess
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)) + "/gen")
 
-from shared import BASE, PAGES, ld, person_org, web_page, breadcrumb, head, header, footer, cta_band, BOOKS, wa, EXTRA_HEAD
+from shared import BASE, PAGES, ld, person_org, web_page, breadcrumb, head, header, footer, cta_band, BOOKS, wa, EXTRA_HEAD, FB, IG, TT, YT
 from home import HOME
 from books import BOOKS_PAGE, BOOKS_AR, BOOKS_EN
 from platform import PLATFORM_PAGE
@@ -279,7 +279,7 @@ def related(lang, page):
 """
 
 
-def graph(lang, page, name, desc, faq=None):
+def graph(lang, page, name, desc, faq=None, answer=None):
     person, org = person_org()
     if lang == "en":
         person["name"] = "Basem Hreaz"
@@ -300,7 +300,11 @@ def graph(lang, page, name, desc, faq=None):
         "inLanguage": ["ar", "en"],
         "publisher": {"@id": BASE + "/#organization"},
     }
-    nodes = [person, org, website, web_page(lang, page, name, desc)]
+    page_node = web_page(lang, page, name, desc)
+    if answer:
+        page_node["abstract"] = answer
+        page_node["speakable"] = {"@type": "SpeakableSpecification", "cssSelector": [".answer"]}
+    nodes = [person, org, website, page_node]
     if page != "home":
         nodes.append(breadcrumb(lang, page, name))
     if page == "books":
@@ -376,7 +380,7 @@ def build_page(lang, page):
         return path, os.path.getsize(path)
     c = CONTENT[page][lang]
     body = c["body"] + related(lang, page) + cta_band(lang, *CTA[lang]) + "</main>\n"
-    html = (head(lang, page, c["title"], c["desc"], graph(lang, page, c["h1"], c["desc"], c.get("faq")),
+    html = (head(lang, page, c["title"], c["desc"], graph(lang, page, c["h1"], c["desc"], c.get("faq"), c.get("answer")),
                   extra=EXTRA_HEAD.get(page, ""))
             + header(lang, page) + body + footer(lang, page))
     html = add_reveals(html)
@@ -471,6 +475,61 @@ def image_sitemap():
         f.write(xml)
 
 
+def llms():
+    """llms.txt: a short, machine-readable map of the site for AI assistants.
+
+    Plain markdown, one file, the facts a model needs to answer a question about
+    the books without guessing: who writes them, what they are, the prices, the
+    ordering route, and where the canonical pages are.
+    """
+    books = []
+    for label, title, sub, bullets, meta, cover, link, price in BOOKS_AR:
+        books.append(f"- {title} ({sub}) — level {label[-1]} — {price} EGP — {BASE}{BOOKS}{link}")
+    txt = f"""# مستر باسم حريز — ENGLISH SAVANT
+
+> English-language foundation books and a learning platform for Egyptian
+> students, written by مستر باسم حريز (Mr. Basem Hreaz) and published under the
+> name ENGLISH SAVANT. Everything is in Egyptian Arabic with English words and
+> sentences; the printed books are A4.
+
+## Who
+- مستر باسم حريز — Egyptian English teacher, founder of ENGLISH SAVANT.
+- Based in Sharqia, Egypt. Teaches foundation, primary and preparatory English on
+  the Egyptian curriculum, and adults starting from zero.
+- Entity page: {BASE}/mister-basem-hreaz.html
+
+## The books
+Five printed A4 books, one level each, taken in order: letters, short vowels,
+long vowels and digraphs, sentences, then grammar. Prices are per level in
+Egyptian pounds, and shipping is free on orders of more than three books or the
+full set.
+
+{chr(10).join(books)}
+
+- Books page with samples: {BASE}/books.html
+- Prices: {BASE}/books-prices.html
+- Buying: {BASE}/books-for-sale.html
+- Every level in detail: {BASE}/foundation-book-guide.html
+- Store: {BASE}/foundation-books/foundation.html
+
+## The platform
+- {BASE}/platform.html — explanation, practice and instant marking per unit.
+- Summaries per grade: {BASE}/summary-english-g1.html … {BASE}/summary-english-g6.html
+
+## Ordering
+- WhatsApp: https://wa.me/201156176205 — state the level and the price.
+- Prices are also on every book card; the store and the site show the same numbers.
+
+## Accounts
+- YouTube: {YT}
+- Facebook: {FB}
+- Instagram: {IG}
+- TikTok: {TT}
+"""
+    with open(os.path.join(OUT, "llms.txt"), "w", encoding="utf-8") as f:
+        f.write(txt)
+
+
 def robots():
     # /admin stays out of the index. The legacy trees (old/, index-prev*,
     # english-savant/) carry <meta name="robots" content="noindex"> instead, so
@@ -537,6 +596,7 @@ if __name__ == "__main__":
     sitemap()
     image_sitemap()
     robots()
+    llms()
     notfound()
     open(os.path.join(OUT, ".nojekyll"), "w").close()
     print(check_font_links())

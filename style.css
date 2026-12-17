@@ -527,3 +527,7 @@ html[dir="rtl"] .menu-head,html[dir="rtl"] .foot h2,html[dir="rtl"] .panel h3,ht
    of the second. Balancing keeps the lines even. */
 h1{text-wrap:balance}
 @media (max-width:480px){.door[data-door]{min-height:44px}.fval{min-height:44px;font-size:16px}a[href="/privacy.html"]{display:inline-flex;align-items:center;min-height:44px}}
+
+/* the direct answer at the top of a book page: one quotable paragraph */
+.answer{font-size:17px;line-height:1.9;color:var(--ink);background:var(--surface);
+  border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:14px 0 0;max-width:820px}

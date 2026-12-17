@@ -442,8 +442,8 @@ def person_org():
     person = {
         "@type": "Person",
         "@id": BASE + "/#person",
-        "name": "باسم حريز",
-        "alternateName": ["مستر باسم حريز", "Mr. Basem Hreaz", "Basem Hreaz", "مستر باسم", "مستر باسم حرز"],
+        "name": "مستر باسم حريز",
+        "alternateName": ["باسم حريز", "Mr. Basem Hreaz", "Basem Hreaz", "مستر باسم", "مستر باسم حرز"],
         "jobTitle": "English teacher",
         "description": "مدرس لغة إنجليزية مصري وصاحب ENGLISH SAVANT: تأسيس وابتدائي وإعدادي على المناهج المصرية، وكمان كبار المبتدئين.",
         "url": BASE + "/",

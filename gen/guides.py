@@ -3,6 +3,12 @@
 import os, re
 
 from shared import wa, WA, BOOKS
+from books import BOOKS_AR
+
+BOOK_ROWS = "\n".join(
+    f'      <tr><td data-label="المستوى"><b>{b[0][-1]}</b></td><td data-label="الكتاب">{b[1]} <span class="sub" lang="en" dir="ltr">{b[2]}</span></td><td data-label="السعر"><b>{b[7]} ج.م</b></td></tr>'
+    for b in BOOKS_AR)
+
 
 PORTRAIT = ('<div class="page-portrait"><img src="/assets/portrait-4x5-520.webp" '
             'alt="مستر باسم حريز، مدرس إنجليزي" width="520" height="650" '
@@ -127,7 +133,7 @@ SHORT = {"ar": {
       <li>الاسم كامل: باسم حريز، وبيتعرف عليه في الشغل بـ«مستر باسم».</li>
       <li>البراند: ENGLISH SAVANT، بدأت سنة ٢٠٢٢.</li>
       <li>المراحل: تأسيس من الصفر، ابتدائي، إعدادي، وكبار بيبدأوا أول مرة.</li>
-      <li>والكتب: كتب مستر باسم للتأسيس — الحروف، بعدها الأصوات، بعدها الجمل.</li>
+      <li>والكتب: خمس كتب مطبوعة للتأسيس — الحروف، بعدها الأصوات، بعدها التراكيب، بعدها الجمل، بعدها القواعد.</li>
       <li>المكان: حصص ومجموعات في الشرقية، والشرح والتدريبات أونلاين من أي مكان.</li>
     </ul>
 
@@ -151,14 +157,14 @@ SHORT = {"ar": {
 
 # ---------------------------------------------------------------- مستر باسم حريز
 FULL = {"ar": {
-    "title": "باسم حريز | مستر باسم حريز، مدرس إنجليزي وصاحب ENGLISH SAVANT",
+    "answer": "مستر باسم حريز مدرس لغة إنجليزية مصري، ومؤسس ENGLISH SAVANT من سنة ٢٠٢٢. بيشتغل على تأسيس الإنجليزي من الحروف، ومنهج ابتدائي وإعدادي على المناهج المصرية، وكبار بيبدأوا من الصفر. عنده منصة فيها شرح واختبار لكل وحدة، وخمس كتب مطبوعة للتأسيس.",
+    "title": "مستر باسم حريز | مدرس إنجليزي وتأسيس وصاحب ENGLISH SAVANT",
     "desc": "مستر باسم حريز، مدرس لغة إنجليزية وصاحب ENGLISH SAVANT من ٢٠٢٢: تأسيس وابتدائي وإعدادي على المنهج المصري، وكبار بيبدأوا من الصفر.",
-    "h1": "باسم حريز — مستر باسم حريز",
+    "h1": "مستر باسم حريز — مدرس إنجليزي وتأسيس",
     "faq": FULL_FAQ,
     "body": _body(
-        "باسم حريز — مستر باسم حريز",
-        "اسمي باسم حريز، مدرس لغة إنجليزية. ENGLISH SAVANT بدأت سنة ٢٠٢٢، والشغل فيها على التأسيس "
-        "والابتدائي والإعدادي على المنهج المصري، وكمان الكبار اللي بيبدأوا من الصفر.",
+        "مستر باسم حريز — مدرس إنجليزي وتأسيس",
+        "مستر باسم حريز مدرس لغة إنجليزية مصري، ومؤسس ENGLISH SAVANT من سنة ٢٠٢٢. بيشتغل على تأسيس الإنجليزي من الحروف، ومنهج ابتدائي وإعدادي على المناهج المصرية، وكبار بيبدأوا من الصفر. عنده منصة فيها شرح واختبار لكل وحدة، وخمس كتب مطبوعة للتأسيس.",
         """<div class="sec-head"><span class="kicker">باختصار</span><h2>بيشتغل إيه؟</h2></div>
     <ul>
       <li>المراحل: تأسيس من الصفر، ابتدائي، إعدادي، وكبار بيبدأوا إنجليزي أول مرة.</li>
@@ -171,6 +177,27 @@ FULL = {"ar": {
     <p>باسم حريز، وبيتعرف عليه بـ«مستر باسم حريز». بالإنجليزي Mr. Basem Hreaz، والبراند ENGLISH SAVANT،
     وشعاره English with a Genius Mindset. الكتب المطبوعة والمنصة الاتنين تحت نفس الاسم.</p>
 
+
+    <div class="sec-head"><span class="kicker">الكتب</span><h2>كتبه الخمسة، وسعر كل واحد</h2></div>
+    <div class="table-wrap">
+    <table class="tbl">
+      <thead><tr><th>المستوى</th><th>الكتاب</th><th>السعر</th></tr></thead>
+      <tbody>
+{BOOK_ROWS}
+      </tbody>
+    </table>
+    </div>
+    <p><a class="link" href="/books.html">صفحة الكتب والعيّنات</a> · <a class="link" href="/books-prices.html">اسعار كتب التأسيس</a> · <a class="link" href="/books-for-sale.html">كتب انجليزي للبيع</a> · <a class="link" href="/foundation-book-guide.html">تفاصيل كل مستوى</a></p>
+
+    <div class="sec-head"><span class="kicker">الحسابات</span><h2>حساباته الرسمية</h2></div>
+    <ul>
+      <li>يوتيوب: <a class="link" href="https://www.youtube.com/@EnglishSavantEG" target="_blank" rel="noopener">EnglishSavantEG</a></li>
+      <li>فيسبوك: <a class="link" href="https://www.facebook.com/mrbasemhreaz" target="_blank" rel="noopener">mrbasemhreaz</a></li>
+      <li>انستجرام: <a class="link" href="https://www.instagram.com/mr.basemhreaz/" target="_blank" rel="noopener">mr.basemhreaz</a></li>
+      <li>تيك توك: <a class="link" href="https://www.tiktok.com/@mr.basemhreaz" target="_blank" rel="noopener">mr.basemhreaz</a></li>
+      <li>واتساب: <a class="link" href="https://wa.me/201156176205" target="_blank" rel="noopener">+20 115 617 6205</a></li>
+    </ul>
+
     <div class="sec-head"><span class="kicker">تبدأ إزاي</span><h2>أوصل له إزاي؟</h2></div>
     <p>أسرع طريق واتساب: ابعت مرحلة الطالب وهدفه، والرد بيوصلك بنقطة البداية المناسبة. والكتب بتتطلب من
     نفس الرقم، وسعر كل كتاب مكتوب، </p>
@@ -181,7 +208,7 @@ FULL = {"ar": {
       <li>الاسم كامل: باسم حريز، وبيتعرف عليه في الشغل بـ«مستر باسم».</li>
       <li>البراند: ENGLISH SAVANT، بدأت سنة ٢٠٢٢.</li>
       <li>المراحل: تأسيس من الصفر، ابتدائي، إعدادي، وكبار بيبدأوا أول مرة.</li>
-      <li>والكتب: كتب مستر باسم للتأسيس — الحروف، بعدها الأصوات، بعدها الجمل.</li>
+      <li>والكتب: خمس كتب مطبوعة للتأسيس — الحروف، بعدها الأصوات، بعدها التراكيب، بعدها الجمل، بعدها القواعد.</li>
       <li>المكان: حصص ومجموعات في الشرقية، والشرح والتدريبات أونلاين من أي مكان.</li>
     </ul>
 
@@ -481,3 +508,8 @@ GUIDES = {
     "lesson": LESSON,
     "his_books": HISBOOKS,
 }
+
+
+# the entity page book table is built from BOOKS_AR, so a price change lands in one place
+for _lang in FULL:
+    FULL[_lang]["body"] = FULL[_lang]["body"].replace("{BOOK_ROWS}", BOOK_ROWS)
