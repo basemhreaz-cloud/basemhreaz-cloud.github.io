@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-build="b106" lang="ar" dir="rtl" data-theme="light">
+<html data-build="b107" lang="ar" dir="rtl" data-theme="light">
 <head><script>
 /* a free session that hits its four questions ends on a result with the score, then the code gate:
    no "next unit" button, or a student can take four questions from every unit for free */
@@ -4184,10 +4184,12 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
   var ARD='٠١٢٣٤٥٦٧٨٩';
   var ad=function(n){return String(n).replace(/[0-9]/g,function(d){return ARD[+d];});};
   var REG=window.SAVANT_UNITS||{};
+  /* the names here are the names the site's grade pages use, word for word and in the same order:
+     «الصف الأول الابتدائي» … «الصف السادس الابتدائي» — one naming for the platform and the intro pages */
   var LADDER=[
     {label:'كي جي',ids:[['kg1','كي جي ١'],['kg2','كي جي ٢']]},
-    {label:'ابتدائي',ids:[['p1','ابتدائي ١'],['p2','ابتدائي ٢'],['p3','ابتدائي ٣'],['p4','ابتدائي ٤'],['p5','ابتدائي ٥'],['p6','ابتدائي ٦']]},
-    {label:'إعدادي',ids:[['m1','إعدادي ١'],['m2','إعدادي ٢'],['m3','إعدادي ٣']]}
+    {label:'ابتدائي',ids:[['p1','الصف الأول الابتدائي'],['p2','الصف الثاني الابتدائي'],['p3','الصف الثالث الابتدائي'],['p4','الصف الرابع الابتدائي'],['p5','الصف الخامس الابتدائي'],['p6','الصف السادس الابتدائي']]},
+    {label:'إعدادي',ids:[['m1','الصف الأول الإعدادي'],['m2','الصف الثاني الإعدادي'],['m3','الصف الثالث الإعدادي']]}
   ];
   var UNITS_OF={p1:['u1','u2','u3','u4','u5','u6'],
                 p2:['g2t1u1','g2t1u2','g2t1u3','g2t1u4','g2t1u5','g2t1u6'],
