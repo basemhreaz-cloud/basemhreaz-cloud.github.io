@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-build="b94" lang="ar" dir="rtl" data-theme="light">
+<html data-build="b95" lang="ar" dir="rtl" data-theme="light">
 <head>
 <script>/* grade one gets the term-bank row; decided before the body parses so a mid-parse redirect cannot skip it */try{var _g=localStorage.getItem('savant.grade')||'p1';if(_g==='p1'||_g==='g1')document.documentElement.classList.add('g1bank');}catch(e){}
 /* the row opens the bank itself: the home page has no unit questions in memory, so any handler
@@ -980,9 +980,9 @@ html[dir="ltr"] #practice .po .w{text-align:right}
 .uact{display:flex;gap:12px;align-items:stretch;flex-wrap:wrap}
 .uact .cta{width:auto;flex:1;min-width:0}
 .prbtn{flex:0 1 auto;min-width:0;max-width:100%;white-space:nowrap;padding:0 18px;height:auto;border-radius:var(--r-m);border:1px solid var(--line);
-  background:transparent;color:var(--ink);font-family:'PlexAr';font-size:15px;font-weight:700;
+  background:rgba(255,243,232,.94);color:#1A1245;border-color:rgba(26,18,69,.14);box-shadow:0 2px 10px rgba(26,18,69,.22);font-family:'PlexAr';font-size:15px;font-weight:700;
   display:inline-flex;align-items:center;gap:7px;cursor:pointer;-webkit-appearance:none;appearance:none}
-.prbtn svg{display:block;opacity:.75}
+.prbtn svg{display:block;opacity:.9}
 
 /* ================= WORD (quiet) ================= */
 #wq{background:var(--bg);height:100dvh;overflow:hidden}
@@ -1395,7 +1395,7 @@ html[dir="rtl"] #q .pback svg{transform:scaleX(-1)}
             <a class="wa-path phc-wa" data-mark="جاي من كارت الكتب" data-wa="السلام عليكم يا مستر باسم، عايز أعرف تفاصيل كتب التأسيس. الصف: ... — المنطقة: ..." href="#" style="display:flex;align-items:center;justify-content:center;gap:7px;width:100%;max-width:320px;margin:2px auto 0;box-sizing:border-box;padding:11px 12px;border-radius:12px;background:#1A1245;color:#FFF3E8;font-size:13px;font-weight:700;text-decoration:none;line-height:1.3"><em style="font-style:normal;font-weight:600;opacity:.72;font-size:11.5px">واتساب</em> اطلب الكتب</a>
           </div>
         </div>
-        <p style="margin:10px 2px 0;font-size:12.5px;line-height:1.7;color:#6B5CA5">الحساب المجاني بيفتح أول ٤ أسئلة من كل وحدة وفيديو الوحدة الأولى. الكود من المدرس بيفتح كل الأسئلة والفيديوهات.</p>
+        <p style="margin:10px 2px 0;font-size:12.5px;line-height:1.7;color:#6B5CA5">الحساب المجاني بيفتح أول ٤ أسئلة من كل وحدة. الكود من المدرس بيفتح كل الأسئلة وفيديوهات الشرح.</p>
         <p style="margin:6px 2px 0;font-size:12.5px"><a href="/privacy.html" style="color:#4B2A8C">الخصوصية والبيانات</a> · <a href="/hub/" style="color:#4B2A8C">دليل الموقع</a> · <a href="/books.html" style="color:#4B2A8C">كتب التأسيس</a></p>
       </div>
       <h1>ادخل على حسابك</h1>
@@ -1646,7 +1646,7 @@ html[dir="rtl"] #q .pback svg{transform:scaleX(-1)}
       <img class="pb-mbh only-dark" src="fonts/mbh-white.webp" alt="مستر باسم حريز">
       <img class="pb-badge" src="fonts/mark.webp" alt="ENGLISH SAVANT">
     </div>
-    <div class="pf-top"><h2 class="pfh">الملف الشخصي</h2><button class="more" id="pfEdit" type="button">تعديل</button></div>
+    <div class="pf-top"><h2 class="pfh">الملف الشخصي</h2><button class="more" id="pfGrade" type="button">تغيير الصف</button><button class="more" id="pfEdit" type="button">تعديل</button></div>
 
     <div class="pf-id">
       <span class="pf-av" id="pf-av">؟</span>
@@ -3324,6 +3324,18 @@ function paint(){
   /* entry points: home + unit start a unit session. This used to jump to a hardcoded
      unit 1 / question 39 no matter where the student was: read the last question the
      student actually opened, and if there is none, do not show a button that lies. */
+  /* the saved position belongs to a unit, and a unit belongs to a term: continuing a term-2
+     card must never drop the student into a term-1 unit */
+  window.savantUnitTerm=function(u){var m=/^[a-z]\d+t(\d)/i.exec(u||'');return m?parseInt(m[1],10):0;};
+  window.savantLastFits=function(last,unit){
+    if(!last||!last.u)return false;
+    var g='p1'; try{g=localStorage.getItem('savant.grade')||'p1';}catch(e){}
+    var t=(window.savantGrade&&window.savantGrade.eff)?window.savantGrade.eff(g):1;
+    var tu=window.savantUnitTerm(last.u);
+    if(tu&&tu!==t)return false;
+    if(unit&&last.u!==unit)return false;
+    return true;
+  };
   if(s==='q'){
     try{var _q0=new URLSearchParams(location.search);
       if(_q0.get('p')===null){var _lu=_q0.get('u'),_li=parseInt(_q0.get('i')||'0',10);
@@ -3337,6 +3349,7 @@ function paint(){
     if(_hb){
       var _last=null; try{_last=JSON.parse(localStorage.getItem('savant_last')||'null');}catch(e){}
       if(!_last||!_last.u||!(_last.i>=0)){_hb.style.display='none';}
+      else if(!window.savantLastFits(_last)){/* leave the card's own start-at-question-1 button */}
       else{
         var _n=parseInt(_last.i,10)+1;
         var _lbl=(lang==='en')?'Continue from question '+_n+' ':'كمّل من سؤال '+String(_n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];})+' ';
@@ -3356,7 +3369,9 @@ function paint(){
       var t=(b.textContent||'').trim();
       if(/ابدأ الدرس|كمّل من|Start lesson|Continue from/.test(t)){
         var _last=null; try{_last=JSON.parse(localStorage.getItem('savant_last')||'null');}catch(e){}
+        var _thisU=(new URLSearchParams(location.search).get('u'))||'';
         if(!_last||!_last.u||!(_last.i>=0)){b.style.display='none';return;}
+        if(!window.savantLastFits(_last,_thisU))return;   /* another unit/term: keep «ابدأ الدرس» */
         var _n=parseInt(_last.i,10)+1;
         var _lbl=(lang==='en')?'Continue from question '+_n+' ':'كمّل من سؤال '+String(_n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];})+' ';
         if(b.firstChild&&b.firstChild.nodeType===3)b.firstChild.nodeValue=_lbl;
@@ -3680,6 +3695,19 @@ function unitNumOf(id){var r=(window.SAVANT_UNITS||{})[id]||{};
   var n=parseInt(String(r.unitNum||'').replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);}),10);
   if(!(n>=1&&n<=6)){var m=/u(\d+)$/.exec(String(id));n=m?+m[1]:0;}
   return (n>=1&&n<=6)?n:0;}
+/* the templates ship with «الصف الأول الابتدائي» written into them; a grade-5 student must never
+   read another grade's name on their own pages */
+window.paintGradeLabels=function(){
+  try{
+    var g=(window.savantGrade&&window.savantGrade.get())||'p1';
+    var nm=(window.savantGrade&&window.savantGrade.name)?window.savantGrade.name(g):'';
+    if(!nm)return;
+    var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null,false),n;
+    while((n=w.nextNode())){
+      if(n.nodeValue&&n.nodeValue.trim()==='الصف الأول الابتدائي')n.nodeValue=n.nodeValue.replace('الصف الأول الابتدائي',nm);
+    }
+  }catch(e){}
+};
 function syncGrade(){
   var g=(window.savantGrade&&window.savantGrade.get())||'p1';
   var ids=(window.savantGrade&&window.savantGrade.units(g))||[];
@@ -3799,7 +3827,7 @@ function paint(){
   var nUnits=_plan.length||((window.savantGrade&&window.savantGrade.units(gsel))||[]).length;
   var _tNo=(window.savantGrade&&window.savantGrade.eff?window.savantGrade.eff(gsel):(window.savantGrade?window.savantGrade.term.get():1))===2?2:1;
   var _tLab=en?('Term '+_tNo):(_tNo===2?'الترم التاني':'الترم الأول');
-  [].forEach.call(document.querySelectorAll('#home .pchip'),function(e){e.textContent=_tLab;});
+  [].forEach.call(document.querySelectorAll('#home .pchip, #progress .pchip'),function(e){e.textContent=_tLab;});
   [].forEach.call(document.querySelectorAll('#home .hs'),function(e){
     e.textContent=e.textContent.replace(/في الترم (الأول|التاني|الثاني)/,'في '+_tLab);
   });
@@ -3827,12 +3855,13 @@ function paint(){
     });
     try{document.body.classList.add('nums-ready');}catch(e){}
   }
+  window.paintGradeLabels&&window.paintGradeLabels();
   var _of=document.getElementById('pgAnsOf'); if(_of)_of.textContent=(en?'of ':'من ')+ar(tPlan);
   [].forEach.call(document.querySelectorAll('#progress .hn'),function(e){e.textContent=pc(term);});
   [].forEach.call(document.querySelectorAll('#progress .hb i'),function(e){e.style.width=term+'%';});
   [].forEach.call(document.querySelectorAll('#progress .hs'),function(e){
     e.textContent = en ? dTot+' of '+tPlan+' questions done this term'
-                       : 'خلصت '+ar(dTot)+' سؤال من '+ar(tPlan)+' في الترم '+(((window.savantGrade&&window.savantGrade.term.has(gsel)&&window.savantGrade.term.get()===2))?'الثاني':'الأول');
+                       : 'خلصت '+ar(dTot)+' سؤال من '+ar(tPlan)+' في الترم '+((((window.savantGrade&&window.savantGrade.eff)?window.savantGrade.eff(gsel):1)===2)?'الثاني':'الأول');
   });
   [].forEach.call(document.querySelectorAll('#progress .wcard span'),function(e){
     e.textContent = en ? (wTot+' wrong out of '+tPlan+' questions')
@@ -4269,7 +4298,21 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
         st.textContent=has?(arc(UNITS_OF[id].length,ARF.units)):'قريبًا';
         row.appendChild(n); row.appendChild(st);
         if(has){
-          row.addEventListener('click',function(){save(id);location.search='?s=home&v='+Date.now();});
+          row.addEventListener('click',function(){
+            save(id);
+            /* the choice follows the student to every device, not just this browser */
+            try{
+              var _ss=JSON.parse(localStorage.getItem('savant_session')||'null');
+              if(_ss&&_ss.access_token&&_ss.user_id){
+                fetch('https://podrldtgnxblqfhtvzym.supabase.co/rest/v1/profiles?id=eq.'+_ss.user_id,{
+                  method:'PATCH',
+                  headers:{'apikey':'sb_publishable_KdRGXkDQMREo2NSZL2m2MQ_5mbR1jdv','Authorization':'Bearer '+_ss.access_token,'Content-Type':'application/json','Prefer':'return=minimal'},
+                  body:JSON.stringify({grade:id})
+                }).catch(function(){});
+              }
+            }catch(e){}
+            location.search='?s=home&v='+Date.now();
+          });
         }
         gl.appendChild(row);
       });
@@ -4279,6 +4322,8 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
   }
 
   /* ---- home: show the chosen grade's units ---- */
+  var _pg=document.getElementById('pfGrade');
+  if(_pg)_pg.addEventListener('click',function(){try{localStorage.removeItem('savant.gl');}catch(e){}location.search='?s=grade&v='+Date.now();});
   var chip=document.getElementById('gradeChip');
   var g=stored();
   if(chip){
