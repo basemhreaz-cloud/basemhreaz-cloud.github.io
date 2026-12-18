@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-build="b109" lang="ar" dir="rtl" data-theme="light">
+<html data-build="b110" lang="ar" dir="rtl" data-theme="light">
 <head><script>
 /* a free session that hits its four questions ends on a result with the score, then the code gate:
    no "next unit" button, or a student can take four questions from every unit for free */
@@ -3790,9 +3790,15 @@ window.paintGradeLabels=function(){
     var g=(window.savantGrade&&window.savantGrade.get())||'p1';
     var nm=(window.savantGrade&&window.savantGrade.name)?window.savantGrade.name(g):'';
     if(!nm)return;
+    /* the grade pickers list every grade by name: rewriting a row there renames one grade into
+       another (the p1 button read as the student's own grade), so they are left alone */
+    var _skip=function(node){
+      var el=node&&node.parentNode;
+      return !!(el&&el.closest&&el.closest('#ob-grade,#glist,#gradeChip'));
+    };
     var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null,false),n;
     while((n=w.nextNode())){
-      if(n.nodeValue&&n.nodeValue.trim()==='الصف الأول الابتدائي')n.nodeValue=n.nodeValue.replace('الصف الأول الابتدائي',nm);
+      if(n.nodeValue&&n.nodeValue.trim()==='الصف الأول الابتدائي'&&!_skip(n))n.nodeValue=n.nodeValue.replace('الصف الأول الابتدائي',nm);
     }
   }catch(e){}
 };
