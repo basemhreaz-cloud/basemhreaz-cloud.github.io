@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-build="b108" lang="ar" dir="rtl" data-theme="light">
+<html data-build="b109" lang="ar" dir="rtl" data-theme="light">
 <head><script>
 /* a free session that hits its four questions ends on a result with the score, then the code gate:
    no "next unit" button, or a student can take four questions from every unit for free */
@@ -4008,7 +4008,9 @@ function paint(){
       if(tb.length===3){
         tb[0].textContent=en?String(right):ar(right);
         tb[1].textContent=en?String(wr):ar(wr);
-        tb[2].textContent=pc(tot?Math.round(right/tot*100):0);
+        /* the pass rate is over the questions the student actually answered: 1 right out of 1 answered
+           is 100%, not 1/235 of the unit */
+        tb[2].textContent=pc(dn?Math.round(right/dn*100):0);
       }
       var tt=sec.querySelector('.rtitle');
       if(tt)tt.textContent=(tot&&dn>=tot)?(en?'Unit finished':'خلصت الوحدة'):(en?'Your unit result':'نتيجتك في الوحدة');
