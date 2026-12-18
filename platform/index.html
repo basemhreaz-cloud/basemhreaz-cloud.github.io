@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-build="b90" lang="ar" dir="rtl" data-theme="light">
+<html data-build="b91" lang="ar" dir="rtl" data-theme="light">
 <head>
 <script>/* grade one gets the term-bank row; decided before the body parses so a mid-parse redirect cannot skip it */try{var _g=localStorage.getItem('savant.grade')||'p1';if(_g==='p1'||_g==='g1')document.documentElement.classList.add('g1bank');}catch(e){}
 /* the row opens the bank itself: the home page has no unit questions in memory, so any handler
@@ -1013,7 +1013,11 @@ html[dir="ltr"] #practice .po .w{text-align:right}
 #wq .wtile{width:46px;height:56px;border-radius:13px;border:1px solid var(--line);background:var(--surface);
   font-family:'Bricolage';font-weight:700;font-size:22px;color:var(--ink);cursor:pointer;padding:0;
   -webkit-appearance:none;appearance:none;transition:opacity .12s ease,transform .12s ease}
-#wq .wtile.used{opacity:.22;pointer-events:none}
+#wq .wtile{border-color:rgba(26,18,69,.24)}
+#wq .wtile.used{opacity:.5;pointer-events:none}
+#wq .pmid{justify-content:center!important;gap:16px;padding-top:0}
+#wq .wslots{margin:0}
+#wq .wpool{margin:0}
 #wq .wmark{margin:16px 0 0;height:26px;display:flex;align-items:center;justify-content:center;gap:8px;
   font-size:15px;font-weight:600;color:var(--ink2);opacity:0;transition:opacity .2s ease}
 #wq .wmark.on{opacity:1}
@@ -3781,7 +3785,13 @@ function paint(){
   var _plan=(window.savantGrade&&window.savantGrade.plan)?window.savantGrade.plan(gsel):[];
   var _built={};((window.savantGrade&&window.savantGrade.units(gsel))||[]).forEach(function(id){_built[id]=1;});
   var tPlan=tTot;
-  _plan.forEach(function(e){if(!(e.id&&_built[e.id]))tPlan+=(e.q||110);});
+  var _db=(window.SAVANT_DBCOUNTS||{});
+  if(_plan.length&&Object.keys(_db).length){
+    tPlan=0;
+    _plan.forEach(function(e){ var _c=e.id?(_db[e.id]||0):0; tPlan+=_c||e.q||110; });
+  } else {
+    _plan.forEach(function(e){if(!(e.id&&_built[e.id]))tPlan+=(e.q||110);});
+  }
   var term=tPlan?Math.round(dTot/tPlan*100):0;
   var rTot=dTot-wTot;
   [].forEach.call(document.querySelectorAll('#home .prog .v'),function(e){e.textContent=pc(term);});
