@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-build="b112" lang="ar" dir="rtl" data-theme="light">
+<html data-build="b113" lang="ar" dir="rtl" data-theme="light">
 <head><script>
 /* a free session that hits its four questions ends on a result with the score, then the code gate:
    no "next unit" button, or a student can take four questions from every unit for free */
@@ -4033,7 +4033,8 @@ function paint(){
     [].forEach.call(document.querySelectorAll('#home .next .meta span'),function(e){
       var rem=tot-dn;
       /* an empty unit inside an empty term says it once, above this card: no second sentence here */
-      e.innerHTML=tot?(en?('<b>'+rem+'</b> questions left in this unit'):('فاضل '+arcNum(rem,ARF.qs)+' في الوحدة دي')):'';});
+      /* «فاضل ٢٣١ سؤال في الوحدة دي» was read as «the unit has 231 questions»: show both numbers */
+      e.innerHTML=tot?(en?('<b>'+rem+'</b> of '+tot+' questions left in this unit'):('فاضل لك '+arcNum(rem,ARF.qs)+' من '+arcNum(tot,ARF.qs)+' سؤال')):'';});
   })();
   [].forEach.call(document.querySelectorAll('#path .urow[data-u]'),function(row){
     var n=+row.getAttribute('data-u'),s=st(n),p=pct(n);
