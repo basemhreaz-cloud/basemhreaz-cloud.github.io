@@ -217,7 +217,7 @@
     var d = r.data || {};
     var m = d.msg || d.message || d.error_description || d.error || '';
     if(/invalid login|invalid_grant|invalid_credentials/i.test(m)) return isEn() ? 'Wrong phone or password.' : 'الرقم أو كلمة السر مش صح.';
-    if(/already registered|user_already_exists/i.test(m)) return isEn() ? 'This number already has an account.' : 'الرقم ده عنده حساب بالفعل.';
+    if(/already registered|user_already_exists/i.test(m)) return isEn() ? 'This number already has an account. Sign in instead.' : 'الرقم ده متسجل قبل كده — سجّل دخول.';
     if(/password/i.test(m) && /least|length|short/i.test(m)) return isEn() ? 'Password is too short.' : 'كلمة السر قصيرة.';
     if(/rate limit/i.test(m)) return isEn() ? 'Too many tries. Wait a minute.' : 'محاولات كتير، استنى دقيقة.';
     return m || (isEn() ? 'Something went wrong. Try again.' : 'حصلت مشكلة، جرّب تاني.');
