@@ -35,7 +35,7 @@ BOOKS_SOCIAL = {
 }
 
 PAGES = {
-    "home":     {"ar": "/",               "en": "/en/",                "file_ar": "index.html",    "file_en": "en/index.html"},
+    "home":     {"ar": "/hub/",            "en": "/en/",                "file_ar": "index.html",    "file_en": "en/index.html"},
     "books":    {"ar": "/books.html",     "en": "/en/books.html",      "file_ar": "books.html",    "file_en": "en/books.html"},
     "platform": {"ar": "/platform.html",  "en": "/en/platform.html",   "file_ar": "platform.html", "file_en": "en/platform.html"},
     "notes":    {"ar": "/notes.html",                                            "file_ar": "notes.html"},
