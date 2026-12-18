@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-build="b96" lang="ar" dir="rtl" data-theme="light">
+<html data-build="b97" lang="ar" dir="rtl" data-theme="light">
 <head>
 <script>/* grade one gets the term-bank row; decided before the body parses so a mid-parse redirect cannot skip it */try{var _g=localStorage.getItem('savant.grade')||'p1';if(_g==='p1'||_g==='g1')document.documentElement.classList.add('g1bank');}catch(e){}
 /* the row opens the bank itself: the home page has no unit questions in memory, so any handler
@@ -4645,50 +4645,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
 </script>
 
 <script>
-<script>
-/* ---- home search + the top-right menu: both were drawn but wired to nothing ---- */
-(function(){
-  var inp=document.querySelector('#home .hsearch input');
-  var norm=function(t){return String(t||'').toLowerCase().replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').trim();};
-  if(inp){
-    var apply=function(){
-      var q=norm(inp.value), rows=[].slice.call(document.querySelectorAll('#home .unit')), hits=0;
-      rows.forEach(function(r){
-        var ok=!q||norm(r.innerText).indexOf(q)>=0;
-        r.style.display=ok?'':'none'; if(ok&&q)hits++;
-      });
-      var none=document.getElementById('hsearchnone');
-      if(!none){ none=document.createElement('div'); none.id='hsearchnone';
-        none.style.cssText='font-family:PlexAr;font-size:13px;color:rgba(26,18,69,.6);padding:10px 4px';
-        var host=document.querySelector('#home .sect'); if(host&&host.parentNode)host.parentNode.insertBefore(none,host.nextSibling); }
-      none.textContent=(q&&!hits)?'مفيش وحدة بالاسم ده':'';
-    };
-    inp.addEventListener('input',apply);
-    inp.addEventListener('keydown',function(e){
-      if(e.key!=='Enter')return; e.preventDefault();
-      var first=[].slice.call(document.querySelectorAll('#home .unit')).filter(function(r){return r.style.display!=='none';})[0];
-      if(first)first.click();
-    });
-  }
-  var mb=document.querySelector('#home .icbtn[aria-label="القائمة"]');
-  if(mb)mb.addEventListener('click',function(){
-    var ov=document.getElementById('smenu'); if(ov){ov.parentNode.removeChild(ov);return;}
-    ov=document.createElement('div'); ov.id='smenu';
-    ov.style.cssText='position:fixed;inset:0;background:rgba(26,18,69,.38);z-index:9999;display:flex;align-items:flex-start;justify-content:flex-end';
-    var box=document.createElement('div');
-    box.style.cssText='background:#FFF3E8;margin:16px;border-radius:20px;padding:12px;min-width:210px;box-shadow:0 12px 40px rgba(26,18,69,.3)';
-    [['الرئيسية','?s=home'],['المسار','?s=path'],['تقدمي','?s=progress'],['الملف الشخصي','?s=profile'],['كودي','?s=codegate'],['تغيير الصف','?s=onboard']].forEach(function(it){
-      var b=document.createElement('button'); b.type='button'; b.textContent=it[0];
-      b.style.cssText='display:block;width:100%;text-align:right;padding:12px 10px;border:0;background:transparent;font-family:PlexAr;font-size:15px;color:#1A1245;border-radius:12px;cursor:pointer';
-      b.addEventListener('click',function(){location.search=it[1]+'&v='+Date.now();});
-      box.appendChild(b);
-    });
-    ov.appendChild(box);
-    ov.addEventListener('click',function(e){if(e.target===ov)ov.parentNode.removeChild(ov);});
-    document.body.appendChild(ov);
-  });
-})();
-</script>
+
 <script>
 /* ---- practice entry: unit card + home next card ---- */
 (function(){
@@ -5991,5 +5948,49 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
 <link rel="stylesheet" href="feedback.css?v=f0285ecc">
 <script src="audio/fb/manifest.js?v=5fdf15b8"></script>
 <script src="feedback.js?v=ed3db500" defer></script>
+<script>
+/* ---- home search + the top-right menu: both were drawn but wired to nothing ---- */
+(function(){
+  var inp=document.querySelector('#home .hsearch input');
+  var norm=function(t){return String(t||'').toLowerCase().replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').trim();};
+  if(inp){
+    var apply=function(){
+      var q=norm(inp.value), rows=[].slice.call(document.querySelectorAll('#home .unit')), hits=0;
+      rows.forEach(function(r){
+        var ok=!q||norm(r.innerText).indexOf(q)>=0;
+        r.style.display=ok?'':'none'; if(ok&&q)hits++;
+      });
+      var none=document.getElementById('hsearchnone');
+      if(!none){ none=document.createElement('div'); none.id='hsearchnone';
+        none.style.cssText='font-family:PlexAr;font-size:13px;color:rgba(26,18,69,.6);padding:10px 4px';
+        var host=document.querySelector('#home .sect'); if(host&&host.parentNode)host.parentNode.insertBefore(none,host.nextSibling); }
+      none.textContent=(q&&!hits)?'مفيش وحدة بالاسم ده':'';
+    };
+    inp.addEventListener('input',apply);
+    inp.addEventListener('keydown',function(e){
+      if(e.key!=='Enter')return; e.preventDefault();
+      var first=[].slice.call(document.querySelectorAll('#home .unit')).filter(function(r){return r.style.display!=='none';})[0];
+      if(first)first.click();
+    });
+  }
+  var mb=document.querySelector('#home .icbtn[aria-label="القائمة"]');
+  if(mb)mb.addEventListener('click',function(){
+    var ov=document.getElementById('smenu'); if(ov){ov.parentNode.removeChild(ov);return;}
+    ov=document.createElement('div'); ov.id='smenu';
+    ov.style.cssText='position:fixed;inset:0;background:rgba(26,18,69,.38);z-index:9999;display:flex;align-items:flex-start;justify-content:flex-end';
+    var box=document.createElement('div');
+    box.style.cssText='background:#FFF3E8;margin:16px;border-radius:20px;padding:12px;min-width:210px;box-shadow:0 12px 40px rgba(26,18,69,.3)';
+    [['الرئيسية','?s=home'],['المسار','?s=path'],['تقدمي','?s=progress'],['الملف الشخصي','?s=profile'],['كودي','?s=codegate'],['تغيير الصف','?s=onboard']].forEach(function(it){
+      var b=document.createElement('button'); b.type='button'; b.textContent=it[0];
+      b.style.cssText='display:block;width:100%;text-align:right;padding:12px 10px;border:0;background:transparent;font-family:PlexAr;font-size:15px;color:#1A1245;border-radius:12px;cursor:pointer';
+      b.addEventListener('click',function(){location.search=it[1]+'&v='+Date.now();});
+      box.appendChild(b);
+    });
+    ov.appendChild(box);
+    ov.addEventListener('click',function(e){if(e.target===ov)ov.parentNode.removeChild(ov);});
+    document.body.appendChild(ov);
+  });
+})();
+</script>
 </body>
 </html>
