@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-build="b79" lang="ar" dir="rtl" data-theme="light">
+<html data-build="b80" lang="ar" dir="rtl" data-theme="light">
 <head>
 <script>/* grade one gets the term-bank row; decided before the body parses so a mid-parse redirect cannot skip it */try{if((localStorage.getItem('savant.grade')||'')==='g1')document.documentElement.classList.add('g1bank');}catch(e){}</script>
 <meta charset="utf-8">
@@ -2535,11 +2535,14 @@ window.pc=window.pc||function(n){return (document.documentElement.lang==='en')?(
     reg[u.id]={unitNum:arDigits(ix+1),gradeAr:'الصف الأول الابتدائي',termAr:'الأول',title:u.title};
   });
   var _t1=window.SAVANT_T1||{}; for(var _k in _t1){ if(!reg[_k]) reg[_k]=_t1[_k]; }
+  /* grade one's book has no unit sections, so its questions live in one term bank */
+  reg.g1t1={unitNum:'',gradeAr:'الصف الأول الابتدائي',termAr:'الأول',title:'بنك أسئلة الترم الأول',bank:true};
   Object.keys(reg).forEach(function(id){reg[id].total=((window.SAVANT_Q_N||{})[id]||counts[id]||0);});
   window.SAVANT_UNITS=reg;
   window.paintUnitHead=function(sc,u){
     var r=reg[u]; if(!sc||!r)return;
     var ttl=sc.querySelector('.qtop .ttl b');
+    if(r.bank&&ttl){ ttl.innerHTML=r.title; ttl.style.display='block'; ttl.style.whiteSpace='normal'; return; }
     if(ttl){ttl.innerHTML='الوحدة '+r.unitNum+' · <i class="en">'+r.title+'</i>';
       ttl.style.display='block';ttl.style.whiteSpace='nowrap';ttl.style.overflow='hidden';
       var ei=ttl.querySelector('i.en'); if(ei)ei.style.fontSize='12.5px';}
