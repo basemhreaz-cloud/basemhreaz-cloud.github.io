@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-build="b88" lang="ar" dir="rtl" data-theme="light">
+<html data-build="b89" lang="ar" dir="rtl" data-theme="light">
 <head>
 <script>/* grade one gets the term-bank row; decided before the body parses so a mid-parse redirect cannot skip it */try{var _g=localStorage.getItem('savant.grade')||'p1';if(_g==='p1'||_g==='g1')document.documentElement.classList.add('g1bank');}catch(e){}
 /* the row opens the bank itself: the home page has no unit questions in memory, so any handler
@@ -2314,7 +2314,7 @@ window.cntTxt=function(i,pool,label,scope){
   var _ALL=(((window.SAVANT_Q||{}).questions)||[]).filter(function(x){return x.u===_u;});
   var _den=_ALL.length||(pool||[]).length;
   var _reg=(window.SAVANT_UNITS||{})[_u]||{};
-  var _tot=_reg.total||((window.SAVANT_DBCOUNTS||{})[_u])||_den;
+  var _tot=((window.SAVANT_DBCOUNTS||{})[_u])||_reg.total||_den;
   if(scope==='pool'){ _tot=(pool||[]).length||_den; _den=_tot; }   /* a mode that serves a subset counts its own subset */
   var _free=false; try{_free=localStorage.getItem('savant.paid')!=='1';}catch(err){_free=true;}
   var _inExam=false; try{_inExam=!!new URLSearchParams(location.search).get('ex');}catch(err){}
