@@ -305,6 +305,8 @@
       else localStorage.removeItem('savant.term_manual.' + g);
     }catch(e){}
   }
+  /* the term the account carries (profiles.term): used when the device has no manual pick */
+  var _srvTerm = null;
   function applyTermFromSettings(t){
     if(!window.savantGrade) return;
     var auto = autoTermNow(); if(auto === null) return;
@@ -312,6 +314,8 @@
       var g = window.savantGrade.get(), man = termManual(g);
       /* اختيار الطالب اليدوي بيفضل زي ما هو ومبيتغيرش لوحده لما التاريخ يقلب */
       if(man && (man.t === 1 || man.t === 2)){ window.savantGrade.term.set(man.t); return; }
+      var _avT = (window.savantGrade.terms ? window.savantGrade.terms(g) : []);
+      if(_srvTerm && (!_avT.length || _avT.indexOf(_srvTerm) > -1)){ window.savantGrade.term.set(_srvTerm); return; }
       window.savantGrade.term.set(auto);
     }catch(e){}
   }
@@ -329,6 +333,7 @@
           /* the account carries the term the student picked at signup: a new device must show it,
              not fall back to the automatic term */
           var _srvT = (p.term === 1 || p.term === 2) ? p.term : null;
+          _srvTerm = _srvT;
           var _avT = (window.savantGrade.terms ? window.savantGrade.terms(p.grade) : []);
           if(_srvT && (!_avT.length || _avT.indexOf(_srvT) > -1)){ window.savantGrade.term.set(_srvT); }
           else { var _aT2 = autoTermNow(); if(_aT2) window.savantGrade.term.set(_aT2); }
