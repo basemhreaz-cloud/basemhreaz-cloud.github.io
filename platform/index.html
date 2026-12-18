@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-build="b89" lang="ar" dir="rtl" data-theme="light">
+<html data-build="b90" lang="ar" dir="rtl" data-theme="light">
 <head>
 <script>/* grade one gets the term-bank row; decided before the body parses so a mid-parse redirect cannot skip it */try{var _g=localStorage.getItem('savant.grade')||'p1';if(_g==='p1'||_g==='g1')document.documentElement.classList.add('g1bank');}catch(e){}
 /* the row opens the bank itself: the home page has no unit questions in memory, so any handler
@@ -1003,6 +1003,7 @@ html[dir="ltr"] #practice .po .w{text-align:right}
   color:var(--ink);cursor:default;transition:background .16s ease,border-color .16s ease}
 #wq .wslot.filled{cursor:pointer}
 #wq .wslots.okbig .wslot{border-color:#1E9E6A;background:#E8F7EF;color:#137A52;box-shadow:0 6px 16px rgba(30,158,106,.18)}
+#wq .wbigok.inrow{width:46px;height:56px;border-radius:13px;align-self:center;margin:0 0 0 10px}
 #wq .wbigok{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;background:#1E9E6A;color:#fff;font-size:28px;font-weight:700;line-height:1}
 #wq .wslot.done{background:var(--sel);border-color:var(--sel);color:var(--sel-ink)}
 #wq .wslot.bad{background:var(--sel);border-color:var(--sel);color:var(--sel-ink)}
@@ -4665,7 +4666,9 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
     var got=slots.map(function(t){return t?t.textContent:'';}).join('');
     var good=(got===ans);
     [].forEach.call(box.children,function(el,k){ el.classList.add(good?'done':'bad'); el.classList.remove('filled'); });
-    if(good){ box.classList.add('okbig'); mark.innerHTML='<span class="wbigok">✓</span>'; }
+    if(good){ box.classList.add('okbig');
+      var _tk=document.createElement('span'); _tk.className='wbigok inrow'; _tk.textContent='✓'; box.appendChild(_tk);
+      mark.innerHTML=''; }
     else{
       var bad=document.createElement('span'); bad.className='wbad'; bad.innerHTML=NO; box.appendChild(bad);
       mark.innerHTML=OK+'<span style="font-family:Bricolage;font-weight:700;direction:ltr;letter-spacing:-.2px">'+(DISP[ans]||ans)+'</span>';
