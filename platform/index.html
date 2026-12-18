@@ -1,6 +1,29 @@
 <!doctype html>
-<html data-build="b98" lang="ar" dir="rtl" data-theme="light">
+<html data-build="b99" lang="ar" dir="rtl" data-theme="light">
 <head><script>
+/* a free session that hits its four questions ends on a result with the score, then the code gate:
+   no "next unit" button, or a student can take four questions from every unit for free */
+document.addEventListener("DOMContentLoaded",function(){
+  try{
+    var _p=new URLSearchParams(location.search);
+    if(_p.get("s")==="result"&&_p.get("free")==="1"){
+      var _en=document.documentElement.lang==="en";
+      var _rt=document.querySelector("#result .rtitle"); if(_rt)_rt.textContent=_en?"Free practice finished":"خلصت التمرين المجاني";
+      var _nx=document.getElementById("rnext");
+      if(_nx){ _nx.textContent=_en?"Unlock with your code":"افتح بالكود";
+        _nx.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();location.search="?s=codegate"+( _en?"&lang=en":"");},true); }
+      var _wr=document.getElementById("rwrong"); if(_wr)_wr.style.display="none";
+      var _rn=document.querySelector("#result .rnote"); if(_rn)_rn.textContent=_en?"You answered the four free questions of this unit":"جاوبت الأربع أسئلة المجانية في الوحدة دي";
+      var _host=_nx&&_nx.parentNode;
+      if(_host&&!document.getElementById("rfreewa")){
+        var _lab=document.createElement("div"); _lab.id="rfreewa";
+        _lab.style.cssText="margin:10px 0 0;font-size:12.5px;color:rgba(26,18,69,.6);text-align:center";
+        _lab.innerHTML=(_en?"No code yet? ":"مش عندك كود؟ ")+'<a href="https://wa.me/201156176205" target="_blank" rel="noopener" style="color:#4B2A8C;font-weight:700">'+(_en?"Ask on WhatsApp":"اطلبه على واتساب")+'</a>';
+        _host.insertBefore(_lab,_nx.nextSibling);
+      }
+    }
+  }catch(e){}
+});
 document.addEventListener("DOMContentLoaded",function(){
 /* ---- home search + the top-right menu: both were drawn but wired to nothing ---- */
 (function(){
@@ -2454,7 +2477,7 @@ try{
   if(!_inEx){ try{ var _exj=JSON.parse(localStorage.getItem("savant_ex")||"null"); if(_exj&&_exj.id&&!_exj.posted)_inEx=true; }catch(e){} }
   /* the exam screen has its own layout: question and pictures centred in the free space */
   try{ if(_inEx)document.documentElement.classList.add('inexam'); }catch(e){}
-  if(!_paid&&!_inEx&&Array.isArray(l)&&l.length<=4&&(_i>=4||_r>=4)){location.replace("?s=codegate");}
+  if(!_paid&&!_inEx&&Array.isArray(l)&&l.length<=4&&(_i>=4||_r>=4)){location.replace("?s=result&u="+encodeURIComponent(u)+"&free=1"+(document.documentElement.lang==="en"?"&lang=en":""));}
 }catch(e){}
 })();</script>
 
