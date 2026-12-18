@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-build="b101" lang="ar" dir="rtl" data-theme="light">
+<html data-build="b102" lang="ar" dir="rtl" data-theme="light">
 <head><script>
 /* a free session that hits its four questions ends on a result with the score, then the code gate:
    no "next unit" button, or a student can take four questions from every unit for free */
@@ -33,6 +33,7 @@ document.addEventListener("DOMContentLoaded",function(){
     var apply=function(){
       var q=norm(inp.value), rows=[].slice.call(document.querySelectorAll('#home .unit')), hits=0;
       rows.forEach(function(r){
+        if(r.getAttribute('data-off'))return;   /* a row the grade switch parked: searching must not bring it back */
         var ok=!q||norm(r.innerText).indexOf(q)>=0;
         r.style.display=ok?'':'none'; if(ok&&q)hits++;
       });
@@ -4438,7 +4439,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
   var _ids0=unitsOf(g), _allReg=_ids0.length&&_ids0.every(function(x){return !!REG[x];});
   if(g!=='p1'||_allReg){
     var authored=home.querySelectorAll('.unit[data-u]');
-    [].forEach.call(authored,function(r){r.style.display='none';});
+    [].forEach.call(authored,function(r){r.style.display='none';r.setAttribute('data-off','1');});
     var heading=null;
     [].forEach.call(home.querySelectorAll('.sect h3'),function(h3){
       if(h3.textContent.indexOf('صفّك')>-1)heading=h3;
