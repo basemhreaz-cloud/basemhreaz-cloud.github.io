@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-build="b83" lang="ar" dir="rtl" data-theme="light">
+<html data-build="b84" lang="ar" dir="rtl" data-theme="light">
 <head>
 <script>/* grade one gets the term-bank row; decided before the body parses so a mid-parse redirect cannot skip it */try{var _g=localStorage.getItem('savant.grade')||'p1';if(_g==='p1'||_g==='g1')document.documentElement.classList.add('g1bank');}catch(e){}</script>
 <meta charset="utf-8">
@@ -2342,6 +2342,21 @@ window.savantFreeLocked=window.savantFreeLocked||function(u,i){try{if(localStora
 <script src="savant-videos.js?v=f288a87d"></script>
 <script src="savant-counts.js?v=4127ac1c"></script>
 <script src="savant-passages.js?v=ebbaf9e3"></script>
+<script>/* the server's own question counts, for the home list: 110 was a frozen number */
+try{  /* how many questions each unit really holds on the server: the home list uses this instead of
+   the old frozen 110, so a unit with four questions says four */
+try{
+  var _x=new XMLHttpRequest();
+  _x.open("POST","https://podrldtgnxblqfhtvzym.supabase.co/rest/v1/rpc/unit_counts",false);
+  _x.setRequestHeader("apikey","sb_publishable_KdRGXkDQMREo2NSZL2m2MQ_5mbR1jdv");
+  _x.setRequestHeader("Content-Type","application/json");
+  var _s=JSON.parse(localStorage.getItem("savant_session")||"null");
+  if(_s&&_s.access_token)_x.setRequestHeader("Authorization","Bearer "+_s.access_token);
+  _x.send("{}");
+  var _d=JSON.parse(_x.responseText||"{}");
+  if(_d&&typeof _d==='object')window.SAVANT_DBCOUNTS=_d;
+}catch(e){}}catch(e){}
+</script>
 
 <script>(function(){
 /* unit questions come from the server; this runs before the quiz code so a direct ?u= link has its questions */
@@ -2370,19 +2385,7 @@ try{
     }catch(e){}
   }
   if(Array.isArray(l))window.SAVANT_Q.questions=(window.SAVANT_Q.questions||[]).concat(l);
-  /* how many questions each unit really holds on the server: the home list uses this instead of
-     the old frozen 110, so a unit with four questions says four */
-  try{
-    var _x=new XMLHttpRequest();
-    _x.open("POST","https://podrldtgnxblqfhtvzym.supabase.co/rest/v1/rpc/unit_counts",false);
-    _x.setRequestHeader("apikey","sb_publishable_KdRGXkDQMREo2NSZL2m2MQ_5mbR1jdv");
-    _x.setRequestHeader("Content-Type","application/json");
-    var _s=JSON.parse(localStorage.getItem("savant_session")||"null");
-    if(_s&&_s.access_token)_x.setRequestHeader("Authorization","Bearer "+_s.access_token);
-    _x.send("{}");
-    var _d=JSON.parse(_x.responseText||"{}");
-    if(_d&&typeof _d==='object')window.SAVANT_DBCOUNTS=_d;
-  }catch(e){}
+
   var _i=parseInt(new URLSearchParams(location.search).get("i")||"0",10);
   var _paid=false; try{_paid=localStorage.getItem("savant.paid")==="1";}catch(e){}
   var _r=parseInt(new URLSearchParams(location.search).get("run")||"0",10);
