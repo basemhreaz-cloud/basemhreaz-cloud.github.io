@@ -171,6 +171,15 @@
 .features{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:18px}
 .features .feature{display:flex;flex-direction:column}
 @media (max-width:640px){.features{grid-template-columns:1fr;grid-auto-rows:auto}}
+
+.tbl{width:100%;border-collapse:collapse}
+.tbl th,.tbl td{padding:10px 12px;text-align:start;vertical-align:top;border-bottom:1px solid var(--line)}
+.tbl th{font-size:12.5px;letter-spacing:.04em;color:var(--violet);text-transform:uppercase}
+.tbl td{font-size:14.5px;line-height:1.6}
+@media (max-width:640px){
+  .tbl th:nth-child(2),.tbl td[data-label="What's inside"],.tbl td[data-label="اللي جواه"]{display:none}
+  .tbl th,.tbl td{padding:9px 8px;font-size:13.5px}
+}
 </style>
 </head>
 <body>

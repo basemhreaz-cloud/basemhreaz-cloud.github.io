@@ -171,6 +171,15 @@
 .features{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:18px}
 .features .feature{display:flex;flex-direction:column}
 @media (max-width:640px){.features{grid-template-columns:1fr;grid-auto-rows:auto}}
+
+.tbl{width:100%;border-collapse:collapse}
+.tbl th,.tbl td{padding:10px 12px;text-align:start;vertical-align:top;border-bottom:1px solid var(--line)}
+.tbl th{font-size:12.5px;letter-spacing:.04em;color:var(--violet);text-transform:uppercase}
+.tbl td{font-size:14.5px;line-height:1.6}
+@media (max-width:640px){
+  .tbl th:nth-child(2),.tbl td[data-label="What's inside"],.tbl td[data-label="اللي جواه"]{display:none}
+  .tbl th,.tbl td{padding:9px 8px;font-size:13.5px}
+}
 </style>
 </head>
 <body>
@@ -251,6 +260,31 @@
       
       
       <article class="feature rv"><span class="feature-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.8" y="4.6" width="18.4" height="14.8" rx="2.6"/><path d="M10.2 9.4l4.6 2.6-4.6 2.6z"/></svg></span><h3>Video library</h3><p>Every unit explained on video, to watch when it suits you and come back to.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="kicker">Per class</span>
+      <h2>What is on the platform, class by class</h2>
+      <p class="lead">Every primary and prep class has its own units and questions, and KG is a teaching page for letters and sounds with no questions. The numbers below are the units open on the platform right now, and the summary next to each one is what you revise from before the exam.</p>
+    </div>
+    <div class="table-wrap">
+    <table class="tbl">
+      <thead><tr><th>Class</th><th>What's inside</th><th>Units</th><th>Summary</th></tr></thead>
+      <tbody>
+        <tr><td data-label="Class"><b>KG</b></td><td data-label="What's inside">Letters, sounds and first words, a warm-up before reading</td><td data-label="Units">Foundation path</td><td data-label="Summary"><a class="link" href="/kg.html">KG page</a></td></tr>
+        <tr><td data-label="Class"><b>Year 1</b></td><td data-label="What's inside">Every unit explained with practice, and reading from the letters</td><td data-label="Units" data-units="p1">12</td><td data-label="Summary"><a class="link" href="/summary-english-g1.html">Year 1 summary</a></td></tr>
+        <tr><td data-label="Class"><b>Year 2</b></td><td data-label="What's inside">Explanation and practice, reading, addition and letter sounds</td><td data-label="Units" data-units="p2">12</td><td data-label="Summary"><a class="link" href="/summary-english-g2.html">Year 2 summary</a></td></tr>
+        <tr><td data-label="Class"><b>Year 3</b></td><td data-label="What's inside">Explanation and practice, the past simple and reading</td><td data-label="Units" data-units="p3">12</td><td data-label="Summary"><a class="link" href="/summary-english-g3.html">Year 3 summary</a></td></tr>
+        <tr><td data-label="Class"><b>Year 4</b></td><td data-label="What's inside">Explanation and practice, grammar from the present to adjectives</td><td data-label="Units" data-units="p4">12</td><td data-label="Summary"><a class="link" href="/summary-english-g4.html">Year 4 summary</a></td></tr>
+        <tr><td data-label="Class"><b>Year 5</b></td><td data-label="What's inside">Explanation and practice, comparatives and helping verbs</td><td data-label="Units" data-units="p5">12</td><td data-label="Summary"><a class="link" href="/summary-english-g5.html">Year 5 summary</a></td></tr>
+        <tr><td data-label="Class"><b>Year 6</b></td><td data-label="What's inside">Explanation and practice, the present perfect and the first conditional</td><td data-label="Units" data-units="p6">12</td><td data-label="Summary"><a class="link" href="/summary-english-g6.html">Year 6 summary</a></td></tr>
+        <tr><td data-label="Class"><b>Prep</b></td><td data-label="What's inside">Grammar, reading and writing, with questions in the exam style</td><td data-label="Units" data-units="prep">By curriculum</td><td data-label="Summary"><a class="link" href="/explanation.html">Start from the beginning</a></td></tr>
+      </tbody>
+    </table>
     </div>
   </div>
 </section>
@@ -433,6 +467,26 @@
     window.addEventListener('resize',onScroll,{passive:true});
     upd();
   }
+})();
+</script>
+<script>
+(function(){
+  var s=document.createElement('script');
+  s.src='/platform/savant-counts.js';
+  s.onload=function(){
+    var N=window.SAVANT_Q_N||{},keys=Object.keys(N);
+    var RULES={p1:function(k){return /^u[1-6]$/.test(k)||/^g1t2u/.test(k);},
+      p2:function(k){return /^g2/.test(k);},p3:function(k){return /^g3/.test(k);},
+      p4:function(k){return /^g4/.test(k);},p5:function(k){return /^g5/.test(k);},
+      p6:function(k){return /^g6/.test(k);},prep:function(k){return /^m[1-3]/.test(k);}};
+    Object.keys(RULES).forEach(function(g){
+      var cell=document.querySelector('[data-units="'+g+'"]');
+      if(!cell)return;
+      var n=keys.filter(RULES[g]).length;
+      if(n)cell.textContent=String(n);
+    });
+  };
+  document.body.appendChild(s);
 })();
 </script>
 </body>
