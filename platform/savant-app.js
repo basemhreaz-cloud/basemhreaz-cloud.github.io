@@ -403,11 +403,43 @@
     return sbAuthed('/rest/v1/profiles?id=eq.' + s.user_id, { method: 'PATCH',
       headers: { 'Prefer': 'return=representation' }, body: patch }).catch(function(){ return null; });
   }
-  function sbSaveAnswer(u, k, ok){
-    var s = sbSess(); if(!s) return;
-    sbAuthed('/rest/v1/answers', { method: 'POST',
+  function sbSaveAnswerP(u, k, ok){
+    var s = sbSess(); if(!s) return Promise.reject(new Error('no-session'));
+    return sbAuthed('/rest/v1/answers', { method: 'POST',
       headers: { 'Prefer': 'resolution=merge-duplicates' },
-      body: { user_id: s.user_id, unit: u, qkey: k, ok: !!ok } }).catch(function(){});
+      body: { user_id: s.user_id, unit: u, qkey: k, ok: !!ok } });
+  }
+  /* an answer given while the connection was down used to be lost: the upload was one fire-and-forget
+     call. Every answer now waits in a queue in localStorage and leaves it only when the server has
+     taken it. The POST upserts on (user_id, unit, qkey), so a resend can never count twice. */
+  var PENDING_KEY = 'savant_pending';
+  function readPending(){ try{ return JSON.parse(localStorage.getItem(PENDING_KEY) || '[]') || []; }catch(e){ return []; } }
+  function writePending(a){ try{ localStorage.setItem(PENDING_KEY, JSON.stringify(a.slice(-800))); }catch(e){} }
+  function queueAnswer(u, k, ok){
+    var a = readPending(), key = u + '|' + k;
+    if(!a.some(function(x){ return x.u + '|' + x.k === key; })){ a.push({ u: u, k: k, ok: ok ? 1 : 0 }); writePending(a); }
+  }
+  var _flushing = false;
+  function flushAnswers(){
+    if(_flushing) return Promise.resolve();
+    var a = readPending(); if(!a.length || !sbSess()) return Promise.resolve();
+    _flushing = true;
+    return a.reduce(function(pr, it){
+      return pr.then(function(){
+        return sbSaveAnswerP(it.u, it.k, !!it.ok).then(function(){
+          writePending(readPending().filter(function(x){ return !(x.u === it.u && x.k === it.k); }));
+        }).catch(function(){ /* stays queued for the next try */ });
+      });
+    }, Promise.resolve()).then(function(){ _flushing = false; }, function(){ _flushing = false; });
+  }
+  window.savantFlushAnswers = flushAnswers;
+  window.addEventListener('online', function(){ try{ flushAnswers(); }catch(e){} });
+  setInterval(function(){ try{ if(navigator.onLine !== false) flushAnswers(); }catch(e){} }, 30000);
+  function sbSaveAnswer(u, k, ok){
+    queueAnswer(u, k, ok);
+    sbSaveAnswerP(u, k, ok).then(function(){
+      writePending(readPending().filter(function(x){ return !(x.u === u && x.k === k); }));
+    }).catch(function(){ /* keep it queued */ });
   }
   function sbRedeem(code){
     return sbAuthed('/rest/v1/rpc/redeem_code', { method: 'POST', body: { p_code: code } });
