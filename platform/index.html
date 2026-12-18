@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-build="b99" lang="ar" dir="rtl" data-theme="light">
+<html data-build="b100" lang="ar" dir="rtl" data-theme="light">
 <head><script>
 /* a free session that hits its four questions ends on a result with the score, then the code gate:
    no "next unit" button, or a student can take four questions from every unit for free */
@@ -3395,14 +3395,20 @@ function paint(){
   /* the saved position belongs to a unit, and a unit belongs to a term: continuing a term-2
      card must never drop the student into a term-1 unit */
   window.savantUnitTerm=function(u){var m=/^[a-z]\d+t(\d)/i.exec(u||'');return m?parseInt(m[1],10):0;};
+  /* the grade a unit id belongs to, read off the id itself (g5t1u1 -> p5), because this runs
+     before window.savantGrade exists: relying on it here let a p1 student continue into g5t1u1 */
+  window.savantUnitGrade=function(u){var m=/^([gm])(\d)t\d/i.exec(String(u||''));return m?((m[1].toLowerCase()==='g'?'p':'m')+m[2]):'';};
   window.savantLastFits=function(last,unit){
     if(!last||!last.u)return false;
     var g='p1'; try{g=localStorage.getItem('savant.grade')||'p1';}catch(e){}
+    var ug=window.savantUnitGrade(last.u);
+    if(ug&&ug!==g)return false;                 /* another grade's unit: never continue into it */
     var t=(window.savantGrade&&window.savantGrade.eff)?window.savantGrade.eff(g):1;
     var tu=window.savantUnitTerm(last.u);
     if(tu&&tu!==t)return false;
     var ids=(window.savantGrade&&window.savantGrade.units)?window.savantGrade.units(g):[];
-    if(ids&&ids.length&&ids.indexOf(last.u)<0)return false;
+    if(!ids||!ids.length)return false;          /* cannot confirm the unit is the student's: do not offer */
+    if(ids.indexOf(last.u)<0)return false;
     if(unit&&last.u!==unit)return false;
     return true;
   };
@@ -4713,8 +4719,6 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
 </script>
 
 <script>
-
-<script>
 /* ---- practice entry: unit card + home next card ---- */
 (function(){
   function isEn(){return document.documentElement.lang==='en';}
@@ -5946,7 +5950,10 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
     var d=t.closest('[data-go]');
     if(d){e.preventDefault();go(d.getAttribute('data-go'));return;}
     if(t.closest('#ntfBell')) return;
-    if(t.closest('#home .icbtn')){e.preventDefault();go('grade');return;}
+    /* the top-right icon button is the menu: it has its own handler that opens the drawer.
+       hijacking it here sent every tap to ?s=grade, which is not a route, so the page reloaded
+       to home and the drawer never stayed on screen */
+    if(t.closest('#home .icbtn')) return;
     if(t.closest('#home .av')){e.preventDefault();go('profile');return;}
     if(t.closest('#home .statcard')){e.preventDefault();go('progress');return;}
   });
