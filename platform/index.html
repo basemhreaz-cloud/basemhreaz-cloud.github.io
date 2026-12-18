@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-build="b102" lang="ar" dir="rtl" data-theme="light">
+<html data-build="b103" lang="ar" dir="rtl" data-theme="light">
 <head><script>
 /* a free session that hits its four questions ends on a result with the score, then the code gate:
    no "next unit" button, or a student can take four questions from every unit for free */
@@ -4348,6 +4348,15 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
     if(!d&&window.savantUnlockDate)d=window.savantUnlockDate(id);
     return d;
   };
+  /* one decision for every list: a unit is locked when the unit before it is unfinished, or when its
+     own open date has not come yet. «الرئيسية» and «المسار» both read this, so they cannot disagree. */
+  window.savantUnitState=function(id,n){
+    var sstate='open';
+    try{ sstate=(typeof st==='function')?st(n):'open'; }catch(e){}
+    var d=null; try{ d=window.savantOpenDate?window.savantOpenDate(id):null; }catch(e){}
+    var dateLock=!!(d&&d.getTime&&d.getTime()>Date.now());
+    return {state:sstate,locked:(sstate==='locked')||dateLock,dateLock:dateLock,date:d};
+  };
   /* the lock has to be enforced where a question route is entered, not only where the card is drawn:
      the URL is one of the ways in, and a unit that opens in January must not start in December */
   (function(){
@@ -4462,12 +4471,12 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
         return;
       }
       var r=REG[id]||{}, n=ix+1;
-      var sstate=(typeof st==='function')?st(n):'open';
+      var _us=(window.savantUnitState?window.savantUnitState(id,n):{state:((typeof st==='function')?st(n):'open'),locked:false,dateLock:false,date:null});
+      var sstate=_us.state;
       var pp=(typeof pct==='function')?pct(n):0;
-      var locked=(sstate==='locked');
-      var _ud=(window.savantUnlockDate?window.savantUnlockDate(id):null);
-      var _dateLock=!!(_ud&&_ud.getTime()>Date.now());
-      if(_dateLock)locked=true;
+      var locked=_us.locked;
+      var _ud=_us.date;
+      var _dateLock=_us.dateLock;
       var status=_dateLock?(ENX?('Opens '+(_ud.getMonth()+1)+'/'+_ud.getDate()):('بتفتح '+window.savantFmtDate(_ud)))
         :locked?(ENX?('Opens after Unit '+(n-1)):('بتفتح بعد ما تخلص الوحدة اللي قبلها'))
         :(r.total?(ENX?(r.total+' questions'):(arc(r.total,ARF.qs))):(ENX?'Not started':'لسه'));
@@ -4496,7 +4505,14 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
       var mt=nx.querySelector('.meta'); if(mt) mt.innerHTML=fu.total?(ENX?('<span>'+fu.total+' questions in this unit</span>'):('<span>'+arc(fu.total,ARF.qs)+' في الوحدة دي</span>')):(ENX?'<span>No questions in this unit yet</span>':'<span>لسه مفيش أسئلة في الوحدة دي</span>');
       var cta=nx.querySelector('.cta');
       if(cta){var c2=cta.cloneNode(true); cta.parentNode.replaceChild(c2,cta);
-        if(fu.total){c2.addEventListener('click',function(){location.href='?s=run&u='+first+'&i=0&g='+g;});}
+        var _fs=(window.savantUnitState?window.savantUnitState(first,1):{locked:false,dateLock:false,date:null});
+        if(_fs.locked){
+          /* the card must not offer to start a unit that is not open yet */
+          c2.textContent=ENX?(_fs.dateLock?('Opens '+(_fs.date.getMonth()+1)+'/'+_fs.date.getDate()):'Locked')
+                            :(_fs.dateLock?('بتفتح '+window.savantFmtDate(_fs.date)):'مقفولة');
+          c2.disabled=true;c2.style.opacity='.45';c2.style.pointerEvents='none';
+        }
+        else if(fu.total){c2.addEventListener('click',function(){location.href='?s=run&u='+first+'&i=0&g='+g;});}
         else{c2.disabled=true;c2.style.opacity='.45';c2.style.pointerEvents='none';}}
     }
     var _avT2=(window.savantGrade.terms?window.savantGrade.terms(g):[]);
@@ -4506,9 +4522,28 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
   }
   renderHomeUnits();
   window.savantUnitsRender=function(){ try{ renderHomeUnits(); if(window.paintProgress)window.paintProgress(); }catch(e){} };
+  /* the term can arrive from settings after the list is already drawn (the manual term and the term the
+     profile carries both land late): redraw both lists when the term or the grade changes under them */
+  (function(){
+    var _k0=null; try{ _k0=termOf(stored())+'|'+stored(); }catch(e){}
+    var tries=0;
+    var iv=setInterval(function(){
+      tries++;
+      var k=null; try{ k=termOf(stored())+'|'+stored(); }catch(e){}
+      if(k!==_k0){
+        _k0=k;
+        try{ if(window.savantUnitsRender)window.savantUnitsRender(); }catch(e){}
+        try{ if(window.savantPathRender)window.savantPathRender(); }catch(e){}
+      }
+      if(tries>40)clearInterval(iv);
+    },250);
+  })();
   var pathSc=document.getElementById('path');
+  function renderPathUnits(){
+  if(!pathSc)return;
   var _ids1=unitsOf(g), _allReg1=_ids1.length&&_ids1.every(function(x){return !!REG[x];});
-  if(pathSc&&(g!=='p1'||_allReg1)){
+  if(!(g!=='p1'||_allReg1))return;
+  {
     [].forEach.call(pathSc.querySelectorAll('.urow[data-u]'),function(r){r.style.display='none';});
     var ul=pathSc.querySelector('.ulist');
     if(ul){
@@ -4525,12 +4560,13 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
           return;
         }
         var rr=REG[id]||{};
-        var s1=(typeof window.st==='function')?window.st(n1):'open';
-        var lk=(s1==='locked');
+        var _ps=(window.savantUnitState?window.savantUnitState(id,n1):{state:((typeof window.st==='function')?window.st(n1):'open'),locked:false,dateLock:false,date:null});
+        var s1=_ps.state;
+        var lk=_ps.locked;
         var row=document.createElement('div'); row.className='urow '+(lk?'lock':(s1==='done'?'done':'open'));
         row.setAttribute('data-u',n1);
         var cnt=lk?'':(rr.total?(ENX?(rr.total+' questions'):(arc(rr.total,ARF.qs))):(ENX?'Being prepared':'قيد الإنشاء'));
-        var lab1=lk?(ENX?'Locked':'مقفولة'):(s1==='done'?(ENX?'Finished':'خلصتها'):(s1==='current'?(ENX?'In progress':'شغّالة دلوقتي'):(ENX?'Open now':'مفتوحة دلوقتي')));
+        var lab1=lk?(ENX?(_ps.dateLock?('Opens '+(_ps.date.getMonth()+1)+'/'+_ps.date.getDate()):'Locked'):(_ps.dateLock?('بتفتح '+window.savantFmtDate(_ps.date)):'مقفولة')):(s1==='done'?(ENX?'Finished':'خلصتها'):(s1==='current'?(ENX?'In progress':'شغّالة دلوقتي'):(ENX?'Open now':'مفتوحة دلوقتي')));
         row.innerHTML='<span class="un num">'+(rr.unitNum||ad(ix+1))+'</span><div class="uw"><b><i class="en">'+(rr.title||id)+'</i></b><span>'+cnt+'</span></div><span class="us">'+lab1+'</span>';
         if(!lk)row.addEventListener('click',function(){location.search='?s=run&u='+id+'&i=0&v='+Date.now();});
         ul.appendChild(row);
@@ -4539,6 +4575,9 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
       if(tb)tb.textContent=ENX?gname(g):(((REG[pids[0]]||{}).gradeAr)||window.savantGrade.name(g));
     }
   }
+  }
+  renderPathUnits();
+  window.savantPathRender=renderPathUnits;
 })();
 </script>
 
