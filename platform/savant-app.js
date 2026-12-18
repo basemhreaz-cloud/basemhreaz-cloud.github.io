@@ -326,7 +326,12 @@
            لو الطالب اختار الترم التاني في أولى ابتدائي، الخادم بيرجّع 2 وهو في تانية.
            الاختيار بقى محفوظ للصف نفسه على الجهاز، والسيرفر بيتستخدم في الأونبوردنق بس. */
         if(!termManual(p.grade)){
-          var _aT2 = autoTermNow(); if(_aT2) window.savantGrade.term.set(_aT2);
+          /* the account carries the term the student picked at signup: a new device must show it,
+             not fall back to the automatic term */
+          var _srvT = (p.term === 1 || p.term === 2) ? p.term : null;
+          var _avT = (window.savantGrade.terms ? window.savantGrade.terms(p.grade) : []);
+          if(_srvT && (!_avT.length || _avT.indexOf(_srvT) > -1)){ window.savantGrade.term.set(_srvT); }
+          else { var _aT2 = autoTermNow(); if(_aT2) window.savantGrade.term.set(_aT2); }
         }
         /* a grade whose content lives in one term only: force that term */
         var avT = (window.savantGrade.terms ? window.savantGrade.terms(p.grade) : []);
@@ -524,6 +529,10 @@
       sbPatchProfile({ grade: g0, term: t0, onboarded: true }).then(function(){
         obGo.disabled = false;
         if(window.savantGrade){ window.savantGrade.set(g0); window.savantGrade.term.set(t0); }
+        /* the term picked here used to live only in the PATCH: the next profile sync set the
+           automatic term back to 1 and the choice vanished. Keep it for this grade on the device
+           as well, so «الترم التاني» survives the reload that follows onboarding. */
+        setTermManual(g0, t0);
         go('home');
       }).catch(function(){ obGo.disabled = false; if(e) e.textContent = isEn() ? 'Something went wrong.' : 'حصلت مشكلة، جرّب تاني.'; });
     });
