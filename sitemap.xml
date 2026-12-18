@@ -1,17 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://basemhreaz-cloud.github.io/</loc>
-    <lastmod>2026-12-17</lastmod>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://basemhreaz-cloud.github.io/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://basemhreaz-cloud.github.io/en/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://basemhreaz-cloud.github.io/"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://basemhreaz-cloud.github.io/en/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <xhtml:link rel="alternate" hreflang="ar" href="https://basemhreaz-cloud.github.io/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://basemhreaz-cloud.github.io/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://basemhreaz-cloud.github.io/"/>
@@ -26,7 +17,7 @@
   </url>
   <url>
     <loc>https://basemhreaz-cloud.github.io/books.html</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <xhtml:link rel="alternate" hreflang="ar" href="https://basemhreaz-cloud.github.io/books.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://basemhreaz-cloud.github.io/en/books.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://basemhreaz-cloud.github.io/books.html"/>
@@ -371,7 +362,7 @@
   </url>
   <url>
     <loc>https://basemhreaz-cloud.github.io/hub/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -383,7 +374,7 @@
   </url>
   <url>
     <loc>https://basemhreaz-cloud.github.io/kutub-taasis-english.html</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -458,7 +449,7 @@
   </url>
   <url>
     <loc>https://basemhreaz-cloud.github.io/platform/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -518,7 +509,7 @@
   </url>
   <url>
     <loc>https://basemhreaz-cloud.github.io/en/books.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -526,6 +517,18 @@
     <loc>https://basemhreaz-cloud.github.io/en/platform.html</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://basemhreaz-cloud.github.io/foundation-books/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://basemhreaz-cloud.github.io/sav-archive-9f4c2/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
 </urlset>
