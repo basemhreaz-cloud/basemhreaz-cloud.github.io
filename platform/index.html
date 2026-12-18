@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-build="b105" lang="ar" dir="rtl" data-theme="light">
+<html data-build="b106" lang="ar" dir="rtl" data-theme="light">
 <head><script>
 /* a free session that hits its four questions ends on a result with the score, then the code gate:
    no "next unit" button, or a student can take four questions from every unit for free */
@@ -1501,7 +1501,7 @@ html[dir="rtl"] #q .pback svg{transform:scaleX(-1)}
         </button>
         <div class="hint">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
-          <span>الكود بيجي من المدرس، وكل كود بيفتح حساب واحد بس. تكمّل التلاتة دول، وبعدها تسألك شاشة الكود: تكتبه، أو تتخطاها وتكمّل بحساب مجاني.</span>
+          <span>الكود بيجي من المدرس، وكل كود بيفتح حساب واحد بس. تكمّل التلاتة دول، وبعدها تسألك شاشة الكود: تكتبه، أو تتخطاها، وأول ٤ أسئلة من كل وحدة مفتوحة مجانًا وتقدمك بيتسجل.</span>
         </div>
         <div class="ferr" id="su-err"></div>
       </div>
@@ -1527,7 +1527,7 @@ html[dir="rtl"] #q .pback svg{transform:scaleX(-1)}
   <div class="body">
     <div class="card" style="padding:16px;border-radius:22px">
       <div style="font-size:13.5px;color:#6B5CA5;line-height:1.8">لو المدرس أدّاك كود، اكتبه هنا وهتفتح المنصة كلها. ولو لسه، أول ٤ أسئلة من كل وحدة مفتوحة مجانًا، وتقدمك بيتسجل.</div>
-      <input id="cg-code" type="text" dir="ltr" autocomplete="off" autocapitalize="characters" placeholder="LUU1871234" style="width:100%;margin-top:12px;padding:14px 16px;border-radius:16px;border:1px solid rgba(75,42,140,.18);background:rgba(255,255,255,.9);font-family:inherit;font-size:16px;letter-spacing:1px;text-align:center">
+      <input id="cg-code" type="text" dir="ltr" autocomplete="off" autocapitalize="characters" placeholder="اكتب الكود هنا" style="width:100%;margin-top:12px;padding:14px 16px;border-radius:16px;border:1px solid rgba(75,42,140,.18);background:rgba(255,255,255,.9);font-family:inherit;font-size:16px;letter-spacing:1px;text-align:center">
       <button id="cg-ok" type="button" style="display:block;width:100%;padding:15px;border-radius:18px;border:0;background:linear-gradient(180deg,#5A34A6,#4B2A8C);color:#FFF3E8;font-weight:700;font-size:15px;font-family:inherit;margin-top:12px">تأكيد الكود</button>
       <button id="cg-skip" type="button" style="display:block;width:100%;padding:14px;border-radius:18px;border:1px solid rgba(75,42,140,.18);background:rgba(255,255,255,.75);color:#4B2A8C;font-weight:700;font-size:14px;font-family:inherit;margin-top:10px">تخطي</button>
       <div id="cg-err" style="color:#B4472B;font-size:13px;margin-top:8px;min-height:18px"></div>
@@ -2704,14 +2704,14 @@ var ENMAP={'من ٨١':'of 81','تقدمك في الترم':'Your term progress'
 'دروسك ونتايجك وتقدمك كله جوه حسابك. من غير حساب مفيش حاجة بتفتح.':'Your lessons, marks and progress live in your account. Nothing opens without one.',
 'رقم الموبايل':'Mobile number','كلمة السر':'Password','الكود اللي جالك من المدرس':'Code from your teacher','٦ أرقام':'6 digits',
 'دخول':'Sign in','إنشاء الحساب':'Create account','اسمك زي ما تحب يظهر':'Name, as you want it shown','٨ حروف على الأقل':'8 characters or more',
-'الكود بيجي من المدرس، وكل كود بيفتح حساب واحد بس. تكمّل التلاتة دول، وبعدها تسألك شاشة الكود: تكتبه، أو تتخطاها وتكمّل بحساب مجاني.':'Your teacher gives you the code, and one code opens one account. Fill in these three fields, then the next screen asks for the code: type it, or skip it and carry on with a free account.',
+'الكود بيجي من المدرس، وكل كود بيفتح حساب واحد بس. تكمّل التلاتة دول، وبعدها تسألك شاشة الكود: تكتبه، أو تتخطاها، وأول ٤ أسئلة من كل وحدة مفتوحة مجانًا وتقدمك بيتسجل.':'Your teacher gives you the code, and one code opens one account. Fill in these three fields, then the next screen asks for the code: type it, or skip it. The first 4 questions of every unit are free and your progress is saved.',
 'الكود لوحده بيدخلك من غير كلمة سر. لو ضيّعته، كلّم المدرس وهو يديك واحد جديد.':'The code alone signs you in, no password needed. If you lose it, ask your teacher for a new one.',
 'الملف الشخصي':'Profile','تغيير الصورة':'Change photo','تعديل البيانات':'Edit details',
 'إعدادات الحساب':'Account settings','تغيير كلمة السر':'Change password','تسجيل الخروج':'Sign out','تصفير التقدم':'Reset progress',
 'إعدادات المنصة':'Platform settings','اللغة':'Language','المظهر':'Theme','فاتح':'Light','غامق':'Dark',
 'إزيك النهاردة':'Hello','الصف الأول الابتدائي':'Primary 1','تقدمك في الوحدة':'Unit progress','كمّل من هنا':'Continue here',
 'ابدأ الدرس':'Start lesson','ودجات صفّك':'Your grade units','مقفولة':'Locked','السؤال اللي بعده':'Next question',
-'أكمل الجملة':'Complete the sentence','اختار الإجابة الصحيحة':'Choose the correct answer','الإجابة صحيحة':'Correct','إجابة خاطئة':'Wrong','أو':'or','كلمة سر جديدة من غير ما تحتاج المدرس':'A new password, no teacher needed','ترجع تدخل بالموبايل أو بالكود':'You sign back in with your number or the code','بيمسح كل إجاباتك في الوحدات ويرجعك من الأول':'Clears your answers in every unit and starts you over','عربي أو English':'Arabic or English','فاتح أو غامق':'Light or dark','طالب تجريبي':'Sample student','الإصدار ١':'Version 1','سؤال ٣٩':'Question 39','فيديو الدرس':'Lesson video','اختار إجابة واحدة، وهتعرف صح ولا غلط على طول.':'Pick one answer and you will know right away.','الوحدة ١':'Unit 1','إجابات صحيحة':'Correct answers','إجابات خاطئة':'Wrong answers','نسبة النجاح':'Pass rate','ودجات صفّك':'Your grade units','كل الوحدات (٦)':'All units (6)','شغّالة دلوقتي':'In progress','الصف الأول الابتدائي · الوحدة ١':'Primary 1 · Unit 1','كود الطالب':'Student code','كود الطالب ٤٨٢١٩٧ · 7% خلصت':'Student code 482197 · 7% done','أكمل الجملة':'Complete the sentence','الملف الشخصي':'Profile'
+'أكمل الجملة':'Complete the sentence','اختار الإجابة الصحيحة':'Choose the correct answer','الإجابة صحيحة':'Correct','إجابة خاطئة':'Wrong','أو':'or','كلمة سر جديدة من غير ما تحتاج المدرس':'A new password, no teacher needed','ترجع تدخل بالموبايل أو بالكود':'You sign back in with your number or the code','بيمسح كل إجاباتك في الوحدات ويرجعك من الأول':'Clears your answers in every unit and starts you over','عربي أو English':'Arabic or English','فاتح أو غامق':'Light or dark','طالب تجريبي':'Sample student','الإصدار ١':'Version 1','سؤال ٣٩':'Question 39','فيديو الدرس':'Lesson video','اختار إجابة واحدة، وهتعرف صح ولا غلط على طول.':'Pick one answer and you will know right away.','الوحدة ١':'Unit 1','إجابات صحيحة':'Correct answers','إجابات خاطئة':'Wrong answers','نسبة النجاح':'Pass rate','ودجات صفّك':'Your grade units','كل الوحدات (٦)':'All units (6)','شغّالة دلوقتي':'In progress','الصف الأول الابتدائي · الوحدة ١':'Primary 1 · Unit 1','كود الطالب':'Student code','كود الطالب: مش متسجل':'Student code: not on file','أكمل الجملة':'Complete the sentence','الملف الشخصي':'Profile'
 
 };
 Object.assign(ENMAP,{
@@ -5840,7 +5840,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
     if(ps){
       var pc2=ps.querySelector('.pf-top .pill'); if(pc2)pc2.textContent=en?('Grade '+(+gp.slice(1))):((window.savantGrade&&window.savantGrade.name(gp))||'الصف الأول الابتدائي');
       var gr=ps.querySelector('.gr .ar');
-      if(gr)gr.textContent=en?'Student code 482197':'كود الطالب ٤٨٢١٩٧';
+      if(gr)gr.textContent=en?'Student code: not on file':'كود الطالب: مش متسجل';
       var w3=document.createTreeWalker(ps,NodeFilter.SHOW_TEXT),n3;
       while((n3=w3.nextNode())){if(/[٠-٩]/.test(n3.nodeValue)&&en)n3.nodeValue=n3.nodeValue.replace(/[٠-٩]/g,function(d){return String('٠١٢٣٤٥٦٧٨٩'.indexOf(d));});}
     }
