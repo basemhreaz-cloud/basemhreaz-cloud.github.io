@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-build="b100" lang="ar" dir="rtl" data-theme="light">
+<html data-build="b101" lang="ar" dir="rtl" data-theme="light">
 <head><script>
 /* a free session that hits its four questions ends on a result with the score, then the code gate:
    no "next unit" button, or a student can take four questions from every unit for free */
@@ -3417,6 +3417,14 @@ function paint(){
       if(_q0.get('p')===null){var _lu=_q0.get('u'),_li=parseInt(_q0.get('i')||'0',10);
         if(_lu&&_li>=0)localStorage.setItem('savant_last',JSON.stringify({u:_lu,i:_li}));}}catch(e){}
   }
+  /* this block runs at parse time, before window.savantGrade is defined further down the page, so
+     the "is this unit in the student's grade" test used to be skipped and a p1 student continued
+     into g5t1u1. Wait for savantGrade (up to ~2.4s) before wiring, and fail closed if it never comes. */
+  function _savantContinue(){
+    if(!window.savantGrade||!window.savantGrade.units){
+      _savantContinue.n=(_savantContinue.n||0)+1;
+      if(_savantContinue.n<40){setTimeout(_savantContinue,60);return;}
+    }
   if(s==='home'){
     /* the home card button says just "كمّل" and its own handler starts the unit at question 1.
        A clone drops that handler, and a capture listener on window runs before anything on
@@ -3458,6 +3466,9 @@ function paint(){
       }
     });
   }
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){_savantContinue();});
+  else _savantContinue();
 
   var run=qs.get('run');
   if(run===null||run===undefined)return;
