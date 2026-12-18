@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-build="b87" lang="ar" dir="rtl" data-theme="light">
+<html data-build="b88" lang="ar" dir="rtl" data-theme="light">
 <head>
 <script>/* grade one gets the term-bank row; decided before the body parses so a mid-parse redirect cannot skip it */try{var _g=localStorage.getItem('savant.grade')||'p1';if(_g==='p1'||_g==='g1')document.documentElement.classList.add('g1bank');}catch(e){}
 /* the row opens the bank itself: the home page has no unit questions in memory, so any handler
@@ -1002,6 +1002,8 @@ html[dir="ltr"] #practice .po .w{text-align:right}
   display:flex;align-items:center;justify-content:center;font-family:'Bricolage';font-weight:700;font-size:24px;
   color:var(--ink);cursor:default;transition:background .16s ease,border-color .16s ease}
 #wq .wslot.filled{cursor:pointer}
+#wq .wslots.okbig .wslot{border-color:#1E9E6A;background:#E8F7EF;color:#137A52;box-shadow:0 6px 16px rgba(30,158,106,.18)}
+#wq .wbigok{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;background:#1E9E6A;color:#fff;font-size:28px;font-weight:700;line-height:1}
 #wq .wslot.done{background:var(--sel);border-color:var(--sel);color:var(--sel-ink)}
 #wq .wslot.bad{background:var(--sel);border-color:var(--sel);color:var(--sel-ink)}
 #wq .wpool{display:flex;justify-content:center;gap:9px;margin:24px 0 0;flex-wrap:nowrap}
@@ -2320,18 +2322,21 @@ window.cntTxt=function(i,pool,label,scope){
   /* inside an exam the count is the exam's own questions, never the unit's */
   var _exLim=0; try{_exLim=parseInt(new URLSearchParams(location.search).get('lim')||'0',10)||0;}catch(err){}
   if(_inExam&&_exLim>0){_den=_exLim;_tot=_exLim;}
-  var _note=(!_inExam&&_free&&_den<_tot)?(e?' free':' متاحين مجاناً'):'';
+  var _capped=(!_inExam&&_free&&_den<_tot);
+  var _note=_capped?(e?' free':''):'';
   /* one source of truth: the index the question was drawn from. run= in the URL is a copy of an
      older index, and reading it froze the counter at 2 while the question kept advancing. */
   var rp=new URLSearchParams(location.search).get('run');
   var _hasI=(typeof i==='number'&&isFinite(i)&&i>=0);
   if(rp!==null&&!_hasI){
     var pos=parseInt(rp,10)+1;
-    return e?('Question '+pos+' of '+_den+_note+' · '+nm[1]):('سؤال '+ad(pos)+' من '+ad(_den)+_note+'، '+nm[0]);
+    if(_capped)return e?(pos+' of '+_tot+' available · '+_den+' free'):(ad(_den)+' متاح من '+ad(_tot)+'، '+nm[0]);
+    return e?('Question '+pos+' of '+_den+' · '+nm[1]):('سؤال '+ad(pos)+' من '+ad(_den)+'، '+nm[0]);
   }
   var _cur=(pool||[])[i];
   var _pos=(scope==='pool')?(i+1):((_cur&&_ALL.length&&_ALL.indexOf(_cur)>=0)?(_ALL.indexOf(_cur)+1):(i+1));
-  return e?(_pos+' of '+_den+_note+' · '+nm[1]):('سؤال '+ad(_pos)+' من '+ad(_den)+_note+'، '+nm[0]);
+  if(_capped)return e?(_pos+' of '+_tot+' available · '+_den+' free'):(ad(_den)+' متاح من '+ad(_tot)+'، '+nm[0]);
+  return e?(_pos+' of '+_den+' · '+nm[1]):('سؤال '+ad(_pos)+' من '+ad(_den)+'، '+nm[0]);
 };
 </script>
 
@@ -4660,7 +4665,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
     var got=slots.map(function(t){return t?t.textContent:'';}).join('');
     var good=(got===ans);
     [].forEach.call(box.children,function(el,k){ el.classList.add(good?'done':'bad'); el.classList.remove('filled'); });
-    if(good){ mark.innerHTML=OK; }
+    if(good){ box.classList.add('okbig'); mark.innerHTML='<span class="wbigok">✓</span>'; }
     else{
       var bad=document.createElement('span'); bad.className='wbad'; bad.innerHTML=NO; box.appendChild(bad);
       mark.innerHTML=OK+'<span style="font-family:Bricolage;font-weight:700;direction:ltr;letter-spacing:-.2px">'+(DISP[ans]||ans)+'</span>';
