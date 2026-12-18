@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-build="b84" lang="ar" dir="rtl" data-theme="light">
+<html data-build="b85" lang="ar" dir="rtl" data-theme="light">
 <head>
 <script>/* grade one gets the term-bank row; decided before the body parses so a mid-parse redirect cannot skip it */try{var _g=localStorage.getItem('savant.grade')||'p1';if(_g==='p1'||_g==='g1')document.documentElement.classList.add('g1bank');}catch(e){}</script>
 <meta charset="utf-8">
@@ -3231,7 +3231,7 @@ function paint(){
   var qs=new URLSearchParams(location.search);
   var lang=(document.documentElement.lang==='en')?'en':'ar';
   var all=(window.SAVANT_Q&&window.SAVANT_Q.questions)||[];
-  var MAP={unscramble:'wq',reorder:'order',mcq:'q',picpick:'q',typein:'fill',tf:'tf',essay:'essay'};
+  var MAP={unscramble:'wq',reorder:'order',mcq:'q',picpick:'q',typein:'fill',tf:'tf',essay:'essay',wq:'wq',order:'order',fill:'fill'};
   function keyOf(x){return MAP[x.t];}
   /* the unit drill follows the book's exam order: every question carries an explicit ord */
   function unitList(u){var a=all.filter(function(x){return x.u===u;});
