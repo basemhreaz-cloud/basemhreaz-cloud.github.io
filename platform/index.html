@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-build="b158" lang="ar" dir="rtl" data-theme="light">
+<html data-build="b166" lang="ar" dir="rtl" data-theme="light">
 <head><script>
 /* a free session that hits its four questions ends on a result with the score, then the code gate:
    no "next unit" button, or a student can take four questions from every unit for free */
@@ -2573,6 +2573,62 @@ window.optOrder=function(x){
   return rest.concat(pins);
 };
 </script>
+<script>/* true/false labels: defined before any screen renders, because the question screen
+   draws its options long before answer-line.js loads. A boolean question is decided by the
+   question, not by its type: a vocabulary "true" (a true hero) stays English. */
+(function(){
+var W=window;
+/* A true/false question can be stored as type mcq, not only tf: the label follows the question,
+   not the type. A vocabulary item whose answer happens to be the word "true" (a true hero) stays
+   English - only a question whose whole option set is true/false, or whose stem says
+   "True or False:", is a boolean question. */
+W.tfBoolQ=function(q,opts,t){
+  try{
+    if(String(t||'')==='tf')return true;   /* the tf type is a boolean question by definition */
+    var o=(opts||[]).map(function(x){return String(x==null?'':x).trim().toLowerCase();});
+    var set={}; o.forEach(function(x){set[x]=1;});
+    var only=o.length>0&&o.every(function(x){return x==='true'||x==='false'||x==='-'||x==='';});
+    if(only&&set['true']&&set['false'])return true;
+    return /^true\s*or\s*false\s*[::]/i.test(String(q||''));
+  }catch(e){return false;}
+};
+W.tfLabel=function(v,q,opts,t){
+  var s=String(v==null?'':v).trim().toLowerCase();
+  if(s!=='true'&&s!=='false')return v;
+  if(!W.tfBoolQ(q,opts,t))return v;
+  var en=(document.documentElement.lang==='en');
+  if(s==='true')return en?'True':'صح';
+  return en?'False':'غلط';
+};
+W.tfAr=function(txt){
+  var t=String(txt==null?'':txt);
+  var m=/^(true|false)\s*[::]\s*/i.exec(t);
+  if(!m)return txt;
+  var en=(document.documentElement.lang==='en');
+  var w=(m[1].toLowerCase()==='true')?(en?'True':'صح'):(en?'False':'غلط');
+  return w+': '+t.slice(m[0].length);
+};
+})();
+</script>
+<script>/* the home card's picture comes from the unit the student is actually on, out of that grade's own
+   book art - one photo for every grade showed a 1st-grade illustration to a prep student. A unit with no
+   art of its own keeps its own stage's art (prep) and is left alone otherwise; nothing is invented. */
+window.unitArt=function(u){
+  try{
+    var IMG=window.SAVANT_IMAGES||{};
+    var key=/^u\d+$/.test(String(u))?('g1'+u):String(u);
+    function pick(prefix,salt){
+      var ks=Object.keys(IMG).filter(function(k){return k.indexOf(prefix+'.')===0;});
+      if(!ks.length)return null;
+      var h=0; for(var i=0;i<salt.length;i++)h=(Math.imul(h,31)+salt.charCodeAt(i))>>>0;
+      return IMG[ks[h%ks.length]];
+    }
+    var a=pick(key,String(u)); if(a)return a;
+    if(/^m\d/.test(String(u))) return pick('prep',String(u));
+  }catch(e){}
+  return null;
+};
+</script>
 <script>/* percent formatter: Arabic-Indic + ٪ in Arabic, Latin + % in English */
 window.pc=window.pc||function(n){return (document.documentElement.lang==='en')?('\u2066'+n+'%\u2069'):('\u2067'+String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];})+'٪\u2069');};</script>
 <script>
@@ -4651,6 +4707,15 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
       if(pls[0]) pls[0].textContent=ENX?'Start here':'ابدأ من هنا';
       if(pls[1]) pls[1].textContent=ENX?('Unit '+(fu.unitNum||1)):('الوحدة '+ad(fu.unitNum||1));
       var h2=nx.querySelector('h2'); if(h2) h2.innerHTML='<i class="en">'+(fu.title||'')+'</i>';
+      /* the card's picture belongs to the unit and the grade, not to every student alike */
+      var _wp=nx.querySelector('.wphoto');
+      if(_wp){
+        var _art=window.unitArt?window.unitArt(first):null;
+        if(_art){_wp.src=_art; _wp.setAttribute('data-art',first); _wp.style.display='';}
+        /* no art of this unit's own grade: the card keeps its brand gradient rather than showing a
+           smaller grade's illustration to an older student */
+        else{_wp.style.display='none'; _wp.removeAttribute('data-art');}
+      }
       var mt=nx.querySelector('.meta'); if(mt) mt.innerHTML=fu.total?(ENX?('<span>'+fu.total+' questions in this unit</span>'):('<span>'+arc(fu.total,ARF.qs)+' في الوحدة دي</span>')):(ENX?'<span>No questions in this unit yet</span>':'<span>لسه مفيش أسئلة في الوحدة دي</span>');
       var cta=nx.querySelector('.cta');
       if(cta){var c2=cta.cloneNode(true); cta.parentNode.replaceChild(c2,cta);
@@ -5400,13 +5465,12 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
         var _re=/_{2,}|\u2026|\.{3}/;
         if(_re.test(_q))_filled='<div class="fq">'+_q.replace(_re,'<b dir="ltr" lang="en">'+_a+'</b>')+'</div>';
       }
-      var _ar=(cur&&cur.ar)?('<div class="far">معناها: '+cur.ar+'</div>'):'';
+      var _ar=(cur&&cur.ar)?('<div class="far">معناها: '+(window.tfAr?window.tfAr(cur.ar):cur.ar)+'</div>'):'';
       /* the card is styled inline as well as in the stylesheet: the stylesheet rule for this block
          is being dropped by the parser, and an inline style cannot be */
       /* the true/false answer is stored as the string 'true' or 'false': an Arabic reader must
          never see that word, and an English reader should not see «صح» */
-      var _disp=_a;
-      if(cur&&cur.t==='tf'){var _tv=String(cur.ans).toLowerCase();_disp=(_tv==='true')?(en()?'True':'صح'):((_tv==='false')?(en()?'False':'غلط'):_a);}
+      var _disp=(window.tfLabel&&cur)?window.tfLabel(_a,cur.q,cur.opts,cur.t):_a;
       mark.innerHTML+='<div style="margin-top:6px">'
         +'<div>الإجابة الصح: <b dir="ltr" lang="en">'+_disp+'</b></div>'
         +_filled.replace('<div class="fq">','<div class="fq" style="direction:ltr;unicode-bidi:isolate;text-align:right;font-size:16px;margin-top:8px;color:#1A1245">')
@@ -5473,7 +5537,8 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
     arr.forEach(function(o){
       var b=document.createElement('button'); b.className='oqo'; b.textContent=o;
       if(o===cur.ans)b.setAttribute('data-ok','1');
-      b.innerHTML='<span>'+o+'</span><span class="mk">'+OK.replace('<svg ','<svg class="i-ok" ')+NO.replace('<svg ','<svg class="i-no" ')+'</span>';
+      var _lbl=(window.tfLabel?window.tfLabel(o,cur.q,cur.opts,cur.t):o);
+      b.innerHTML='<span>'+_lbl+'</span><span class="mk">'+OK.replace('<svg ','<svg class="i-ok" ')+NO.replace('<svg ','<svg class="i-no" ')+'</span>';
       b.addEventListener('click',function(){choose(b);});
       box.appendChild(b);
     });
@@ -5742,11 +5807,36 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
       var s=null; try{ s=JSON.parse(localStorage.getItem('savant_session')||'null'); }catch(e){}
       if(!s||!s.access_token||!s.user_id){ res(false); return; }
       var ph=''; try{ var uu=JSON.parse(localStorage.getItem('savant_user')||'null'); ph=(uu&&uu.phone)||''; }catch(e){}
-      fetch('https://podrldtgnxblqfhtvzym.supabase.co/rest/v1/essay_answers',{
-        method:'POST',
-        headers:{'apikey':'sb_publishable_KdRGXkDQMREo2NSZL2m2MQ_5mbR1jdv','Authorization':'Bearer '+s.access_token,'Content-Type':'application/json','Prefer':'return=minimal'},
-        body:JSON.stringify({student_id:s.user_id,phone:(ph||null),unit:u,q_index:i,question:String((q&&q.q)||''),answer:txt})
-      }).then(function(r){res(!!r.ok);}).catch(function(){res(false);});
+      /* one answer per (student, unit, question): the table carries a UNIQUE key on those three
+         columns, so a second submit must UPDATE the row, not insert a second one. A racing insert
+         answers 409 / 23505 - that also means the row is there, so it counts as saved, never as an error. */
+      var BASE='https://podrldtgnxblqfhtvzym.supabase.co/rest/v1/essay_answers';
+      var HK={'apikey':'sb_publishable_KdRGXkDQMREo2NSZL2m2MQ_5mbR1jdv','Authorization':'Bearer '+s.access_token};
+      var H2={'apikey':HK.apikey,'Authorization':HK.Authorization,'Content-Type':'application/json','Prefer':'resolution=merge-duplicates,return=minimal'};
+      fetch(BASE+'?select=id&student_id=eq.'+encodeURIComponent(s.user_id)+'&unit=eq.'+encodeURIComponent(u)+'&q_index=eq.'+i,{headers:HK})
+        .then(function(r){return r.ok?r.json():[];})
+        .catch(function(){return [];})
+        .then(function(rows){
+          var existed=Array.isArray(rows)&&rows.length>0;
+          return fetch(BASE+'?on_conflict=student_id,unit,q_index',{
+            method:'POST',headers:H2,
+            body:JSON.stringify({student_id:s.user_id,phone:(ph||null),unit:u,q_index:i,question:String((q&&q.q)||''),answer:txt})
+          }).then(function(r){
+            if(r.ok)return existed?'updated':'saved';
+            /* 23505 on a race is not proof the text was replaced: read the row back and say
+               "updated" only when the stored answer is the one just submitted. */
+            if(r.status===409||r.status===403){
+              return fetch(BASE+'?select=answer&student_id=eq.'+encodeURIComponent(s.user_id)+'&unit=eq.'+encodeURIComponent(u)+'&q_index=eq.'+i,{headers:HK})
+                .then(function(x){return x.ok?x.json():[];})
+                .then(function(rows){
+                  var cur0=(Array.isArray(rows)&&rows[0]&&rows[0].answer)||'';
+                  return (cur0===txt)?'updated':'fail';
+                }).catch(function(){return 'fail';});
+            }
+            return 'fail';
+          }).catch(function(){return 'fail';});
+        })
+        .then(res).catch(function(){res('fail');});
     });
   }
   cnt.textContent=window.cntTxt(i,pool);
@@ -5761,8 +5851,9 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
       var _txt=ta.value.trim();
       next.setAttribute('data-busy','1');
       mark.innerHTML='<span>'+(en()?'Saving your answer…':'بنسجّل إجابتك…')+'</span>'; mark.classList.add('on');
-      saveEssay(cur,u,i,_txt).then(function(ok){
+      saveEssay(cur,u,i,_txt).then(function(st){
         next.setAttribute('data-busy','0');
+        var ok=(st==='saved'||st==='updated');
         if(!ok){
           /* a save that fails in silence makes the student think his answer is in */
           mark.innerHTML=NO+'<span>'+(en()?'Your answer was not saved. Check your connection and try again.':'إجابتك ماحصلتش. اتأكد من النت وجرّب تاني.')+'</span>';
@@ -5770,7 +5861,9 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
           return;
         }
         sent=true; ta.readOnly=true; ta.classList.add('ok');
-        mark.innerHTML=OK+'<span>'+(en()?'Saved. Send it to Mr Basem and he will mark it for you.':'إجابتك اتسجلت. ابعتها لمستر باسم وهيراجعهالك.')+'</span>';
+        mark.innerHTML=OK+'<span>'+(st==='updated'
+          ?(en()?'Updated. Your new answer replaced the old one.':'إجابتك اتحدّثت. الإجابة الجديدة بقت مكان القديمة.')
+          :(en()?'Saved. Send it to Mr Basem and he will mark it for you.':'إجابتك اتسجلت. ابعتها لمستر باسم وهيراجعهالك.'))+'</span>';
         mark.classList.add('on');
         watxt.textContent=en()?'Send my answer to Mr Basem':'ابعت إجابتك لمستر باسم';
         wa.href=waHref(_txt);
@@ -6280,7 +6373,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
 <script src="feedback.js?v=4774c25d" defer></script>
 
 
-<script src="answer-line.js?v=a2948518"></script>
+<script src="answer-line.js?v=20c33b88"></script>
 <script>/* «الإصدار ١» was a frozen number in the markup: it now reads the build the page was published from */
 (function(){try{
   var b=document.documentElement.getAttribute('data-build')||'';
