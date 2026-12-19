@@ -14,7 +14,12 @@
     var d=document.createElement('div');
     d.className='far ansline';
     d.style.cssText='margin-top:8px;text-align:right;font-size:14px';
-    d.innerHTML='الإجابة الصح: <b dir="ltr" lang="en" style="color:#4B2A8C;font-weight:800">'+c.ans+'</b>'
+    /* a true/false answer is stored as the string 'true' or 'false'. An Arabic screen must read
+       «صح» or «غلط»; only an English screen may see the English word. */
+    var _a=c.ans;
+    if(String(c.t||'')==='tf'){var _v=String(c.ans).toLowerCase();_a=(_v==='true')?'صح':((_v==='false')?'غلط':c.ans);}
+    if(document.documentElement.lang==='en'&&String(c.t||'')==='tf'){var _v2=String(c.ans).toLowerCase();_a=(_v2==='true')?'True':((_v2==='false')?'False':c.ans);}
+    d.innerHTML='الإجابة الصح: <b dir="ltr" lang="en" style="color:#4B2A8C;font-weight:800">'+_a+'</b>'
       +(c.ar?('<span style="display:block;color:#4B2A8C;margin-top:2px">معناها: '+c.ar+'</span>'):'');
     m.appendChild(d);
   }
