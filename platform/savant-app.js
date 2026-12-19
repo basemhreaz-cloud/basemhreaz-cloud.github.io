@@ -99,7 +99,7 @@
   }
   function wipeLocal(){
     ['savant_user','savant_photo','savant_ans','savant_essay','savant_log','savant_ex','savant_hw','savant_hw_done',
-     'savant.paid','savant.gl','savant.term_manual','savant.term',
+     'savant.paid','savant.gl','savant.grade','savant.cache_uid','savant_pending','savant_pending_uid','savant.term_manual','savant.term',
      'savant_sess'].forEach(function(k){ drop(k); });   /* savant_sess: session key left by an older build, still holds a token */
     try{
       var ls = localStorage, kill = [];
@@ -111,12 +111,20 @@
   function sbSaveSession(d){
     if(!d || !d.access_token) return null;
     var prev = sbSess(), nid = (d.user && d.user.id) || '';
-    /* حساب تاني على نفس الجهاز: امسح بيانات الحساب القديم قبل ما تدخل */
-    if(prev && prev.user_id && nid && prev.user_id !== nid){ try{ wipeLocal(); }catch(e){} }
+    /* حساب تاني على نفس الجهاز: امسح بيانات الحساب القديم قبل ما تدخل.
+       الخروج بيسيب الإجابات على الجهاز، فالدخول اللي بعده مالوش «حساب سابق» يقارن بيه:
+       من غير مالك محفوظ للكاش، الحساب الجديد كان بيورث إجابات وصف اللي قبله. */
+    var owner = read('savant.cache_uid');
+    var _stale = !!(nid && ((prev && prev.user_id && prev.user_id !== nid) ||
+                             (owner ? owner !== nid : (!prev && !!read('savant_ans')))));
+    if(_stale){ try{ wipeLocal(); }catch(e){} }
     var s = { access_token: d.access_token, refresh_token: d.refresh_token,
               expires_at: Date.now() + ((d.expires_in || 3600) * 1000),
               user_id: (d.user && d.user.id) || (sbSess() || {}).user_id || '' };
     sbSetSess(s);
+    /* the cache now has a named owner: the next sign-in can tell whose answers these are */
+    try{ if(s.user_id) store('savant.cache_uid', s.user_id); }catch(e){}
+    try{ dropForeignPending(); }catch(e){}
     return s;
   }
   /* GET responses are reused for the life of the page: several parts of the app ask for the
@@ -413,15 +421,30 @@
      call. Every answer now waits in a queue in localStorage and leaves it only when the server has
      taken it. The POST upserts on (user_id, unit, qkey), so a resend can never count twice. */
   var PENDING_KEY = 'savant_pending';
+  var PENDING_UID = 'savant_pending_uid';
   function readPending(){ try{ return JSON.parse(localStorage.getItem(PENDING_KEY) || '[]') || []; }catch(e){ return []; } }
   function writePending(a){ try{ localStorage.setItem(PENDING_KEY, JSON.stringify(a.slice(-800))); }catch(e){} }
   function queueAnswer(u, k, ok){
     var a = readPending(), key = u + '|' + k;
+    /* the queue holds answers that belong to one student: name the owner so a second student
+       signing in on the same phone cannot upload them under their own name */
+    try{ var s0 = sbSess(); if(s0 && s0.user_id) localStorage.setItem(PENDING_UID, s0.user_id); }catch(e){}
     if(!a.some(function(x){ return x.u + '|' + x.k === key; })){ a.push({ u: u, k: k, ok: ok ? 1 : 0 }); writePending(a); }
+  }
+  function dropForeignPending(){
+    var a = readPending(); if(!a.length) return false;
+    var s0 = sbSess(), owner = null;
+    try{ owner = localStorage.getItem(PENDING_UID); }catch(e){}
+    if(s0 && s0.user_id && owner && owner !== s0.user_id){
+      try{ localStorage.removeItem(PENDING_KEY); localStorage.removeItem(PENDING_UID); }catch(e){}
+      return true;
+    }
+    return false;
   }
   var _flushing = false;
   function flushAnswers(){
     if(_flushing) return Promise.resolve();
+    if(dropForeignPending()) return Promise.resolve();
     var a = readPending(); if(!a.length || !sbSess()) return Promise.resolve();
     _flushing = true;
     return a.reduce(function(pr, it){
@@ -542,7 +565,7 @@
   var obGo = $('ob-go');
   if(obGo){
     var OB_OFF = 'padding:13px 10px;border-radius:16px;border:1px solid rgba(75,42,140,.18);background:rgba(255,255,255,.8);color:#4B2A8C;font-weight:700;font-size:14px;font-family:inherit';
-    var OB_ON  = 'padding:13px 10px;border-radius:16px;border:1px solid #4B2A8C;background:#4B2A8C;color:#FFF3E8;font-weight:700;font-size:14px;font-family:inherit';
+    var OB_ON  = 'padding:13px 10px;border-radius:16px;border:2px solid #4B2A8C;background:#4B2A8C;color:#FFF3E8;font-weight:800;font-size:14px;font-family:inherit;box-shadow:0 10px 20px -14px rgba(26,18,69,.85)';
     var g0 = null, t0 = null;
     var obPaint = function(){
       [].forEach.call(document.querySelectorAll('#ob-grade button'), function(b){ b.setAttribute('style', b.getAttribute('data-g') === g0 ? OB_ON : OB_OFF); });
@@ -555,8 +578,33 @@
         b.disabled = !on;
         b.setAttribute('style', (t === t0 ? OB_ON : OB_OFF) + (on ? '' : ';opacity:.38;pointer-events:none'));
       });
+      /* a button that looks live and does nothing reads as a broken app: it stays visibly off
+         until there is both a grade and a term to save */
+      if(obGo){
+        var ready = !!(g0 && t0);
+        obGo.disabled = !ready;
+        obGo.style.opacity = ready ? '' : '.45';
+        obGo.style.cursor = ready ? 'pointer' : 'not-allowed';
+      }
     };
-    [].forEach.call(document.querySelectorAll('#ob-grade button'), function(b){ b.addEventListener('click', function(){ g0 = b.getAttribute('data-g'); t0 = null; obPaint(); }); });
+    /* D12: the picker opens with the student's own grade and term already selected.
+       Before this the screen showed eleven identical buttons and no way to tell what was chosen. */
+    try{
+      if(window.savantGrade){
+        g0 = window.savantGrade.get();
+        var _av0 = window.savantGrade.terms ? window.savantGrade.terms(g0) : [];
+        var _t0 = window.savantGrade.term.get();
+        t0 = (_av0.indexOf(_t0) > -1) ? _t0 : (_av0[0] || null);
+      }
+    }catch(e){}
+    /* picking a grade used to clear the term and leave «يلا نبدأ» looking ready while it did nothing.
+       the new grade's own first term is chosen for the student, so the button always has a term. */
+    [].forEach.call(document.querySelectorAll('#ob-grade button'), function(b){ b.addEventListener('click', function(){
+      g0 = b.getAttribute('data-g');
+      var _av = (window.savantGrade && window.savantGrade.terms) ? window.savantGrade.terms(g0) : [1,2];
+      t0 = _av.length ? _av[0] : null;
+      obPaint();
+    }); });
     [].forEach.call(document.querySelectorAll('#ob-term button'), function(b){ b.addEventListener('click', function(){ t0 = parseInt(b.getAttribute('data-t'), 10); obPaint(); }); });
     obGo.addEventListener('click', function(){
       var e = $('ob-err'); if(e) e.textContent = '';

@@ -31,12 +31,12 @@
 #sgFx.show{display:grid}
 #sgFx .c{width:112px;height:112px;border-radius:50%;display:grid;place-items:center;
   box-shadow:0 18px 40px -18px rgba(26,18,69,.55);animation:sgPop .58s cubic-bezier(.2,1.5,.4,1) both}
-#sgFx.ok .c{background:#2FA36B}
+#sgFx.ok .c{background:#4B2A8C}
 #sgFx.no .c{background:#E4674F}
 #sgFx .c svg{width:62px;height:62px;stroke:#fff;stroke-width:3.2;fill:none;stroke-linecap:round;stroke-linejoin:round;
   stroke-dasharray:70;stroke-dashoffset:70;animation:sgDraw .34s .1s ease-out forwards}
 #sgFx .wash{position:absolute;inset:0;opacity:0;animation:sgWash .5s ease-out}
-#sgFx.ok .wash{background:radial-gradient(circle at 50% 45%,rgba(47,163,107,.20),transparent 62%)}
+#sgFx.ok .wash{background:radial-gradient(circle at 50% 45%,rgba(75,42,140,.18),transparent 62%)}
 #sgFx.no .wash{background:radial-gradient(circle at 50% 45%,rgba(228,103,79,.18),transparent 62%)}
 @keyframes sgPop{0%{transform:scale(.55);opacity:0}45%{transform:scale(1.06);opacity:1}100%{transform:scale(1);opacity:1}}
 @keyframes sgDraw{to{stroke-dashoffset:0}}
@@ -58,3 +58,6 @@
 
 .wmark *,.psmk *{white-space:normal!important;overflow-wrap:anywhere;word-break:break-word;max-width:100%}
 .wmark .fexp,.wmark .fexp *{direction:inherit}
+
+/* a column flex that may wrap puts the overflowing row in a new column to the LEFT in rtl, off-screen */
+.wmark,.psmk{flex-wrap:nowrap!important}

@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-build="b115" lang="ar" dir="rtl" data-theme="light">
+<html data-build="b157" lang="ar" dir="rtl" data-theme="light">
 <head><script>
 /* a free session that hits its four questions ends on a result with the score, then the code gate:
    no "next unit" button, or a student can take four questions from every unit for free */
@@ -237,6 +237,11 @@ html,body{margin:0;padding:0}
 #home .mini .n{visibility:hidden}
 body.nums-ready #home .mini .n{visibility:visible}
 .statrow.mini .n.p{color:#C0483F}
+.statrow.mini .n.zero{font-size:29px;font-weight:800;line-height:1.05}
+.statrow.mini .n.dash{font-size:26px;font-weight:700;color:var(--ink2)}
+#home .mininote{display:none;margin-top:8px;width:100%;text-align:right;background:rgba(75,42,140,.08);border:1px solid rgba(75,42,140,.18);color:#3B2B6B;font-family:PlexAr;font-size:13px;padding:9px 12px;border-radius:14px;cursor:pointer;line-height:1.7}
+#home .mininote[data-show="1"]{display:block}
+#home .mininote b{color:#4B2A8C;font-weight:700}
 .progcard{margin:14px 18px 0;padding:14px 16px;border-radius:22px;background:rgba(255,255,255,.55);
   border:1px solid rgba(255,255,255,.92);box-shadow:0 18px 40px -30px rgba(26,18,69,.55), inset 0 1px 0 rgba(255,255,255,.95)}
 .progcard .prog{display:flex;align-items:center;justify-content:space-between}
@@ -544,6 +549,7 @@ body.sc .head{margin-top:-52px}
 .hintline{font-size:12px;color:var(--ink3);text-align:center;line-height:1.6;margin:14px 6px 0}
 .fb{display:none;margin:12px 0 0;padding:16px}
 #q.answered .fb{display:block}
+#word.answered .fb{display:block}
 #q.answered #hint{display:none}
 .fb .fh{direction:rtl;unicode-bidi:isolate;display:flex;align-items:center;gap:8px;margin-bottom:12px}
 .fb .verdict{font-size:12px;font-weight:700;border-radius:var(--r-s);padding:4px 10px;
@@ -570,7 +576,7 @@ html[lang="en"] .fb .ans{direction:ltr;text-align:left}
    shows it; the column reserves its height so no line ever ends up underneath it */
 #word .qfoot{position:fixed;left:0;right:0;bottom:0;margin:0;padding:12px 18px calc(14px + env(safe-area-inset-bottom,0px));
   background:linear-gradient(to top,var(--bg) 74%,rgba(0,0,0,0));z-index:6}
-#word .qwrap{padding-bottom:78px}
+#word .qwrap{padding-bottom:150px}
 /* one screen, no scroll on a 360x800 phone: the picture gives up the few pixels the button bar needs */
 #word .qimg{height:262px}
 #word .qimg img{width:100%;height:100%;object-fit:contain;display:block}
@@ -812,11 +818,11 @@ select.brand{appearance:none;-webkit-appearance:none;background:var(--brand-soft
 .urow .uw b{font-family:'Bricolage';font-size:15px;font-weight:600;color:var(--ink)}
 .urow .uw span{font-size:12px;color:var(--ink3)}
 .urow .us{font-size:12px;font-weight:700;color:var(--brand);background:var(--brand-soft);padding:4px 10px;border-radius:12px;white-space:nowrap}
-.urow.lock{opacity:.78}
+.urow.lock{opacity:.95}
 .urow.lock .un{background:transparent;border:1.5px solid var(--line);color:var(--lock)}
 .urow.done .us{background:var(--brand);color:var(--brand-ink)}
 .urow.open .us{background:var(--brand-soft);color:var(--brand)}
-.urow.lock .us{background:var(--line2);color:var(--ink3);font-size:12.5px;padding:4px 9px}
+.urow.lock .us{background:var(--line2);color:#3B3454;font-size:13px;font-weight:700;padding:4px 10px}
 .rcard{text-align:center;padding:22px 16px;margin-bottom:14px}
 .rnum{font-size:27px;font-weight:700;color:var(--brand)}
 .rring{position:relative;width:168px;height:168px;margin:0 auto 12px}
@@ -1509,7 +1515,7 @@ html[dir="rtl"] #q .pback svg{transform:scaleX(-1)}
 
     <div class="signin-foot">
       
-      <div class="legal">الإصدار ١</div>
+      <div class="legal" data-keep>الإصدار</div>
     </div>
   </div>
 </section>
@@ -1564,6 +1570,7 @@ html[dir="rtl"] #q .pback svg{transform:scaleX(-1)}
       <div class="statcard"><span class="l">خاطئة</span><span class="n p num">٨</span><span class="badge">مراجعة</span></div>
       <div class="statcard"><span class="l">الدقة</span><span class="n num">٧٩٪</span><span class="badge">لسه</span></div>
     </div>
+    <button type="button" class="mininote" id="miniNote" data-show="0"></button>
   </div>
 
   <div class="body">
@@ -1607,7 +1614,7 @@ html[dir="rtl"] #q .pback svg{transform:scaleX(-1)}
         <span class="ico">١</span>
         <span class="txt">
           <span class="t"><i class="en">Welcome to My School</i></span>
-          <span class="u">شغّالة دلوقتي</span>
+          <span class="u">كمّل</span>
         </span>
         <span class="r num">٤٧٪</span>
       </div>
@@ -1741,17 +1748,17 @@ html[dir="rtl"] #q .pback svg{transform:scaleX(-1)}
     <div class="srow"><span class="si"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.4"/><path d="M3.6 12h16.8M12 3.6c2.4 2.4 3.6 5.2 3.6 8.4s-1.2 6-3.6 8.4c-2.4-2.4-3.6-5.2-3.6-8.4S9.6 6 12 3.6Z"/></svg></span><span class="st">اللغة<span class="sd">عربي أو English</span></span><span class="seg langseg"><span class="on">العربية</span><span>English</span></span></div>
     <div class="srow"><span class="si"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg></span><span class="st">المظهر<span class="sd">فاتح أو غامق</span></span><span class="seg" id="segTheme"><span class="on">فاتح</span><span>غامق</span></span></div>
 
-    <div class="legal2">الإصدار ١</div>
+    <div class="legal2" data-keep>الإصدار</div>
   </div>
 </section>
 
 
 <!-- ================= ONBOARD ================= -->
 <section id="onboard" class="screen">
-  <div class="head">
+  <div class="head" style="background:transparent;box-shadow:none;padding:0;margin:12px 0 2px">
     <div class="hrow">
       <span style="width:38px"></span>
-      <div class="h" style="font-size:20px;font-weight:700">خلّينا نظبط حسابك</div>
+      <div class="h" style="font-size:20px;font-weight:700;color:#1A1245">خلّينا نظبط حسابك</div>
       <span style="width:38px"></span>
     </div>
   </div>
@@ -1993,9 +2000,9 @@ html[dir="rtl"] #q .pback svg{transform:scaleX(-1)}
       <p class="hintline" id="whint">دوس على الحروف بالترتيب عشان تعمل الكلمة.</p>
 
       <div class="card fb">
-        <div class="fh"><span class="verdict">إجابة خاطئة</span><span class="ans">الإجابة الصح: <bdi dir="ltr" lang="en">bag</bdi></span></div>
-        <p class="ar" dir="rtl" lang="ar">برافو، كده صح. <bdi class="en" lang="en">bag</bdi></p>
-        <p class="en">This is a bag.</p>
+        <div class="fh"><span class="verdict"></span><span class="ans"></span></div>
+        <p class="ar" dir="rtl" lang="ar"></p>
+        <p class="en"></p>
       </div>
 
       <div class="qfoot"><button class="cta" id="wcheck">تحقّق</button></div>
@@ -2295,7 +2302,7 @@ html[dir="rtl"] #q .pback svg{transform:scaleX(-1)}
       <div class="hb"><i style="width:7%"></i></div>
       <div class="pgtb" id="pgBars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
       <div class="pgempty" id="pgEmpty">لسه ما بدأتش — أول ما تحل أسئلة، الرسم هيتحرك</div>
-      <div class="pgdays"><span>السبت</span><span>الحد</span><span>الاتنين</span><span>التلات</span><span>الأربع</span><span>الخميس</span><span>الجمعة</span></div>
+      <div class="pgdays"><span>السبت</span><span>الأحد</span><span>الاتنين</span><span>التلات</span><span>الأربع</span><span>الخميس</span><span>الجمعة</span></div>
       <div class="hf"><span>آخر مرة اشتغلت: امبارح</span><span>٤ أيام ورا بعض</span></div>
     </div>
     <div class="sechead"><b>آخر نشاط</b></div>
@@ -2382,7 +2389,8 @@ window.cntTxt=function(i,pool,label,scope){
   (pool||[]).forEach(function(x){if(!ts[x.t]){ts[x.t]=1;k++;}});
   var names={mcq:['اختيار من متعدد','multiple choice'],tf:['صح وغلط','true or false'],typein:['كتابة الكلمة','type the word'],reorder:['ترتيب الجملة','word order'],unscramble:['ترتيب الحروف','letter order'],picpick:['اختيار الصورة','picture choice'],essay:['كتابة','writing']};
   var t=(k===1&&pool[0])?pool[0].t:'';
-  var nm=(label&&label.length===2)?label:(names[t]||['اختيار','choice']);
+  var nm=(k===1&&t)?((label&&label.length===2)?label:(names[t]||['اختيار','choice'])):['',''];
+  var _sufA=nm[0]?(' · '+nm[0]):'', _sufA2=nm[0]?('، '+nm[0]):'', _sufE=nm[1]?(' · '+nm[1]):'';
   /* the count is always the questions the student can open in the whole unit, never one type */
   var _u=new URLSearchParams(location.search).get('u')||'';
   var _ALL=(((window.SAVANT_Q||{}).questions)||[]).filter(function(x){return x.u===_u;});
@@ -2404,13 +2412,13 @@ window.cntTxt=function(i,pool,label,scope){
   var _hasI=(typeof i==='number'&&isFinite(i)&&i>=0);
   if(rp!==null&&!_hasI){
     var pos=parseInt(rp,10)+1;
-    if(_capped)return e?(pos+' of '+_tot+' available · '+_den+' free'):(ad(_den)+' متاح من '+ad(_tot)+'، '+nm[0]);
-    return e?('Question '+pos+' of '+_den+' · '+nm[1]):('سؤال '+ad(pos)+' من '+ad(_den)+'، '+nm[0]);
+    if(_capped)return e?(_den+' free questions of '+_tot+' in this unit'+_sufE):(ad(_den)+' أسئلة مجانية من '+ad(_tot)+' سؤال في الوحدة'+_sufA);
+    return e?('Question '+pos+' of '+_den+_sufE):('سؤال '+ad(pos)+' من '+ad(_den)+_sufA2);
   }
   var _cur=(pool||[])[i];
   var _pos=(scope==='pool')?(i+1):((_cur&&_ALL.length&&_ALL.indexOf(_cur)>=0)?(_ALL.indexOf(_cur)+1):(i+1));
-  if(_capped)return e?(_pos+' of '+_tot+' available · '+_den+' free'):(ad(_den)+' متاح من '+ad(_tot)+'، '+nm[0]);
-  return e?(_pos+' of '+_den+' · '+nm[1]):('سؤال '+ad(_pos)+' من '+ad(_den)+'، '+nm[0]);
+  if(_capped)return e?(_den+' free questions of '+_tot+' in this unit'+_sufE):(ad(_den)+' أسئلة مجانية من '+ad(_tot)+' سؤال في الوحدة'+_sufA);
+  return e?(_pos+' of '+_den+_sufE):('سؤال '+ad(_pos)+' من '+ad(_den)+_sufA2);
 };
 </script>
 
@@ -2448,7 +2456,11 @@ if(!u||!/^([a-z]\d+t\d+(u\d+)?|u\d+)$/i.test(u))return;
 try{
   var l=null;
   /* 1) a copy on the device: opening the same unit again (and every next question) is instant */
-  try{ var _c=localStorage.getItem("savant.qc."+u); if(_c){ var _p=JSON.parse(_c); if(_p&&_p.length)l=_p; } }catch(e){}
+  /* the device copy is keyed by what the account could see when it was made: a student who opened the
+     unit on the free tier and then got a code kept getting his four questions for ever */
+  var _paidNow='f'; try{ _paidNow=(localStorage.getItem('savant.paid')==='1')?'p':'f'; }catch(e){}
+  var _ck="savant.qc."+_paidNow+"."+u;
+  try{ var _c=localStorage.getItem(_ck); if(_c){ var _p=JSON.parse(_c); if(_p&&_p.length)l=_p; } }catch(e){}
   if(!l){
     var s=JSON.parse(localStorage.getItem("savant_session")||"null");
     var x=new XMLHttpRequest();
@@ -2460,9 +2472,9 @@ try{
     l=JSON.parse(x.responseText||"[]");
     try{
       if(Array.isArray(l)&&l.length){
-        localStorage.setItem("savant.qc."+u,JSON.stringify(l));
+        localStorage.setItem(_ck,JSON.stringify(l));
         var _ix=[]; for(var _k=0;_k<localStorage.length;_k++){var _kk=localStorage.key(_k); if(_kk&&_kk.indexOf("savant.qc.")===0)_ix.push(_kk);}
-        while(_ix.length>6){ var _old=_ix.shift(); if(_old!=="savant.qc."+u)localStorage.removeItem(_old); }
+        while(_ix.length>6){ var _old=_ix.shift(); if(_old!==_ck)localStorage.removeItem(_old); }
       }
     }catch(e){}
   }
@@ -2562,7 +2574,7 @@ window.optOrder=function(x){
 };
 </script>
 <script>/* percent formatter: Arabic-Indic + ٪ in Arabic, Latin + % in English */
-window.pc=window.pc||function(n){return (document.documentElement.lang==='en')?('\u2066'+n+'%\u2069'):('\u2066'+String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];})+'%\u2069');};</script>
+window.pc=window.pc||function(n){return (document.documentElement.lang==='en')?('\u2066'+n+'%\u2069'):('\u2066'+String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];})+'٪\u2069');};</script>
 <script>
 /* unit registry: grade, term, unit number, title and live question count per unit id */
 (function(){
@@ -2711,7 +2723,7 @@ var ENMAP={'من ٨١':'of 81','تقدمك في الترم':'Your term progress'
 'إعدادات المنصة':'Platform settings','اللغة':'Language','المظهر':'Theme','فاتح':'Light','غامق':'Dark',
 'إزيك النهاردة':'Hello','الصف الأول الابتدائي':'Primary 1','تقدمك في الوحدة':'Unit progress','كمّل من هنا':'Continue here',
 'ابدأ الدرس':'Start lesson','ودجات صفّك':'Your grade units','مقفولة':'Locked','السؤال اللي بعده':'Next question',
-'أكمل الجملة':'Complete the sentence','اختار الإجابة الصحيحة':'Choose the correct answer','الإجابة صحيحة':'Correct','إجابة خاطئة':'Wrong','أو':'or','كلمة سر جديدة من غير ما تحتاج المدرس':'A new password, no teacher needed','ترجع تدخل بالموبايل أو بالكود':'You sign back in with your number or the code','بيمسح كل إجاباتك في الوحدات ويرجعك من الأول':'Clears your answers in every unit and starts you over','عربي أو English':'Arabic or English','فاتح أو غامق':'Light or dark','طالب تجريبي':'Sample student','الإصدار ١':'Version 1','سؤال ٣٩':'Question 39','فيديو الدرس':'Lesson video','اختار إجابة واحدة، وهتعرف صح ولا غلط على طول.':'Pick one answer and you will know right away.','الوحدة ١':'Unit 1','إجابات صحيحة':'Correct answers','إجابات خاطئة':'Wrong answers','نسبة النجاح':'Pass rate','ودجات صفّك':'Your grade units','كل الوحدات (٦)':'All units (6)','شغّالة دلوقتي':'In progress','الصف الأول الابتدائي · الوحدة ١':'Primary 1 · Unit 1','كود الطالب':'Student code','كود الطالب: مش متسجل':'Student code: not on file','أكمل الجملة':'Complete the sentence','الملف الشخصي':'Profile'
+'أكمل الجملة':'Complete the sentence','اختار الإجابة الصحيحة':'Choose the correct answer','الإجابة صحيحة':'Correct','إجابة خاطئة':'Wrong','أو':'or','كلمة سر جديدة من غير ما تحتاج المدرس':'A new password, no teacher needed','ترجع تدخل بالموبايل أو بالكود':'You sign back in with your number or the code','بيمسح كل إجاباتك في الوحدات ويرجعك من الأول':'Clears your answers in every unit and starts you over','عربي أو English':'Arabic or English','فاتح أو غامق':'Light or dark','طالب تجريبي':'Sample student','الإصدار ١':'Version 1','سؤال ٣٩':'Question 39','فيديو الدرس':'Lesson video','اختار إجابة واحدة، وهتعرف صح ولا غلط على طول.':'Pick one answer and you will know right away.','الوحدة ١':'Unit 1','إجابات صحيحة':'Correct answers','إجابات خاطئة':'Wrong answers','نسبة النجاح':'Pass rate','ودجات صفّك':'Your grade units','كل الوحدات (٦)':'All units (6)','كمّل':'In progress','الصف الأول الابتدائي · الوحدة ١':'Primary 1 · Unit 1','كود الطالب':'Student code','كود الطالب: مش متسجل':'Student code: not on file','أكمل الجملة':'Complete the sentence','الملف الشخصي':'Profile'
 
 };
 Object.assign(ENMAP,{
@@ -3204,6 +3216,19 @@ function paint(){
     sc.querySelector('.fb p.en').textContent='The word is '+cur.ans+'.';
     if(window.playFeedback)playFeedback(ok?'correct':'wrong',{answer:cur.ans,explain:!ok});
     paint();
+    /* the verdict card sits above a fixed button: scroll it clear of the button, on whichever
+       element actually scrolls this screen */
+    setTimeout(function(){ try{
+      var _fb=sc.querySelector('.fb'); if(!_fb)return;
+      var _w=sc.querySelector('.qwrap'), _f=sc.querySelector('.qfoot');
+      var _lim=_f?_f.getBoundingClientRect().top:(window.innerHeight-90);
+      var _b=_fb.getBoundingClientRect().bottom;
+      var _d=Math.ceil(_b-_lim)+14;
+      if(_d>0){
+        if(_w&&_w.scrollHeight>_w.clientHeight+4){ _w.scrollTop=Math.min(_w.scrollTop+_d,_w.scrollHeight); }
+        else { window.scrollTo(0,Math.max(0,(window.scrollY||0)+_d)); }
+      }
+    }catch(e){} },80);
   }
   cta.addEventListener('click',function(){
     if(done){idx=(idx+1)%list.length; render(); return;}
@@ -3667,6 +3692,70 @@ function paint(){
 .qsrc{display:block;font-family:'PlexAr',sans-serif;font-size:12.5px;font-weight:600;line-height:1.5;letter-spacing:0;color:rgba(26,18,69,.52);margin:0 0 10px;text-align:center}
 #tf .qsrc,#q .qsrc,#fill .qsrc,#wq .qsrc,#order .qsrc,#practice .qsrc{font-size:12.5px;font-weight:600;color:rgba(26,18,69,.52);display:block;margin:0 0 10px;text-align:center}
 html[data-theme="dark"] .qsrc{color:rgba(255,243,232,.78)}
+
+/* D08: the correct answer and the reason were laid out off-screen beside the feedback line.
+   Wrong-answer state is the one moment a student reads the reason, so it gets full width,
+   its own card, and bigger type, above the next-question button. */
+#q .wmark{display:block!important;height:auto!important}
+/* the correction card is the mark itself: the icon, the line, the answer and its meaning sit in one box.
+   This used to be set inline from JavaScript because digit rewriting killed the stylesheet rule. */
+#q .wmark.on{background:#FFFBF6;border:1.5px solid rgba(75,42,140,.22);border-radius:16px;padding:14px 16px;margin-top:12px;text-align:right}
+#q .wmark .fbline{display:block!important;width:100%!important;text-align:right}
+/* centring a column taller than its box cuts the top of it off. Auto margins centre while there is
+   room and collapse to nothing when there is not, so the question always starts in view */
+#q .pmid{overflow-y:auto}
+#q .pmid>*:first-child{margin-top:auto}
+#q .pmid>*:last-child{margin-bottom:auto}
+.wmark .fexp{display:block!important;width:100%!important;max-width:100%!important;position:static!important;float:none!important;margin:12px 0 0!important;padding:14px 16px;
+  background:rgba(255,255,255,.72);border:1px solid rgba(75,42,140,.16);border-radius:16px;
+  text-align:right;font-size:15px;line-height:1.95;color:#2E2352}
+.wmark .fexp>div{display:block;width:100%}
+.wmark .fexp .fq{font-size:16px;margin-top:6px}
+.wmark .fexp .far{font-size:14px;color:#4B2A8C;margin-top:4px}
+
+/* D11: the confirm bar is the main path through the platform, not a decoration.
+   The hint was sharing the row with the two buttons and squeezing the confirm label onto two lines. */
+.sgbar{flex-wrap:wrap}
+.sgbar .sg-ok{flex:1 1 60%;min-width:200px;min-height:56px;white-space:nowrap;font-size:17px}
+.sgbar .sg-no{flex:0 0 auto;min-width:92px;min-height:56px;white-space:nowrap;font-size:15px}
+/* D08: room under the wrong-answer card so the explanation is never behind the next button */
+#q .wmark{margin-bottom:150px}
+
+/* D09: picture options were a wide card with a 92px strip of image inside it.
+   A picture answer should look like a picture: square, contained, sized by the grid,
+   and the grid must lay out 2, 3 or 4 options without leaving holes. */
+#q .qopts.pics{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+#q .oqo.pic{padding:10px;height:auto}
+#q .oqo.pic img{width:100%;height:auto;max-height:200px;aspect-ratio:1/1;object-fit:contain;border-radius:12px}
+/* D13: every screen's scroll body keeps the fixed nav's height clear at the bottom */
+.screen .body{padding-bottom:var(--navpad)}
+/* the English sentence in the explanation is LTR inside an RTL card: without its own direction
+   the full stop jumps to the front and the filled word lands at the wrong edge */
+.wmark .fexp .fq{direction:ltr!important;unicode-bidi:isolate!important;text-align:left!important}
+.wmark .fexp .fq b{direction:ltr;unicode-bidi:isolate;display:inline-block}
+/* the change button is the secondary action next to the primary one, not a stray word */
+.sgbar button.sg-no{flex:0 0 auto!important;min-width:120px!important;min-height:56px!important;padding:0 20px!important;
+  border:1.5px solid var(--line2)!important;border-radius:16px!important;background:var(--surface)!important;
+  color:var(--ink2)!important;font-family:'PlexAr'!important;font-size:15px!important;font-weight:700!important;white-space:nowrap!important}
+
+/* the explanation is one column: the English sentence sits under «الإجابة الصح» on the right,
+   reading LTR but aligned with the rest of the card, and the card is visibly a card */
+.wmark .fexp{background:#FFFBF6!important;border:1.5px solid rgba(75,42,140,.22)!important;
+  box-shadow:0 12px 26px -22px rgba(26,18,69,.55)!important}
+.wmark .fexp .fq{direction:ltr!important;unicode-bidi:isolate!important;text-align:right!important;
+  font-size:16px!important;margin-top:8px!important;color:#1A1245!important}
+#q .wmark>svg,#q .wmark>img{width:18px!important;height:18px!important;opacity:.75;margin-top:8px}
+/* the blank inside the sentence must not touch the word after it */
+#q .qline .gap,#q .gap{margin:0 4px}
+
+/* picture options must fill their row at every count: two tiles take two halves,
+   three take thirds, four go 2x2 on a phone and one row on a wide screen */
+#q .qopts.pics{grid-template-columns:repeat(3,minmax(0,1fr));justify-items:stretch}
+
+@media (max-width:520px){
+  #q .qopts.pics:has(>.oqo.pic:nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr))}
+  #q .qopts.pics:has(>.oqo.pic:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
+}
 </style>
 <script>
 (function(){
@@ -3812,7 +3901,11 @@ function syncGrade(){
     /* the number on the card must be what the student can actually answer: the registry total comes
        from a frozen list in qdata.js and goes stale as soon as questions are added to a unit */
     var _real=0; try{ var _qs=(window.SAVANT_Q&&window.SAVANT_Q.questions)||[]; for(var _i=0;_i<_qs.length;_i++){ if(_qs[_i].u===id)_real++; } }catch(e){}
-    PROG.total[n]=Math.max(r.total||0,_real);
+    /* the number on the card is the live database count: the frozen count in savant-counts.js
+       and the page's own loaded slice are both wrong the moment questions are added or the
+       student is on the free tier. Fall back to the frozen file only when the unit is unknown. */
+    var _db=(window.SAVANT_DBCOUNTS||{})[id];
+    PROG.total[n]=(_db>0)?_db:Math.max(r.total||0,_real);
     var stt=window.savantAns.stat(id);
     PROG.done[n]=stt.done; PROG.wrong[n]=stt.wrong;
   });
@@ -3880,7 +3973,7 @@ window.paintPassages=function(){
   else host.appendChild(box);
 };
 function L(){return document.documentElement.lang==='en'?'en':'ar';}
-function pc(n){return (document.documentElement.lang==='en')?('\u2066'+n+'%\u2069'):('\u2066'+String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];})+'%\u2069');}
+function pc(n){return (document.documentElement.lang==='en')?('\u2066'+n+'%\u2069'):('\u2066'+String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];})+'٪\u2069');}
 function plural(n,one,many){var k=n%100;return (k>=3&&k<=10)?many:one;}
 function st(n){var i=PROG.order.indexOf(n),prev=PROG.order[i-1];
   if(PROG.total[n]>0&&PROG.done[n]>=PROG.total[n])return 'done';
@@ -3893,7 +3986,7 @@ window.st=st; window.pct=pct;   /* the home list outside this block paints the s
 function ar(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];});}
 function lab(s,n){var en=L()==='en',prev=PROG.order[PROG.order.indexOf(n)-1];
   if(s==='done')return en?'Finished':'خلصتها';
-  if(s==='current')return en?'In progress':'شغّالة دلوقتي';
+  if(s==='current')return en?'In progress':'كمّل';
   if(s==='open')return en?'Open now':'مفتوحة دلوقتي';
   return en?('Opens after Unit '+prev):'بتفتح بعد ما تخلص الوحدة اللي قبلها';}
 function paint(){
@@ -3943,10 +4036,53 @@ function paint(){
      until a paint can see the student's units, the numbers stay hidden rather than flash a false zero */
   if(window.savantGrade){
     [].forEach.call(document.querySelectorAll('#home .mini .n'),function(e,i){
-      if(i===0)e.textContent=en?String(rTot):ar(rTot);
-      else if(i===1)e.textContent=en?String(wTot):ar(wTot);
-      else e.textContent=pc(dTot?Math.round(rTot/dTot*100):0);
+      /* a zero has to read as a zero: at 23px the Arabic-Indic ٠ looks like a bullet, and «٠٪»
+         on a fresh account reads as a broken number. The counts stay real; only the type changes. */
+      /* ٠ العربي هو نقطة في تصميم الخط نفسه، فمهما كبّرته يفضل نقطة: الصفر هنا بيتكتب بالرقم اللاتيني */
+      if(i===0){e.textContent=rTot?(en?String(rTot):ar(rTot)):'0';e.classList.toggle('zero',!rTot);}
+      else if(i===1){e.textContent=wTot?(en?String(wTot):ar(wTot)):'0';e.classList.toggle('zero',!wTot);}
+      else{
+        if(dTot){e.textContent=pc(Math.round(rTot/dTot*100));e.classList.remove('dash');}
+        else{e.textContent='—';e.classList.add('dash');}
+      }
     });
+    /* the badges judge an answer count; with nothing answered they say nothing */
+    [].forEach.call(document.querySelectorAll('#home .mini .badge'),function(b){b.style.display=dTot?'':'none';});
+    /* the cards count only the open term: a student with work in the other term must be told here,
+       on the screen itself, without tapping anything, or a zero looks like lost work */
+    try{
+      var _note=document.getElementById('miniNote');
+      if(_note){
+        var _curT=window.savantGrade.term.get(gsel);
+        var _other=_curT===1?2:1;
+        var _terms=(window.savantGrade.terms?window.savantGrade.terms(gsel):[])||[];
+        var _T=window.SAVANT_TERMS||{};
+        var _oids=(_T[gsel]&&_T[gsel][_other])||[];
+        var _od=0;
+        _oids.forEach(function(id){try{_od+=window.savantAns.stat(id).done;}catch(e){}});
+        if(_terms.indexOf(_other)>-1&&_od>0){
+          var _olab=en?('Term '+_other):(_other===2?'الترم التاني':'الترم الأول');
+          _note.innerHTML=en
+            ? 'You have <b>'+_od+'</b> answers saved in '+_olab+' · open it'
+            : 'عندك <b>'+ar(_od)+'</b> إجابة محفوظة في '+_olab+' · افتحه';
+          _note.setAttribute('data-show','1');
+          _note.setAttribute('data-t',String(_other));
+          if(!_note._bound){
+            _note._bound=1;
+            _note.addEventListener('click',function(){
+              try{
+                var g2=window.savantGrade.get(), t2=parseInt(_note.getAttribute('data-t'),10);
+                if(t2!==1&&t2!==2)return;
+                window.savantGrade.term.set(t2);
+                localStorage.setItem('savant.term_manual.'+g2,String(t2));
+                if(window.savantUnitsRender)window.savantUnitsRender();
+                else if(window.paintProgress)window.paintProgress();
+              }catch(e){}
+            });
+          }
+        } else { _note.setAttribute('data-show','0'); _note.innerHTML=''; }
+      }
+    }catch(e){}
     try{document.body.classList.add('nums-ready');}catch(e){}
   }
   window.paintGradeLabels&&window.paintGradeLabels();
@@ -4279,6 +4415,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
     LADDER.forEach(function(gr){gr.ids.forEach(function(pair){if(pair[0]===g)out=pair[1];});});
     return out;
   }
+  window.SAVANT_TERMS=TERMS;
   window.savantGrade={get:stored,set:save,name:nameOf,units:unitsOf,plan:planOf,terms:termsOf,all:function(){return Object.keys(TERMS);},term:{get:termOf,set:setTerm,has:function(g){return !!TERMS[g];}},eff:effTerm};
   /* unit dates come from the settings table (cached in localStorage by savant-app.js) */
   window.savantTerms=function(){try{return JSON.parse(localStorage.getItem('savant.terms')||'null');}catch(e){return null;}};
@@ -4578,7 +4715,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
         var row=document.createElement('div'); row.className='urow '+(lk?'lock':(s1==='done'?'done':'open'));
         row.setAttribute('data-u',n1);
         var cnt=lk?'':(rr.total?(ENX?(rr.total+' questions'):(arc(rr.total,ARF.qs))):(ENX?'Being prepared':'قيد الإنشاء'));
-        var lab1=lk?(ENX?(_ps.dateLock?('Opens '+(_ps.date.getMonth()+1)+'/'+_ps.date.getDate()):'Locked'):(_ps.dateLock?('بتفتح '+window.savantFmtDate(_ps.date)):'مقفولة')):(s1==='done'?(ENX?'Finished':'خلصتها'):(s1==='current'?(ENX?'In progress':'شغّالة دلوقتي'):(ENX?'Open now':'مفتوحة دلوقتي')));
+        var lab1=lk?(ENX?(_ps.dateLock?('Opens '+(_ps.date.getMonth()+1)+'/'+_ps.date.getDate()):'Locked'):(_ps.dateLock?('بتفتح '+window.savantFmtDate(_ps.date)):'مقفولة')):(s1==='done'?(ENX?'Finished':'خلصتها'):(s1==='current'?(ENX?'In progress':'كمّل'):(ENX?'Open now':'مفتوحة دلوقتي')));
         row.innerHTML='<span class="un num">'+(rr.unitNum||ad(ix+1))+'</span><div class="uw"><b><i class="en">'+(rr.title||id)+'</i></b><span>'+cnt+'</span></div><span class="us">'+lab1+'</span>';
         if(!lk)row.addEventListener('click',function(){location.search='?s=run&u='+id+'&i=0&v='+Date.now();});
         ul.appendChild(row);
@@ -4862,10 +4999,14 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
     [].forEach.call(box.children,function(el,k){ el.classList.add(good?'done':'bad'); el.classList.remove('filled'); });
     if(good){ box.classList.add('okbig');
       var _tk=document.createElement('span'); _tk.className='wbigok inrow'; _tk.textContent='✓'; box.appendChild(_tk);
-      mark.innerHTML=''; }
+      mark.innerHTML=OK+'<span>'+(window.SVphrase?window.SVphrase(true):(en()?'Correct':'إجابة صحيحة'))+'</span>'; }
     else{
       var bad=document.createElement('span'); bad.className='wbad'; bad.innerHTML=NO; box.appendChild(bad);
-      mark.innerHTML=OK+'<span style="font-family:Bricolage;font-weight:700;direction:ltr;letter-spacing:-.2px">'+(DISP[ans]||ans)+'</span>';
+      /* a wrong answer was drawing a tick: the tick belongs to the verdict, never to the answer */
+      mark.innerHTML=NO+'<span>'+(window.SVphrase?window.SVphrase(false):(en()?'Wrong answer':'إجابة خاطئة'))+'</span>'
+        +'<span class="far" style="display:block;color:#4B2A8C;margin-top:4px">'+(en()?'The answer: ':'الإجابة الصح: ')
+        +'<b style="font-family:Bricolage;font-weight:700;direction:ltr;letter-spacing:-.2px">'+(DISP[ans]||ans)+'</b>'
+        +(cur.ar?(' · '+cur.ar):'')+'</span>';
     }
     mark.classList.add('on'); next.classList.add('on');
   }
@@ -4954,7 +5095,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
   if(isPic){wi.querySelector('img').src=IMG[cur.img];wi.classList.remove('hide');if(isCount)wi.classList.add('count');}
   else{wi.classList.add('hide');var pm=sc.querySelector('.pmid'); if(pm)pm.classList.add('noimg');}
   var gapW=Math.min(150,Math.max(64,Math.round(String(cur.ans).length*13.5)+22));
-  qel.innerHTML=window.qSrcLine(cur,en())+String(cur.q||'').replace(/___(\s*[.!?]?)/g,function(m,p){return '<span style="white-space:nowrap"><b class="gap" style="min-width:'+gapW+'px"></b>'+(p||'')+'</span>';});
+  qel.innerHTML=window.qSrcLine(cur,en())+String(cur.q||'').replace(/___(\s*[.!?]?)/g,function(m,p){return '<span style="white-space:nowrap"><b class="gap" style="min-width:'+gapW+'px;margin:0 4px"></b>'+(p||'')+'</span>';});
   inp.placeholder=en()?(isCount?'type the number':'type the word'):(isCount?'اكتب الرقم':'اكتب الكلمة');
   inp.setAttribute('inputmode',isCount?'numeric':'text');
   next.textContent=en()?'Check':'تحقّق';
@@ -5044,11 +5185,9 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
     inp.readOnly=true;
     mark.innerHTML=(good?OK:NO)+'<span>'+(good?window.SVphrase(true):window.SVphrase(false))+'</span>';
     mark.classList.add('on');
-    if(!good){
-      var showAns=(isCount&&!en())?String(cur.ans).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];}):cur.ans;
-      sol.innerHTML=OK+'<span>'+(en()?'The answer: ':'الإجابة الصح: ')+'<b>'+showAns+'</b>'+(cur.ar?(' · '+cur.ar):'')+'</span>';
-      sol.classList.add('on');
-    }else if(cur.ar){sol.innerHTML='<b>'+cur.ans+'</b> · '+cur.ar;sol.classList.add('on');}
+    var showAns=(isCount&&!en())?String(cur.ans).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];}):cur.ans;
+    sol.innerHTML=OK+'<span>'+(en()?'The answer: ':'الإجابة الصح: ')+'<b>'+showAns+'</b>'+(cur.ar?(' · '+cur.ar):'')+'</span>';
+    sol.classList.add('on');
     next.textContent=en()?'Next question':'السؤال اللي بعده'; next.classList.add('on');
   }
   next.addEventListener('click',function(){
@@ -5144,7 +5283,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
     mark.innerHTML=(good?OK:NO)+'<span>'+(good?window.SVphrase(true):window.SVphrase(false))+'</span>';
     mark.classList.add('on');
     bank.classList.add('hide');
-    if(!good){sol.innerHTML=OK+'<span>'+(en()?'The answer: ':'الإجابة الصح: ')+'<b dir="ltr" lang="en">'+cur.ans+'</b>'+(cur.ar?(' · '+cur.ar):'')+'</span>';sol.classList.add('on');}
+    sol.innerHTML=OK+'<span>'+(en()?'The answer: ':'الإجابة الصح: ')+'<b dir="ltr" lang="en">'+cur.ans+'</b>'+(cur.ar?(' · '+cur.ar):'')+'</span>';sol.classList.add('on');
     next.textContent=en()?'Next question':'السؤال اللي بعده';
     next.classList.add('on');
     if(window.playFeedback)playFeedback(good?'correct':'wrong',{answer:cur.ans,explain:!good});
@@ -5235,10 +5374,10 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
     wi.classList.add('hide');
     var pm2=document.getElementById('qmid'); if(pm2)pm2.classList.add('noimg');
     var D2={'nextto':'next to'};
-    qel.innerHTML=(en()?'Which picture shows <b>'+(D2[cur.ans]||cur.ans)+'</b>?':'أنهي صورة بتوضح <b>'+(D2[cur.ans]||cur.ans)+'</b>؟');
+    qel.innerHTML=(en()?'Which picture shows <b style="font-weight:800;color:#4B2A8C;font-size:1.18em">'+(D2[cur.ans]||cur.ans)+'</b>?':'أنهي صورة بتوضح <b style="font-weight:800;color:#4B2A8C;font-size:1.18em">'+(D2[cur.ans]||cur.ans)+'</b>؟');
     box.classList.add('pics');
   }else{
-    qel.innerHTML=window.qSrcLine(cur,en())+String(cur.q||'').replace(/___(\s*[.!?]?)/g,function(m,p){return '<span style="white-space:nowrap"><b class="gap" style="min-width:'+gapW+'px"></b>'+(p||'')+'</span>';});
+    qel.innerHTML=window.qSrcLine(cur,en())+String(cur.q||'').replace(/___(\s*[.!?]?)/g,function(m,p){return '<span style="white-space:nowrap"><b class="gap" style="min-width:'+gapW+'px;margin:0 4px"></b>'+(p||'')+'</span>';});
   }
   next.textContent=en()?'Next question':'السؤال اللي بعده';
 
@@ -5262,7 +5401,16 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
         if(_re.test(_q))_filled='<div class="fq">'+_q.replace(_re,'<b dir="ltr" lang="en">'+_a+'</b>')+'</div>';
       }
       var _ar=(cur&&cur.ar)?('<div class="far">معناها: '+cur.ar+'</div>'):'';
-      mark.innerHTML+='<div class="fexp"><div>الإجابة الصح: <b dir="ltr" lang="en">'+_a+'</b></div>'+_filled+_ar+'</div>';
+      /* the card is styled inline as well as in the stylesheet: the stylesheet rule for this block
+         is being dropped by the parser, and an inline style cannot be */
+      /* the true/false answer is stored as the string 'true' or 'false': an Arabic reader must
+         never see that word, and an English reader should not see «صح» */
+      var _disp=_a;
+      if(cur&&cur.t==='tf'){var _tv=String(cur.ans).toLowerCase();_disp=(_tv==='true')?(en()?'True':'صح'):((_tv==='false')?(en()?'False':'غلط'):_a);}
+      mark.innerHTML+='<div style="margin-top:6px">'
+        +'<div>الإجابة الصح: <b dir="ltr" lang="en">'+_disp+'</b></div>'
+        +_filled.replace('<div class="fq">','<div class="fq" style="direction:ltr;unicode-bidi:isolate;text-align:right;font-size:16px;margin-top:8px;color:#1A1245">')
+        +_ar+'</div>';
     }
     mark.classList.add('on');
     next.classList.add('on');
@@ -5310,6 +5458,14 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
       b.addEventListener('click',function(){choose(b);});
       box.appendChild(b);
     });
+    /* the row belongs to the number of pictures it holds: two tiles take two halves,
+       three take thirds, four go 2x2 on a phone. A fixed three-column grid left two tiles
+       squeezed into the corner at 99px with an empty third column. */
+    try{
+      var _n=box.querySelectorAll('.oqo.pic').length;
+      if(_n) box.style.gridTemplateColumns='repeat('+Math.min(_n,4)+',minmax(0,1fr))';
+      if(_n===4 && window.innerWidth<=520) box.style.gridTemplateColumns='repeat(2,minmax(0,1fr))';
+    }catch(e){}
   } else (function(){
     /* seeded by the question: stable per question, spread across slots. Sets whose order
        carries the meaning (days, months, numbers, letters, "all of the above") are left alone. */
@@ -5395,7 +5551,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
       nm.textContent=ad(ix+1)+' · '+(it.t==='mcq'?(en()?'Choose the answer':'اختيار من متعدد'):it.t==='tf'?(en()?'True or false':'صح أو غلط'):(en()?'Writing':'كتابة'));
       card.appendChild(nm);
       var qt=document.createElement('div'); qt.className='psqq'; qt.setAttribute('dir','ltr'); qt.setAttribute('lang','en');
-      qt.innerHTML=String(it.q||'').replace(/___(\s*[.!?]?)/g,function(m,pp){return '<b class="gap" style="min-width:70px"></b>'+(pp||'');});
+      qt.innerHTML=String(it.q||'').replace(/___(\s*[.!?]?)/g,function(m,pp){return '<b class="gap" style="min-width:70px;margin:0 4px"></b>'+(pp||'');});
       card.appendChild(qt);
       var opts=document.createElement('div'); opts.className='psos';
       card.appendChild(opts);
@@ -5410,7 +5566,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
         mk.innerHTML=(good?IOK:INO)+'<span>'+(good?window.SVphrase(true):window.SVphrase(false))+'</span>';
         card.appendChild(mk);
         if(!good){var so=document.createElement('div'); so.className='pssol';
-          so.innerHTML=IOK+(window.ansHTML?window.ansHTML(txt):'<span>'+(en()?'The answer: ':'الإجابة الصح: ')+'<b>'+txt+'</b></span>'); card.appendChild(so);}
+          so.innerHTML=IOK+(window.ansHTML?window.ansHTML(txt):'<span>'+(en()?'The answer: ':'الإجابة الصح: ')+'<b>'+txt+'</b></span>')+(it&&it.ar?('<span class="far" style="display:block;color:#4B2A8C;margin-top:2px">'+(en()?'Meaning: ':'معناها: ')+it.ar+'</span>'):''); card.appendChild(so);}
         if(window.playFeedback)window.playFeedback(good?'correct':'wrong',{answer:txt,explain:!good,key:'psg|'+pk+'|'+ix});
       }
       if(it.t==='essay'){
@@ -5577,6 +5733,22 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
   var i=parseInt(p.get('i')||'0',10); if(!(i>=0))i=0; if(i>=pool.length&&!(window.savantFreeLocked&&window.savantFreeLocked(u,i)))i=0;
   var cur=pool[i], sent=false;window.__curQ=cur;
   var OK='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17.5 19 7"/></svg>';
+  var NO='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>';
+  /* the essay answer used to live only in the page: it is written to essay_answers now, with the
+     student id taken from the signed-in session and nowhere else - that column is the only thing
+     stopping one student writing an answer under another student's name. */
+  function saveEssay(q,u,i,txt){
+    return new Promise(function(res){
+      var s=null; try{ s=JSON.parse(localStorage.getItem('savant_session')||'null'); }catch(e){}
+      if(!s||!s.access_token||!s.user_id){ res(false); return; }
+      var ph=''; try{ var uu=JSON.parse(localStorage.getItem('savant_user')||'null'); ph=(uu&&uu.phone)||''; }catch(e){}
+      fetch('https://podrldtgnxblqfhtvzym.supabase.co/rest/v1/essay_answers',{
+        method:'POST',
+        headers:{'apikey':'sb_publishable_KdRGXkDQMREo2NSZL2m2MQ_5mbR1jdv','Authorization':'Bearer '+s.access_token,'Content-Type':'application/json','Prefer':'return=minimal'},
+        body:JSON.stringify({student_id:s.user_id,phone:(ph||null),unit:u,q_index:i,question:String((q&&q.q)||''),answer:txt})
+      }).then(function(r){res(!!r.ok);}).catch(function(){res(false);});
+    });
+  }
   cnt.textContent=window.cntTxt(i,pool);
   qel.textContent=String(cur.q||'');
   ta.placeholder=en()?'Type your answer here…':'اكتب إجابتك هنا…';
@@ -5585,15 +5757,28 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
   next.addEventListener('click',function(){
     if(!sent){
       if(!ta.value.trim())return;
-      sent=true; ta.readOnly=true; ta.classList.add('ok');
-      mark.innerHTML=OK+'<span>'+(en()?'Your answer is ready.':'إجابتك جاهزة.')+'</span>';
-      mark.classList.add('on');
-      watxt.textContent=en()?'Send my answer to Mr Basem':'ابعت إجابتك لمستر باسم';
-      wa.href=waHref(ta.value.trim());
-      wa.classList.add('on');
-      next.textContent=(i+1<pool.length)?(en()?'Next question':'السؤال اللي بعده'):(en()?'Back to the unit':'رجوع للوحدة');
-      next.classList.add('on');
-      if(window.playFeedback)window.playFeedback('correct',{});
+      if(next.getAttribute('data-busy')==='1')return;
+      var _txt=ta.value.trim();
+      next.setAttribute('data-busy','1');
+      mark.innerHTML='<span>'+(en()?'Saving your answer…':'بنسجّل إجابتك…')+'</span>'; mark.classList.add('on');
+      saveEssay(cur,u,i,_txt).then(function(ok){
+        next.setAttribute('data-busy','0');
+        if(!ok){
+          /* a save that fails in silence makes the student think his answer is in */
+          mark.innerHTML=NO+'<span>'+(en()?'Your answer was not saved. Check your connection and try again.':'إجابتك ماحصلتش. اتأكد من النت وجرّب تاني.')+'</span>';
+          mark.classList.add('on');
+          return;
+        }
+        sent=true; ta.readOnly=true; ta.classList.add('ok');
+        mark.innerHTML=OK+'<span>'+(en()?'Saved. Send it to Mr Basem and he will mark it for you.':'إجابتك اتسجلت. ابعتها لمستر باسم وهيراجعهالك.')+'</span>';
+        mark.classList.add('on');
+        watxt.textContent=en()?'Send my answer to Mr Basem':'ابعت إجابتك لمستر باسم';
+        wa.href=waHref(_txt);
+        wa.classList.add('on');
+        next.textContent=(i+1<pool.length)?(en()?'Next question':'السؤال اللي بعده'):(en()?'Back to the unit':'رجوع للوحدة');
+        next.classList.add('on');
+        if(window.playFeedback)window.playFeedback('correct',{});
+      });
       return;
     }
     if(i+1<pool.length) location.search='?s=essay&u='+u+'&i='+(i+1)+(en()?'&lang=en':'')+'&v='+Date.now();
@@ -5947,6 +6132,13 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
     /* a name is what the student typed: ٠-٩ in it is his text, not a numeral style */
     var _pn=t.parentNode;
     if(_pn&&_pn.closest&&_pn.closest('[data-keep]'))return;
+    /* code is not prose: rewriting digits inside a script or a style block stops it parsing.
+       sweep() runs on document.body, so a <script> inside the page was being swept too. */
+    if(_pn&&_pn.nodeType===1){
+      var _tg=_pn.tagName;
+      if(_tg==='SCRIPT'||_tg==='STYLE'||_tg==='CODE'||_tg==='PRE'||_tg==='TEXTAREA')return;
+      if(_pn.closest&&_pn.closest('[dir="ltr"]'))return;
+    }
     var v=t.nodeValue;
     if(!LATIN&&t.parentNode&&t.parentNode.closest&&t.parentNode.closest(ENCTX))return;
     if(needs(v))v=cv(v);
@@ -6053,7 +6245,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
   }catch(e){}
 })();
 </script>
-<script src="savant-app.js?v=f5333627"></script>
+<script src="savant-app.js?v=cb473cc6"></script>
 <section id="notfound" class="screen">
   <div class="sb">
     <span class="num">٩:٤١</span>
@@ -6083,9 +6275,20 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
   document.querySelectorAll('#nav a').forEach(function(a){a.classList.remove('on');});
 })();
 </script>
-<link rel="stylesheet" href="feedback.css?v=f0285ecc">
+<link rel="stylesheet" href="feedback.css?v=c1a5b516">
 <script src="audio/fb/manifest.js?v=5fdf15b8"></script>
-<script src="feedback.js?v=ed3db500" defer></script>
+<script src="feedback.js?v=4774c25d" defer></script>
 
+
+<script src="answer-line.js?v=a2948518"></script>
+<script>/* «الإصدار ١» was a frozen number in the markup: it now reads the build the page was published from */
+(function(){try{
+  var b=document.documentElement.getAttribute('data-build')||'';
+  if(!b)return;
+  [].forEach.call(document.querySelectorAll('.legal,.legal2'),function(el){
+    el.setAttribute('data-keep','');
+    el.textContent='الإصدار\u00A0'+b;
+  });
+}catch(e){}})();</script>
 </body>
 </html>
