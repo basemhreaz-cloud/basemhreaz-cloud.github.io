@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-build="b125" lang="ar" dir="rtl" data-theme="light">
+<html data-build="b126" lang="ar" dir="rtl" data-theme="light">
 <head><script>
 /* a free session that hits its four questions ends on a result with the score, then the code gate:
    no "next unit" button, or a student can take four questions from every unit for free */
@@ -3710,6 +3710,16 @@ html[data-theme="dark"] .qsrc{color:rgba(255,243,232,.78)}
 .sgbar button.sg-no{flex:0 0 auto!important;min-width:120px!important;min-height:56px!important;padding:0 20px!important;
   border:1.5px solid var(--line2)!important;border-radius:16px!important;background:var(--surface)!important;
   color:var(--ink2)!important;font-family:'PlexAr'!important;font-size:15px!important;font-weight:700!important;white-space:nowrap!important}
+
+/* the explanation is one column: the English sentence sits under «الإجابة الصح» on the right,
+   reading LTR but aligned with the rest of the card, and the card is visibly a card */
+#q .wmark .fexp{background:#FFFBF6!important;border:1.5px solid rgba(75,42,140,.22)!important;
+  box-shadow:0 12px 26px -22px rgba(26,18,69,.55)!important}
+#q .wmark .fexp .fq{direction:ltr!important;unicode-bidi:isolate!important;text-align:right!important;
+  font-size:16px!important;margin-top:8px!important;color:#1A1245!important}
+#q .wmark>svg,#q .wmark>img{width:18px!important;height:18px!important;opacity:.75;margin-top:8px}
+/* the blank inside the sentence must not touch the word after it */
+#q .qline .gap,#q .gap{margin:0 4px}
 </style>
 <script>
 (function(){
