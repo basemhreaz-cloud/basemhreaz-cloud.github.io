@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-build="b134" lang="ar" dir="rtl" data-theme="light">
+<html data-build="b135" lang="ar" dir="rtl" data-theme="light">
 <head><script>
 /* a free session that hits its four questions ends on a result with the score, then the code gate:
    no "next unit" button, or a student can take four questions from every unit for free */
@@ -5371,9 +5371,9 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
       var _ar=(cur&&cur.ar)?('<div class="far">معناها: '+cur.ar+'</div>'):'';
       /* the card is styled inline as well as in the stylesheet: the stylesheet rule for this block
          is being dropped by the parser, and an inline style cannot be */
-      mark.innerHTML='<div class="fexp" style="background:#FFFBF6;border:1.5px solid rgba(75,42,140,.22);border-radius:16px;padding:14px 16px;margin-top:12px;text-align:right">'
-        +NO.replace('<svg ','<svg style="width:18px;height:18px;vertical-align:-3px;margin-inline-end:6px" ')
-        +'<span>'+window.SVphrase(false)+'</span>'
+      mark.style.background='#FFFBF6';mark.style.border='1.5px solid rgba(75,42,140,.22)';
+      mark.style.borderRadius='16px';mark.style.padding='14px 16px';mark.style.marginTop='12px';mark.style.textAlign='right';
+      mark.innerHTML+='<div style="margin-top:6px">'
         +'<div>الإجابة الصح: <b dir="ltr" lang="en">'+_a+'</b></div>'
         +_filled.replace('<div class="fq">','<div class="fq" style="direction:ltr;unicode-bidi:isolate;text-align:right;font-size:16px;margin-top:8px;color:#1A1245">')
         +_ar+'</div>';
