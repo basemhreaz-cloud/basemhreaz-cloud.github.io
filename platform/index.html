@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-build="b157" lang="ar" dir="rtl" data-theme="light">
+<html data-build="b158" lang="ar" dir="rtl" data-theme="light">
 <head><script>
 /* a free session that hits its four questions ends on a result with the score, then the code gate:
    no "next unit" button, or a student can take four questions from every unit for free */
@@ -2574,7 +2574,7 @@ window.optOrder=function(x){
 };
 </script>
 <script>/* percent formatter: Arabic-Indic + ٪ in Arabic, Latin + % in English */
-window.pc=window.pc||function(n){return (document.documentElement.lang==='en')?('\u2066'+n+'%\u2069'):('\u2066'+String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];})+'٪\u2069');};</script>
+window.pc=window.pc||function(n){return (document.documentElement.lang==='en')?('\u2066'+n+'%\u2069'):('\u2067'+String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];})+'٪\u2069');};</script>
 <script>
 /* unit registry: grade, term, unit number, title and live question count per unit id */
 (function(){
@@ -3973,7 +3973,7 @@ window.paintPassages=function(){
   else host.appendChild(box);
 };
 function L(){return document.documentElement.lang==='en'?'en':'ar';}
-function pc(n){return (document.documentElement.lang==='en')?('\u2066'+n+'%\u2069'):('\u2066'+String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];})+'٪\u2069');}
+function pc(n){return (document.documentElement.lang==='en')?('\u2066'+n+'%\u2069'):('\u2067'+String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];})+'٪\u2069');}
 function plural(n,one,many){var k=n%100;return (k>=3&&k<=10)?many:one;}
 function st(n){var i=PROG.order.indexOf(n),prev=PROG.order[i-1];
   if(PROG.total[n]>0&&PROG.done[n]>=PROG.total[n])return 'done';
