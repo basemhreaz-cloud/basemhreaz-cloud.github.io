@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-build="b165" lang="ar" dir="rtl" data-theme="light">
+<html data-build="b166" lang="ar" dir="rtl" data-theme="light">
 <head><script>
 /* a free session that hits its four questions ends on a result with the score, then the code gate:
    no "next unit" button, or a student can take four questions from every unit for free */
@@ -4709,7 +4709,13 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
       var h2=nx.querySelector('h2'); if(h2) h2.innerHTML='<i class="en">'+(fu.title||'')+'</i>';
       /* the card's picture belongs to the unit and the grade, not to every student alike */
       var _wp=nx.querySelector('.wphoto');
-      if(_wp){var _art=window.unitArt?window.unitArt(first):null; if(_art){_wp.src=_art; _wp.setAttribute('data-art',first);}}
+      if(_wp){
+        var _art=window.unitArt?window.unitArt(first):null;
+        if(_art){_wp.src=_art; _wp.setAttribute('data-art',first); _wp.style.display='';}
+        /* no art of this unit's own grade: the card keeps its brand gradient rather than showing a
+           smaller grade's illustration to an older student */
+        else{_wp.style.display='none'; _wp.removeAttribute('data-art');}
+      }
       var mt=nx.querySelector('.meta'); if(mt) mt.innerHTML=fu.total?(ENX?('<span>'+fu.total+' questions in this unit</span>'):('<span>'+arc(fu.total,ARF.qs)+' في الوحدة دي</span>')):(ENX?'<span>No questions in this unit yet</span>':'<span>لسه مفيش أسئلة في الوحدة دي</span>');
       var cta=nx.querySelector('.cta');
       if(cta){var c2=cta.cloneNode(true); cta.parentNode.replaceChild(c2,cta);
