@@ -99,7 +99,7 @@
   }
   function wipeLocal(){
     ['savant_user','savant_photo','savant_ans','savant_essay','savant_log','savant_ex','savant_hw','savant_hw_done',
-     'savant.paid','savant.gl','savant.term_manual','savant.term',
+     'savant.paid','savant.gl','savant.grade','savant.cache_uid','savant.term_manual','savant.term',
      'savant_sess'].forEach(function(k){ drop(k); });   /* savant_sess: session key left by an older build, still holds a token */
     try{
       var ls = localStorage, kill = [];
@@ -111,12 +111,19 @@
   function sbSaveSession(d){
     if(!d || !d.access_token) return null;
     var prev = sbSess(), nid = (d.user && d.user.id) || '';
-    /* حساب تاني على نفس الجهاز: امسح بيانات الحساب القديم قبل ما تدخل */
-    if(prev && prev.user_id && nid && prev.user_id !== nid){ try{ wipeLocal(); }catch(e){} }
+    /* حساب تاني على نفس الجهاز: امسح بيانات الحساب القديم قبل ما تدخل.
+       الخروج بيسيب الإجابات على الجهاز، فالدخول اللي بعده مالوش «حساب سابق» يقارن بيه:
+       من غير مالك محفوظ للكاش، الحساب الجديد كان بيورث إجابات وصف اللي قبله. */
+    var owner = read('savant.cache_uid');
+    var _stale = !!(nid && ((prev && prev.user_id && prev.user_id !== nid) ||
+                             (owner ? owner !== nid : (!prev && !!read('savant_ans')))));
+    if(_stale){ try{ wipeLocal(); }catch(e){} }
     var s = { access_token: d.access_token, refresh_token: d.refresh_token,
               expires_at: Date.now() + ((d.expires_in || 3600) * 1000),
               user_id: (d.user && d.user.id) || (sbSess() || {}).user_id || '' };
     sbSetSess(s);
+    /* the cache now has a named owner: the next sign-in can tell whose answers these are */
+    try{ if(s.user_id) store('savant.cache_uid', s.user_id); }catch(e){}
     return s;
   }
   /* GET responses are reused for the life of the page: several parts of the app ask for the

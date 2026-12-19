@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-build="b116" lang="ar" dir="rtl" data-theme="light">
+<html data-build="b117" lang="ar" dir="rtl" data-theme="light">
 <head><script>
 /* a free session that hits its four questions ends on a result with the score, then the code gate:
    no "next unit" button, or a student can take four questions from every unit for free */
@@ -3951,8 +3951,9 @@ function paint(){
     [].forEach.call(document.querySelectorAll('#home .mini .n'),function(e,i){
       /* a zero has to read as a zero: at 23px the Arabic-Indic ٠ looks like a bullet, and «٠٪»
          on a fresh account reads as a broken number. The counts stay real; only the type changes. */
-      if(i===0){e.textContent=en?String(rTot):ar(rTot);e.classList.toggle('zero',!rTot);}
-      else if(i===1){e.textContent=en?String(wTot):ar(wTot);e.classList.toggle('zero',!wTot);}
+      /* ٠ العربي هو نقطة في تصميم الخط نفسه، فمهما كبّرته يفضل نقطة: الصفر هنا بيتكتب بالرقم اللاتيني */
+      if(i===0){e.textContent=rTot?(en?String(rTot):ar(rTot)):'0';e.classList.toggle('zero',!rTot);}
+      else if(i===1){e.textContent=wTot?(en?String(wTot):ar(wTot)):'0';e.classList.toggle('zero',!wTot);}
       else{
         if(dTot){e.textContent=pc(Math.round(rTot/dTot*100));e.classList.remove('dash');}
         else{e.textContent='—';e.classList.add('dash');}
@@ -6100,7 +6101,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
   }catch(e){}
 })();
 </script>
-<script src="savant-app.js?v=f5333627"></script>
+<script src="savant-app.js?v=2fa7d775"></script>
 <section id="notfound" class="screen">
   <div class="sb">
     <span class="num">٩:٤١</span>
