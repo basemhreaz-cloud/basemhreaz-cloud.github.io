@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-build="b159" lang="ar" dir="rtl" data-theme="light">
+<html data-build="b160" lang="ar" dir="rtl" data-theme="light">
 <head><script>
 /* a free session that hits its four questions ends on a result with the score, then the code gate:
    no "next unit" button, or a student can take four questions from every unit for free */
@@ -5405,7 +5405,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
          is being dropped by the parser, and an inline style cannot be */
       /* the true/false answer is stored as the string 'true' or 'false': an Arabic reader must
          never see that word, and an English reader should not see «صح» */
-      var _disp=(window.tfLabel&&cur)?window.tfLabel(_a,cur.q,cur.opts):_a;
+      var _disp=(window.tfLabel&&cur)?window.tfLabel(_a,cur.q,cur.opts,cur.t):_a;
       mark.innerHTML+='<div style="margin-top:6px">'
         +'<div>الإجابة الصح: <b dir="ltr" lang="en">'+_disp+'</b></div>'
         +_filled.replace('<div class="fq">','<div class="fq" style="direction:ltr;unicode-bidi:isolate;text-align:right;font-size:16px;margin-top:8px;color:#1A1245">')
@@ -5472,7 +5472,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
     arr.forEach(function(o){
       var b=document.createElement('button'); b.className='oqo'; b.textContent=o;
       if(o===cur.ans)b.setAttribute('data-ok','1');
-      var _lbl=(window.tfLabel?window.tfLabel(o,cur.q,cur.opts):o);
+      var _lbl=(window.tfLabel?window.tfLabel(o,cur.q,cur.opts,cur.t):o);
       b.innerHTML='<span>'+_lbl+'</span><span class="mk">'+OK.replace('<svg ','<svg class="i-ok" ')+NO.replace('<svg ','<svg class="i-no" ')+'</span>';
       b.addEventListener('click',function(){choose(b);});
       box.appendChild(b);
@@ -6280,7 +6280,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
 <script src="feedback.js?v=4774c25d" defer></script>
 
 
-<script src="answer-line.js?v=8f38233e"></script>
+<script src="answer-line.js?v=f170d866"></script>
 <script>/* «الإصدار ١» was a frozen number in the markup: it now reads the build the page was published from */
 (function(){try{
   var b=document.documentElement.getAttribute('data-build')||'';

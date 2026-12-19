@@ -9,8 +9,9 @@
      not the type. A vocabulary item whose answer happens to be the word "true" (a true hero) stays
      English - only a question whose whole option set is true/false, or whose stem says
      "True or False:", is a boolean question. */
-  W.tfBoolQ=function(q,opts){
+  W.tfBoolQ=function(q,opts,t){
     try{
+      if(String(t||'')==='tf')return true;   /* the tf type is a boolean question by definition */
       var o=(opts||[]).map(function(x){return String(x==null?'':x).trim().toLowerCase();});
       var set={}; o.forEach(function(x){set[x]=1;});
       var only=o.length>0&&o.every(function(x){return x==='true'||x==='false'||x==='-'||x==='';});
@@ -18,10 +19,10 @@
       return /^true\s*or\s*false\s*[::]/i.test(String(q||''));
     }catch(e){return false;}
   };
-  W.tfLabel=function(v,q,opts){
+  W.tfLabel=function(v,q,opts,t){
     var s=String(v==null?'':v).trim().toLowerCase();
     if(s!=='true'&&s!=='false')return v;
-    if(!W.tfBoolQ(q,opts))return v;
+    if(!W.tfBoolQ(q,opts,t))return v;
     var en=(document.documentElement.lang==='en');
     if(s==='true')return en?'True':'صح';
     return en?'False':'غلط';
@@ -47,7 +48,7 @@
     d.style.cssText='margin-top:8px;text-align:right;font-size:14px';
     /* a true/false answer is stored as the string 'true' or 'false'. An Arabic screen must read
        «صح» or «غلط»; only an English screen may see the English word. */
-    var _a=(W.tfLabel?W.tfLabel(c.ans,c.q,c.opts):c.ans);
+    var _a=(W.tfLabel?W.tfLabel(c.ans,c.q,c.opts,c.t):c.ans);
     d.innerHTML='الإجابة الصح: <b dir="ltr" lang="en" style="color:#4B2A8C;font-weight:800">'+_a+'</b>'
       +(c.ar?('<span style="display:block;color:#4B2A8C;margin-top:2px">معناها: '+(W.tfAr?W.tfAr(c.ar):c.ar)+'</span>'):'');
     m.appendChild(d);
