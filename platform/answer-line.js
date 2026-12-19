@@ -6,7 +6,10 @@
   var W=window;
   function ensure(){
     var m=document.querySelector('#q .wmark.on, #tfmark.on');
-    if(!m) return;
+    if(!m){
+      var c0=document.querySelector('#q .pmid.corr'); if(c0) c0.classList.remove('corr');
+      return;
+    }
     if(m.querySelector('.ansline')) return;
     if(m.querySelector('.fexp,.fq,.far')) return;
     var c=W.__curQ;
@@ -17,6 +20,7 @@
     d.innerHTML='الإجابة الصح: <b dir="ltr" lang="en" style="color:#4B2A8C;font-weight:800">'+c.ans+'</b>'
       +(c.ar?('<span style="display:block;color:#4B2A8C;margin-top:2px">معناها: '+c.ar+'</span>'):'');
     m.appendChild(d);
+    var col=document.querySelector('#q .pmid'); if(col) col.classList.add('corr');
   }
   try{ new MutationObserver(ensure).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class'],childList:true}); }catch(e){}
   document.addEventListener('click',function(){ Promise.resolve().then(ensure).then(function(){ setTimeout(ensure); }); },true);
