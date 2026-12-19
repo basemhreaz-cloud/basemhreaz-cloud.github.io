@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-build="b137" lang="ar" dir="rtl" data-theme="light">
+<html data-build="b138" lang="ar" dir="rtl" data-theme="light">
 <head><script>
 /* a free session that hits its four questions ends on a result with the score, then the code gate:
    no "next unit" button, or a student can take four questions from every unit for free */
@@ -4972,7 +4972,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
       mark.innerHTML=''; }
     else{
       var bad=document.createElement('span'); bad.className='wbad'; bad.innerHTML=NO; box.appendChild(bad);
-      mark.innerHTML=OK+'<span style="font-family:Bricolage;font-weight:700;direction:ltr;letter-spacing:-.2px">'+(DISP[ans]||ans)+'</span>';
+      mark.innerHTML=OK+'<span style="font-family:Bricolage;font-weight:700;direction:ltr;letter-spacing:-.2px">'+(DISP[ans]||ans)+'</span>'+(cur.ar?('<span class="far" style="display:block;color:#4B2A8C;margin-top:4px">معناها: '+cur.ar+'</span>'):'');
     }
     mark.classList.add('on'); next.classList.add('on');
   }
@@ -5532,7 +5532,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
         mk.innerHTML=(good?IOK:INO)+'<span>'+(good?window.SVphrase(true):window.SVphrase(false))+'</span>';
         card.appendChild(mk);
         if(!good){var so=document.createElement('div'); so.className='pssol';
-          so.innerHTML=IOK+(window.ansHTML?window.ansHTML(txt):'<span>'+(en()?'The answer: ':'الإجابة الصح: ')+'<b>'+txt+'</b></span>'); card.appendChild(so);}
+          so.innerHTML=IOK+(window.ansHTML?window.ansHTML(txt):'<span>'+(en()?'The answer: ':'الإجابة الصح: ')+'<b>'+txt+'</b></span>')+(it&&it.ar?('<span class="far" style="display:block;color:#4B2A8C;margin-top:2px">'+(en()?'Meaning: ':'معناها: ')+it.ar+'</span>'):''); card.appendChild(so);}
         if(window.playFeedback)window.playFeedback(good?'correct':'wrong',{answer:txt,explain:!good,key:'psg|'+pk+'|'+ix});
       }
       if(it.t==='essay'){
@@ -5708,7 +5708,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
     if(!sent){
       if(!ta.value.trim())return;
       sent=true; ta.readOnly=true; ta.classList.add('ok');
-      mark.innerHTML=OK+'<span>'+(en()?'Your answer is ready.':'إجابتك جاهزة.')+'</span>';
+      mark.innerHTML=OK+'<span>'+(en()?'Saved. Send it to Mr Basem and he will mark it for you.':'إجابتك اتسجلت. ابعتها لمستر باسم وهيراجعهالك.')+'</span>';
       mark.classList.add('on');
       watxt.textContent=en()?'Send my answer to Mr Basem':'ابعت إجابتك لمستر باسم';
       wa.href=waHref(ta.value.trim());
@@ -6216,8 +6216,9 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
    .fexp/.fq/.far children and strips everything else when it prints its own phrase. */
 (function(){
   function ensure(){
-    var m=document.querySelector('#q .wmark.on'); if(!m) return;
+    var m=document.querySelector('#q .wmark.on, #tfmark.on'); if(!m) return;
     if(m.querySelector('.ansline')) return;
+    if(m.querySelector('.fexp,.fq,.far')) return;
     var c=window.__curQ; if(!c||!c.ans) return;
     var d=document.createElement('div');
     d.className='far ansline';
