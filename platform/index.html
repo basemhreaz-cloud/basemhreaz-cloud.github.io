@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-build="b162" lang="ar" dir="rtl" data-theme="light">
+<html data-build="b163" lang="ar" dir="rtl" data-theme="light">
 <head><script>
 /* a free session that hits its four questions ends on a result with the score, then the code gate:
    no "next unit" button, or a student can take four questions from every unit for free */
@@ -5779,11 +5779,27 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
       var s=null; try{ s=JSON.parse(localStorage.getItem('savant_session')||'null'); }catch(e){}
       if(!s||!s.access_token||!s.user_id){ res(false); return; }
       var ph=''; try{ var uu=JSON.parse(localStorage.getItem('savant_user')||'null'); ph=(uu&&uu.phone)||''; }catch(e){}
-      fetch('https://podrldtgnxblqfhtvzym.supabase.co/rest/v1/essay_answers',{
-        method:'POST',
-        headers:{'apikey':'sb_publishable_KdRGXkDQMREo2NSZL2m2MQ_5mbR1jdv','Authorization':'Bearer '+s.access_token,'Content-Type':'application/json','Prefer':'return=minimal'},
-        body:JSON.stringify({student_id:s.user_id,phone:(ph||null),unit:u,q_index:i,question:String((q&&q.q)||''),answer:txt})
-      }).then(function(r){res(!!r.ok);}).catch(function(){res(false);});
+      /* one answer per (student, unit, question): the table carries a UNIQUE key on those three
+         columns, so a second submit must UPDATE the row, not insert a second one. A racing insert
+         answers 409 / 23505 - that also means the row is there, so it counts as saved, never as an error. */
+      var BASE='https://podrldtgnxblqfhtvzym.supabase.co/rest/v1/essay_answers';
+      var HK={'apikey':'sb_publishable_KdRGXkDQMREo2NSZL2m2MQ_5mbR1jdv','Authorization':'Bearer '+s.access_token};
+      var H2={'apikey':HK.apikey,'Authorization':HK.Authorization,'Content-Type':'application/json','Prefer':'resolution=merge-duplicates,return=minimal'};
+      fetch(BASE+'?select=id&student_id=eq.'+encodeURIComponent(s.user_id)+'&unit=eq.'+encodeURIComponent(u)+'&q_index=eq.'+i,{headers:HK})
+        .then(function(r){return r.ok?r.json():[];})
+        .catch(function(){return [];})
+        .then(function(rows){
+          var existed=Array.isArray(rows)&&rows.length>0;
+          return fetch(BASE+'?on_conflict=student_id,unit,q_index',{
+            method:'POST',headers:H2,
+            body:JSON.stringify({student_id:s.user_id,phone:(ph||null),unit:u,q_index:i,question:String((q&&q.q)||''),answer:txt})
+          }).then(function(r){
+            if(r.ok)return existed?'updated':'saved';
+            if(r.status===409)return 'updated';   /* 23505: the row exists, the upsert lost a race */
+            return 'fail';
+          }).catch(function(){return 'fail';});
+        })
+        .then(res).catch(function(){res('fail');});
     });
   }
   cnt.textContent=window.cntTxt(i,pool);
@@ -5798,8 +5814,9 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
       var _txt=ta.value.trim();
       next.setAttribute('data-busy','1');
       mark.innerHTML='<span>'+(en()?'Saving your answer…':'بنسجّل إجابتك…')+'</span>'; mark.classList.add('on');
-      saveEssay(cur,u,i,_txt).then(function(ok){
+      saveEssay(cur,u,i,_txt).then(function(st){
         next.setAttribute('data-busy','0');
+        var ok=(st==='saved'||st==='updated');
         if(!ok){
           /* a save that fails in silence makes the student think his answer is in */
           mark.innerHTML=NO+'<span>'+(en()?'Your answer was not saved. Check your connection and try again.':'إجابتك ماحصلتش. اتأكد من النت وجرّب تاني.')+'</span>';
@@ -5807,7 +5824,9 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
           return;
         }
         sent=true; ta.readOnly=true; ta.classList.add('ok');
-        mark.innerHTML=OK+'<span>'+(en()?'Saved. Send it to Mr Basem and he will mark it for you.':'إجابتك اتسجلت. ابعتها لمستر باسم وهيراجعهالك.')+'</span>';
+        mark.innerHTML=OK+'<span>'+(st==='updated'
+          ?(en()?'Updated. Your new answer replaced the old one.':'إجابتك اتحدّثت. الإجابة الجديدة بقت مكان القديمة.')
+          :(en()?'Saved. Send it to Mr Basem and he will mark it for you.':'إجابتك اتسجلت. ابعتها لمستر باسم وهيراجعهالك.'))+'</span>';
         mark.classList.add('on');
         watxt.textContent=en()?'Send my answer to Mr Basem':'ابعت إجابتك لمستر باسم';
         wa.href=waHref(_txt);
