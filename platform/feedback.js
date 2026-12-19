@@ -118,6 +118,8 @@
       }
       if(s.textContent===p.text){ m.classList.add('on'); return; }
       s.textContent=p.text; m.classList.add('on');
+      /* the reason sits under the line: bring the whole block into view so it is never half behind the next button */
+      try{ m.scrollIntoView({block:'nearest'}); }catch(e){}
     }catch(e){}
   }
 
