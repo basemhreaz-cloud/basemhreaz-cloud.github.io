@@ -58,3 +58,6 @@
 
 .wmark *,.psmk *{white-space:normal!important;overflow-wrap:anywhere;word-break:break-word;max-width:100%}
 .wmark .fexp,.wmark .fexp *{direction:inherit}
+
+/* a column flex that may wrap puts the overflowing row in a new column to the LEFT in rtl, off-screen */
+.wmark,.psmk{flex-wrap:nowrap!important}
