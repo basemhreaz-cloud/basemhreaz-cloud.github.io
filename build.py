@@ -582,6 +582,39 @@ def notfound():
         f.write(page404)
 
 
+def stamp_css():
+    """One cache token for style.css across every page, taken from the file itself.
+
+    Pages come from three places: this build, other generators, and hand-written
+    files. A token written only at generation time drifts on the files this build
+    never writes, so the last pass over the tree sets them all from the same hash.
+    """
+    v = _css_version()
+    pat = re.compile(r'(/style\.css)\?v=[0-9a-f]{8}')
+    bare = re.compile(r'(/style\.css)(?![?\w])')
+    seen, changed = 0, 0
+    for dirpath, dirnames, names in os.walk(OUT):
+        dirnames[:] = [d for d in dirnames if d not in (".git", "platform", "admin", "node_modules")]
+        for name in names:
+            if not name.endswith(".html"):
+                continue
+            p = os.path.join(dirpath, name)
+            s = open(p, encoding="utf-8").read()
+            if "/style.css" not in s:
+                continue
+            seen += 1
+            s2 = pat.sub(lambda m: "/style.css?v=" + v, s)
+            s2 = bare.sub(lambda m: "/style.css?v=" + v, s2)
+            if s2 != s:
+                open(p, "w", encoding="utf-8").write(s2)
+                changed += 1
+    lock = os.path.join(OUT, "index.lock")
+    if os.path.exists(lock):
+        open(lock, "w").write(hashlib.sha256(open(os.path.join(OUT, "index.html"), "rb").read()).hexdigest() + "  index.html\n")
+    print("css stamp: %d pages carry style.css, %d rewritten, token %s" % (seen, changed, v))
+    return v
+
+
 if __name__ == "__main__":
     print(lock_index())
     subset_fonts()
@@ -603,4 +636,5 @@ if __name__ == "__main__":
     notfound()
     open(os.path.join(OUT, ".nojekyll"), "w").close()
     print(check_font_links())
+    stamp_css()
     print("sitemap.xml, image-sitemap.xml, robots.txt, 404.html, .nojekyll written")
