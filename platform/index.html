@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-build="b131" lang="ar" dir="rtl" data-theme="light">
+<html data-build="b132" lang="ar" dir="rtl" data-theme="light">
 <head><script>
 /* a free session that hits its four questions ends on a result with the score, then the code gate:
    no "next unit" button, or a student can take four questions from every unit for free */
@@ -1613,7 +1613,7 @@ html[dir="rtl"] #q .pback svg{transform:scaleX(-1)}
         <span class="ico">١</span>
         <span class="txt">
           <span class="t"><i class="en">Welcome to My School</i></span>
-          <span class="u">شغّالة دلوقتي</span>
+          <span class="u">كمّل</span>
         </span>
         <span class="r num">٤٧٪</span>
       </div>
@@ -1754,7 +1754,7 @@ html[dir="rtl"] #q .pback svg{transform:scaleX(-1)}
 
 <!-- ================= ONBOARD ================= -->
 <section id="onboard" class="screen">
-  <div class="head">
+  <div class="head" style="background:transparent;box-shadow:none;padding:0;margin:12px 0 2px">
     <div class="hrow">
       <span style="width:38px"></span>
       <div class="h" style="font-size:20px;font-weight:700">خلّينا نظبط حسابك</div>
@@ -2301,7 +2301,7 @@ html[dir="rtl"] #q .pback svg{transform:scaleX(-1)}
       <div class="hb"><i style="width:7%"></i></div>
       <div class="pgtb" id="pgBars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
       <div class="pgempty" id="pgEmpty">لسه ما بدأتش — أول ما تحل أسئلة، الرسم هيتحرك</div>
-      <div class="pgdays"><span>السبت</span><span>الحد</span><span>الاتنين</span><span>التلات</span><span>الأربع</span><span>الخميس</span><span>الجمعة</span></div>
+      <div class="pgdays"><span>السبت</span><span>الأحد</span><span>الاتنين</span><span>التلات</span><span>الأربع</span><span>الخميس</span><span>الجمعة</span></div>
       <div class="hf"><span>آخر مرة اشتغلت: امبارح</span><span>٤ أيام ورا بعض</span></div>
     </div>
     <div class="sechead"><b>آخر نشاط</b></div>
@@ -2388,7 +2388,8 @@ window.cntTxt=function(i,pool,label,scope){
   (pool||[]).forEach(function(x){if(!ts[x.t]){ts[x.t]=1;k++;}});
   var names={mcq:['اختيار من متعدد','multiple choice'],tf:['صح وغلط','true or false'],typein:['كتابة الكلمة','type the word'],reorder:['ترتيب الجملة','word order'],unscramble:['ترتيب الحروف','letter order'],picpick:['اختيار الصورة','picture choice'],essay:['كتابة','writing']};
   var t=(k===1&&pool[0])?pool[0].t:'';
-  var nm=(label&&label.length===2)?label:(names[t]||['اختيار','choice']);
+  var nm=(k===1&&t)?((label&&label.length===2)?label:(names[t]||['اختيار','choice'])):['',''];
+  var _sufA=nm[0]?(' · '+nm[0]):'', _sufA2=nm[0]?('، '+nm[0]):'', _sufE=nm[1]?(' · '+nm[1]):'';
   /* the count is always the questions the student can open in the whole unit, never one type */
   var _u=new URLSearchParams(location.search).get('u')||'';
   var _ALL=(((window.SAVANT_Q||{}).questions)||[]).filter(function(x){return x.u===_u;});
@@ -2410,8 +2411,8 @@ window.cntTxt=function(i,pool,label,scope){
   var _hasI=(typeof i==='number'&&isFinite(i)&&i>=0);
   if(rp!==null&&!_hasI){
     var pos=parseInt(rp,10)+1;
-    if(_capped)return e?(_den+' free questions of '+_tot+' in this unit · '+nm[1]):(ad(_den)+' أسئلة مجانية من '+ad(_tot)+' سؤال في الوحدة · '+nm[0]);
-    return e?('Question '+pos+' of '+_den+' · '+nm[1]):('سؤال '+ad(pos)+' من '+ad(_den)+'، '+nm[0]);
+    if(_capped)return e?(_den+' free questions of '+_tot+' in this unit'+_sufE):(ad(_den)+' أسئلة مجانية من '+ad(_tot)+' سؤال في الوحدة'+_sufA));
+    return e?('Question '+pos+' of '+_den+_sufE):('سؤال '+ad(pos)+' من '+ad(_den)+_sufA2);
   }
   var _cur=(pool||[])[i];
   var _pos=(scope==='pool')?(i+1):((_cur&&_ALL.length&&_ALL.indexOf(_cur)>=0)?(_ALL.indexOf(_cur)+1):(i+1));
@@ -2717,7 +2718,7 @@ var ENMAP={'من ٨١':'of 81','تقدمك في الترم':'Your term progress'
 'إعدادات المنصة':'Platform settings','اللغة':'Language','المظهر':'Theme','فاتح':'Light','غامق':'Dark',
 'إزيك النهاردة':'Hello','الصف الأول الابتدائي':'Primary 1','تقدمك في الوحدة':'Unit progress','كمّل من هنا':'Continue here',
 'ابدأ الدرس':'Start lesson','ودجات صفّك':'Your grade units','مقفولة':'Locked','السؤال اللي بعده':'Next question',
-'أكمل الجملة':'Complete the sentence','اختار الإجابة الصحيحة':'Choose the correct answer','الإجابة صحيحة':'Correct','إجابة خاطئة':'Wrong','أو':'or','كلمة سر جديدة من غير ما تحتاج المدرس':'A new password, no teacher needed','ترجع تدخل بالموبايل أو بالكود':'You sign back in with your number or the code','بيمسح كل إجاباتك في الوحدات ويرجعك من الأول':'Clears your answers in every unit and starts you over','عربي أو English':'Arabic or English','فاتح أو غامق':'Light or dark','طالب تجريبي':'Sample student','الإصدار ١':'Version 1','سؤال ٣٩':'Question 39','فيديو الدرس':'Lesson video','اختار إجابة واحدة، وهتعرف صح ولا غلط على طول.':'Pick one answer and you will know right away.','الوحدة ١':'Unit 1','إجابات صحيحة':'Correct answers','إجابات خاطئة':'Wrong answers','نسبة النجاح':'Pass rate','ودجات صفّك':'Your grade units','كل الوحدات (٦)':'All units (6)','شغّالة دلوقتي':'In progress','الصف الأول الابتدائي · الوحدة ١':'Primary 1 · Unit 1','كود الطالب':'Student code','كود الطالب: مش متسجل':'Student code: not on file','أكمل الجملة':'Complete the sentence','الملف الشخصي':'Profile'
+'أكمل الجملة':'Complete the sentence','اختار الإجابة الصحيحة':'Choose the correct answer','الإجابة صحيحة':'Correct','إجابة خاطئة':'Wrong','أو':'or','كلمة سر جديدة من غير ما تحتاج المدرس':'A new password, no teacher needed','ترجع تدخل بالموبايل أو بالكود':'You sign back in with your number or the code','بيمسح كل إجاباتك في الوحدات ويرجعك من الأول':'Clears your answers in every unit and starts you over','عربي أو English':'Arabic or English','فاتح أو غامق':'Light or dark','طالب تجريبي':'Sample student','الإصدار ١':'Version 1','سؤال ٣٩':'Question 39','فيديو الدرس':'Lesson video','اختار إجابة واحدة، وهتعرف صح ولا غلط على طول.':'Pick one answer and you will know right away.','الوحدة ١':'Unit 1','إجابات صحيحة':'Correct answers','إجابات خاطئة':'Wrong answers','نسبة النجاح':'Pass rate','ودجات صفّك':'Your grade units','كل الوحدات (٦)':'All units (6)','كمّل':'In progress','الصف الأول الابتدائي · الوحدة ١':'Primary 1 · Unit 1','كود الطالب':'Student code','كود الطالب: مش متسجل':'Student code: not on file','أكمل الجملة':'Complete the sentence','الملف الشخصي':'Profile'
 
 };
 Object.assign(ENMAP,{
@@ -3724,8 +3725,7 @@ html[data-theme="dark"] .qsrc{color:rgba(255,243,232,.78)}
 /* picture options must fill their row at every count: two tiles take two halves,
    three take thirds, four go 2x2 on a phone and one row on a wide screen */
 #q .qopts.pics{grid-template-columns:repeat(3,minmax(0,1fr));justify-items:stretch}
-#q .qopts.pics:has(>.oqo.pic:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
-#q .qopts.pics:has(>.oqo.pic:nth-child(4)){grid-template-columns:repeat(4,minmax(0,1fr))}
+
 @media (max-width:520px){
   #q .qopts.pics:has(>.oqo.pic:nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr))}
   #q .qopts.pics:has(>.oqo.pic:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -3956,7 +3956,7 @@ window.st=st; window.pct=pct;   /* the home list outside this block paints the s
 function ar(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];});}
 function lab(s,n){var en=L()==='en',prev=PROG.order[PROG.order.indexOf(n)-1];
   if(s==='done')return en?'Finished':'خلصتها';
-  if(s==='current')return en?'In progress':'شغّالة دلوقتي';
+  if(s==='current')return en?'In progress':'كمّل';
   if(s==='open')return en?'Open now':'مفتوحة دلوقتي';
   return en?('Opens after Unit '+prev):'بتفتح بعد ما تخلص الوحدة اللي قبلها';}
 function paint(){
@@ -4685,7 +4685,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
         var row=document.createElement('div'); row.className='urow '+(lk?'lock':(s1==='done'?'done':'open'));
         row.setAttribute('data-u',n1);
         var cnt=lk?'':(rr.total?(ENX?(rr.total+' questions'):(arc(rr.total,ARF.qs))):(ENX?'Being prepared':'قيد الإنشاء'));
-        var lab1=lk?(ENX?(_ps.dateLock?('Opens '+(_ps.date.getMonth()+1)+'/'+_ps.date.getDate()):'Locked'):(_ps.dateLock?('بتفتح '+window.savantFmtDate(_ps.date)):'مقفولة')):(s1==='done'?(ENX?'Finished':'خلصتها'):(s1==='current'?(ENX?'In progress':'شغّالة دلوقتي'):(ENX?'Open now':'مفتوحة دلوقتي')));
+        var lab1=lk?(ENX?(_ps.dateLock?('Opens '+(_ps.date.getMonth()+1)+'/'+_ps.date.getDate()):'Locked'):(_ps.dateLock?('بتفتح '+window.savantFmtDate(_ps.date)):'مقفولة')):(s1==='done'?(ENX?'Finished':'خلصتها'):(s1==='current'?(ENX?'In progress':'كمّل'):(ENX?'Open now':'مفتوحة دلوقتي')));
         row.innerHTML='<span class="un num">'+(rr.unitNum||ad(ix+1))+'</span><div class="uw"><b><i class="en">'+(rr.title||id)+'</i></b><span>'+cnt+'</span></div><span class="us">'+lab1+'</span>';
         if(!lk)row.addEventListener('click',function(){location.search='?s=run&u='+id+'&i=0&v='+Date.now();});
         ul.appendChild(row);
@@ -5342,7 +5342,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
     wi.classList.add('hide');
     var pm2=document.getElementById('qmid'); if(pm2)pm2.classList.add('noimg');
     var D2={'nextto':'next to'};
-    qel.innerHTML=(en()?'Which picture shows <b>'+(D2[cur.ans]||cur.ans)+'</b>?':'أنهي صورة بتوضح <b>'+(D2[cur.ans]||cur.ans)+'</b>؟');
+    qel.innerHTML=(en()?'Which picture shows <b style="font-weight:800;color:#4B2A8C;font-size:1.18em">'+(D2[cur.ans]||cur.ans)+'</b>?':'أنهي صورة بتوضح <b style="font-weight:800;color:#4B2A8C;font-size:1.18em">'+(D2[cur.ans]||cur.ans)+'</b>؟');
     box.classList.add('pics');
   }else{
     qel.innerHTML=window.qSrcLine(cur,en())+String(cur.q||'').replace(/___(\s*[.!?]?)/g,function(m,p){return '<span style="white-space:nowrap"><b class="gap" style="min-width:'+gapW+'px;margin:0 4px"></b>'+(p||'')+'</span>';});
@@ -5371,7 +5371,9 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
       var _ar=(cur&&cur.ar)?('<div class="far">معناها: '+cur.ar+'</div>'):'';
       /* the card is styled inline as well as in the stylesheet: the stylesheet rule for this block
          is being dropped by the parser, and an inline style cannot be */
-      mark.innerHTML+='<div class="fexp" style="background:#FFFBF6;border:1.5px solid rgba(75,42,140,.22);border-radius:16px;padding:14px 16px;margin-top:12px;text-align:right">'
+      mark.innerHTML='<div class="fexp" style="background:#FFFBF6;border:1.5px solid rgba(75,42,140,.22);border-radius:16px;padding:14px 16px;margin-top:12px;text-align:right">'
+        +NO.replace('<svg ','<svg style="width:18px;height:18px;vertical-align:-3px;margin-inline-end:6px" ')
+        +'<span>'+window.SVphrase(false)+'</span>'
         +'<div>الإجابة الصح: <b dir="ltr" lang="en">'+_a+'</b></div>'
         +_filled.replace('<div class="fq">','<div class="fq" style="direction:ltr;unicode-bidi:isolate;text-align:right;font-size:16px;margin-top:8px;color:#1A1245">')
         +_ar+'</div>';
