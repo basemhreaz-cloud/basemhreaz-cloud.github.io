@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-build="b155" lang="ar" dir="rtl" data-theme="light">
+<html data-build="b156" lang="ar" dir="rtl" data-theme="light">
 <head><script>
 /* a free session that hits its four questions ends on a result with the score, then the code gate:
    no "next unit" button, or a student can take four questions from every unit for free */
@@ -576,7 +576,7 @@ html[lang="en"] .fb .ans{direction:ltr;text-align:left}
    shows it; the column reserves its height so no line ever ends up underneath it */
 #word .qfoot{position:fixed;left:0;right:0;bottom:0;margin:0;padding:12px 18px calc(14px + env(safe-area-inset-bottom,0px));
   background:linear-gradient(to top,var(--bg) 74%,rgba(0,0,0,0));z-index:6}
-#word .qwrap{padding-bottom:78px}
+#word .qwrap{padding-bottom:150px}
 /* one screen, no scroll on a 360x800 phone: the picture gives up the few pixels the button bar needs */
 #word .qimg{height:262px}
 #word .qimg img{width:100%;height:100%;object-fit:contain;display:block}
@@ -3216,6 +3216,8 @@ function paint(){
     sc.querySelector('.fb p.en').textContent='The word is '+cur.ans+'.';
     if(window.playFeedback)playFeedback(ok?'correct':'wrong',{answer:cur.ans,explain:!ok});
     paint();
+    /* the verdict card sits above a fixed button: bring it into view instead of leaving it under it */
+    try{ var _fb=sc.querySelector('.fb'); if(_fb&&_fb.scrollIntoView)_fb.scrollIntoView({block:'nearest'}); }catch(e){}
   }
   cta.addEventListener('click',function(){
     if(done){idx=(idx+1)%list.length; render(); return;}
