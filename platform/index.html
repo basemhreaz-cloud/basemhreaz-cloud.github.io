@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-build="b121" lang="ar" dir="rtl" data-theme="light">
+<html data-build="b122" lang="ar" dir="rtl" data-theme="light">
 <head><script>
 /* a free session that hits its four questions ends on a result with the score, then the code gate:
    no "next unit" button, or a student can take four questions from every unit for free */
@@ -3685,6 +3685,14 @@ html[data-theme="dark"] .qsrc{color:rgba(255,243,232,.78)}
 #q .wmark .fexp>div{display:block;width:100%}
 #q .wmark .fexp .fq{font-size:16px;margin-top:6px}
 #q .wmark .fexp .far{font-size:14px;color:#4B2A8C;margin-top:4px}
+
+/* D11: the confirm bar is the main path through the platform, not a decoration.
+   The hint was sharing the row with the two buttons and squeezing the confirm label onto two lines. */
+.sgbar{flex-wrap:wrap}
+.sgbar .sg-ok{flex:1 1 60%;min-width:200px;min-height:56px;white-space:nowrap;font-size:17px}
+.sgbar .sg-no{flex:0 0 auto;min-width:92px;min-height:56px;white-space:nowrap;font-size:15px}
+/* D08: room under the wrong-answer card so the explanation is never behind the next button */
+#q .wmark{margin-bottom:104px}
 </style>
 <script>
 (function(){
@@ -6145,7 +6153,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
   document.querySelectorAll('#nav a').forEach(function(a){a.classList.remove('on');});
 })();
 </script>
-<link rel="stylesheet" href="feedback.css?v=f0285ecc">
+<link rel="stylesheet" href="feedback.css?v=0641e2e8">
 <script src="audio/fb/manifest.js?v=5fdf15b8"></script>
 <script src="feedback.js?v=39b51746" defer></script>
 
