@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-build="b136" lang="ar" dir="rtl" data-theme="light">
+<html data-build="b137" lang="ar" dir="rtl" data-theme="light">
 <head><script>
 /* a free session that hits its four questions ends on a result with the score, then the code gate:
    no "next unit" button, or a student can take four questions from every unit for free */
@@ -6212,23 +6212,23 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
 
 <script>
 /* whichever renderer writes the wrong-answer card, the child still has to read the answer and what it means:
-   a tick alone tells him he is wrong, not what was right */
+   a tick alone tells him he is wrong, not what was right. The line carries .far because feedback.js keeps
+   .fexp/.fq/.far children and strips everything else when it prints its own phrase. */
 (function(){
   function ensure(){
-    var ms=document.querySelectorAll('#q .wmark');
-    for(var i=0;i<ms.length;i++){ if(!ms[i].classList.contains('on')) ms[i].removeAttribute('data-ans'); }
     var m=document.querySelector('#q .wmark.on'); if(!m) return;
-    if(m.getAttribute('data-ans')) return;
+    if(m.querySelector('.ansline')) return;
     var c=window.__curQ; if(!c||!c.ans) return;
-    m.setAttribute('data-ans','1');
     var d=document.createElement('div');
-    d.style.cssText='margin-top:8px;text-align:right';
+    d.className='far ansline';
+    d.style.cssText='margin-top:8px;text-align:right;font-size:14px';
     d.innerHTML='الإجابة الصح: <b dir="ltr" lang="en" style="color:#4B2A8C;font-weight:800">'+c.ans+'</b>'
       +(c.ar?('<span style="display:block;color:#4B2A8C;margin-top:2px">معناها: '+c.ar+'</span>'):'');
     m.appendChild(d);
   }
   try{ new MutationObserver(ensure).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class'],childList:true}); }catch(e){}
-  document.addEventListener('click',function(){setTimeout(ensure,80);},true);
+  document.addEventListener('click',function(){ setTimeout(ensure,60); setTimeout(ensure,250); },true);
+  window.savantEnsureAnswer=ensure;
 })();
 </script>
 </body>
