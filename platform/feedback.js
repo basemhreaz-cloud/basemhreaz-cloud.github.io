@@ -16,19 +16,19 @@
       {ar:'برافو، المرة دي صح. كمّل.',en:'Bravo, right this time. Keep going.'}
     ],
     w1:[
-      {ar:'معلش، مش دي. شوف الإجابة الصح.',en:'Not quite. Look at the right answer.'},
-      {ar:'مش صح، بس متزعلش. بص على الإجابة الصح.',en:'Not right, but do not worry. Check the answer.'},
-      {ar:'شوف الإجابة الصح اللي تحت.',en:'Look at the right answer below.'}
+      {ar:'مش دي، بس قربت. الإجابة الصح تحت.',en:'Not that one, but you are close. The right answer is below.'},
+      {ar:'لسه، ولا يهمك. بص على الإجابة الصح.',en:'Not yet, and that is fine. Look at the right answer.'},
+      {ar:'مش صح المرة دي. الإجابة الصح ظاهرة تحت.',en:'Not right this time. The right answer is shown below.'}
     ],
     w2:[
-      {ar:'تاني يا نجم؟ ركّز في السؤال.',en:'Again? Focus on the question.'},
-      {ar:'خد بالك، دي تانية. اقرأ السؤال تاني.',en:'Careful, that is two. Read the question again.'},
-      {ar:'ركّز معايا شوية، السؤال عايز تركيز.',en:'Focus a little, this question needs attention.'}
+      {ar:'تاني، بس إنت بتحاول وده المهم. شوف الإجابة الصح.',en:'Two tries, and trying is what counts. See the right answer.'},
+      {ar:'قربت أكتر. الإجابة الصح تحت، واقراها بالراحة.',en:'Closer now. The right answer is below, read it slowly.'},
+      {ar:'خد نفسك، الإجابة الصح تحت وهتفهمها.',en:'Take a breath, the right answer is below and it will click.'}
     ],
     w3:[
-      {ar:'كده كتير يا بطل. ارجع ذاكر الدرس تاني.',en:'That is too many. Go study the lesson again.'},
-      {ar:'أنا زعلان منك. راجع الدرس ده قبل ما تكمّل.',en:'I am upset with you. Review this lesson before you continue.'},
-      {ar:'خلاص، ذاكر الدرس تاني وبعدين ارجع.',en:'That is enough. Study the lesson again, then come back.'}
+      {ar:'السؤال ده تقيل، ومفيش مشكلة. الإجابة الصح تحت، وجرّب اللي بعده.',en:'This one is hard, and that is okay. The right answer is below, then try the next.'},
+      {ar:'محاولات كتير، بس إنت لسه مكمّل. شوف الإجابة الصح وجرّب اللي بعده.',en:'A few tries, and you are still going. See the right answer, then try the next one.'},
+      {ar:'ولا يهمك خالص. الإجابة الصح تحت، والسؤال اللي بعده مستنيك.',en:'No worries at all. The right answer is below, and the next question is waiting.'}
     ]
   };
   var AUDIO=W.SAVANT_FB_AUDIO||{};   /* audio/fb/manifest.js fills this with the recorded voice */
@@ -106,11 +106,15 @@
       /* one line only: the mark keeps its icon, and the old phrase is replaced, not stacked under */
       var s=m.querySelector('.fbline');
       if(!s){
+        /* the correct answer and its reason are printed by the question screen itself:
+           clearing them here is what left a wrong answer with a telling-off and nothing else */
         [].slice.call(m.childNodes).forEach(function(n){
-          if(n.nodeType===3) m.removeChild(n);
-          else if(n.nodeType===1 && !/^(svg|img)$/i.test(n.tagName)) m.removeChild(n);
+          if(n.nodeType===3){ m.removeChild(n); return; }
+          if(n.nodeType===1 && !/^(svg|img)$/i.test(n.tagName) && !/(^|\s)(fexp|fq|far)(\s|$)/.test(n.className||'')) m.removeChild(n);
         });
-        s=document.createElement('span'); s.className='fbline'; m.appendChild(s);
+        s=document.createElement('span'); s.className='fbline';
+        var keep=m.querySelector('.fexp');
+        if(keep) m.insertBefore(s,keep); else m.appendChild(s);
       }
       if(s.textContent===p.text){ m.classList.add('on'); return; }
       s.textContent=p.text; m.classList.add('on');

@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-build="b118" lang="ar" dir="rtl" data-theme="light">
+<html data-build="b119" lang="ar" dir="rtl" data-theme="light">
 <head><script>
 /* a free session that hits its four questions ends on a result with the score, then the code gate:
    no "next unit" button, or a student can take four questions from every unit for free */
@@ -3969,7 +3969,8 @@ function paint(){
         var _curT=window.savantGrade.term.get(gsel);
         var _other=_curT===1?2:1;
         var _terms=(window.savantGrade.terms?window.savantGrade.terms(gsel):[])||[];
-        var _oids=(TERMS&&TERMS[gsel]&&TERMS[gsel][_other])||[];
+        var _T=window.SAVANT_TERMS||{};
+        var _oids=(_T[gsel]&&_T[gsel][_other])||[];
         var _od=0;
         _oids.forEach(function(id){try{_od+=window.savantAns.stat(id).done;}catch(e){}});
         if(_terms.indexOf(_other)>-1&&_od>0){
@@ -4327,6 +4328,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
     LADDER.forEach(function(gr){gr.ids.forEach(function(pair){if(pair[0]===g)out=pair[1];});});
     return out;
   }
+  window.SAVANT_TERMS=TERMS;
   window.savantGrade={get:stored,set:save,name:nameOf,units:unitsOf,plan:planOf,terms:termsOf,all:function(){return Object.keys(TERMS);},term:{get:termOf,set:setTerm,has:function(g){return !!TERMS[g];}},eff:effTerm};
   /* unit dates come from the settings table (cached in localStorage by savant-app.js) */
   window.savantTerms=function(){try{return JSON.parse(localStorage.getItem('savant.terms')||'null');}catch(e){return null;}};
@@ -6133,7 +6135,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
 </script>
 <link rel="stylesheet" href="feedback.css?v=f0285ecc">
 <script src="audio/fb/manifest.js?v=5fdf15b8"></script>
-<script src="feedback.js?v=ed3db500" defer></script>
+<script src="feedback.js?v=39b51746" defer></script>
 
 </body>
 </html>
