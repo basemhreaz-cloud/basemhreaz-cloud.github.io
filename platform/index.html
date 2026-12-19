@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-build="b154" lang="ar" dir="rtl" data-theme="light">
+<html data-build="b155" lang="ar" dir="rtl" data-theme="light">
 <head><script>
 /* a free session that hits its four questions ends on a result with the score, then the code gate:
    no "next unit" button, or a student can take four questions from every unit for free */
@@ -549,6 +549,7 @@ body.sc .head{margin-top:-52px}
 .hintline{font-size:12px;color:var(--ink3);text-align:center;line-height:1.6;margin:14px 6px 0}
 .fb{display:none;margin:12px 0 0;padding:16px}
 #q.answered .fb{display:block}
+#word.answered .fb{display:block}
 #q.answered #hint{display:none}
 .fb .fh{direction:rtl;unicode-bidi:isolate;display:flex;align-items:center;gap:8px;margin-bottom:12px}
 .fb .verdict{font-size:12px;font-weight:700;border-radius:var(--r-s);padding:4px 10px;
@@ -1999,9 +2000,9 @@ html[dir="rtl"] #q .pback svg{transform:scaleX(-1)}
       <p class="hintline" id="whint">دوس على الحروف بالترتيب عشان تعمل الكلمة.</p>
 
       <div class="card fb">
-        <div class="fh"><span class="verdict">إجابة خاطئة</span><span class="ans">الإجابة الصح: <bdi dir="ltr" lang="en">bag</bdi></span></div>
-        <p class="ar" dir="rtl" lang="ar">برافو، كده صح. <bdi class="en" lang="en">bag</bdi></p>
-        <p class="en">This is a bag.</p>
+        <div class="fh"><span class="verdict"></span><span class="ans"></span></div>
+        <p class="ar" dir="rtl" lang="ar"></p>
+        <p class="en"></p>
       </div>
 
       <div class="qfoot"><button class="cta" id="wcheck">تحقّق</button></div>
@@ -4985,10 +4986,14 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
     [].forEach.call(box.children,function(el,k){ el.classList.add(good?'done':'bad'); el.classList.remove('filled'); });
     if(good){ box.classList.add('okbig');
       var _tk=document.createElement('span'); _tk.className='wbigok inrow'; _tk.textContent='✓'; box.appendChild(_tk);
-      mark.innerHTML=''; }
+      mark.innerHTML=OK+'<span>'+(window.SVphrase?window.SVphrase(true):(en()?'Correct':'إجابة صحيحة'))+'</span>'; }
     else{
       var bad=document.createElement('span'); bad.className='wbad'; bad.innerHTML=NO; box.appendChild(bad);
-      mark.innerHTML=OK+'<span style="font-family:Bricolage;font-weight:700;direction:ltr;letter-spacing:-.2px">'+(DISP[ans]||ans)+'</span>'+(cur.ar?('<span class="far" style="display:block;color:#4B2A8C;margin-top:4px">معناها: '+cur.ar+'</span>'):'');
+      /* a wrong answer was drawing a tick: the tick belongs to the verdict, never to the answer */
+      mark.innerHTML=NO+'<span>'+(window.SVphrase?window.SVphrase(false):(en()?'Wrong answer':'إجابة خاطئة'))+'</span>'
+        +'<span class="far" style="display:block;color:#4B2A8C;margin-top:4px">'+(en()?'The answer: ':'الإجابة الصح: ')
+        +'<b style="font-family:Bricolage;font-weight:700;direction:ltr;letter-spacing:-.2px">'+(DISP[ans]||ans)+'</b>'
+        +(cur.ar?(' · '+cur.ar):'')+'</span>';
     }
     mark.classList.add('on'); next.classList.add('on');
   }
