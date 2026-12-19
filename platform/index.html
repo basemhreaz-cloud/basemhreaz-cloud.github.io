@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-build="b144" lang="ar" dir="rtl" data-theme="light">
+<html data-build="b145" lang="ar" dir="rtl" data-theme="light">
 <head><script>
 /* a free session that hits its four questions ends on a result with the score, then the code gate:
    no "next unit" button, or a student can take four questions from every unit for free */
@@ -2455,7 +2455,11 @@ if(!u||!/^([a-z]\d+t\d+(u\d+)?|u\d+)$/i.test(u))return;
 try{
   var l=null;
   /* 1) a copy on the device: opening the same unit again (and every next question) is instant */
-  try{ var _c=localStorage.getItem("savant.qc."+u); if(_c){ var _p=JSON.parse(_c); if(_p&&_p.length)l=_p; } }catch(e){}
+  /* the device copy is keyed by what the account could see when it was made: a student who opened the
+     unit on the free tier and then got a code kept getting his four questions for ever */
+  var _paidNow='f'; try{ _paidNow=(localStorage.getItem('savant.paid')==='1')?'p':'f'; }catch(e){}
+  var _ck="savant.qc."+_paidNow+"."+u;
+  try{ var _c=localStorage.getItem(_ck); if(_c){ var _p=JSON.parse(_c); if(_p&&_p.length)l=_p; } }catch(e){}
   if(!l){
     var s=JSON.parse(localStorage.getItem("savant_session")||"null");
     var x=new XMLHttpRequest();
@@ -2467,9 +2471,9 @@ try{
     l=JSON.parse(x.responseText||"[]");
     try{
       if(Array.isArray(l)&&l.length){
-        localStorage.setItem("savant.qc."+u,JSON.stringify(l));
+        localStorage.setItem(_ck,JSON.stringify(l));
         var _ix=[]; for(var _k=0;_k<localStorage.length;_k++){var _kk=localStorage.key(_k); if(_kk&&_kk.indexOf("savant.qc.")===0)_ix.push(_kk);}
-        while(_ix.length>6){ var _old=_ix.shift(); if(_old!=="savant.qc."+u)localStorage.removeItem(_old); }
+        while(_ix.length>6){ var _old=_ix.shift(); if(_old!==_ck)localStorage.removeItem(_old); }
       }
     }catch(e){}
   }
