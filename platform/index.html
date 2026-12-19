@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-build="b152" lang="ar" dir="rtl" data-theme="light">
+<html data-build="b153" lang="ar" dir="rtl" data-theme="light">
 <head><script>
 /* a free session that hits its four questions ends on a result with the score, then the code gate:
    no "next unit" button, or a student can take four questions from every unit for free */
@@ -1514,7 +1514,7 @@ html[dir="rtl"] #q .pback svg{transform:scaleX(-1)}
 
     <div class="signin-foot">
       
-      <div class="legal">الإصدار ١</div>
+      <div class="legal" data-keep>الإصدار</div>
     </div>
   </div>
 </section>
@@ -1747,7 +1747,7 @@ html[dir="rtl"] #q .pback svg{transform:scaleX(-1)}
     <div class="srow"><span class="si"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.4"/><path d="M3.6 12h16.8M12 3.6c2.4 2.4 3.6 5.2 3.6 8.4s-1.2 6-3.6 8.4c-2.4-2.4-3.6-5.2-3.6-8.4S9.6 6 12 3.6Z"/></svg></span><span class="st">اللغة<span class="sd">عربي أو English</span></span><span class="seg langseg"><span class="on">العربية</span><span>English</span></span></div>
     <div class="srow"><span class="si"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg></span><span class="st">المظهر<span class="sd">فاتح أو غامق</span></span><span class="seg" id="segTheme"><span class="on">فاتح</span><span>غامق</span></span></div>
 
-    <div class="legal2">الإصدار ١</div>
+    <div class="legal2" data-keep>الإصدار</div>
   </div>
 </section>
 
@@ -6198,7 +6198,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
   }catch(e){}
 })();
 </script>
-<script src="savant-app.js?v=dccb3492"></script>
+<script src="savant-app.js?v=cb473cc6"></script>
 <section id="notfound" class="screen">
   <div class="sb">
     <span class="num">٩:٤١</span>
@@ -6234,5 +6234,14 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
 
 
 <script src="answer-line.js?v=a2948518"></script>
+<script>/* «الإصدار ١» was a frozen number in the markup: it now reads the build the page was published from */
+(function(){try{
+  var b=document.documentElement.getAttribute('data-build')||'';
+  if(!b)return;
+  [].forEach.call(document.querySelectorAll('.legal,.legal2'),function(el){
+    el.setAttribute('data-keep','');
+    el.textContent='الإصدار '+b;
+  });
+}catch(e){}})();</script>
 </body>
 </html>

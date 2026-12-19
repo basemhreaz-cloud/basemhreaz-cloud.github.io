@@ -578,6 +578,14 @@
         b.disabled = !on;
         b.setAttribute('style', (t === t0 ? OB_ON : OB_OFF) + (on ? '' : ';opacity:.38;pointer-events:none'));
       });
+      /* a button that looks live and does nothing reads as a broken app: it stays visibly off
+         until there is both a grade and a term to save */
+      if(obGo){
+        var ready = !!(g0 && t0);
+        obGo.disabled = !ready;
+        obGo.style.opacity = ready ? '' : '.45';
+        obGo.style.cursor = ready ? 'pointer' : 'not-allowed';
+      }
     };
     /* D12: the picker opens with the student's own grade and term already selected.
        Before this the screen showed eleven identical buttons and no way to tell what was chosen. */
@@ -589,7 +597,14 @@
         t0 = (_av0.indexOf(_t0) > -1) ? _t0 : (_av0[0] || null);
       }
     }catch(e){}
-    [].forEach.call(document.querySelectorAll('#ob-grade button'), function(b){ b.addEventListener('click', function(){ g0 = b.getAttribute('data-g'); t0 = null; obPaint(); }); });
+    /* picking a grade used to clear the term and leave «يلا نبدأ» looking ready while it did nothing.
+       the new grade's own first term is chosen for the student, so the button always has a term. */
+    [].forEach.call(document.querySelectorAll('#ob-grade button'), function(b){ b.addEventListener('click', function(){
+      g0 = b.getAttribute('data-g');
+      var _av = (window.savantGrade && window.savantGrade.terms) ? window.savantGrade.terms(g0) : [1,2];
+      t0 = _av.length ? _av[0] : null;
+      obPaint();
+    }); });
     [].forEach.call(document.querySelectorAll('#ob-term button'), function(b){ b.addEventListener('click', function(){ t0 = parseInt(b.getAttribute('data-t'), 10); obPaint(); }); });
     obGo.addEventListener('click', function(){
       var e = $('ob-err'); if(e) e.textContent = '';
