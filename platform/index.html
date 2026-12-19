@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-build="b124" lang="ar" dir="rtl" data-theme="light">
+<html data-build="b125" lang="ar" dir="rtl" data-theme="light">
 <head><script>
 /* a free session that hits its four questions ends on a result with the score, then the code gate:
    no "next unit" button, or a student can take four questions from every unit for free */
@@ -2410,12 +2410,12 @@ window.cntTxt=function(i,pool,label,scope){
   var _hasI=(typeof i==='number'&&isFinite(i)&&i>=0);
   if(rp!==null&&!_hasI){
     var pos=parseInt(rp,10)+1;
-    if(_capped)return e?(pos+' of '+_tot+' available · '+_den+' free'):(ad(_den)+' متاح من '+ad(_tot)+'، '+nm[0]);
+    if(_capped)return e?(_den+' free questions of '+_tot+' in this unit · '+nm[1]):(ad(_den)+' أسئلة مجانية من '+ad(_tot)+' سؤال في الوحدة · '+nm[0]);
     return e?('Question '+pos+' of '+_den+' · '+nm[1]):('سؤال '+ad(pos)+' من '+ad(_den)+'، '+nm[0]);
   }
   var _cur=(pool||[])[i];
   var _pos=(scope==='pool')?(i+1):((_cur&&_ALL.length&&_ALL.indexOf(_cur)>=0)?(_ALL.indexOf(_cur)+1):(i+1));
-  if(_capped)return e?(_pos+' of '+_tot+' available · '+_den+' free'):(ad(_den)+' متاح من '+ad(_tot)+'، '+nm[0]);
+  if(_capped)return e?(_den+' free questions of '+_tot+' in this unit · '+nm[1]):(ad(_den)+' أسئلة مجانية من '+ad(_tot)+' سؤال في الوحدة · '+nm[0]);
   return e?(_pos+' of '+_den+' · '+nm[1]):('سؤال '+ad(_pos)+' من '+ad(_den)+'، '+nm[0]);
 };
 </script>
