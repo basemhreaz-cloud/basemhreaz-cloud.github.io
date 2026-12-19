@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-build="b132" lang="ar" dir="rtl" data-theme="light">
+<html data-build="b133" lang="ar" dir="rtl" data-theme="light">
 <head><script>
 /* a free session that hits its four questions ends on a result with the score, then the code gate:
    no "next unit" button, or a student can take four questions from every unit for free */
@@ -2411,7 +2411,7 @@ window.cntTxt=function(i,pool,label,scope){
   var _hasI=(typeof i==='number'&&isFinite(i)&&i>=0);
   if(rp!==null&&!_hasI){
     var pos=parseInt(rp,10)+1;
-    if(_capped)return e?(_den+' free questions of '+_tot+' in this unit'+_sufE):(ad(_den)+' أسئلة مجانية من '+ad(_tot)+' سؤال في الوحدة'+_sufA));
+    if(_capped)return e?(_den+' free questions of '+_tot+' in this unit'+_sufE):(ad(_den)+' أسئلة مجانية من '+ad(_tot)+' سؤال في الوحدة'+_sufA);
     return e?('Question '+pos+' of '+_den+_sufE):('سؤال '+ad(pos)+' من '+ad(_den)+_sufA2);
   }
   var _cur=(pool||[])[i];
