@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-build="b147" lang="ar" dir="rtl" data-theme="light">
+<html data-build="b148" lang="ar" dir="rtl" data-theme="light">
 <head><script>
 /* a free session that hits its four questions ends on a result with the score, then the code gate:
    no "next unit" button, or a student can take four questions from every unit for free */
@@ -3887,7 +3887,11 @@ function syncGrade(){
     /* the number on the card must be what the student can actually answer: the registry total comes
        from a frozen list in qdata.js and goes stale as soon as questions are added to a unit */
     var _real=0; try{ var _qs=(window.SAVANT_Q&&window.SAVANT_Q.questions)||[]; for(var _i=0;_i<_qs.length;_i++){ if(_qs[_i].u===id)_real++; } }catch(e){}
-    PROG.total[n]=Math.max(r.total||0,_real);
+    /* the number on the card is the live database count: the frozen count in savant-counts.js
+       and the page's own loaded slice are both wrong the moment questions are added or the
+       student is on the free tier. Fall back to the frozen file only when the unit is unknown. */
+    var _db=(window.SAVANT_DBCOUNTS||{})[id];
+    PROG.total[n]=(_db>0)?_db:Math.max(r.total||0,_real);
     var stt=window.savantAns.stat(id);
     PROG.done[n]=stt.done; PROG.wrong[n]=stt.wrong;
   });
@@ -3955,7 +3959,7 @@ window.paintPassages=function(){
   else host.appendChild(box);
 };
 function L(){return document.documentElement.lang==='en'?'en':'ar';}
-function pc(n){return (document.documentElement.lang==='en')?('\u2066'+n+'%\u2069'):('\u2066'+String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];})+'%\u2069');}
+function pc(n){return (document.documentElement.lang==='en')?('\u2066'+n+'%\u2069'):('\u2066'+String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];})+'٪\u2069');}
 function plural(n,one,many){var k=n%100;return (k>=3&&k<=10)?many:one;}
 function st(n){var i=PROG.order.indexOf(n),prev=PROG.order[i-1];
   if(PROG.total[n]>0&&PROG.done[n]>=PROG.total[n])return 'done';
