@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-build="b151" lang="ar" dir="rtl" data-theme="light">
+<html data-build="b152" lang="ar" dir="rtl" data-theme="light">
 <head><script>
 /* a free session that hits its four questions ends on a result with the score, then the code gate:
    no "next unit" button, or a student can take four questions from every unit for free */
@@ -5167,11 +5167,9 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
     inp.readOnly=true;
     mark.innerHTML=(good?OK:NO)+'<span>'+(good?window.SVphrase(true):window.SVphrase(false))+'</span>';
     mark.classList.add('on');
-    if(!good){
-      var showAns=(isCount&&!en())?String(cur.ans).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];}):cur.ans;
-      sol.innerHTML=OK+'<span>'+(en()?'The answer: ':'الإجابة الصح: ')+'<b>'+showAns+'</b>'+(cur.ar?(' · '+cur.ar):'')+'</span>';
-      sol.classList.add('on');
-    }else{sol.innerHTML=OK+'<span>'+(en()?'The answer: ':'الإجابة الصح: ')+'<b>'+showAns+'</b>'+(cur.ar?(' · '+cur.ar):'')+'</span>';sol.classList.add('on');}
+    var showAns=(isCount&&!en())?String(cur.ans).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];}):cur.ans;
+    sol.innerHTML=OK+'<span>'+(en()?'The answer: ':'الإجابة الصح: ')+'<b>'+showAns+'</b>'+(cur.ar?(' · '+cur.ar):'')+'</span>';
+    sol.classList.add('on');
     next.textContent=en()?'Next question':'السؤال اللي بعده'; next.classList.add('on');
   }
   next.addEventListener('click',function(){
