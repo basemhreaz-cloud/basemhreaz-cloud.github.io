@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-build="b128" lang="ar" dir="rtl" data-theme="light">
+<html data-build="b129" lang="ar" dir="rtl" data-theme="light">
 <head><script>
 /* a free session that hits its four questions ends on a result with the score, then the code gate:
    no "next unit" button, or a student can take four questions from every unit for free */
@@ -3720,6 +3720,16 @@ html[data-theme="dark"] .qsrc{color:rgba(255,243,232,.78)}
 #q .wmark>svg,#q .wmark>img{width:18px!important;height:18px!important;opacity:.75;margin-top:8px}
 /* the blank inside the sentence must not touch the word after it */
 #q .qline .gap,#q .gap{margin:0 4px}
+
+/* picture options must fill their row at every count: two tiles take two halves,
+   three take thirds, four go 2x2 on a phone and one row on a wide screen */
+#q .qopts.pics{grid-template-columns:repeat(3,minmax(0,1fr));justify-items:stretch}
+#q .qopts.pics:has(>.oqo.pic:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+#q .qopts.pics:has(>.oqo.pic:nth-child(4)){grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:520px){
+  #q .qopts.pics:has(>.oqo.pic:nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr))}
+  #q .qopts.pics:has(>.oqo.pic:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
+}
 </style>
 <script>
 (function(){
