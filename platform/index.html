@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-build="b170" lang="ar" dir="rtl" data-theme="light">
+<html data-build="b171" lang="ar" dir="rtl" data-theme="light">
 <head><script>
 /* a free session that hits its four questions ends on a result with the score, then the code gate:
    no "next unit" button, or a student can take four questions from every unit for free */
@@ -238,6 +238,11 @@ html,body{margin:0;padding:0}
   .widecard .wimg{position:relative;inset:auto;height:230px}
   .widecard .wimg .wscrim{display:none}
   .widecard .wtxt{padding:14px 16px 0}
+  /* النص بقى تحت الرسمة على أرضية فاتحة، فلونه لازم يبقى الحبر الغامق مش الكريمي */
+  .widecard .wtxt,.widecard .uact{color:#1A1245}
+  .widecard h2,.widecard .meta,.widecard .meta span{color:#1A1245!important}
+  .widecard .meta{opacity:1}
+  .widecard .wtag{background:rgba(75,42,140,.10);color:#1A1245;border:1px solid rgba(26,18,69,.18)}
 }
 .statrow.mini div.statcard{background:none;border:0;border-radius:0;padding:6px 6px;gap:6px;box-shadow:none}
 .statrow.mini .l{font-family:PlexAr;font-size:12px;color:var(--ink2);min-height:30px;height:auto;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.25;overflow-wrap:anywhere;overflow:visible}
