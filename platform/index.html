@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-build="b145" lang="ar" dir="rtl" data-theme="light">
+<html data-build="b146" lang="ar" dir="rtl" data-theme="light">
 <head><script>
 /* a free session that hits its four questions ends on a result with the score, then the code gate:
    no "next unit" button, or a student can take four questions from every unit for free */
@@ -3692,12 +3692,12 @@ html[data-theme="dark"] .qsrc{color:rgba(255,243,232,.78)}
 #q .pmid{overflow-y:auto}
 #q .pmid>*:first-child{margin-top:auto}
 #q .pmid>*:last-child{margin-bottom:auto}
-#q .wmark .fexp{display:block!important;width:100%!important;max-width:100%!important;position:static!important;float:none!important;margin:12px 0 0!important;padding:14px 16px;
+.wmark .fexp{display:block!important;width:100%!important;max-width:100%!important;position:static!important;float:none!important;margin:12px 0 0!important;padding:14px 16px;
   background:rgba(255,255,255,.72);border:1px solid rgba(75,42,140,.16);border-radius:16px;
   text-align:right;font-size:15px;line-height:1.95;color:#2E2352}
-#q .wmark .fexp>div{display:block;width:100%}
-#q .wmark .fexp .fq{font-size:16px;margin-top:6px}
-#q .wmark .fexp .far{font-size:14px;color:#4B2A8C;margin-top:4px}
+.wmark .fexp>div{display:block;width:100%}
+.wmark .fexp .fq{font-size:16px;margin-top:6px}
+.wmark .fexp .far{font-size:14px;color:#4B2A8C;margin-top:4px}
 
 /* D11: the confirm bar is the main path through the platform, not a decoration.
    The hint was sharing the row with the two buttons and squeezing the confirm label onto two lines. */
@@ -3717,8 +3717,8 @@ html[data-theme="dark"] .qsrc{color:rgba(255,243,232,.78)}
 .screen .body{padding-bottom:var(--navpad)}
 /* the English sentence in the explanation is LTR inside an RTL card: without its own direction
    the full stop jumps to the front and the filled word lands at the wrong edge */
-#q .wmark .fexp .fq{direction:ltr!important;unicode-bidi:isolate!important;text-align:left!important}
-#q .wmark .fexp .fq b{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.wmark .fexp .fq{direction:ltr!important;unicode-bidi:isolate!important;text-align:left!important}
+.wmark .fexp .fq b{direction:ltr;unicode-bidi:isolate;display:inline-block}
 /* the change button is the secondary action next to the primary one, not a stray word */
 .sgbar button.sg-no{flex:0 0 auto!important;min-width:120px!important;min-height:56px!important;padding:0 20px!important;
   border:1.5px solid var(--line2)!important;border-radius:16px!important;background:var(--surface)!important;
@@ -3726,9 +3726,9 @@ html[data-theme="dark"] .qsrc{color:rgba(255,243,232,.78)}
 
 /* the explanation is one column: the English sentence sits under «الإجابة الصح» on the right,
    reading LTR but aligned with the rest of the card, and the card is visibly a card */
-#q .wmark .fexp{background:#FFFBF6!important;border:1.5px solid rgba(75,42,140,.22)!important;
+.wmark .fexp{background:#FFFBF6!important;border:1.5px solid rgba(75,42,140,.22)!important;
   box-shadow:0 12px 26px -22px rgba(26,18,69,.55)!important}
-#q .wmark .fexp .fq{direction:ltr!important;unicode-bidi:isolate!important;text-align:right!important;
+.wmark .fexp .fq{direction:ltr!important;unicode-bidi:isolate!important;text-align:right!important;
   font-size:16px!important;margin-top:8px!important;color:#1A1245!important}
 #q .wmark>svg,#q .wmark>img{width:18px!important;height:18px!important;opacity:.75;margin-top:8px}
 /* the blank inside the sentence must not touch the word after it */
