@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-build="b129" lang="ar" dir="rtl" data-theme="light">
+<html data-build="b130" lang="ar" dir="rtl" data-theme="light">
 <head><script>
 /* a free session that hits its four questions ends on a result with the score, then the code gate:
    no "next unit" button, or a student can take four questions from every unit for free */
@@ -5422,6 +5422,14 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
       b.addEventListener('click',function(){choose(b);});
       box.appendChild(b);
     });
+    /* the row belongs to the number of pictures it holds: two tiles take two halves,
+       three take thirds, four go 2x2 on a phone. A fixed three-column grid left two tiles
+       squeezed into the corner at 99px with an empty third column. */
+    try{
+      var _n=box.querySelectorAll('.oqo.pic').length;
+      if(_n) box.style.gridTemplateColumns='repeat('+Math.min(_n,4)+',minmax(0,1fr))';
+      if(_n===4 && window.innerWidth<=520) box.style.gridTemplateColumns='repeat(2,minmax(0,1fr))';
+    }catch(e){}
   } else (function(){
     /* seeded by the question: stable per question, spread across slots. Sets whose order
        carries the meaning (days, months, numbers, letters, "all of the above") are left alone. */
