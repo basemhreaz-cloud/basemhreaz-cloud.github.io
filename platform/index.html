@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-build="b148" lang="ar" dir="rtl" data-theme="light">
+<html data-build="b149" lang="ar" dir="rtl" data-theme="light">
 <head><script>
 /* a free session that hits its four questions ends on a result with the score, then the code gate:
    no "next unit" button, or a student can take four questions from every unit for free */
@@ -5171,7 +5171,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
       var showAns=(isCount&&!en())?String(cur.ans).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];}):cur.ans;
       sol.innerHTML=OK+'<span>'+(en()?'The answer: ':'الإجابة الصح: ')+'<b>'+showAns+'</b>'+(cur.ar?(' · '+cur.ar):'')+'</span>';
       sol.classList.add('on');
-    }else if(cur.ar){sol.innerHTML='<b>'+cur.ans+'</b> · '+cur.ar;sol.classList.add('on');}
+    }else{sol.innerHTML=OK+'<span>'+(en()?'The answer: ':'الإجابة الصح: ')+'<b>'+showAns+'</b>'+(cur.ar?(' · '+cur.ar):'')+'</span>';sol.classList.add('on');}
     next.textContent=en()?'Next question':'السؤال اللي بعده'; next.classList.add('on');
   }
   next.addEventListener('click',function(){
@@ -5267,7 +5267,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
     mark.innerHTML=(good?OK:NO)+'<span>'+(good?window.SVphrase(true):window.SVphrase(false))+'</span>';
     mark.classList.add('on');
     bank.classList.add('hide');
-    if(!good){sol.innerHTML=OK+'<span>'+(en()?'The answer: ':'الإجابة الصح: ')+'<b dir="ltr" lang="en">'+cur.ans+'</b>'+(cur.ar?(' · '+cur.ar):'')+'</span>';sol.classList.add('on');}
+    sol.innerHTML=OK+'<span>'+(en()?'The answer: ':'الإجابة الصح: ')+'<b dir="ltr" lang="en">'+cur.ans+'</b>'+(cur.ar?(' · '+cur.ar):'')+'</span>';sol.classList.add('on');
     next.textContent=en()?'Next question':'السؤال اللي بعده';
     next.classList.add('on');
     if(window.playFeedback)playFeedback(good?'correct':'wrong',{answer:cur.ans,explain:!good});
@@ -5387,8 +5387,12 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
       var _ar=(cur&&cur.ar)?('<div class="far">معناها: '+cur.ar+'</div>'):'';
       /* the card is styled inline as well as in the stylesheet: the stylesheet rule for this block
          is being dropped by the parser, and an inline style cannot be */
+      /* the true/false answer is stored as the string 'true' or 'false': an Arabic reader must
+         never see that word, and an English reader should not see «صح» */
+      var _disp=_a;
+      if(cur&&cur.t==='tf'){var _tv=String(cur.ans).toLowerCase();_disp=(_tv==='true')?(en()?'True':'صح'):((_tv==='false')?(en()?'False':'غلط'):_a);}
       mark.innerHTML+='<div style="margin-top:6px">'
-        +'<div>الإجابة الصح: <b dir="ltr" lang="en">'+_a+'</b></div>'
+        +'<div>الإجابة الصح: <b dir="ltr" lang="en">'+_disp+'</b></div>'
         +_filled.replace('<div class="fq">','<div class="fq" style="direction:ltr;unicode-bidi:isolate;text-align:right;font-size:16px;margin-top:8px;color:#1A1245">')
         +_ar+'</div>';
     }
