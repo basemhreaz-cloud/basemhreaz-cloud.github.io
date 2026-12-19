@@ -365,6 +365,8 @@ def footer(lang, page):
         links += "".join(f'<a href="{PAGES[k]["ar"]}">{t}</a>' for k, t in FOOTER_MORE_AR)
         # كلمة البحث الحقيقية كنص لينك في فوتر كل صفحة عربي
         links += '<a href="/kutub-taasis-english.html">كتاب إنجليزي للتأسيس</a>'
+    else:
+        links += '<a href="/kutub-taasis-english.html" lang="ar" hreflang="ar">كتاب إنجليزي للتأسيس</a>'
     LBL = {"whatsapp": "WhatsApp", "facebook": "Facebook", "instagram": "Instagram", "tiktok": "TikTok", "youtube": "YouTube"}
     soc = "".join(f'<a href="{u}" target="_blank" rel="noopener" lang="en">{LBL[n]}</a>'
                   for n, u in SOCIAL if n != "whatsapp")
