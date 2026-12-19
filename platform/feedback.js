@@ -119,7 +119,21 @@
       if(s.textContent===p.text){ m.classList.add('on'); return; }
       s.textContent=p.text; m.classList.add('on');
       /* the reason sits under the line: bring the whole block into view so it is never half behind the next button */
-      try{ m.scrollIntoView({block:'nearest'}); }catch(e){}
+      /* show the card without pushing the question itself off the top: scroll only as far as the
+         stem stays on screen. scrollIntoView on the card was hiding what the child was asked. */
+      try{
+        var r=m.getBoundingClientRect(), vh=window.innerHeight||0;
+        if(vh&&r.bottom>vh-96){
+          var need=r.bottom-(vh-96);
+          var stem=document.querySelector('#q .qline')||document.querySelector('#q .qtext');
+          if(stem){
+            var sr=stem.getBoundingClientRect();
+            var room=Math.max(0, sr.top-64);
+            need=Math.min(need, room);
+          }
+          if(need>0) window.scrollBy(0, need);
+        }
+      }catch(e){}
     }catch(e){}
   }
 
