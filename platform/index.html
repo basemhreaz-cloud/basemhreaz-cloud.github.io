@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-build="b164" lang="ar" dir="rtl" data-theme="light">
+<html data-build="b165" lang="ar" dir="rtl" data-theme="light">
 <head><script>
 /* a free session that hits its four questions ends on a result with the score, then the code gate:
    no "next unit" button, or a student can take four questions from every unit for free */
@@ -2610,6 +2610,25 @@ W.tfAr=function(txt){
 };
 })();
 </script>
+<script>/* the home card's picture comes from the unit the student is actually on, out of that grade's own
+   book art - one photo for every grade showed a 1st-grade illustration to a prep student. A unit with no
+   art of its own keeps its own stage's art (prep) and is left alone otherwise; nothing is invented. */
+window.unitArt=function(u){
+  try{
+    var IMG=window.SAVANT_IMAGES||{};
+    var key=/^u\d+$/.test(String(u))?('g1'+u):String(u);
+    function pick(prefix,salt){
+      var ks=Object.keys(IMG).filter(function(k){return k.indexOf(prefix+'.')===0;});
+      if(!ks.length)return null;
+      var h=0; for(var i=0;i<salt.length;i++)h=(Math.imul(h,31)+salt.charCodeAt(i))>>>0;
+      return IMG[ks[h%ks.length]];
+    }
+    var a=pick(key,String(u)); if(a)return a;
+    if(/^m\d/.test(String(u))) return pick('prep',String(u));
+  }catch(e){}
+  return null;
+};
+</script>
 <script>/* percent formatter: Arabic-Indic + ٪ in Arabic, Latin + % in English */
 window.pc=window.pc||function(n){return (document.documentElement.lang==='en')?('\u2066'+n+'%\u2069'):('\u2067'+String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];})+'٪\u2069');};</script>
 <script>
@@ -4688,6 +4707,9 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
       if(pls[0]) pls[0].textContent=ENX?'Start here':'ابدأ من هنا';
       if(pls[1]) pls[1].textContent=ENX?('Unit '+(fu.unitNum||1)):('الوحدة '+ad(fu.unitNum||1));
       var h2=nx.querySelector('h2'); if(h2) h2.innerHTML='<i class="en">'+(fu.title||'')+'</i>';
+      /* the card's picture belongs to the unit and the grade, not to every student alike */
+      var _wp=nx.querySelector('.wphoto');
+      if(_wp){var _art=window.unitArt?window.unitArt(first):null; if(_art){_wp.src=_art; _wp.setAttribute('data-art',first);}}
       var mt=nx.querySelector('.meta'); if(mt) mt.innerHTML=fu.total?(ENX?('<span>'+fu.total+' questions in this unit</span>'):('<span>'+arc(fu.total,ARF.qs)+' في الوحدة دي</span>')):(ENX?'<span>No questions in this unit yet</span>':'<span>لسه مفيش أسئلة في الوحدة دي</span>');
       var cta=nx.querySelector('.cta');
       if(cta){var c2=cta.cloneNode(true); cta.parentNode.replaceChild(c2,cta);
