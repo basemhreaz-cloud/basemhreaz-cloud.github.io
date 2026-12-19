@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-build="b139" lang="ar" dir="rtl" data-theme="light">
+<html data-build="b140" lang="ar" dir="rtl" data-theme="light">
 <head><script>
 /* a free session that hits its four questions ends on a result with the score, then the code gate:
    no "next unit" button, or a student can take four questions from every unit for free */
@@ -6069,6 +6069,13 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
     /* a name is what the student typed: ٠-٩ in it is his text, not a numeral style */
     var _pn=t.parentNode;
     if(_pn&&_pn.closest&&_pn.closest('[data-keep]'))return;
+    /* code is not prose: rewriting digits inside a script or a style block stops it parsing.
+       sweep() runs on document.body, so a <script> inside the page was being swept too. */
+    if(_pn&&_pn.nodeType===1){
+      var _tg=_pn.tagName;
+      if(_tg==='SCRIPT'||_tg==='STYLE'||_tg==='CODE'||_tg==='PRE'||_tg==='TEXTAREA')return;
+      if(_pn.closest&&_pn.closest('[dir="ltr"]'))return;
+    }
     var v=t.nodeValue;
     if(!LATIN&&t.parentNode&&t.parentNode.closest&&t.parentNode.closest(ENCTX))return;
     if(needs(v))v=cv(v);
