@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-build="b166" lang="ar" dir="rtl" data-theme="light">
+<html data-build="b167" lang="ar" dir="rtl" data-theme="light">
 <head><script>
 /* a free session that hits its four questions ends on a result with the score, then the code gate:
    no "next unit" button, or a student can take four questions from every unit for free */
@@ -2602,6 +2602,10 @@ W.tfLabel=function(v,q,opts,t){
 };
 W.tfAr=function(txt){
   var t=String(txt==null?'':txt);
+  /* the verdict is already shown by the tick and the phrase, so an explanation that opens with
+     «صح:» must not print it a second time after «معناها: » */
+  var m0=/^(صح|غلط)\s*[:：]\s*/.exec(t);
+  if(m0)return t.slice(m0[0].length);
   var m=/^(true|false)\s*[::]\s*/i.exec(t);
   if(!m)return txt;
   var en=(document.documentElement.lang==='en');
@@ -5930,7 +5934,13 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
     else list.forEach(function(x){ if(words.length>=6)return; var im=x.img; if(!im||!IMG[im]||seen[im])return; seen[im]=1; words.push({im:im,w:(x.ans||''),ar:(x.ar||''),ex:(x.example||'')}); });
     var uw=sc.querySelector('.uwords');
     if(uw){ var esc=function(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');};
-      uw.innerHTML=words.map(function(o){var src=(o.im&&IMG[o.im])?IMG[o.im]:'';
+      var _uk=/^u\d+$/.test(String(u))?('g1'+u):String(u);
+      uw.innerHTML=words.map(function(o){
+        /* a card whose word picture is already in the library but not linked to the word: link it here
+           rather than leaving the card word-only. Nothing is invented - only an existing key is used. */
+        var _k=(o.im&&IMG[o.im])?o.im:'';
+        if(!_k){var _c=_uk+'.'+String(o.w||'').toLowerCase().replace(/\s+/g,''); if(IMG[_c])_k=_c;}
+        var src=_k?IMG[_k]:'';
         return '<div class="uwt">'+(src?'<img src="'+src+'" alt="" loading="lazy" decoding="async">':'')+'<span>'+esc(o.w)+'</span>'+(o.ar?'<i class="uwa">'+esc(o.ar)+'</i>':'')+(o.ex?'<i class="uwex">'+esc(o.ex)+'</i>':'')+'</div>';}).join('');
       if(!words.length)uw.style.display='none'; }
     var uv=sc.querySelector('.uvid');
