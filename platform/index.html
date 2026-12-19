@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-build="b153" lang="ar" dir="rtl" data-theme="light">
+<html data-build="b154" lang="ar" dir="rtl" data-theme="light">
 <head><script>
 /* a free session that hits its four questions ends on a result with the score, then the code gate:
    no "next unit" button, or a student can take four questions from every unit for free */
@@ -5715,6 +5715,22 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
   var i=parseInt(p.get('i')||'0',10); if(!(i>=0))i=0; if(i>=pool.length&&!(window.savantFreeLocked&&window.savantFreeLocked(u,i)))i=0;
   var cur=pool[i], sent=false;window.__curQ=cur;
   var OK='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17.5 19 7"/></svg>';
+  var NO='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>';
+  /* the essay answer used to live only in the page: it is written to essay_answers now, with the
+     student id taken from the signed-in session and nowhere else - that column is the only thing
+     stopping one student writing an answer under another student's name. */
+  function saveEssay(q,u,i,txt){
+    return new Promise(function(res){
+      var s=null; try{ s=JSON.parse(localStorage.getItem('savant_session')||'null'); }catch(e){}
+      if(!s||!s.access_token||!s.user_id){ res(false); return; }
+      var ph=''; try{ var uu=JSON.parse(localStorage.getItem('savant_user')||'null'); ph=(uu&&uu.phone)||''; }catch(e){}
+      fetch('https://podrldtgnxblqfhtvzym.supabase.co/rest/v1/essay_answers',{
+        method:'POST',
+        headers:{'apikey':'sb_publishable_KdRGXkDQMREo2NSZL2m2MQ_5mbR1jdv','Authorization':'Bearer '+s.access_token,'Content-Type':'application/json','Prefer':'return=minimal'},
+        body:JSON.stringify({student_id:s.user_id,phone:(ph||null),unit:u,q_index:i,question:String((q&&q.q)||''),answer:txt})
+      }).then(function(r){res(!!r.ok);}).catch(function(){res(false);});
+    });
+  }
   cnt.textContent=window.cntTxt(i,pool);
   qel.textContent=String(cur.q||'');
   ta.placeholder=en()?'Type your answer here…':'اكتب إجابتك هنا…';
@@ -5723,15 +5739,28 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
   next.addEventListener('click',function(){
     if(!sent){
       if(!ta.value.trim())return;
-      sent=true; ta.readOnly=true; ta.classList.add('ok');
-      mark.innerHTML=OK+'<span>'+(en()?'Saved. Send it to Mr Basem and he will mark it for you.':'إجابتك اتسجلت. ابعتها لمستر باسم وهيراجعهالك.')+'</span>';
-      mark.classList.add('on');
-      watxt.textContent=en()?'Send my answer to Mr Basem':'ابعت إجابتك لمستر باسم';
-      wa.href=waHref(ta.value.trim());
-      wa.classList.add('on');
-      next.textContent=(i+1<pool.length)?(en()?'Next question':'السؤال اللي بعده'):(en()?'Back to the unit':'رجوع للوحدة');
-      next.classList.add('on');
-      if(window.playFeedback)window.playFeedback('correct',{});
+      if(next.getAttribute('data-busy')==='1')return;
+      var _txt=ta.value.trim();
+      next.setAttribute('data-busy','1');
+      mark.innerHTML='<span>'+(en()?'Saving your answer…':'بنسجّل إجابتك…')+'</span>'; mark.classList.add('on');
+      saveEssay(cur,u,i,_txt).then(function(ok){
+        next.setAttribute('data-busy','0');
+        if(!ok){
+          /* a save that fails in silence makes the student think his answer is in */
+          mark.innerHTML=NO+'<span>'+(en()?'Your answer was not saved. Check your connection and try again.':'إجابتك ماحصلتش. اتأكد من النت وجرّب تاني.')+'</span>';
+          mark.classList.add('on');
+          return;
+        }
+        sent=true; ta.readOnly=true; ta.classList.add('ok');
+        mark.innerHTML=OK+'<span>'+(en()?'Saved. Send it to Mr Basem and he will mark it for you.':'إجابتك اتسجلت. ابعتها لمستر باسم وهيراجعهالك.')+'</span>';
+        mark.classList.add('on');
+        watxt.textContent=en()?'Send my answer to Mr Basem':'ابعت إجابتك لمستر باسم';
+        wa.href=waHref(_txt);
+        wa.classList.add('on');
+        next.textContent=(i+1<pool.length)?(en()?'Next question':'السؤال اللي بعده'):(en()?'Back to the unit':'رجوع للوحدة');
+        next.classList.add('on');
+        if(window.playFeedback)window.playFeedback('correct',{});
+      });
       return;
     }
     if(i+1<pool.length) location.search='?s=essay&u='+u+'&i='+(i+1)+(en()?'&lang=en':'')+'&v='+Date.now();
@@ -6240,7 +6269,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
   if(!b)return;
   [].forEach.call(document.querySelectorAll('.legal,.legal2'),function(el){
     el.setAttribute('data-keep','');
-    el.textContent='الإصدار '+b;
+    el.textContent='الإصدار\u00A0'+b;
   });
 }catch(e){}})();</script>
 </body>
