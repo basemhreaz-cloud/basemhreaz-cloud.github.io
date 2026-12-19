@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-build="b130" lang="ar" dir="rtl" data-theme="light">
+<html data-build="b131" lang="ar" dir="rtl" data-theme="light">
 <head><script>
 /* a free session that hits its four questions ends on a result with the score, then the code gate:
    no "next unit" button, or a student can take four questions from every unit for free */
@@ -5061,7 +5061,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
   if(isPic){wi.querySelector('img').src=IMG[cur.img];wi.classList.remove('hide');if(isCount)wi.classList.add('count');}
   else{wi.classList.add('hide');var pm=sc.querySelector('.pmid'); if(pm)pm.classList.add('noimg');}
   var gapW=Math.min(150,Math.max(64,Math.round(String(cur.ans).length*13.5)+22));
-  qel.innerHTML=window.qSrcLine(cur,en())+String(cur.q||'').replace(/___(\s*[.!?]?)/g,function(m,p){return '<span style="white-space:nowrap"><b class="gap" style="min-width:'+gapW+'px"></b>'+(p||'')+'</span>';});
+  qel.innerHTML=window.qSrcLine(cur,en())+String(cur.q||'').replace(/___(\s*[.!?]?)/g,function(m,p){return '<span style="white-space:nowrap"><b class="gap" style="min-width:'+gapW+'px;margin:0 4px"></b>'+(p||'')+'</span>';});
   inp.placeholder=en()?(isCount?'type the number':'type the word'):(isCount?'اكتب الرقم':'اكتب الكلمة');
   inp.setAttribute('inputmode',isCount?'numeric':'text');
   next.textContent=en()?'Check':'تحقّق';
@@ -5345,7 +5345,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
     qel.innerHTML=(en()?'Which picture shows <b>'+(D2[cur.ans]||cur.ans)+'</b>?':'أنهي صورة بتوضح <b>'+(D2[cur.ans]||cur.ans)+'</b>؟');
     box.classList.add('pics');
   }else{
-    qel.innerHTML=window.qSrcLine(cur,en())+String(cur.q||'').replace(/___(\s*[.!?]?)/g,function(m,p){return '<span style="white-space:nowrap"><b class="gap" style="min-width:'+gapW+'px"></b>'+(p||'')+'</span>';});
+    qel.innerHTML=window.qSrcLine(cur,en())+String(cur.q||'').replace(/___(\s*[.!?]?)/g,function(m,p){return '<span style="white-space:nowrap"><b class="gap" style="min-width:'+gapW+'px;margin:0 4px"></b>'+(p||'')+'</span>';});
   }
   next.textContent=en()?'Next question':'السؤال اللي بعده';
 
@@ -5515,7 +5515,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
       nm.textContent=ad(ix+1)+' · '+(it.t==='mcq'?(en()?'Choose the answer':'اختيار من متعدد'):it.t==='tf'?(en()?'True or false':'صح أو غلط'):(en()?'Writing':'كتابة'));
       card.appendChild(nm);
       var qt=document.createElement('div'); qt.className='psqq'; qt.setAttribute('dir','ltr'); qt.setAttribute('lang','en');
-      qt.innerHTML=String(it.q||'').replace(/___(\s*[.!?]?)/g,function(m,pp){return '<b class="gap" style="min-width:70px"></b>'+(pp||'');});
+      qt.innerHTML=String(it.q||'').replace(/___(\s*[.!?]?)/g,function(m,pp){return '<b class="gap" style="min-width:70px;margin:0 4px"></b>'+(pp||'');});
       card.appendChild(qt);
       var opts=document.createElement('div'); opts.className='psos';
       card.appendChild(opts);
