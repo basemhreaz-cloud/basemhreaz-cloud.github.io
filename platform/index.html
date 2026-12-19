@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-build="b133" lang="ar" dir="rtl" data-theme="light">
+<html data-build="b134" lang="ar" dir="rtl" data-theme="light">
 <head><script>
 /* a free session that hits its four questions ends on a result with the score, then the code gate:
    no "next unit" button, or a student can take four questions from every unit for free */
@@ -817,11 +817,11 @@ select.brand{appearance:none;-webkit-appearance:none;background:var(--brand-soft
 .urow .uw b{font-family:'Bricolage';font-size:15px;font-weight:600;color:var(--ink)}
 .urow .uw span{font-size:12px;color:var(--ink3)}
 .urow .us{font-size:12px;font-weight:700;color:var(--brand);background:var(--brand-soft);padding:4px 10px;border-radius:12px;white-space:nowrap}
-.urow.lock{opacity:.78}
+.urow.lock{opacity:.95}
 .urow.lock .un{background:transparent;border:1.5px solid var(--line);color:var(--lock)}
 .urow.done .us{background:var(--brand);color:var(--brand-ink)}
 .urow.open .us{background:var(--brand-soft);color:var(--brand)}
-.urow.lock .us{background:var(--line2);color:var(--ink3);font-size:12.5px;padding:4px 9px}
+.urow.lock .us{background:var(--line2);color:#3B3454;font-size:13px;font-weight:700;padding:4px 10px}
 .rcard{text-align:center;padding:22px 16px;margin-bottom:14px}
 .rnum{font-size:27px;font-weight:700;color:var(--brand)}
 .rring{position:relative;width:168px;height:168px;margin:0 auto 12px}
@@ -1757,7 +1757,7 @@ html[dir="rtl"] #q .pback svg{transform:scaleX(-1)}
   <div class="head" style="background:transparent;box-shadow:none;padding:0;margin:12px 0 2px">
     <div class="hrow">
       <span style="width:38px"></span>
-      <div class="h" style="font-size:20px;font-weight:700">خلّينا نظبط حسابك</div>
+      <div class="h" style="font-size:20px;font-weight:700;color:#1A1245">خلّينا نظبط حسابك</div>
       <span style="width:38px"></span>
     </div>
   </div>
@@ -2416,8 +2416,8 @@ window.cntTxt=function(i,pool,label,scope){
   }
   var _cur=(pool||[])[i];
   var _pos=(scope==='pool')?(i+1):((_cur&&_ALL.length&&_ALL.indexOf(_cur)>=0)?(_ALL.indexOf(_cur)+1):(i+1));
-  if(_capped)return e?(_den+' free questions of '+_tot+' in this unit · '+nm[1]):(ad(_den)+' أسئلة مجانية من '+ad(_tot)+' سؤال في الوحدة · '+nm[0]);
-  return e?(_pos+' of '+_den+' · '+nm[1]):('سؤال '+ad(_pos)+' من '+ad(_den)+'، '+nm[0]);
+  if(_capped)return e?(_den+' free questions of '+_tot+' in this unit'+_sufE):(ad(_den)+' أسئلة مجانية من '+ad(_tot)+' سؤال في الوحدة'+_sufA);
+  return e?(_pos+' of '+_den+_sufE):('سؤال '+ad(_pos)+' من '+ad(_den)+_sufA2);
 };
 </script>
 
