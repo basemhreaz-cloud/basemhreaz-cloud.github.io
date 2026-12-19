@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-build="b167" lang="ar" dir="rtl" data-theme="light">
+<html data-build="b168" lang="ar" dir="rtl" data-theme="light">
 <head><script>
 /* a free session that hits its four questions ends on a result with the score, then the code gate:
    no "next unit" button, or a student can take four questions from every unit for free */
@@ -5935,13 +5935,18 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
     var uw=sc.querySelector('.uwords');
     if(uw){ var esc=function(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');};
       var _uk=/^u\d+$/.test(String(u))?('g1'+u):String(u);
+      /* the one rule that turns a word into its file path: lowercase, no spaces, no apostrophes.
+         It has to match expected_path in the library export exactly. */
+      var _wkey=function(w){return String(w==null?'':w).trim().toLowerCase().replace(/\s+/g,'').replace(/'/g,'');};
       uw.innerHTML=words.map(function(o){
         /* a card whose word picture is already in the library but not linked to the word: link it here
            rather than leaving the card word-only. Nothing is invented - only an existing key is used. */
         var _k=(o.im&&IMG[o.im])?o.im:'';
-        if(!_k){var _c=_uk+'.'+String(o.w||'').toLowerCase().replace(/\s+/g,''); if(IMG[_c])_k=_c;}
-        var src=_k?IMG[_k]:'';
-        return '<div class="uwt">'+(src?'<img src="'+src+'" alt="" loading="lazy" decoding="async">':'')+'<span>'+esc(o.w)+'</span>'+(o.ar?'<i class="uwa">'+esc(o.ar)+'</i>':'')+(o.ex?'<i class="uwex">'+esc(o.ex)+'</i>':'')+'</div>';}).join('');
+        if(!_k){var _c=_uk+'.'+_wkey(o.w); if(IMG[_c])_k=_c;}
+        /* not in the manifest: a file uploaded straight to its own path still shows up. A path with no
+           file answers 404 and only the picture goes away - the card keeps its word and its Arabic. */
+        var src=_k?IMG[_k]:('img/'+_uk+'/'+_wkey(o.w)+'.webp');
+        return '<div class="uwt">'+(src?'<img src="'+src+'" alt="" loading="lazy" decoding="async" onerror="this.remove()">':'')+'<span>'+esc(o.w)+'</span>'+(o.ar?'<i class="uwa">'+esc(o.ar)+'</i>':'')+(o.ex?'<i class="uwex">'+esc(o.ex)+'</i>':'')+'</div>';}).join('');
       if(!words.length)uw.style.display='none'; }
     var uv=sc.querySelector('.uvid');
     if(uv){ uv.style.display=vd?'':'none';
