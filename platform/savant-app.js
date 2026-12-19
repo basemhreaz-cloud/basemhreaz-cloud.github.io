@@ -99,7 +99,7 @@
   }
   function wipeLocal(){
     ['savant_user','savant_photo','savant_ans','savant_essay','savant_log','savant_ex','savant_hw','savant_hw_done',
-     'savant.paid','savant.gl','savant.grade','savant.cache_uid','savant.term_manual','savant.term',
+     'savant.paid','savant.gl','savant.grade','savant.cache_uid','savant_pending','savant_pending_uid','savant.term_manual','savant.term',
      'savant_sess'].forEach(function(k){ drop(k); });   /* savant_sess: session key left by an older build, still holds a token */
     try{
       var ls = localStorage, kill = [];
@@ -124,6 +124,7 @@
     sbSetSess(s);
     /* the cache now has a named owner: the next sign-in can tell whose answers these are */
     try{ if(s.user_id) store('savant.cache_uid', s.user_id); }catch(e){}
+    try{ dropForeignPending(); }catch(e){}
     return s;
   }
   /* GET responses are reused for the life of the page: several parts of the app ask for the
@@ -420,15 +421,30 @@
      call. Every answer now waits in a queue in localStorage and leaves it only when the server has
      taken it. The POST upserts on (user_id, unit, qkey), so a resend can never count twice. */
   var PENDING_KEY = 'savant_pending';
+  var PENDING_UID = 'savant_pending_uid';
   function readPending(){ try{ return JSON.parse(localStorage.getItem(PENDING_KEY) || '[]') || []; }catch(e){ return []; } }
   function writePending(a){ try{ localStorage.setItem(PENDING_KEY, JSON.stringify(a.slice(-800))); }catch(e){} }
   function queueAnswer(u, k, ok){
     var a = readPending(), key = u + '|' + k;
+    /* the queue holds answers that belong to one student: name the owner so a second student
+       signing in on the same phone cannot upload them under their own name */
+    try{ var s0 = sbSess(); if(s0 && s0.user_id) localStorage.setItem(PENDING_UID, s0.user_id); }catch(e){}
     if(!a.some(function(x){ return x.u + '|' + x.k === key; })){ a.push({ u: u, k: k, ok: ok ? 1 : 0 }); writePending(a); }
+  }
+  function dropForeignPending(){
+    var a = readPending(); if(!a.length) return false;
+    var s0 = sbSess(), owner = null;
+    try{ owner = localStorage.getItem(PENDING_UID); }catch(e){}
+    if(s0 && s0.user_id && owner && owner !== s0.user_id){
+      try{ localStorage.removeItem(PENDING_KEY); localStorage.removeItem(PENDING_UID); }catch(e){}
+      return true;
+    }
+    return false;
   }
   var _flushing = false;
   function flushAnswers(){
     if(_flushing) return Promise.resolve();
+    if(dropForeignPending()) return Promise.resolve();
     var a = readPending(); if(!a.length || !sbSess()) return Promise.resolve();
     _flushing = true;
     return a.reduce(function(pr, it){
