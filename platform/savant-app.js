@@ -565,7 +565,7 @@
   var obGo = $('ob-go');
   if(obGo){
     var OB_OFF = 'padding:13px 10px;border-radius:16px;border:1px solid rgba(75,42,140,.18);background:rgba(255,255,255,.8);color:#4B2A8C;font-weight:700;font-size:14px;font-family:inherit';
-    var OB_ON  = 'padding:13px 10px;border-radius:16px;border:1px solid #4B2A8C;background:#4B2A8C;color:#FFF3E8;font-weight:700;font-size:14px;font-family:inherit';
+    var OB_ON  = 'padding:13px 10px;border-radius:16px;border:2px solid #4B2A8C;background:#4B2A8C;color:#FFF3E8;font-weight:800;font-size:14px;font-family:inherit;box-shadow:0 10px 20px -14px rgba(26,18,69,.85)';
     var g0 = null, t0 = null;
     var obPaint = function(){
       [].forEach.call(document.querySelectorAll('#ob-grade button'), function(b){ b.setAttribute('style', b.getAttribute('data-g') === g0 ? OB_ON : OB_OFF); });
@@ -579,6 +579,16 @@
         b.setAttribute('style', (t === t0 ? OB_ON : OB_OFF) + (on ? '' : ';opacity:.38;pointer-events:none'));
       });
     };
+    /* D12: the picker opens with the student's own grade and term already selected.
+       Before this the screen showed eleven identical buttons and no way to tell what was chosen. */
+    try{
+      if(window.savantGrade){
+        g0 = window.savantGrade.get();
+        var _av0 = window.savantGrade.terms ? window.savantGrade.terms(g0) : [];
+        var _t0 = window.savantGrade.term.get();
+        t0 = (_av0.indexOf(_t0) > -1) ? _t0 : (_av0[0] || null);
+      }
+    }catch(e){}
     [].forEach.call(document.querySelectorAll('#ob-grade button'), function(b){ b.addEventListener('click', function(){ g0 = b.getAttribute('data-g'); t0 = null; obPaint(); }); });
     [].forEach.call(document.querySelectorAll('#ob-term button'), function(b){ b.addEventListener('click', function(){ t0 = parseInt(b.getAttribute('data-t'), 10); obPaint(); }); });
     obGo.addEventListener('click', function(){
