@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-build="b163" lang="ar" dir="rtl" data-theme="light">
+<html data-build="b164" lang="ar" dir="rtl" data-theme="light">
 <head><script>
 /* a free session that hits its four questions ends on a result with the score, then the code gate:
    no "next unit" button, or a student can take four questions from every unit for free */
@@ -5795,7 +5795,16 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
             body:JSON.stringify({student_id:s.user_id,phone:(ph||null),unit:u,q_index:i,question:String((q&&q.q)||''),answer:txt})
           }).then(function(r){
             if(r.ok)return existed?'updated':'saved';
-            if(r.status===409)return 'updated';   /* 23505: the row exists, the upsert lost a race */
+            /* 23505 on a race is not proof the text was replaced: read the row back and say
+               "updated" only when the stored answer is the one just submitted. */
+            if(r.status===409||r.status===403){
+              return fetch(BASE+'?select=answer&student_id=eq.'+encodeURIComponent(s.user_id)+'&unit=eq.'+encodeURIComponent(u)+'&q_index=eq.'+i,{headers:HK})
+                .then(function(x){return x.ok?x.json():[];})
+                .then(function(rows){
+                  var cur0=(Array.isArray(rows)&&rows[0]&&rows[0].answer)||'';
+                  return (cur0===txt)?'updated':'fail';
+                }).catch(function(){return 'fail';});
+            }
             return 'fail';
           }).catch(function(){return 'fail';});
         })
