@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-build="b161" lang="ar" dir="rtl" data-theme="light">
+<html data-build="b162" lang="ar" dir="rtl" data-theme="light">
 <head><script>
 /* a free session that hits its four questions ends on a result with the score, then the code gate:
    no "next unit" button, or a student can take four questions from every unit for free */
@@ -2577,6 +2577,7 @@ window.optOrder=function(x){
    draws its options long before answer-line.js loads. A boolean question is decided by the
    question, not by its type: a vocabulary "true" (a true hero) stays English. */
 (function(){
+var W=window;
 /* A true/false question can be stored as type mcq, not only tf: the label follows the question,
    not the type. A vocabulary item whose answer happens to be the word "true" (a true hero) stays
    English - only a question whose whole option set is true/false, or whose stem says
