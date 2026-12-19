@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-build="b123" lang="ar" dir="rtl" data-theme="light">
+<html data-build="b124" lang="ar" dir="rtl" data-theme="light">
 <head><script>
 /* a free session that hits its four questions ends on a result with the score, then the code gate:
    no "next unit" button, or a student can take four questions from every unit for free */
@@ -3693,6 +3693,23 @@ html[data-theme="dark"] .qsrc{color:rgba(255,243,232,.78)}
 .sgbar .sg-no{flex:0 0 auto;min-width:92px;min-height:56px;white-space:nowrap;font-size:15px}
 /* D08: room under the wrong-answer card so the explanation is never behind the next button */
 #q .wmark{margin-bottom:150px}
+
+/* D09: picture options were a wide card with a 92px strip of image inside it.
+   A picture answer should look like a picture: square, contained, sized by the grid,
+   and the grid must lay out 2, 3 or 4 options without leaving holes. */
+#q .qopts.pics{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+#q .oqo.pic{padding:10px;height:auto}
+#q .oqo.pic img{width:100%;height:auto;max-height:200px;aspect-ratio:1/1;object-fit:contain;border-radius:12px}
+/* D13: every screen's scroll body keeps the fixed nav's height clear at the bottom */
+.screen .body{padding-bottom:var(--navpad)}
+/* the English sentence in the explanation is LTR inside an RTL card: without its own direction
+   the full stop jumps to the front and the filled word lands at the wrong edge */
+#q .wmark .fexp .fq{direction:ltr!important;unicode-bidi:isolate!important;text-align:left!important}
+#q .wmark .fexp .fq b{direction:ltr;unicode-bidi:isolate;display:inline-block}
+/* the change button is the secondary action next to the primary one, not a stray word */
+.sgbar button.sg-no{flex:0 0 auto!important;min-width:120px!important;min-height:56px!important;padding:0 20px!important;
+  border:1.5px solid var(--line2)!important;border-radius:16px!important;background:var(--surface)!important;
+  color:var(--ink2)!important;font-family:'PlexAr'!important;font-size:15px!important;font-weight:700!important;white-space:nowrap!important}
 </style>
 <script>
 (function(){
