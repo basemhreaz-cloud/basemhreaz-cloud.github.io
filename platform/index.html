@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-build="b156" lang="ar" dir="rtl" data-theme="light">
+<html data-build="b157" lang="ar" dir="rtl" data-theme="light">
 <head><script>
 /* a free session that hits its four questions ends on a result with the score, then the code gate:
    no "next unit" button, or a student can take four questions from every unit for free */
@@ -3216,8 +3216,19 @@ function paint(){
     sc.querySelector('.fb p.en').textContent='The word is '+cur.ans+'.';
     if(window.playFeedback)playFeedback(ok?'correct':'wrong',{answer:cur.ans,explain:!ok});
     paint();
-    /* the verdict card sits above a fixed button: bring it into view instead of leaving it under it */
-    try{ var _fb=sc.querySelector('.fb'); if(_fb&&_fb.scrollIntoView)_fb.scrollIntoView({block:'nearest'}); }catch(e){}
+    /* the verdict card sits above a fixed button: scroll it clear of the button, on whichever
+       element actually scrolls this screen */
+    setTimeout(function(){ try{
+      var _fb=sc.querySelector('.fb'); if(!_fb)return;
+      var _w=sc.querySelector('.qwrap'), _f=sc.querySelector('.qfoot');
+      var _lim=_f?_f.getBoundingClientRect().top:(window.innerHeight-90);
+      var _b=_fb.getBoundingClientRect().bottom;
+      var _d=Math.ceil(_b-_lim)+14;
+      if(_d>0){
+        if(_w&&_w.scrollHeight>_w.clientHeight+4){ _w.scrollTop=Math.min(_w.scrollTop+_d,_w.scrollHeight); }
+        else { window.scrollTo(0,Math.max(0,(window.scrollY||0)+_d)); }
+      }
+    }catch(e){} },80);
   }
   cta.addEventListener('click',function(){
     if(done){idx=(idx+1)%list.length; render(); return;}
