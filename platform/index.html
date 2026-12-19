@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-build="b143" lang="ar" dir="rtl" data-theme="light">
+<html data-build="b144" lang="ar" dir="rtl" data-theme="light">
 <head><script>
 /* a free session that hits its four questions ends on a result with the score, then the code gate:
    no "next unit" button, or a student can take four questions from every unit for free */
@@ -3679,6 +3679,9 @@ html[data-theme="dark"] .qsrc{color:rgba(255,243,232,.78)}
    Wrong-answer state is the one moment a student reads the reason, so it gets full width,
    its own card, and bigger type, above the next-question button. */
 #q .wmark{display:block!important;height:auto!important}
+/* the correction card is the mark itself: the icon, the line, the answer and its meaning sit in one box.
+   This used to be set inline from JavaScript because digit rewriting killed the stylesheet rule. */
+#q .wmark.on{background:#FFFBF6;border:1.5px solid rgba(75,42,140,.22);border-radius:16px;padding:14px 16px;margin-top:12px;text-align:right}
 #q .wmark .fbline{display:block!important;width:100%!important;text-align:right}
 /* centring a column taller than its box cuts the top of it off. Auto margins centre while there is
    room and collapse to nothing when there is not, so the question always starts in view */
@@ -5376,8 +5379,6 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
       var _ar=(cur&&cur.ar)?('<div class="far">معناها: '+cur.ar+'</div>'):'';
       /* the card is styled inline as well as in the stylesheet: the stylesheet rule for this block
          is being dropped by the parser, and an inline style cannot be */
-      mark.style.background='#FFFBF6';mark.style.border='1.5px solid rgba(75,42,140,.22)';
-      mark.style.borderRadius='16px';mark.style.padding='14px 16px';mark.style.marginTop='12px';mark.style.textAlign='right';
       mark.innerHTML+='<div style="margin-top:6px">'
         +'<div>الإجابة الصح: <b dir="ltr" lang="en">'+_a+'</b></div>'
         +_filled.replace('<div class="fq">','<div class="fq" style="direction:ltr;unicode-bidi:isolate;text-align:right;font-size:16px;margin-top:8px;color:#1A1245">')
