@@ -3263,7 +3263,7 @@ function paint(){
     });
     paint();
     var pv=q.get('a');
-    if(pv==='1'||pv==='2')preview(pv==='2');
+    if(pv==='1'||pv==='2')preview(pv==='1');
   }
   function preview(ok){
     var need=cur.ans.toLowerCase().split(''), used=[];
@@ -3380,7 +3380,7 @@ function paint(){
     });
     paint();
     var pv=q.get('a');
-    if(pv==='1'||pv==='2'){ preview(pv==='2'); }
+    if(pv==='1'||pv==='2'){ preview(pv==='1'); }
   }
   function preview(ok){
     if(ok){ cur.ans.split(' ').forEach(function(w){placed.push({w:w})}); }
