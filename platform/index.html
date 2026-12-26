@@ -1094,7 +1094,7 @@ html[dir="ltr"] #practice .po .w{text-align:right}
 #wq .wbigok.inrow{width:46px;height:56px;border-radius:13px;align-self:center;margin:0 0 0 10px}
 #wq .wbigok{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;background:#1E9E6A;color:#fff;font-size:28px;font-weight:700;line-height:1}
 #wq .wslot.done{background:var(--sel);border-color:var(--sel);color:var(--sel-ink)}
-#wq .wslot.bad{background:var(--sel);border-color:var(--sel);color:var(--sel-ink)}
+#wq .wslot.bad{background:#FCEEEC;border-color:#C0392B;color:#C0392B}
 #wq .wpool{display:flex;justify-content:center;gap:9px;margin:24px 0 0;flex-wrap:nowrap}
 #wq .wpool.long{gap:6px}
 #wq .wpool.xl{gap:5px}
@@ -3136,12 +3136,12 @@ window.playFeedback=playFeedback;
         var pa=sc.querySelector('.fb p.ar'), pe=sc.querySelector('.fb p.en');
         if(pe)pe.style.display='none';
         if(ok){
-          v.textContent=(lang==='en')?'Correct answer':'الإجابة صحيحة';v.classList.add('ok');
+          v.classList.remove('ok','no');v.textContent=(lang==='en')?'Correct answer':'الإجابة صحيحة';v.classList.add('ok');
           a.style.display='';
           a.innerHTML=(lang==='en')?('<bdi dir="ltr" lang="en">'+answerWord+'</bdi>'):((window.curAnswerAr)?('<span class="lbl">الكلمة دي معناها:</span> '+window.curAnswerAr):ansHTML(answerWord));
           if(pa)pa.style.display='none';
         }
-        else{v.textContent=(lang==='en')?'Wrong answer':'إجابة خاطئة';v.classList.add('no');a.style.display='';a.innerHTML=ansHTML(answerWord);}
+        else{v.classList.remove('ok','no');v.textContent=(lang==='en')?'Wrong answer':'إجابة خاطئة';v.classList.add('no');a.style.display='';a.innerHTML=ansHTML(answerWord);}
         playFeedback(ok?'correct':'wrong',{answer:answerWord,explain:!ok});
       });
     });
@@ -3282,6 +3282,7 @@ function paint(){
     done=true;
     sc.classList.add('answered');
     var v=sc.querySelector('.fb .verdict');
+    v.classList.remove('ok','no');
     v.textContent=ok?t('good'):t('bad');
     v.classList.add(ok?'ok':'no');
     sc.querySelector('.fb .ans').innerHTML='<span class="lbl">'+t('lbl')+'</span> <bdi dir="ltr" lang="en">'+cur.ans+'</bdi>';
@@ -3389,7 +3390,7 @@ function paint(){
   function verdict(ok){
     done=true; sc.classList.add('answered');
     var v=sc.querySelector('.fb .verdict');
-    v.textContent=ok?t('good'):t('bad'); v.classList.add(ok?'ok':'no');
+    v.classList.remove('ok','no'); v.textContent=ok?t('good'):t('bad'); v.classList.add(ok?'ok':'no');
     sc.querySelector('.fb .ans').innerHTML='<span class="lbl">'+t('lbl')+'</span> <bdi dir="ltr" lang="en">'+cur.ans+'</bdi>';
     sc.querySelector('.fb p.ar').innerHTML=ok?'برافو، كده صح.':'راجع ترتيب الكلمات وجرب تاني.';
     sc.querySelector('.fb p.en').textContent=ok?'That is right.':'Check the word order and try again.';
@@ -3915,6 +3916,7 @@ html[data-theme="dark"] .qsrc{color:rgba(255,243,232,.78)}
     [].forEach.call(optsEl.children,function(b){ if(b.textContent===cur.ans.toLowerCase())b.classList.add('right'); });
     if(!ok&&btn)btn.classList.add('wrong');
     var v=fb.querySelector('.verdict');
+    v.classList.remove('ok','no');
     v.textContent=ok?t('good'):t('bad');
     v.classList.add(ok?'ok':'no');
     var full=cur.letters.replace('_',cur.ans).toLowerCase();
@@ -4383,6 +4385,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
     });
     var ok=!chosen||chosen===q.img;
     var v=sc.querySelector('.fb .verdict');
+    v.classList.remove('ok','no');
     v.textContent=ok?window.SVphrase(true):window.SVphrase(false);
     v.classList.add(ok?'ok':'no');
     card();
