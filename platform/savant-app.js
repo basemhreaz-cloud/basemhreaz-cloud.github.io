@@ -186,7 +186,9 @@
   /* الجلسة خلصت: امسحها من الجهاز وارجع لصفحة الدخول بدل ما تفضل الصفحة مكسورة */
   function sbSessionDead(){
     var had = !!sbSess();
-    try{ sbSetSess(null); wipeLocal(); }catch(e){}
+    /* only the token goes: wiping the device here deleted answers that had not reached the server yet.
+       The answers stay, and the different-user check in sbSaveSession still clears them for a new account. */
+    try{ sbSetSess(null); }catch(e){}
     try{
       if(!/s=signin/.test(location.search)){
         location.replace('?s=signin&exp=1' + (/lang=en/.test(location.search)?'&lang=en':''));
@@ -202,8 +204,12 @@
       method: 'POST', headers: { 'apikey': SB_KEY, 'Content-Type': 'application/json' },
       body: JSON.stringify({ refresh_token: s.refresh_token })
     }).then(function(r){
-      if(!r.ok){ sbSessionDead(); return null; }
-      return r.json().then(function(d){ return sbSaveSession(d); });
+      if(r && r.ok) return r.json().then(function(d){ return sbSaveSession(d); });
+      /* a 429, a 500 or a bad moment on the network is not a closed account. Only the server saying the
+         refresh token itself is rejected ends the session; anything else keeps the device as it is and
+         the answers still in the queue get another chance on the next try. */
+      if(r && (r.status === 400 || r.status === 401 || r.status === 403)){ sbSessionDead(); return null; }
+      return null;
     }).catch(function(){ return null; });
   }
   function sbAuthed(path, o){
@@ -479,7 +485,10 @@
     _flushing = true;
     return a.reduce(function(pr, it){
       return pr.then(function(){
-        return sbSaveAnswerP(it.u, it.k, !!it.ok).then(function(){
+        return sbSaveAnswerP(it.u, it.k, !!it.ok).then(function(r){
+          /* only a confirmed save leaves the queue: a 400/500 used to count as success and the
+             answer was dropped for good */
+          if(!r || !r.ok) throw new Error('not-saved');
           writePending(readPending().filter(function(x){ return !(x.u === it.u && x.k === it.k); }));
         }).catch(function(){ /* stays queued for the next try */ });
       });
@@ -490,7 +499,8 @@
   setInterval(function(){ try{ if(navigator.onLine !== false) flushAnswers(); }catch(e){} }, 30000);
   function sbSaveAnswer(u, k, ok){
     queueAnswer(u, k, ok);
-    sbSaveAnswerP(u, k, ok).then(function(){
+    sbSaveAnswerP(u, k, ok).then(function(r){
+      if(!r || !r.ok) return;   /* rejected: stays queued, the flusher retries */
       writePending(readPending().filter(function(x){ return !(x.u === u && x.k === k); }));
     }).catch(function(){ /* keep it queued */ });
   }
@@ -552,9 +562,8 @@
   window.savantFreeLocked = function(u, i){
     if(window.savantPaid()) return false;
     try{
+      /* ex= in the URL only: an abandoned exam in storage used to keep the code gate off for ever */
       if(new URLSearchParams(location.search).get('ex')) return false;
-      var e2 = JSON.parse(localStorage.getItem('savant_ex') || 'null');
-      if(e2 && e2.id && !e2.posted) return false;
     }catch(e){}
     return (i >= 4);
   };
@@ -1308,8 +1317,16 @@
        leaves a phantom "exam in progress" behind on the home screen */
     if(exId && qh.get('s') !== 'result' && (!ex || ex.id !== exId)){
       ex = { id: exId, unit: qh.get('u')||'', lim: parseInt(qh.get('lim')||'0',10)||10,
-             end: (parseInt(qh.get('min')||'0',10)>0 ? Date.now()+parseInt(qh.get('min'),10)*60000 : 0), ans: 0, ok: 0, posted: false, list: {} };
+             end: (parseInt(qh.get('min')||'0',10)>0 ? Date.now()+parseInt(qh.get('min'),10)*60000 : 0), ans: 0, ok: 0, posted: false, list: {}, at: Date.now() };
       wr(ex);
+    }
+    if(!ex || !ex.id) return;
+    /* an exam the student walked out of used to stay «in progress» for ever: every practice answer went
+       into it, the free-tier lock stopped working and the unit kept the exam's question limit. An exam
+       is dropped when its clock ran out a while ago, or it has sat untouched for a day. */
+    if(!ex.posted && !qh.get('ex')){
+      var _abandoned = (ex.end && Date.now() > ex.end + 3600000) || (ex.at && (Date.now() - ex.at) > 86400000);
+      if(_abandoned){ wr(null); ex = null; }
     }
     if(!ex || !ex.id) return;
     /* coming back to a run already in progress: land on the question the student stopped at,
@@ -1377,8 +1394,12 @@
       window.savantAns.rec = function(u,k,ok){
         var e = rd();
         /* inside an exam the answer belongs to the exam (scored on the server), not to the practice
-           pointer: recording it there moved the home card to «your next question: 5» after an exam */
-        if(e && e.id){
+           pointer: recording it there moved the home card to «your next question: 5» after an exam.
+           Only a real exam run counts: an exam left open in storage used to swallow every practice
+           answer, so the student answered and nothing was ever recorded. */
+        var _exHere = false;
+        try{ var _xp = new URLSearchParams(location.search).get('ex'); _exHere = !!(_xp && e && e.id === _xp); }catch(eX){}
+        if(e && e.id && _exHere && !e.posted){
           e.ans = (e.ans||0)+1; e.ok = (e.ok||0)+(ok?1:0); wr(e);
           if(e.ans >= (e.lim||0)) setTimeout(finish, 600);
           return;

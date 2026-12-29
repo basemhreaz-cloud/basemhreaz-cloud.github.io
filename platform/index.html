@@ -60,7 +60,7 @@ document.addEventListener("DOMContentLoaded",function(){
     [['الرئيسية','?s=home'],['المسار','?s=path'],['تقدمي','?s=progress'],['الملف الشخصي','?s=profile'],['كودي','?s=codegate'],['تغيير الصف','?s=onboard']].forEach(function(it){
       var b=document.createElement('button'); b.type='button'; b.textContent=it[0];
       b.style.cssText='display:block;width:100%;text-align:right;padding:12px 10px;border:0;background:transparent;font-family:PlexAr;font-size:15px;color:#1A1245;border-radius:12px;cursor:pointer';
-      b.addEventListener('click',function(){location.search=it[1]+'&v='+Date.now();});
+      b.addEventListener('click',function(){location.search=it[1]+'';});
       box.appendChild(b);
     });
     ov.appendChild(box);
@@ -73,7 +73,7 @@ document.addEventListener("DOMContentLoaded",function(){
 <script>/* grade one gets the term-bank row; decided before the body parses so a mid-parse redirect cannot skip it */try{var _g=localStorage.getItem('savant.grade')||'p1';if(_g==='p1'||_g==='g1')document.documentElement.classList.add('g1bank');}catch(e){}
 /* the row opens the bank itself: the home page has no unit questions in memory, so any handler
    that resolves the first question there picks nothing and lands on ?s=undefined */
-try{document.addEventListener('click',function(e){var t=e.target;if(t&&t.closest&&t.closest('#termBank')){e.preventDefault();e.stopPropagation();location.href='?s=run&u=g1t1&i=0&v='+Date.now();}},true);}catch(e){}</script>
+try{document.addEventListener('click',function(e){var t=e.target;if(t&&t.closest&&t.closest('#termBank')){e.preventDefault();e.stopPropagation();location.href='?s=run&u=g1t1&i=0';}},true);}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <!-- dark theme is parked until every surface is done: a stored preference is not applied, and the control is hidden below -->
@@ -2426,7 +2426,8 @@ window.cntTxt=function(i,pool,label,scope){
   if(scope==='pool'){ _tot=(pool||[]).length||_den; _den=_tot; }   /* a mode that serves a subset counts its own subset */
   var _free=false; try{_free=localStorage.getItem('savant.paid')!=='1';}catch(err){_free=true;}
   var _inExam=false; try{_inExam=!!new URLSearchParams(location.search).get('ex');}catch(err){}
-  if(!_inExam){try{var _ex3=JSON.parse(localStorage.getItem('savant_ex')||'null'); if(_ex3&&_ex3.id&&!_ex3.posted)_inExam=true;}catch(err){}}
+  /* an exam left open in localStorage must not turn every practice page into an exam: only ex= in
+     the URL makes this an exam run (a stale savant_ex used to unlock the free tier and cap practice) */
   /* inside an exam the count is the exam's own questions, never the unit's */
   var _exLim=0; try{_exLim=parseInt(new URLSearchParams(location.search).get('lim')||'0',10)||0;}catch(err){}
   if(_inExam&&_exLim>0){_den=_exLim;_tot=_exLim;}
@@ -2513,7 +2514,7 @@ try{
      savant_ex) must reach its last question and its result, code or no code */
   var _inEx=false;
   try{ _inEx=!!new URLSearchParams(location.search).get("ex"); }catch(e){}
-  if(!_inEx){ try{ var _exj=JSON.parse(localStorage.getItem("savant_ex")||"null"); if(_exj&&_exj.id&&!_exj.posted)_inEx=true; }catch(e){} }
+  /* only ex= in the URL makes this an exam run; an abandoned exam in storage no longer counts */
   /* the exam screen has its own layout: question and pictures centred in the free space */
   try{ if(_inEx)document.documentElement.classList.add('inexam'); }catch(e){}
   if(!_paid&&!_inEx&&Array.isArray(l)&&l.length<=4&&(_i>=4||_r>=4)){location.replace("?s=result&u="+encodeURIComponent(u)+"&free=1"+(document.documentElement.lang==="en"?"&lang=en":""));}
@@ -3444,8 +3445,7 @@ function paint(){
     try{
       var p2=new URLSearchParams(location.search), ex=p2.get('ex');
       if(ex) return '&ex='+encodeURIComponent(ex)+'&lim='+(parseInt(p2.get('lim')||'0',10)||'')+'&min='+(parseInt(p2.get('min')||'0',10)||'');
-      var e2=JSON.parse(localStorage.getItem('savant_ex')||'null');
-      if(e2&&e2.id&&!e2.posted) return '&ex='+encodeURIComponent(e2.id)+'&lim='+(e2.lim||'')+'&min=0';
+      /* the stored exam is not carried forward: a practice step must never inherit an abandoned exam */
     }catch(err){}
     return '';
   };
@@ -3453,14 +3453,14 @@ function paint(){
     var list=unitList(u);
     if(!list.length)return null;
     var _exl=parseInt(qs.get('lim')||'0',10)||0;
-    if(!_exl){try{var _exj=JSON.parse(localStorage.getItem('savant_ex')||'null'); if(_exj&&_exj.unit===u&&_exj.lim>0)_exl=_exj.lim;}catch(e){}}
+    /* the question limit comes from lim= in the URL only: a stored exam no longer caps practice */
     if(_exl>0&&_exl<list.length)list=list.slice(0,_exl);
     var n=parseInt(i,10); if(!(n>=0))n=0;
     if(n>=list.length)return null;
     var q=list[n];
     var same=all.filter(function(x){return x.u===u&&keyOf(x)===keyOf(q);});
     var idx=same.indexOf(q);
-    var _u='?s='+keyOf(q)+'&u='+u+'&i='+idx+'&run='+n+(lang==='en'?'&lang=en':'')+'&v='+Date.now();
+    var _u='?s='+keyOf(q)+'&u='+u+'&i='+idx+'&run='+n+(lang==='en'?'&lang=en':'')+'';
     /* inside an exam every step must carry the exam, or the run turns back into free practice:
        the counter starts advertising the free tier again and the last question hits the code gate */
     try{
@@ -3485,7 +3485,7 @@ function paint(){
       list=_wl;
     }
     var _exl=parseInt(qs.get('lim')||'0',10)||0;
-    if(!_exl){try{var _exj=JSON.parse(localStorage.getItem('savant_ex')||'null'); if(_exj&&_exj.unit===u&&_exj.lim>0)_exl=_exj.lim;}catch(e){}}
+    /* the question limit comes from lim= in the URL only: a stored exam no longer caps practice */
     if(_exl>0&&_exl<list.length)list=list.slice(0,_exl);
     var i=parseInt(qs.get('i')||'0',10); if(!(i>=0))i=0;
     if(i>=list.length){
@@ -3498,7 +3498,7 @@ function paint(){
     var _hw=qs.get('hw')||'';
     var _exq='';
     if(qs.get('ex')){_exq='&ex='+encodeURIComponent(qs.get('ex'))+'&lim='+(parseInt(qs.get('lim')||'0',10)||'')+'&min='+(parseInt(qs.get('min')||'0',10)||'');}
-    location.replace('?s='+keyOf(q)+'&u='+u+'&i='+idx+'&run='+i+(lang==='en'?'&lang=en':'')+(_hw?('&hw='+encodeURIComponent(_hw)):'')+_exq+'&v='+Date.now());
+    location.replace('?s='+keyOf(q)+'&u='+u+'&i='+idx+'&run='+i+(lang==='en'?'&lang=en':'')+(_hw?('&hw='+encodeURIComponent(_hw)):'')+_exq+'');
     return;
   }
 
@@ -3574,7 +3574,7 @@ function paint(){
         if(b.firstChild&&b.firstChild.nodeType===3)b.firstChild.nodeValue=_lbl;
         b.addEventListener('click',function(e){
           e.preventDefault();
-          location.search='?s=q&u='+encodeURIComponent(_last.u)+'&i='+_last.i+(lang==='en'?'&lang=en':'')+'&v='+Date.now();
+          location.search='?s=q&u='+encodeURIComponent(_last.u)+'&i='+_last.i+(lang==='en'?'&lang=en':'')+'';
         });
       }
     });
@@ -3610,7 +3610,7 @@ function paint(){
     var nx=n+1; if(nx>=list2.length)nx=0;
     var _nru=(window.savantRunUrl?window.savantRunUrl(u2,nx):null);
     if(_nru){ location.search=_nru; }
-    else { location.search='?s=run&u='+u2+'&i='+nx+(lang==='en'?'&lang=en':'')+'&v='+Date.now(); }
+    else { location.search='?s=run&u='+u2+'&i='+nx+(lang==='en'?'&lang=en':'')+''; }
   },true);
 })();
 </script>
@@ -4336,7 +4336,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
       ev.preventDefault(); ev.stopPropagation();
       if(!sc.classList.contains('answered'))return;
       var ni=i+1;
-      if(ni<withImg.length){ location.search='?s=picq&u='+u+'&i='+ni+(en()?'&lang=en':'')+'&v='+Date.now(); }
+      if(ni<withImg.length){ location.search='?s=picq&u='+u+'&i='+ni+(en()?'&lang=en':'')+''; }
       else { location.search='?s=unit&u='+u+(en()?'&lang=en':''); }
     },true);
   })();
@@ -4562,7 +4562,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
     /* an exam belongs to the teacher and is scored on the server: the free-tier lock is for practice only,
        so a student inside an exam always reaches the last question and the result screen */
     try{ if(new URLSearchParams(location.search).get('ex')) return false; }catch(e){}
-    try{ var _e2=JSON.parse(localStorage.getItem('savant_ex')||'null'); if(_e2&&_e2.id&&!_e2.posted) return false; }catch(e){}
+    /* a stored exam no longer unlocks practice: an abandoned exam left the code gate off for ever */
     return (i>=4);
   };
   window.savantUnlockDate=function(id){
@@ -4656,26 +4656,26 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
                 }).catch(function(){});
               }
             }catch(e){}
-            location.search='?s=home&v='+Date.now();
+            location.search='?s=home';
           });
         }
         gl.appendChild(row);
       });
     });
     var gb=document.getElementById('gback');
-    if(gb)gb.addEventListener('click',function(){location.search='?s=home&v='+Date.now();});
+    if(gb)gb.addEventListener('click',function(){location.search='?s=home';});
   }
 
   /* ---- home: show the chosen grade's units ---- */
   var _pg=document.getElementById('pfGrade');
-  if(_pg)_pg.addEventListener('click',function(){try{localStorage.removeItem('savant.gl');}catch(e){}location.search='?s=onboard&v='+Date.now();});
+  if(_pg)_pg.addEventListener('click',function(){try{localStorage.removeItem('savant.gl');}catch(e){}location.search='?s=onboard';});
   var chip=document.getElementById('gradeChip');
   var g=stored();
   if(chip){
     chip.textContent=nameOf(g);
     chip.addEventListener('click',function(){
       try{ if(localStorage.getItem('savant.gl')) return; }catch(e){}
-      location.search='?s=onboard&v='+Date.now();
+      location.search='?s=onboard';
     });
   }
   var ENX=(new URLSearchParams(location.search).get('lang')==='en');
@@ -4735,7 +4735,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
         '<span class="txt"><span class="t"><i class="en">'+(r.title||id)+'</i></span>'+
         '<span class="u">'+status+'</span></span>'+right+'</div><div class="bar"><i style="width:'+(locked?0:pp)+'%"></i></div>';
       row.setAttribute('data-gen','1');
-      if(!locked&&r.total)row.addEventListener('click',function(){location.search='?s=run&u='+id+'&i=0&v='+Date.now();});
+      if(!locked&&r.total)row.addEventListener('click',function(){location.search='?s=run&u='+id+'&i=0';});
       if(last&&last.parentNode)last.parentNode.insertBefore(row,last.nextSibling),last=row;
       else home.appendChild(row);
     });
@@ -4825,7 +4825,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
         var cnt=lk?'':(rr.total?(ENX?(rr.total+' questions'):(arc(rr.total,ARF.qs))):(ENX?'Being prepared':'قيد الإنشاء'));
         var lab1=lk?(ENX?(_ps.dateLock?('Opens '+(_ps.date.getMonth()+1)+'/'+_ps.date.getDate()):'Locked'):(_ps.dateLock?('بتفتح '+window.savantFmtDate(_ps.date)):'مقفولة')):(s1==='done'?(ENX?'Finished':'خلصتها'):(s1==='current'?(ENX?'In progress':'كمّل'):(ENX?'Open now':'مفتوحة دلوقتي')));
         row.innerHTML='<span class="un num">'+(rr.unitNum||ad(ix+1))+'</span><div class="uw"><b><i class="en">'+(rr.title||id)+'</i></b><span>'+cnt+'</span></div><span class="us">'+lab1+'</span>';
-        if(!lk)row.addEventListener('click',function(){location.search='?s=run&u='+id+'&i=0&v='+Date.now();});
+        if(!lk)row.addEventListener('click',function(){location.search='?s=run&u='+id+'&i=0';});
         ul.appendChild(row);
       });
       var tb=pathSc.querySelector('.qtop .ttl b');
@@ -5104,6 +5104,9 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
     answered=true;
     var got=slots.map(function(t){return t?t.textContent:'';}).join('');
     var good=(got===ans);
+    /* the verdict used to stop at the screen: nothing was recorded, so this type never counted
+       towards the unit and the unit could never reach 100% (next unit stayed shut). Records now. */
+    try{ if(window.playFeedback) window.playFeedback(good?'correct':'wrong',{answer:ans,explain:!good}); }catch(e){}
     [].forEach.call(box.children,function(el,k){ el.classList.add(good?'done':'bad'); el.classList.remove('filled'); });
     if(good){ box.classList.add('okbig');
       var _tk=document.createElement('span'); _tk.className='wbigok inrow'; _tk.textContent='✓'; box.appendChild(_tk);
@@ -5188,7 +5191,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
       next=document.getElementById('flnext');
   if(!pool.length){
     var hasPick=Q.some(function(x){return x.u===u&&x.t==='picpick'&&x.img&&IMG[x.img];});
-    if(hasPick){location.replace('?s=q&u='+u+(en()?'&lang=en':'')+'&v='+Date.now());return;}
+    if(hasPick){location.replace('?s=q&u='+u+(en()?'&lang=en':'')+'');return;}
     kick.textContent='';qel.innerHTML=en()?'<div class="empty"><span class="eic"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#4B2A8C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15.5H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 18.5V5.5"/><path d="M8.5 7.5h6"/></svg></span><b>This unit is being prepared</b><span>Mr Basem is preparing its questions right now. Try another unit or go back home.</span><a class="ebtn" href="?s=home&lang=en">Back to home</a></div>':'<div class="empty"><span class="eic"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#4B2A8C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15.5H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 18.5V5.5"/><path d="M8.5 7.5h6"/></svg></span><b>الوحدة دي لسه بتتجهز</b><span>مستر باسم بيجهّز أسئلة الوحدة دي دلوقتي. جرّب وحدة تانية أو ارجع للرئيسية.</span><a class="ebtn" href="?s=home">رجوع للرئيسية</a></div>';qel.classList.add('en');next.style.display='none';return;}
   var i=parseInt(p.get('i')||'0',10); if(!(i>=0))i=0; if(i>=pool.length&&!(window.savantFreeLocked&&window.savantFreeLocked(u,i)))i=0;
   var cur=pool[i], ans=String(cur.ans).toLowerCase(), answered=false;window.__curQ=cur;
@@ -5289,6 +5292,8 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
     if(!got)return;
     answered=true;
     var good=(got===norm(ans))||(cur.alt||[]).some(function(x){return got===norm(x);});
+    /* same hole as the letter-order screen: no record call, so typed words never counted */
+    try{ if(window.playFeedback) window.playFeedback(good?'correct':'wrong',{answer:cur.ans,explain:!good}); }catch(e){}
     box.classList.add(good?'ok':'bad');
     inp.readOnly=true;
     mark.innerHTML=(good?OK:NO)+'<span>'+(good?window.SVphrase(true):window.SVphrase(false))+'</span>';
@@ -5805,7 +5810,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
   else if(a==='2')bt[ansv==='true'?1:0].click();
   next.addEventListener('click',function(){
     var nx=(i+1)%pool.length;
-    location.search='?s=tf&u='+u+'&i='+nx+(en()?'&lang=en':'')+'&v='+Date.now();
+    location.search='?s=tf&u='+u+'&i='+nx+(en()?'&lang=en':'')+'';
   });
   var back=document.getElementById('tfback');
   if(back)back.addEventListener('click',function(){location.search='?s=unit&u='+u+(en()?'&lang=en':'');});
@@ -5917,7 +5922,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
       });
       return;
     }
-    if(i+1<pool.length) location.search='?s=essay&u='+u+'&i='+(i+1)+(en()?'&lang=en':'')+'&v='+Date.now();
+    if(i+1<pool.length) location.search='?s=essay&u='+u+'&i='+(i+1)+(en()?'&lang=en':'')+'';
     else location.search='?s=unit&u='+u+(en()?'&lang=en':'');
   });
   var back=document.getElementById('esback');
@@ -6444,7 +6449,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
   }catch(e){}
 })();
 </script>
-<script src="savant-app.js?v=cb473cd0"></script>
+<script src="savant-app.js?v=20261229b"></script>
 <section id="notfound" class="screen">
   <div class="sb">
     <span class="num">٩:٤١</span>
