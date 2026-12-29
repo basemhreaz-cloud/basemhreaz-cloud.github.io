@@ -53,7 +53,7 @@
         var who=c.used_by_name||'—';
         var when=fmt(c.used_at||c.created_at);
         return '<tr><td>'+(c.seq||'—')+'</td><td><span class="code">'+esc(c.code)+'</span></td><td>'+st+'</td>'+
-          '<td>'+esc(who)+'<div class="muted" style="font-size:11px">'+when+'</div></td>'+
+          '<td>'+esc(who)+'</td><td><span class="muted" style="font-size:11.5px">'+when+'</span></td>'+
           '<td>'+(c.issued_at&&!c.revoked&&c.uses<c.max_uses?('<button class="copy" data-c="'+esc(c.code)+'">انسخ</button>'):'<span class="muted">—</span>')+'</td></tr>';
       }).join('');
       [].forEach.call(tb.querySelectorAll('[data-c]'),function(b){b.addEventListener('click',function(){copy(b.getAttribute('data-c'));b.textContent='اتنسخ';});});
