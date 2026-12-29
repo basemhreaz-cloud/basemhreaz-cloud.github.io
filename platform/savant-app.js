@@ -369,7 +369,7 @@
             if(window.savantUnitsRender) window.savantUnitsRender();
             else if(window.paintProgress) window.paintProgress();
             if(window.paintUnitMeta) window.paintUnitMeta();
-            if(window.paintUser) window.paintUser();
+            if(window.savantPaintBars) window.savantPaintBars();
           }catch(e){}
           try{
             if(!sessionStorage.getItem('savant.syncAns')){ sessionStorage.setItem('savant.syncAns','1'); location.replace(location.href); }
@@ -383,16 +383,31 @@
   /* الإجابات محفوظة على السيرفر كمان؛ من غير السحب ده الطالب اللي بيدخل من جهاز تاني بيشوف صفر تقدم */
   function sbMergeAnswers(){
     var s = sbSess(); if(!s || !s.user_id) return Promise.resolve(0);
-    return sbAuthed('/rest/v1/answers?select=unit,qkey,ok&user_id=eq.' + s.user_id + '&limit=5000', {}).then(function(r){
+    return sbAuthed('/rest/v1/answers?select=unit,qkey,ok,updated_at&user_id=eq.' + s.user_id + '&limit=5000', {}).then(function(r){
       if(!r || !r.ok || !r.data || !r.data.length) return 0;
       var store = {}; try{ store = JSON.parse(localStorage.getItem('savant_ans') || '{}') || {}; }catch(e){ store = {}; }
-      var added = 0;
+      var added = 0, days = {};
       r.data.forEach(function(row){
         var u = row.unit, k = row.qkey; if(!u || !k) return;
         if(!store[u]) store[u] = {};
         if(!(k in store[u])){ store[u][k] = row.ok ? 1 : 0; added++; }
+        /* يوم النشاط: السجل المحلي بيتمسح مع الخروج، فمن غير ده الطالب اللي بيرجع من جهاز تاني
+           بيقرا «آخر مرة اشتغلت: لسه ما بدأتش» رغم إن إجاباته راجعة */
+        if(row.updated_at){
+          var d = new Date(row.updated_at);
+          if(!isNaN(d.getTime())) days[d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2)] = 1;
+        }
       });
       if(added){ try{ localStorage.setItem('savant_ans', JSON.stringify(store)); }catch(e){} }
+      if(Object.keys(days).length){
+        try{
+          var lg = JSON.parse(localStorage.getItem('savant_log') || '[]') || [];
+          var have = {}; lg.forEach(function(x){ have[x] = 1; });
+          Object.keys(days).forEach(function(k2){ if(!have[k2]) lg.push(k2); });
+          lg.sort(); if(lg.length > 400) lg = lg.slice(-400);
+          localStorage.setItem('savant_log', JSON.stringify(lg));
+        }catch(e){}
+      }
       return added;
     }).catch(function(){ return 0; });
   }
