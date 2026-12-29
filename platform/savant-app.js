@@ -881,6 +881,8 @@
     if(cgCode) cgCode.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); cgEnter(); } });
     var cgSkip = $('cg-skip');
     if(cgSkip) cgSkip.addEventListener('click', function(){ go('onboard'); });
+    var cgBack = $('cg-back');
+    if(cgBack) cgBack.addEventListener('click', function(){ go('home'); });
   }
 
   /* doors */
