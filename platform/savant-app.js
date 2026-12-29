@@ -372,7 +372,14 @@
             if(window.savantPaintBars) window.savantPaintBars();
           }catch(e){}
           try{
-            if(!sessionStorage.getItem('savant.syncAns')){ sessionStorage.setItem('savant.syncAns','1'); location.replace(location.href); }
+            /* الأرقام اللي فوق بتترسم قبل الدمج، فشاشة «تقدمي» بتحتاج رسمة كاملة بعد ما السجل يوصل:
+               ريفريش واحد في الجلسة، مرة للإجابات ومرة لسجل النشاط */
+            var _needReload = !sessionStorage.getItem('savant.syncAns');
+            if(!_needReload && !sessionStorage.getItem('savant.syncLog')){
+              var _sp=new URLSearchParams(location.search);
+              if((_sp.get('s')||'')==='progress'){ sessionStorage.setItem('savant.syncLog','1'); location.replace(location.href); return p; }
+            }
+            if(_needReload){ sessionStorage.setItem('savant.syncAns','1'); location.replace(location.href); }
           }catch(e){}
         }
         return p;

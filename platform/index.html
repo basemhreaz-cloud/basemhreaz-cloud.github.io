@@ -1437,6 +1437,15 @@ html[dir="rtl"] #q .pback svg{transform:scaleX(-1)}
 /* an empty state has nothing to fill the space: the message sits at the top of it, the action stays pinned */
 #practice.pempty .pmid{justify-content:center;padding-top:0;padding-bottom:14px}
 </style>
+<style id="fix360">
+/* progress screen at 360: the empty-state line was sitting on top of the weekday row, and the
+   weekday labels were cut in half by it */
+#progress .pgempty{margin:0 0 14px;line-height:1.6;display:block}
+#progress .pgdays{margin-top:6px}
+#progress .pg-hero .hf{margin-top:12px}
+/* a long count («خلصت ١ سؤال من ٧٠٦») was clipped at the card edge on a narrow phone */
+#progress .pg-hero .hs{overflow-wrap:anywhere}
+</style>
 </head>
 <body>
 
@@ -3941,7 +3950,17 @@ var PROG={order:[1,2,3,4,5,6],total:{1:0,2:0,3:0,4:0,5:0,6:0},done:{1:0,2:0,3:0,
 window.savantAns={
   read:function(){try{return JSON.parse(localStorage.getItem('savant_ans')||'{}')}catch(e){return{}}},
   rec:function(u,key,ok){var o=this.read();o[u]=o[u]||{};o[u][key]=ok?1:0;try{localStorage.setItem('savant_ans',JSON.stringify(o))}catch(e){}try{var lg=JSON.parse(localStorage.getItem('savant_log')||'[]');var d=new Date();var k=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);lg.push(k);if(lg.length>400)lg=lg.slice(-400);localStorage.setItem('savant_log',JSON.stringify(lg))}catch(e){}},
-  stat:function(u){var o=(this.read()[u])||{},d=0,w=0;Object.keys(o).forEach(function(k){d++;if(!o[k])w++;});return{done:d,wrong:w};}
+  stat:function(u){var self=this,d=0,w=0;
+    var al=[u].concat(window.savantUnitAlias?window.savantUnitAlias(u):[]);
+    al.forEach(function(id){var o=(self.read()[id])||{};Object.keys(o).forEach(function(k){d++;if(!o[k])w++;});});
+    return{done:d,wrong:w};}
+};
+/* first grade has two banks for unit one: legacy u1 and database g1t1; the two home cards open
+   one each, so the answers from both must count as the same unit progress */
+window.savantUnitAlias=function(u){
+  var g=(window.savantGrade&&window.savantGrade.get())||'p1';
+  if(g==='p1'){ if(u==='u1')return['g1t1']; if(u==='g1t1')return['u1']; }
+  return [];
 };
 function unitNumOf(id){var r=(window.SAVANT_UNITS||{})[id]||{};
   var n=parseInt(String(r.unitNum||'').replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);}),10);
@@ -4056,7 +4075,7 @@ function st(n){var i=PROG.order.indexOf(n),prev=PROG.order[i-1];
   if(!prev)return 'open';
   if(PROG.total[prev]>0&&PROG.done[prev]>=PROG.total[prev])return 'open';   /* previous unit finished */
   return 'locked';}
-function pct(n){return PROG.total[n]?Math.round(PROG.done[n]/PROG.total[n]*100):0;}
+function pct(n){var p=PROG.total[n]?Math.round(PROG.done[n]/PROG.total[n]*100):0;return p>100?100:p;}
 window.st=st; window.pct=pct;   /* the home list outside this block paints the same lock state */
 function ar(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];});}
 function lab(s,n){var en=L()==='en',prev=PROG.order[PROG.order.indexOf(n)-1];
@@ -4122,7 +4141,7 @@ function paint(){
       }
     });
     /* the badges judge an answer count; with nothing answered they say nothing */
-    [].forEach.call(document.querySelectorAll('#home .mini .badge'),function(b){b.style.display=dTot?'':'none';});
+    [].forEach.call(document.querySelectorAll('#home .mini .badge'),function(b,i){b.style.display=(dTot&&i===2)?'none':(dTot?'':'none');});
     /* the cards count only the open term: a student with work in the other term must be told here,
        on the screen itself, without tapping anything, or a zero looks like lost work */
     try{
@@ -6229,6 +6248,12 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
     }
     hf[0].textContent=lastTxt;
     hf[1].textContent=en?((streak)+' days in a row'):(ad(streak)+' يوم ورا بعض');}
+  var gv=sc.querySelectorAll('.grid22 .g22 .gv');
+  if(gv.length>=4){
+    gv[0].textContent=dTot?(window.pc?window.pc(Math.round((dTot-wTot)/dTot*100)):'—'):'—';
+    gv[1].textContent=ad(dTot);
+    gv[3].textContent=ad(streak);
+  }
   var rows=sc.querySelectorAll('.pgrow'); [].forEach.call(rows,function(r){r.parentNode.removeChild(r);});
   var anchor=sc.querySelectorAll('.sect2');
   var host=anchor.length?anchor[0]:null;
@@ -6398,7 +6423,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
   }catch(e){}
 })();
 </script>
-<script src="savant-app.js?v=cb473cc8"></script>
+<script src="savant-app.js?v=cb473cc9"></script>
 <section id="notfound" class="screen">
   <div class="sb">
     <span class="num">٩:٤١</span>
