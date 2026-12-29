@@ -1444,7 +1444,8 @@ html[dir="rtl"] #q .pback svg{transform:scaleX(-1)}
 #progress .pgdays{margin-top:6px}
 #progress .pg-hero .hf{margin-top:12px}
 /* a long count («خلصت ١ سؤال من ٧٠٦») was clipped at the card edge on a narrow phone */
-#progress .pg-hero .hs{overflow-wrap:anywhere}
+#progress .pg-hero .hs{overflow-wrap:anywhere;white-space:normal;line-height:1.75}
+@media (max-width:400px){#progress .pg-hero .hs{font-size:12px}}
 </style>
 </head>
 <body>
@@ -6069,12 +6070,21 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
       while((nd=w.nextNode())){if(/[٠-٩]/.test(nd.nodeValue))nd.nodeValue=nd.nodeValue.replace(/[٠-٩]/g,function(d){return String('٠١٢٣٤٥٦٧٨٩'.indexOf(d));});}};
     ['path','home','unit','progress','result','q','fill','tf','order','essay','picq','practice','wq','word','sent','grade','profile','video','explain'].forEach(function(id){conv(document.getElementById(id));});
     var gsel=qs.get('g')||'p1';
-    var tr=function(t){return t.replace(/(\d+)\s*سؤال/g,'$1 questions').replace(/سؤال/g,'questions')
-      .replace(/مفتوحة/g,'Open').replace(/لسه/g,'Not started').replace(/خلصتها/g,'Finished')
-      .replace(/الترم الأول/g,'Term 1').replace(/الترم الثاني/g,'Term 2')
-      .replace(/الصف الأول الابتدائي/g,'Grade 1').replace(/الصف الثاني الابتدائي/g,'Grade 2').replace(/الصف الثالث الابتدائي/g,'Grade 3')
-      .replace(/ابتدائي\s*١/g,'Grade 1').replace(/ابتدائي\s*٢/g,'Grade 2').replace(/ابتدائي\s*٣/g,'Grade 3');};
-    ['path','home','profile','grade'].forEach(function(id){
+    var UI=[['إحصائياتك','Your stats'],['شوف الكل','See all'],['إجابات صحيحة','Correct answers'],['إجابة صحيحة','Correct answer'],
+      ['إجابات خاطئة','Wrong answers'],['إجابة خاطئة','Wrong answer'],['دقة إجاباتك','Accuracy'],['آخر وحدة شغال عليها','Current unit'],
+      ['كل الوحدات','All units'],['سؤالك الجاي','Next question'],['تقدمك في الترم','Your term progress'],['وحدات صفّك','Your units'],
+      ['بتفتح بعد ما تخلص الوحدة اللي قبلها','Opens after the previous unit'],['بنك أسئلة الترم الأول','Term 1 question bank'],
+      ['أسئلة الترم كله في مكان واحد','The whole term in one place'],['كتب التأسيس','Foundation books'],['فاضل لك','Left:'],
+      ['مقفولة','Locked'],['خلصتها','Finished'],['مفتوحة','Open'],['تمرين','Practice'],['كمّل','Continue'],['الرئيسية','Home'],
+      ['المسار','Path'],['تقدمي','Progress'],['الملف الشخصي','Profile'],['كودي','My code'],['تمام','Good'],['مراجعة','Review'],
+      ['لسه','Not started'],['جاوبت','Answered'],['الترم الأول','Term 1'],['الترم التاني','Term 2'],['الترم الثاني','Term 2'],
+      ['الصف الأول الابتدائي','Grade 1'],['الصف الثاني الابتدائي','Grade 2'],['الصف الثالث الابتدائي','Grade 3'],
+      ['الصف الرابع الابتدائي','Grade 4'],['الصف الخامس الابتدائي','Grade 5'],['الصف السادس الابتدائي','Grade 6'],
+      ['الصف الأول الإعدادي','Prep 1'],['الصف الثاني الإعدادي','Prep 2'],['الصف الثالث الإعدادي','Prep 3']];
+    var tr=function(t){
+      for(var ui=0;ui<UI.length;ui++){ if(t.indexOf(UI[ui][0])>-1) t=t.split(UI[ui][0]).join(UI[ui][1]); }
+      return t.replace(/(\d+)\s*سؤال/g,'$1 questions').replace(/سؤال/g,'questions');};
+    ['path','home','profile','grade','progress','unit','result','codegate','nav'].forEach(function(id){
       var sc3=document.getElementById(id); if(!sc3)return;
       var w2=document.createTreeWalker(sc3,NodeFilter.SHOW_TEXT),nd2;
       while((nd2=w2.nextNode())){var v=tr(nd2.nodeValue); if(v!==nd2.nodeValue)nd2.nodeValue=v;}
@@ -6192,7 +6202,9 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
     var rs=document.getElementById('result'); if(!rs)return;
     var u1r=qs.get('u')||(window.savantUParam?window.savantUParam():'u1'), r1=REG[u1r]||null;
     var lst=(window.SAVANT_Q&&window.SAVANT_Q.questions)||[];
-    var cnt1=lst.filter(function(x){return x.u===u1r;}).length;
+    /* the ring said «of 4» because it counted the four questions loaded in the page slice;
+       the student expects the unit's real size */
+    var cnt1=(function(){var rr0=REG[u1r]||{},t0=rr0.total||0;if(!t0){try{t0=((window.SAVANT_DBCOUNTS||{})[u1r])||0;}catch(e){}}if(!t0){try{t0=((window.SAVANT_Q_N||{})[u1r])||0;}catch(e){}}return t0||lst.filter(function(x){return x.u===u1r;}).length;})();
     var gk1=(function(id){var ks=(window.savantGrade&&window.savantGrade.all)?window.savantGrade.all():['p1','p2','p3'];for(var i=0;i<ks.length;i++){var a=(window.savantGrade&&window.savantGrade.units(ks[i]))||[];if(a.indexOf(id)>-1)return ks[i];}return 'p1';})(u1r);
     var ids1=(window.savantGrade&&window.savantGrade.units(gk1))||[];
     var head=rs.querySelector('.qtop .ttl b');
@@ -6253,6 +6265,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
     gv[0].textContent=dTot?(window.pc?window.pc(Math.round((dTot-wTot)/dTot*100)):'—'):'—';
     gv[1].textContent=ad(dTot);
     gv[3].textContent=ad(streak);
+    try{var _secs=+(localStorage.getItem('savant_time')||0);gv[2].textContent=ad(Math.round(_secs/60));}catch(e){}
   }
   var rows=sc.querySelectorAll('.pgrow'); [].forEach.call(rows,function(r){r.parentNode.removeChild(r);});
   var anchor=sc.querySelectorAll('.sect2');
@@ -6423,7 +6436,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
   }catch(e){}
 })();
 </script>
-<script src="savant-app.js?v=cb473cc9"></script>
+<script src="savant-app.js?v=cb473cd0"></script>
 <section id="notfound" class="screen">
   <div class="sb">
     <span class="num">٩:٤١</span>
@@ -6468,5 +6481,21 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
     el.textContent='الإصدار\u00A0'+b;
   });
 }catch(e){}})();</script>
+<script id="timetrack">
+/* «وقت المراجعة» كان رقم ثابت صفر: بنحسب الوقت اللي الشاشة بتقعد فيه على أسئلة فعليًا */
+(function(){
+  var q=new URLSearchParams(location.search), s=q.get('s')||'home';
+  if(['q','wq','practice','picq','fill','tf','order','essay','sent','word','ml'].indexOf(s)<0) return;
+  var K='savant_time', last=Date.now();
+  function tick(){
+    var now=Date.now(), d=Math.round((now-last)/1000); last=now;
+    if(d<=0||document.hidden) return;
+    try{ var t=+(localStorage.getItem(K)||0); localStorage.setItem(K,String(t+d)); }catch(e){}
+  }
+  setInterval(tick,5000);
+  document.addEventListener('visibilitychange',function(){ last=Date.now(); });
+  window.addEventListener('beforeunload',tick);
+})();
+</script>
 </body>
 </html>
