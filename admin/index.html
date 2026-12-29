@@ -32,7 +32,8 @@ input:focus,select:focus{outline:2px solid rgba(75,42,140,.25);border-color:rgba
 .btn.ghost{background:rgba(75,42,140,.10);color:var(--violet);margin-top:8px}
 .btn:disabled{opacity:.55}
 .err{color:var(--bad);font-size:13px;min-height:18px;margin-top:8px;font-weight:600}
-.tabs{display:flex;gap:6px;margin:0 0 12px;overflow:auto;scrollbar-width:none}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px;overflow:visible;scrollbar-width:none}
+@media (max-width:430px){.tabs button{flex:0 0 auto;font-size:12px;padding:8px 9px}}
 .tabs::-webkit-scrollbar{display:none}
 .tabs button{flex:1 0 auto;padding:9px 7px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.8);color:var(--violet);font-weight:700;font-size:12.5px;font-family:inherit;white-space:nowrap}
 .tabs button.on{background:var(--violet);color:#fff;border-color:var(--violet)}
@@ -110,7 +111,7 @@ input:focus,select:focus{outline:2px solid rgba(75,42,140,.25);border-color:rgba
       </div>
       <div class="card">
         <div class="scroll"><table class="tbl" id="codesTbl">
-          <thead><tr><th>#</th><th>الكود</th><th>الحالة</th><th>استخدمه</th><th></th></tr></thead>
+          <thead><tr><th>#</th><th>الكود</th><th>الحالة</th><th>استخدمه</th><th>التاريخ</th><th></th></tr></thead>
           <tbody></tbody>
         </table></div>
         <div class="muted" id="codesEmpty"></div>
@@ -277,6 +278,6 @@ input:focus,select:focus{outline:2px solid rgba(75,42,140,.25);border-color:rgba
 </div>
 
 <script src="/img/manifest.js"></script>
-<script src="admin.js?v=47" defer></script>
+<script src="admin.js?v=48" defer></script>
 </body>
 </html>
