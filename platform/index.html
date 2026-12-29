@@ -6072,7 +6072,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
     var conv=function(root){if(!root||!document.createTreeWalker)return;var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),nd;
       while((nd=w.nextNode())){if(/[٠-٩]/.test(nd.nodeValue))nd.nodeValue=nd.nodeValue.replace(/[٠-٩]/g,function(d){return String('٠١٢٣٤٥٦٧٨٩'.indexOf(d));});}};
     ['path','home','unit','progress','result','q','fill','tf','order','essay','picq','practice','wq','word','sent','grade','profile','video','explain'].forEach(function(id){conv(document.getElementById(id));});
-    var gsel=qs.get('g')||'p1';
+    var gsel=qs.get('g')||(window.savantGrade&&window.savantGrade.get())||'p1';
     var UI=[['لو المدرس أدّاك كود، اكتبه هنا وهتفتح المنصة كلها. ولو لسه، أول ٤ أسئلة من كل وحدة مفتوحة مجانًا، وتقدمك بيتسجل.','If your teacher gave you a code, type it here to unlock the whole platform. If not yet, the first 4 questions of every unit are free and your progress is saved.'],
       ['إحصائياتك','Your stats'],['شوف الكل','See all'],['إجابات صحيحة','Correct answers'],['إجابة صحيحة','Correct answer'],
       ['إجابات خاطئة','Wrong answers'],['إجابة خاطئة','Wrong answer'],['دقة إجاباتك','Accuracy'],['آخر وحدة شغال عليها','Current unit'],
