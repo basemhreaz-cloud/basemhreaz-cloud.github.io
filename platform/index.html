@@ -430,7 +430,7 @@ body.sc .head{margin-top:-52px}
 .fexp{margin-top:8px;font-size:12.5px;line-height:1.7;color:#3A2E6B}
   .fexp .fq{font-family:PlexAr;direction:ltr;text-align:left}
   .fexp .far{color:#4B2A8C}
-.nav{position:fixed;inset-inline:16px;bottom:12px;height:64px;border-radius:26px;z-index:20;
+.nav{position:fixed;inset-inline:16px;bottom:12px;height:70px;border-radius:26px;z-index:20;
   display:flex;align-items:center;justify-content:space-between;padding:0 8px;
   background:rgba(255,251,247,.985);border:1px solid rgba(75,42,140,.10);box-shadow:0 18px 40px -20px rgba(26,18,69,.42);
   -webkit-backdrop-filter:blur(18px) saturate(1.1);backdrop-filter:blur(18px) saturate(1.1)}
@@ -439,7 +439,7 @@ body.sc .head{margin-top:-52px}
 }
 .nav a{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:4px;text-decoration:none;
   font-size:10px;font-weight:600;color:var(--nav-idle)}
-.nav a .lb{line-height:1;white-space:nowrap}
+.nav a .lb{line-height:1.35;white-space:nowrap;padding-bottom:1px}
 .nav a .iset{display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:8px}
 .nav a.on .iset{background:var(--tile-on);border-radius:14px}
 .nav a .g{display:block;width:24px;height:24px}
@@ -6196,20 +6196,49 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
   var ttl=sc.querySelector('.qtop .ttl b'); if(ttl)ttl.textContent=en?('Grade '+(+g.slice(1))):gradeName;
   var N=total();
   var hn=sc.querySelector('.pg-hero .hn'); if(hn)hn.textContent=pcz();
+  /* الأرقام هنا كانت مكتوبة صفر بالكود، فتعديل paintProgress كان بيتشال بعدها والطالب اللي حل
+     أسئلة كان بيقرا «لسه ما بدأتش»: بقت بتتحسب من إجاباته زي باقي الشاشات */
+  var stat0=function(id){try{return (window.savantAns&&window.savantAns.stat)?window.savantAns.stat(id):{done:0,wrong:0};}catch(e){return{done:0,wrong:0};}};
+  var dTot=0,wTot=0;ids.forEach(function(id){var s2=stat0(id);dTot+=s2.done;wTot+=s2.wrong;});
+  var pctT=N?Math.round(dTot/N*100):0;
+  var lastDay='',streak=0;
+  try{
+    var lg=JSON.parse(localStorage.getItem('savant_log')||'[]');
+    if(lg.length){
+      var seen={},keys=[];
+      lg.forEach(function(k){if(k&&!seen[k]){seen[k]=1;keys.push(k);}});
+      keys.sort(); lastDay=keys[keys.length-1]||'';
+      var d0=new Date();
+      for(var k2=0;k2<400;k2++){
+        var dd=new Date(d0.getTime()-k2*86400000);
+        var kk=dd.getFullYear()+'-'+('0'+(dd.getMonth()+1)).slice(-2)+'-'+('0'+dd.getDate()).slice(-2);
+        if(seen[kk])streak++; else if(k2>0)break;
+      }
+    }
+  }catch(e){}
   var hs=sc.querySelector('.pg-hero .hs');
-  if(hs)hs.textContent=en?('0 of '+N+' questions done this term'):('خلصت ٠ سؤال من '+ad(N)+' في الترم '+(((window.savantGrade&&window.savantGrade.term.has(g)&&window.savantGrade.term.get()===2))?'الثاني':'الأول'));
-  var hb=sc.querySelector('.pg-hero .hb i'); if(hb)hb.style.width='0%';
+  if(hs)hs.textContent=en?((dTot+' of '+N+' questions done this term')):('خلصت '+ad(dTot)+' سؤال من '+ad(N)+' في الترم '+(((window.savantGrade&&window.savantGrade.term.has(g)&&window.savantGrade.term.get()===2))?'الثاني':'الأول'));
+  var hb=sc.querySelector('.pg-hero .hb i'); if(hb)hb.style.width=pctT+'%';
   var hf=sc.querySelectorAll('.pg-hero .hf span');
-  if(hf.length>=2){hf[0].textContent=en?'Last time: not started':'آخر مرة اشتغلت: لسه ما بدأتش';
-    hf[1].textContent=en?'0 days in a row':'٠ يوم ورا بعض';}
+  if(hf.length>=2){
+    var lastTxt;
+    if(!lastDay)lastTxt=en?'Last time: not started':'آخر مرة اشتغلت: لسه ما بدأتش';
+    else{
+      var nowK=(new Date().getFullYear()+'-'+('0'+(new Date().getMonth()+1)).slice(-2)+'-'+('0'+new Date().getDate()).slice(-2));
+      lastTxt=en?('Last time: '+(lastDay===nowK?'today':lastDay)):('آخر مرة اشتغلت: '+(lastDay===nowK?'النهاردة':lastDay));
+    }
+    hf[0].textContent=lastTxt;
+    hf[1].textContent=en?((streak)+' days in a row'):(ad(streak)+' يوم ورا بعض');}
   var rows=sc.querySelectorAll('.pgrow'); [].forEach.call(rows,function(r){r.parentNode.removeChild(r);});
   var anchor=sc.querySelectorAll('.sect2');
   var host=anchor.length?anchor[0]:null;
   var anchor=host;
   ids.forEach(function(id){
     var rr=REG[id]||{};
+    var s3=stat0(id), totU=(rr.total||0), p3=totU?Math.round(s3.done/totU*100):0;
+    var lab3=(s3.done&&totU&&s3.done>=totU)?(en?'Finished':'خلصتها'):(s3.done?(window.pc?window.pc(p3):(p3+'%')):(en?'not started':'لسه'));
     var row=document.createElement('div'); row.className='pgrow'; row.setAttribute('data-u',id);
-    row.innerHTML='<div class="t"><b><i class="en">'+(rr.title||id)+'</i></b><span>'+(en?'not started':'لسه')+'</span></div><div class="bar"><i style="width:0"></i></div>';
+    row.innerHTML='<div class="t"><b><i class="en">'+(rr.title||id)+'</i></b><span>'+lab3+'</span></div><div class="bar"><i style="width:'+p3+'%"></i></div>';
     row.addEventListener('click',function(){location.href='?s=unit&u='+id+(en?'&lang=en':'');});
     if(anchor&&anchor.parentNode){anchor.parentNode.insertBefore(row,anchor.nextSibling);anchor=row;}
   });
@@ -6369,7 +6398,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
   }catch(e){}
 })();
 </script>
-<script src="savant-app.js?v=cb473cc6"></script>
+<script src="savant-app.js?v=cb473cc7"></script>
 <section id="notfound" class="screen">
   <div class="sb">
     <span class="num">٩:٤١</span>
@@ -6399,7 +6428,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
   document.querySelectorAll('#nav a').forEach(function(a){a.classList.remove('on');});
 })();
 </script>
-<link rel="stylesheet" href="feedback.css?v=c1a5b516">
+<link rel="stylesheet" href="feedback.css?v=c1a5b517">
 <script src="audio/fb/manifest.js?v=5fdf15b8"></script>
 <script src="feedback.js?v=4774c25d" defer></script>
 

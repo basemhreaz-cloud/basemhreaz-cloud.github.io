@@ -61,3 +61,4 @@
 
 /* a column flex that may wrap puts the overflowing row in a new column to the LEFT in rtl, off-screen */
 .wmark,.psmk{flex-wrap:nowrap!important}
+.noq .sgbar.fix{bottom:12px}

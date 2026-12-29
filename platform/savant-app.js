@@ -363,6 +363,14 @@
       }
       return sbMergeAnswers().then(function(added){
         if(added){
+          /* الشاشة بترسم قبل ما إجابات السيرفر توصل، فالطالب اللي بيدخل من جهاز جديد (أو بعد
+             تسجيل الدخول) كان بيشوف صفر لحد ما يعمل ريفريش بنفسه: بنرسم تاني بعد الدمج */
+          try{
+            if(window.savantUnitsRender) window.savantUnitsRender();
+            else if(window.paintProgress) window.paintProgress();
+            if(window.paintUnitMeta) window.paintUnitMeta();
+            if(window.paintUser) window.paintUser();
+          }catch(e){}
           try{
             if(!sessionStorage.getItem('savant.syncAns')){ sessionStorage.setItem('savant.syncAns','1'); location.replace(location.href); }
           }catch(e){}
