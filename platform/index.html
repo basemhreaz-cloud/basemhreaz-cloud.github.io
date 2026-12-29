@@ -1,6 +1,17 @@
 <!doctype html>
 <html data-build="b171" lang="ar" dir="rtl" data-theme="light">
 <head><script>
+/* the ?a=1 / ?a=2 test hooks below fill in the right answer by themselves, so a student could get the
+   answer from the address bar. The parameter is stripped here, before any screen reads it. The hooks
+   stay in the code for local testing; they can only run when the address still carries ?a=. */
+(function(){try{
+  var sp=new URLSearchParams(location.search);
+  if(!sp.has('a'))return;
+  sp.delete('a');
+  var q=sp.toString();
+  history.replaceState(null,'',location.pathname+(q?'?'+q:'')+location.hash);
+}catch(e){}})();
+</script><script>
 /* a free session that hits its four questions ends on a result with the score, then the code gate:
    no "next unit" button, or a student can take four questions from every unit for free */
 document.addEventListener("DOMContentLoaded",function(){
