@@ -3116,7 +3116,10 @@ function playFeedback(kind,opts){
   try{
     var _p=new URLSearchParams(location.search), _q=window.__curQ;
     if(_p.get('ex')&&_q&&_q.ord&&window.savantExamAns){
-      window.savantExamAns(_q.ord, kind==='correct'?String(_q.ans||''):'__no__');
+      /* the server scores the exam from what the student actually picked. Sending the right answer
+         (or «__no__») let the browser decide the score, so every screen now passes opts.pick. */
+      var _pick=(opts&&opts.pick!=null)?String(opts.pick):null;
+      window.savantExamAns(_q.ord, _pick!=null?_pick:(kind==='correct'?String(_q.ans||''):'__no__'));
     }
   }catch(e){}
   var res = (kind==='correct') ? window.savantVoice.ok() : window.savantVoice.no();
@@ -5117,7 +5120,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
     var good=(got===ans);
     /* the verdict used to stop at the screen: nothing was recorded, so this type never counted
        towards the unit and the unit could never reach 100% (next unit stayed shut). Records now. */
-    try{ if(window.playFeedback) window.playFeedback(good?'correct':'wrong',{answer:ans,explain:!good}); }catch(e){}
+    try{ if(window.playFeedback) window.playFeedback(good?'correct':'wrong',{answer:ans,explain:!good,pick:got}); }catch(e){}
     [].forEach.call(box.children,function(el,k){ el.classList.add(good?'done':'bad'); el.classList.remove('filled'); });
     if(good){ box.classList.add('okbig');
       var _tk=document.createElement('span'); _tk.className='wbigok inrow'; _tk.textContent='✓'; box.appendChild(_tk);
@@ -5304,7 +5307,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
     answered=true;
     var good=(got===norm(ans))||(cur.alt||[]).some(function(x){return got===norm(x);});
     /* same hole as the letter-order screen: no record call, so typed words never counted */
-    try{ if(window.playFeedback) window.playFeedback(good?'correct':'wrong',{answer:cur.ans,explain:!good}); }catch(e){}
+    try{ if(window.playFeedback) window.playFeedback(good?'correct':'wrong',{answer:cur.ans,explain:!good,pick:got}); }catch(e){}
     box.classList.add(good?'ok':'bad');
     inp.readOnly=true;
     mark.innerHTML=(good?OK:NO)+'<span>'+(good?window.SVphrase(true):window.SVphrase(false))+'</span>';
@@ -5410,7 +5413,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
     sol.innerHTML=OK+'<span>'+(en()?'The answer: ':'الإجابة الصح: ')+'<b dir="ltr" lang="en">'+cur.ans+'</b>'+(cur.ar?(' · '+cur.ar):'')+'</span>';sol.classList.add('on');
     next.textContent=en()?'Next question':'السؤال اللي بعده';
     next.classList.add('on');
-    if(window.playFeedback)playFeedback(good?'correct':'wrong',{answer:cur.ans,explain:!good});
+    if(window.playFeedback)playFeedback(good?'correct':'wrong',{answer:cur.ans,explain:!good,pick:got});
     paint();
   }
   next.addEventListener('click',function(){
@@ -5537,7 +5540,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
     }
     mark.classList.add('on');
     next.classList.add('on');
-    if(window.playFeedback)playFeedback(good?'correct':'wrong',{answer:cur.ans,explain:!good});
+    if(window.playFeedback)playFeedback(good?'correct':'wrong',{answer:cur.ans,explain:!good,pick:btn.getAttribute('data-k')});
   }
   box.innerHTML='';
   if(isPick){
@@ -5576,6 +5579,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
     for(var k=tiles.length-1;k>0;k--){ sd=(Math.imul(sd,1664525)+1013904223)>>>0; var jj=sd%(k+1); var tv=tiles[k]; tiles[k]=tiles[jj]; tiles[jj]=tv; }
     tiles.forEach(function(im){
       var b=document.createElement('button'); b.className='oqo pic';
+      b.setAttribute('data-k',im);   /* the exam sends this, not the answer */
       if(im===cur.img)b.setAttribute('data-ok','1');
       b.innerHTML='<img src="'+IMG[im]+'" alt=""><span class="mk">'+OK.replace('<svg ','<svg class="i-ok" ')+NO.replace('<svg ','<svg class="i-no" ')+'</span>';
       b.addEventListener('click',function(){choose(b);});
@@ -5595,6 +5599,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
     var arr=window.optOrder(cur);
     arr.forEach(function(o){
       var b=document.createElement('button'); b.className='oqo'; b.textContent=o;
+      b.setAttribute('data-k',o);   /* the exam sends this, not the answer */
       if(o===cur.ans)b.setAttribute('data-ok','1');
       var _lbl=(window.tfLabel?window.tfLabel(o,cur.q,cur.opts,cur.t):o);
       b.innerHTML='<span>'+_lbl+'</span><span class="mk">'+OK.replace('<svg ','<svg class="i-ok" ')+NO.replace('<svg ','<svg class="i-no" ')+'</span>';
@@ -5813,7 +5818,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
       mark.innerHTML=(ok?OK:NO)+'<span>'+(ok?window.SVphrase(true):window.SVphrase(false))+'</span>';
       mark.classList.add('on'); next.classList.add('on');
       if(!ok&&window.savantExplain)window.savantExplain(mark, ansv==='true'?(en()?'True':'صح'):(en()?'False':'غلط'), '', cur.ar);
-      if(window.playFeedback)window.playFeedback(ok?'correct':'wrong',{answer:ansv,explain:!ok});
+      if(window.playFeedback)window.playFeedback(ok?'correct':'wrong',{answer:ansv,explain:!ok,pick:b.getAttribute('data-v')});
     });
   });
   var a=p.get('a');
