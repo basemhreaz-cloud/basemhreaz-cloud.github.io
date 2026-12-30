@@ -170,7 +170,12 @@
     }catch(e){}
     try{
       var _p=new URLSearchParams(location.search),_q=W.__curQ;
-      if(_p.get('ex')&&_q&&_q.ord&&W.savantExamAns) W.savantExamAns(_q.ord, ok?String(_q.ans||''):'__no__');
+      if(_p.get('ex')&&_q&&_q.ord&&W.savantExamAns){
+        /* the server scores the exam from what the student actually picked. Sending the right answer
+           (or «__no__») let the browser decide the score; every question screen now passes opts.pick. */
+        var _pick=(opts&&opts.pick!=null)?String(opts.pick):null;
+        W.savantExamAns(_q.ord, _pick!=null?_pick:(ok?String(_q.ans||''):'__no__'));
+      }
     }catch(e){}
     var _es=document.getElementById('essay');
     if(_es&&_es.classList.contains('on')){ stopVoice(); return; }   /* writing is reviewed by Mr Basem, not graded here */
