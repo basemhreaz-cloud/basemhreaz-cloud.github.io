@@ -552,8 +552,14 @@
   }
   function sbHasCodeNow(){
     var s = sbSess(); if(!s) return Promise.resolve(false);
-    return sbAuthed('/rest/v1/redemptions?select=id&user_id=eq.' + s.user_id + '&or=(expires_at.is.null,expires_at.gt.' + encodeURIComponent(new Date().toISOString()) + ')&limit=1').then(function(r){
-      return !!(r.ok && r.data && r.data.length);
+    /* the server decides access: teacher, live 3-day trial, or a live code. One call, one answer. */
+    return sbAuthed('/rest/v1/rpc/my_entitlement', { method: 'POST', body: {} }).then(function(r){
+      if(!r || !r.ok || !r.data) return false;
+      var e = Array.isArray(r.data) ? r.data[0] : r.data;
+      if(!e || typeof e !== 'object') return false;
+      try{ localStorage.setItem('savant.ent', JSON.stringify(e)); }catch(_){}
+      try{ localStorage.setItem('savant.paid', e.full ? '1' : '0'); }catch(_){}
+      return !!e.full;
     }).catch(function(){ return false; });
   }
   window.savantPaid = function(){ try{ return localStorage.getItem('savant.paid') === '1'; }catch(e){ return false; } };
@@ -1508,6 +1514,106 @@
         }
       }
     }).catch(function(){});
+  })();
+
+  /* ---------- subscription screen + trial banner ---------- */
+  (function(){
+    var en = isEn();
+    var WA = { month: 'https://wa.me/201156176205?text=%D8%B9%D8%A7%D9%8A%D8%B2+%D8%A3%D8%B4%D8%AA%D8%B1%D9%83+%D9%81%D9%8A+%D9%85%D9%86%D8%B5%D8%A9+ENGLISH+SAVANT+%E2%80%94+%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D8%A9+%D8%A7%D9%84%D8%B4%D9%87%D8%B1%D9%8A%D8%A9.+%D9%85%D9%85%D9%83%D9%86+%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84+%D8%A7%D9%84%D8%AF%D9%81%D8%B9+%D9%88%D8%A7%D9%84%D8%AA%D9%81%D8%B9%D9%8A%D9%84%D8%9F', term: 'https://wa.me/201156176205?text=%D8%B9%D8%A7%D9%8A%D8%B2+%D8%A3%D8%B4%D8%AA%D8%B1%D9%83+%D9%81%D9%8A+%D9%85%D9%86%D8%B5%D8%A9+ENGLISH+SAVANT+%E2%80%94+%D8%A8%D8%A7%D9%82%D8%A9+%D8%A7%D9%84%D8%AA%D8%B1%D9%85.+%D9%85%D9%85%D9%83%D9%86+%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84+%D8%A7%D9%84%D8%AF%D9%81%D8%B9+%D9%88%D8%A7%D9%84%D8%AA%D9%81%D8%B9%D9%8A%D9%84%D8%9F' };
+
+    function ent(){ try{ return JSON.parse(read('savant.ent') || 'null'); }catch(e){ return null; } }
+    function refreshEnt(){
+      var s = sbSess(); if(!s) return Promise.resolve(null);
+      return sbAuthed('/rest/v1/rpc/my_entitlement', { method: 'POST', body: {} }).then(function(r){
+        if(!r || !r.ok || !r.data) return null;
+        var e = Array.isArray(r.data) ? r.data[0] : r.data;
+        if(!e || typeof e !== 'object') return null;
+        store('savant.ent', JSON.stringify(e));
+        store('savant.paid', e.full ? '1' : '0');
+        return e;
+      }).catch(function(){ return null; });
+    }
+
+    function banner(e){
+      var body = document.querySelector('#home .body');
+      if(!body || !e) return;
+      var old = document.getElementById('pl-bcard');
+      if(old && old.parentNode) old.parentNode.removeChild(old);
+      var card = document.createElement('div');
+      card.id = 'pl-bcard';
+      card.style.cssText = 'margin:10px 0 4px;padding:13px 14px;border-radius:18px;background:rgba(75,42,140,.09);border:1px solid rgba(75,42,140,.18);display:flex;align-items:center;gap:10px;cursor:pointer';
+      var label;
+      if(e.full && e.trial_left_days > 0){
+        label = en ? ('Free trial - ' + e.trial_left_days + ' days left') : ('التجربة المجانية — فاضل ' + arNum(e.trial_left_days) + ' يوم');
+      } else if(e.full){
+        label = en ? 'Your account is fully open' : 'حسابك مفتوح بالكامل';
+      } else {
+        label = en ? 'Open every question in your grade' : 'افتح كل أسئلة صفّك بكود';
+      }
+      card.innerHTML = '<span style="font-size:15px;color:#4B2A8C">&#10022;</span>'
+        + '<span style="flex:1;font-size:13px;font-weight:700;color:#1A1245">' + label + '</span>'
+        + '<span style="font-size:12px;color:#4B2A8C;font-weight:700">' + (en ? 'Plans' : 'الباقات') + '</span>';
+      card.addEventListener('click', function(){ go('plans'); });
+      body.insertBefore(card, body.firstChild);
+    }
+
+    function paintPlans(){
+      var sec = document.getElementById('plans'); if(!sec) return;
+      var e = ent() || {};
+      var tt = document.getElementById('pl-trial-t'), d = document.getElementById('pl-trial-d'), x = document.getElementById('pl-trial-x');
+      var days = (typeof e.trial_left_days === 'number') ? e.trial_left_days : 0;
+      if(e.full && days > 0){
+        if(tt) tt.textContent = en ? 'Free trial' : 'التجربة المجانية';
+        if(d) d.textContent = en ? (days + (days === 1 ? ' day left' : ' days left')) : ('فاضل ' + arNum(days) + ' يوم');
+        if(x) x.textContent = en
+          ? 'Everything is open right now. When the trial ends you go back to the first 4 questions in each unit until you enter a code.'
+          : 'كل الأسئلة مفتوحة دلوقتي. لما التجربة تخلص بترجع لأول ٤ أسئلة من كل وحدة لحد ما تدخل كود.';
+      } else if(e.full && e.code_until){
+        if(tt) tt.textContent = en ? 'Subscription active' : 'اشتراكك شغال';
+        if(d) d.textContent = en ? 'open' : 'مفتوح';
+        var cd = '';
+        try{ cd = new Date(e.code_until).toLocaleDateString(en ? 'en-GB' : 'ar-EG', { day:'numeric', month:'long' }); }catch(_){}
+        if(x) x.textContent = en ? ('Your code is active until ' + cd + '.') : ('كودك شغال لحد ' + cd + '.');
+      } else if(e.full){
+        if(tt) tt.textContent = en ? 'Account open' : 'حسابك مفتوح';
+        if(d) d.textContent = en ? 'open' : 'مفتوح';
+        if(x) x.textContent = en ? 'Every question in your grade is open.' : 'كل أسئلة صفّك مفتوحة.';
+      } else {
+        if(tt) tt.textContent = en ? 'Free trial ended' : 'التجربة المجانية خلصت';
+        if(d) d.textContent = en ? 'ended' : 'خلصت';
+        if(x) x.textContent = en
+          ? 'Only the first 4 questions in each unit are open now. Enter a code to open everything.'
+          : 'دلوقتي أول ٤ أسئلة بس من كل وحدة متاحة. ادخل كود يفتح كل حاجة.';
+      }
+      var cards = sec.querySelectorAll('[data-plan]');
+      for(var i = 0; i < cards.length; i++){
+        var pr = (cards[i].getAttribute('data-price') || '').trim();
+        var el = cards[i].querySelector('.pl-price');
+        var note = cards[i].querySelector('.pl-note');
+        if(el){ el.textContent = pr ? pr : ''; el.style.display = pr ? '' : 'none'; }
+        if(note && !pr && note.getAttribute('data-px') !== '1'){
+          note.setAttribute('data-px', '1');
+          note.textContent = note.textContent + (en ? ' - price on WhatsApp' : ' · السعر على واتساب');
+        }
+        var a = cards[i].querySelector('.pl-order');
+        var key = cards[i].getAttribute('data-plan');
+        if(a && WA[key]) a.setAttribute('href', WA[key]);
+      }
+    }
+
+    var sec = document.getElementById('plans');
+    if(sec){
+      var back = document.getElementById('pl-back');
+      if(back) back.addEventListener('click', function(){ go('home'); });
+      var cb = document.getElementById('pl-code');
+      if(cb) cb.addEventListener('click', function(){ if(window.savantCodeSheet) window.savantCodeSheet(); });
+      paintPlans();
+      refreshEnt().then(function(){ paintPlans(); });
+    }
+    if(document.getElementById('home')){
+      var e0 = ent(); if(e0) banner(e0);
+      refreshEnt().then(function(e){ if(e) banner(e); });
+    }
   })();
 
   /* expose for later batches */
