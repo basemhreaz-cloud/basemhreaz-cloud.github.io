@@ -1368,7 +1368,9 @@
             if(r && r.ok){
               /* the server scored it: keep the score for the exam result screen */
               if(j && typeof j.score !== 'undefined'){
-                try{ localStorage.setItem('savant_exres', JSON.stringify({ id: e.id, score: j.score, total: (j.total || keys.length), at: Date.now() })); }catch(e4){}
+                /* ans: how many questions the student actually answered, so the result screen can say
+                   «you answered 2 of 20» instead of «20 of 20» after a clock-out */
+                try{ localStorage.setItem('savant_exres', JSON.stringify({ id: e.id, score: j.score, total: (j.total || keys.length), ans: keys.length, at: Date.now() })); }catch(e4){}
               }
               var e2 = rd(); if(e2){ e2.posted = true; e2.postedN = keys.length; wr(e2); }
               if(cb) cb(true);

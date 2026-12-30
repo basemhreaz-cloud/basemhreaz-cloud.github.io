@@ -4244,7 +4244,9 @@ function paint(){
         var _tb=_sec.querySelectorAll('.rtiles b');
         if(_tb.length===3){_tb[0].textContent=en?String(_er):ar(_er);_tb[1].textContent=en?String(_ew):ar(_ew);_tb[2].textContent=pc(_et?Math.round(_er/_et*100):0);}
         var _tt=_sec.querySelector('.rtitle'); if(_tt)_tt.textContent=en?'Your exam result':'نتيجة الامتحان';
-        var _nt=_sec.querySelector('.rnote'); if(_nt)_nt.textContent=en?('you answered '+_et+' questions'):('جاوبت '+ar(_et)+' من '+arc(_et,ARF.qs));
+        /* the note used the total twice: an exam the clock ended after two answers read «answered 20 of 20» */
+        var _ea=(_exr.ans!=null)?(+_exr.ans||0):_et;
+        var _nt=_sec.querySelector('.rnote'); if(_nt)_nt.textContent=en?('you answered '+_ea+' of '+_et+' questions'):('جاوبت '+ar(_ea)+' من '+arc(_et,ARF.qs));
         var _rn=_sec.querySelector('#rnext');
         if(_rn){_rn.textContent=en?'Back home':'رجوع للرئيسية';_rn.addEventListener('click',function(){location.href='?s=home'+(en?'&lang=en':'');});}
         var _rw=_sec.querySelector('#rwrong'); if(_rw)_rw.style.display='none';
@@ -6465,7 +6467,7 @@ new MutationObserver(paint).observe(document.documentElement,{attributes:true,at
   }catch(e){}
 })();
 </script>
-<script src="savant-app.js?v=20261230b"></script>
+<script src="savant-app.js?v=20261230c"></script>
 <section id="notfound" class="screen">
   <div class="sb">
     <span class="num">٩:٤١</span>
