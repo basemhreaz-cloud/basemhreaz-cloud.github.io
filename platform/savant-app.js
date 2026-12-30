@@ -1407,7 +1407,10 @@
         _r(u,k,ok);
       };
     }
-    window.addEventListener('beforeunload', post);
+    /* the exam used to be submitted from beforeunload, so every step of a run (each step reloads the
+       page) posted a partial score, and the home screen then showed the exam as taken with «Start» gone.
+       Answers are saved locally as they are given; the run is posted only when it finishes or its
+       clock runs out. */
     var en = isEn(), iv = null, bar = null;
     var exNow = rd();
     if(!exNow || !exNow.end) return;
