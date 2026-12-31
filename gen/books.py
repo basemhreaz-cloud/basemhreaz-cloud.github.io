@@ -106,6 +106,7 @@ AR = {
     <div class="page-actions">
       <a class="btn btn-primary" href="{BOOKS}" target="_blank" rel="noopener">افتح متجر الكتب</a>
       <a class="btn btn-ghost" href="{wa('عايز أطلب كتب التأسيس (الحروف / الأصوات / الجمل / القواعد). ممكن تفاصيل التوصيل؟')}" target="_blank" rel="noopener">اطلب على واتساب</a>
+      <a class="btn btn-ghost" href="/platform/level-test/">مش عارف تبدأ من إيه؟ اختبار المستوى</a>
     </div>
   </div>
 </div>
@@ -179,6 +180,7 @@ EN = {
     <div class="page-actions">
       <a class="btn btn-primary" href="{BOOKS}" target="_blank" rel="noopener">Open the books store</a>
       <a class="btn btn-ghost" href="{wa('I would like to order the foundation books (letters / sounds / sentences / grammar). Could you send the price and the delivery details?')}" target="_blank" rel="noopener">Order on WhatsApp</a>
+      <a class="btn btn-ghost" href="/platform/level-test/?lang=en">Not sure where to start? Free level test</a>
     </div>
   </div>
 </div>

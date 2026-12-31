@@ -70,6 +70,7 @@ AR = {
     <p class="lead">تعلّم إنجليزي أونلاين مع مستر باسم حريز: من KG١ لإعدادي على المنهج المصري، تأسيس من الصفر، ومسار للكبار. شرح واضح، تدريب بتصحيح فوري، واختبارات تعرف منها مستواك.</p>
     <div class="page-actions">
       <a class="btn btn-peach" href="/platform/?s=signin">ادخل المنصة</a>
+      <a class="btn btn-ghost" href="/platform/level-test/">اختبار تحديد المستوى — مجاني</a>
       <a class="btn btn-ghost" href="/books.html">كتب التأسيس</a>
     </div>
   </div>
@@ -180,6 +181,7 @@ EN = {
     <p class="lead">Learn English online with Mr. Basem Hreaz: KG1 to prep 3 on the Egyptian curriculum, a foundation path from zero, and a path for adults. Clear lessons, practice marked as you go, and tests that tell you where you stand.</p>
     <div class="page-actions">
       <a class="btn btn-peach" href="/platform/?s=signin">Open the platform</a>
+      <a class="btn btn-ghost" href="/platform/level-test/?lang=en">Free level test</a>
       <a class="btn btn-ghost" href="/en/books.html">Foundation books</a>
     </div>
     <p class="lead">Questions? <a href="https://wa.me/201156176205" target="_blank" rel="noopener">Message me on WhatsApp<span class="sr-only"> (opens in a new tab)</span></a>.</p>
