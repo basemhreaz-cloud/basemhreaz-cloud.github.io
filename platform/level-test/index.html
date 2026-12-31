@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>اختبار تحديد المستوى المجاني | مستر باسم حريز · ENGLISH SAVANT</title>
+<meta name="description" content="اختبار تحديد مستوى إنجليزي مجاني من مستر باسم حريز و ENGLISH SAVANT: ٢٨ سؤال في القواعد والمفردات والقراءة، والنتيجة على واتساب في ١٠–١٢ دقيقة.">
+<link rel="canonical" href="https://basemhreaz-cloud.github.io/platform/level-test/">
+<meta name="theme-color" content="#FFF3E8">
+<meta property="og:title" content="اختبار تحديد المستوى المجاني | ENGLISH SAVANT">
+<meta property="og:description" content="٢٨ سؤال في القواعد والمفردات والقراءة، ومستواك من Pre-A1 لـC1 في ١٠–١٢ دقيقة.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://basemhreaz-cloud.github.io/platform/level-test/">
+<link rel="preload" href="../fonts/sub-plex-ar-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/sub-plex-ar-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/sub-bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'PlexAr';src:url('../fonts/sub-plex-ar-400.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'PlexAr';src:url('../fonts/sub-plex-ar-700.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Bricolage';src:url('../fonts/sub-bricolage-latin.woff2') format('woff2');font-weight:700;font-display:swap}
+*{box-sizing:border-box}
+:root{
+  --bg:#FFF3E8;--card:#FFFFFF;--ink:#1A1245;--ink2:rgba(26,18,69,.78);--ink3:rgba(26,18,69,.60);
+  --line:rgba(26,18,69,.10);--soft:rgba(75,42,140,.08);--cta:#4B2A8C;--cta-ink:#FFF3E8;
+  --peach:#F08A6B;--peach-soft:#FDEDE5;--shadow:0 10px 24px -16px rgba(26,18,69,.35);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0F0B26;--card:#170F33;--ink:#FFF3E8;--ink2:rgba(255,243,232,.78);--ink3:rgba(255,243,232,.55);
+  --line:rgba(255,243,232,.13);--soft:rgba(156,123,240,.14);--cta:#6B45C4;--cta-ink:#FFF3E8;
+  --peach:#F5A98F;--peach-soft:rgba(240,138,107,.15);--shadow:0 12px 26px -18px rgba(0,0,0,.7)}
+}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:'PlexAr',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-size:16px;line-height:1.6;
+  -webkit-tap-highlight-color:transparent}
+h1,h2,p{margin:0}
+button{font-family:inherit}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px calc(28px + env(safe-area-inset-bottom))}
+/* ---------- header ---------- */
+.hd{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.hd-in{max-width:560px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.lg-mbh{width:44px;height:45px;display:block}
+.lg-es{width:70px;height:auto;display:block}
+.only-dark{display:none}
+@media (prefers-color-scheme:dark){.only-light{display:none}.only-dark{display:block}}
+.lang{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;
+  padding:7px 14px;font-size:14px;font-weight:700;cursor:pointer;min-height:40px}
+.lang:active{transform:scale(.97)}
+/* ---------- intro ---------- */
+.intro{padding:22px 0 0;min-height:calc(100dvh - 150px);display:flex;flex-direction:column;justify-content:center}
+.kicker{display:inline-block;align-self:flex-start;background:var(--peach-soft);color:#C9563A;border-radius:10px;
+  padding:4px 10px;font-size:12.5px;font-weight:700}
+@media (prefers-color-scheme:dark){.kicker{color:#F5A98F}}
+h1{font-size:26px;line-height:1.35;font-weight:700;margin:12px 0 8px}
+[dir=ltr] h1{font-family:'Bricolage','PlexAr',sans-serif;font-size:29px;letter-spacing:-.2px}
+.lead{color:var(--ink2);font-size:15.5px}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:7px 12px;
+  font-size:13.5px;color:var(--ink2);box-shadow:var(--shadow)}
+.btn{display:block;width:100%;border:0;border-radius:14px;background:var(--cta);color:var(--cta-ink);
+  font-size:17px;font-weight:700;padding:15px 18px;cursor:pointer;text-align:center;text-decoration:none;min-height:52px}
+.btn:active{transform:scale(.985)}
+.btn.mt{margin-top:20px}
+.fine{color:var(--ink3);font-size:12.5px;margin-top:12px;line-height:1.55}
+/* ---------- quiz ---------- */
+.qtop{display:flex;align-items:center;gap:10px;margin:16px 0 0}
+.qcount{font-size:13px;font-weight:700;color:var(--ink2);white-space:nowrap}
+.bar{flex:1;height:6px;border-radius:3px;background:var(--line);position:relative;overflow:hidden}
+.bar i{position:absolute;inset-inline-start:0;top:0;bottom:0;width:0;background:var(--peach);border-radius:3px;
+  transition:width .25s ease}
+.chip{background:var(--soft);color:var(--cta);border-radius:10px;padding:3px 9px;font-size:12.5px;font-weight:700;white-space:nowrap}
+@media (prefers-color-scheme:dark){.chip{color:#C9B2FA}}
+.passage{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:16px 0 0;box-shadow:var(--shadow)}
+.passage .plab{font-size:12px;font-weight:700;color:var(--ink3);margin-bottom:6px}
+.passage p{font-size:14.5px;line-height:1.75;color:var(--ink);direction:ltr;text-align:left}
+.qtext{font-size:18px;line-height:1.6;font-weight:700;margin:18px 0 14px}
+.qtext.ltr{direction:ltr;text-align:start}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;align-items:center;gap:10px;width:100%;text-align:start;background:var(--card);
+  border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;font-size:15.5px;color:var(--ink);
+  cursor:pointer;min-height:52px;box-shadow:var(--shadow);transition:border-color .15s,background .15s;direction:ltr}
+.opt b{flex:0 0 auto;width:26px;height:26px;border-radius:8px;background:var(--soft);color:var(--cta);
+  font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;font-family:'Bricolage','PlexAr',sans-serif}
+.opt span{flex:1;min-width:0;direction:ltr;text-align:start}
+.opt.sel{border-color:var(--cta);background:var(--soft)}
+.opt:active{transform:scale(.99)}
+.qfoot{margin-top:16px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.ghost{background:none;border:1.5px solid var(--line);color:var(--ink2);border-radius:12px;padding:9px 14px;
+  font-size:14px;font-weight:700;cursor:pointer;min-height:44px}
+.ghost[disabled]{opacity:.35;cursor:default}
+/* ---------- result ---------- */
+.res{margin-top:18px;text-align:center}
+.lvl{display:inline-block;background:var(--soft);color:var(--cta);border-radius:18px;padding:10px 26px;
+  font-family:'Bricolage','PlexAr',sans-serif;font-size:44px;line-height:1.1;font-weight:700;letter-spacing:.5px}
+@media (prefers-color-scheme:dark){.lvl{color:#C9B2FA}}
+.res .lvlname{font-size:15px;color:var(--ink2);margin-top:8px}
+.res .score{font-size:15.5px;font-weight:700;color:var(--ink);margin-top:2px}
+.ldesc{color:var(--ink2);font-size:15px;margin:14px 0 0;text-align:start}
+.reco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:16px;text-align:start;box-shadow:var(--shadow)}
+.reco .rlab{font-size:12px;font-weight:700;color:#C9563A;background:var(--peach-soft);border-radius:8px;padding:2px 8px;display:inline-block;margin-bottom:8px}
+@media (prefers-color-scheme:dark){.reco .rlab{color:#F5A98F}}
+.reco p{font-size:15px;color:var(--ink)}
+.wa{margin-top:18px;background:var(--cta);color:var(--cta-ink);display:flex;align-items:center;justify-content:center;gap:10px;
+  border-radius:14px;padding:15px 18px;font-size:16.5px;font-weight:700;text-decoration:none;min-height:52px}
+.wa:active{transform:scale(.985)}
+.wa svg{width:20px;height:20px;flex:0 0 auto}
+.wahint{color:var(--ink3);font-size:12.5px;margin-top:10px;text-align:center}
+[hidden]{display:none!important}
+.fade{animation:f .22s ease}
+@keyframes f{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header class="hd"><div class="hd-in">
+  <div class="brand">
+    <img class="lg-mbh only-light" src="../fonts/mbh-black.webp" alt="مستر باسم حريز">
+    <img class="lg-mbh only-dark" src="../fonts/mbh-white.webp" alt="مستر باسم حريز">
+    <img class="lg-es" src="../fonts/mark.webp" alt="ENGLISH SAVANT">
+  </div>
+  <button class="lang" id="langBtn" type="button">English</button>
+</div></header>
+
+<noscript><div style="padding:16px;font-size:15px">الاختبار محتاج JavaScript شغّال في المتصفح. / This test needs JavaScript enabled.</div></noscript>
+<main class="wrap">
+  <!-- intro -->
+  <section id="s-intro" class="intro fade">
+    <span class="kicker" data-t="kicker">مجاني · بدون تسجيل</span>
+    <h1 data-t="h1">اختبار تحديد المستوى</h1>
+    <p class="lead" data-t="lead">٢٨ سؤال في القواعد والمفردات والقراءة، بيقولك مستواك التقريبي في الإنجليزي من Pre-A1 لـC1.</p>
+    <div class="facts">
+      <span class="fact" data-t="f1">٢٨ سؤال</span>
+      <span class="fact" data-t="f2">١٠–١٢ دقيقة</span>
+      <span class="fact" data-t="f3">النتيجة على واتساب</span>
+    </div>
+    <button class="btn mt" id="startBtn" data-t="start">ابدأ الاختبار</button>
+    <p class="fine" data-t="fine1">الأسئلة بالإنجليزي وبتصعب واحدة واحدة. اختار إجابة واحدة لكل سؤال، وتقدر ترجع تعدّل.</p>
+    <p class="fine" data-t="fine2">الاختبار ده تقدير مستوى من ENGLISH SAVANT، مش امتحان معتمد ومفيش شهادة معتمدة.</p>
+  </section>
+
+  <!-- quiz -->
+  <section id="s-quiz" hidden>
+    <div class="qtop">
+      <span class="qcount" id="qcount"></span>
+      <span class="bar"><i id="barfill"></i></span>
+      <span class="chip" id="qsect"></span>
+    </div>
+    <div class="passage" id="passage" hidden>
+      <div class="plab" data-t="plab">اقرأ النص</div>
+      <p id="ptext"></p>
+    </div>
+    <h2 class="qtext ltr" id="qtext"></h2>
+    <div class="opts" id="opts"></div>
+    <div class="qfoot">
+      <button class="ghost" id="backBtn" data-t="back">رجوع</button>
+      <span class="qcount" id="qhint" data-t="hint">اختار إجابة وكمّل</span>
+    </div>
+  </section>
+
+  <!-- result -->
+  <section id="s-result" hidden>
+    <div class="res fade">
+      <div class="lvl" id="lvl">B1</div>
+      <div class="lvlname" id="lvlname"></div>
+      <div class="score" id="score"></div>
+    </div>
+    <p class="ldesc" id="ldesc"></p>
+    <div class="reco">
+      <span class="rlab" data-t="rlab">التوصية</span>
+      <p id="reco"></p>
+    </div>
+    <a class="wa" id="wa" href="#" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2c-5.5 0-9.96 4.46-9.96 9.96 0 1.76.46 3.45 1.32 4.94L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.5 0 9.96-4.46 9.96-9.96S17.54 2 12.04 2Zm0 18.1c-1.5 0-2.97-.4-4.25-1.16l-.3-.18-3.12.82.83-3.04-.2-.31a8.1 8.1 0 0 1-1.25-4.33c0-4.5 3.66-8.16 8.16-8.16s8.15 3.66 8.15 8.16-3.65 8.2-8.02 8.2Zm4.5-6.1c-.25-.13-1.47-.72-1.7-.8-.23-.09-.4-.13-.56.12-.17.25-.65.8-.8.96-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.42.08-.17.04-.31-.02-.44-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.42h-.48c-.17 0-.44.06-.67.31-.23.25-.87.85-.87 2.07s.89 2.4 1.01 2.56c.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.47-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.11-.23-.17-.48-.29Z"/></svg>
+      <span data-t="wabtn">ابعت نتيجتك على واتساب</span>
+    </a>
+    <p class="wahint" data-t="wahint">هيفتح واتساب على رقم مستر باسم والنتيجة مكتوبة جاهزة. ابعتها وهنرد عليك.</p>
+    <button class="ghost" id="againBtn" style="margin-top:18px;width:100%" data-t="again">أعد الاختبار</button>
+    <p class="fine" data-t="fine3">الاختبار ده تقدير مستوى من ENGLISH SAVANT، مش امتحان معتمد ولا شهادة.</p>
+  </section>
+</main>
+
+<script>
+(function(){
+"use strict";
+var Q=[
+ {s:'vocab',q:"My father's brother is my ___.",o:["uncle","aunt","cousin","nephew"],a:0},
+ {s:'gram',q:"She ___ a doctor.",o:["are","is","am","be"],a:1},
+ {s:'gram',q:"I have two ___.",o:["book","bookes","books","a book"],a:2},
+ {s:'gram',q:"___ is your name? My name is Ali.",o:["Who","Where","What","When"],a:2},
+ {s:'vocab',q:"The opposite of \"hot\" is ___.",o:["warm","cold","big","new"],a:1},
+ {s:'gram',q:"Look! The cat ___ on the table.",o:["sleep","sleeps","is sleeping","sleeping"],a:2},
+ {s:'gram',q:"We go to school ___ Sunday.",o:["in","at","on","of"],a:2},
+ {s:'vocab',q:"I can ___ English a little.",o:["talk","speak","say","tell"],a:1},
+ {s:'gram',q:"Yesterday I ___ to the park with my friends.",o:["go","gone","went","going"],a:2},
+ {s:'gram',q:"This bag is ___ than that one.",o:["heavy","heavier","heaviest","more heavy"],a:1},
+ {s:'gram',q:"She has lived in Cairo ___ 2019.",o:["for","since","from","ago"],a:1},
+ {s:'gram',q:"If it ___ tomorrow, we will stay at home.",o:["rains","will rain","rained","is raining"],a:0},
+ {s:'gram',q:"I'm looking forward to ___ you again.",o:["see","seeing","saw","seen"],a:1},
+ {s:'gram',q:"He speaks English ___ than his brother.",o:["fluentlier","most fluently","more fluently","fluently"],a:2},
+ {s:'vocab',q:"Choose the word closest in meaning to \"difficult\".",o:["hard","easy","quick","cheap"],a:0},
+ {s:'read',p:0,q:"How does Nour get to school now?",o:["By bus","On foot","By car","By bike"],a:1},
+ {s:'read',p:0,q:"Why did she stop taking the bus?",o:["The bus was often late.","She wanted to save money.","The school was very far.","Her mother asked her to."],a:0},
+ {s:'read',p:0,q:"What does Nour say about walking?",o:["It makes her tired.","She finds it boring.","It gives her more energy.","She wants to stop."],a:2},
+ {s:'gram',q:"By the time we arrived, the film ___.",o:["already started","has already started","had already started","was already starting"],a:2},
+ {s:'gram',q:"She's not used to ___ up so early.",o:["get","getting","got","gets"],a:1},
+ {s:'vocab',q:"The teacher ___ the mistake before the student noticed it.",o:["pointed at","pointed to","pointed up","pointed out"],a:3},
+ {s:'gram',q:"He denied ___ the window.",o:["to break","break","breaking","broke"],a:2},
+ {s:'gram',q:"___ hard he tried, he couldn't open the door.",o:["Whatever","However","Although","Despite"],a:1},
+ {s:'gram',q:"The report, ___ was written in a hurry, contained several errors.",o:["that","who","which","what"],a:2},
+ {s:'read',p:1,q:"What is the writer's main point about calculators?",o:["They make students worse at maths.","Their effect depends on how they are used.","They should be banned in class.","They improve arithmetic speed."],a:1},
+ {s:'read',p:1,q:"According to the passage, careful use of calculators gives students more time for ___.",o:["memorising rules","understanding problems","doing arithmetic","copying notes"],a:1},
+ {s:'read',p:1,q:"The phrase \"frees working memory\" suggests that calculators ___.",o:["reduce the mental effort needed for basic calculations","make students forget basic facts","increase the amount of homework","replace the teacher"],a:0},
+ {s:'vocab',q:"The two accounts of the event were ___; nobody could tell which one was true.",o:["consistent","identical","contradictory","straightforward"],a:2}
+];
+var P=[
+ "Nour is fifteen and lives in a small town near Zagazig. Every morning she used to take the bus to school, but last month the bus was often late, so she started walking. The walk takes twenty minutes. She says it wakes her up and she has more energy in class. Her mother was worried at first, but now she walks with her twice a week.",
+ "For years, teachers warned that calculators would make students worse at maths. The evidence, however, tells a more complicated story. Studies of classrooms where calculators are used carefully suggest that students spend less time on arithmetic and more on understanding problems. The risk is not the tool itself but how it is used: a calculator in a lesson with no clear purpose teaches nothing. Used well, it frees working memory for the thinking that actually matters."
+];
+var LV=[
+ {id:"preA1",name:"Pre-A1",max:4,
+  ar:"لسه في أول الطريق: بتفهم كلمات وجمل قصيرة جدًا، والأساس هو اللي هيفرق معاك.",
+  en:"You are at the very start: you understand single words and very short sentences, and the basics are what will make the difference.",
+  ra:"ابدأ بكتاب الحروف: الأساس من أول حرف، وبعده كتاب الأصوات القصيرة.",
+  re:"Start with the letters book: the basics from the first letter, then the short vowels book."},
+ {id:"A1",name:"A1",max:9,
+  ar:"مستوى مبتدئ: بتعرّف بنفسك وبتسأل أسئلة بسيطة، ومحتاج تبني القواعد والمفردات من الأول.",
+  en:"Beginner: you can introduce yourself and ask simple questions, and you need to build grammar and vocabulary from the start.",
+  ra:"كتاب الأصوات القصيرة ثم الأصوات الطويلة والتراكيب، ومعاهم تدريبات المنصة.",
+  re:"The short vowels book, then long vowels and digraphs, with the platform exercises alongside."},
+ {id:"A2",name:"A2",max:14,
+  ar:"مستوى أساسي: بتتعامل مع مواقف يومية بسيطة، لكن الأزمنة والقواعد لسه محتاجة تثبيت.",
+  en:"Elementary: you handle simple everyday situations, but tenses and grammar still need fixing.",
+  ra:"كتاب الجمل ثم كتاب القواعد، وبعدهما المنصة من أول مستوى.",
+  re:"The sentences book, then the grammar book, then the platform from the first level."},
+ {id:"B1",name:"B1",max:19,
+  ar:"مستوى متوسط: بتفهم الفكرة العامة وتعبّر عن رأيك، وأخطاؤك بتبقى في التراكيب الطويلة.",
+  en:"Intermediate: you follow the main idea and express an opinion, and your mistakes come in longer structures.",
+  ra:"المنصة (شرح ومراجعة المنهج) مع كتاب القواعد للمراجعة السريعة.",
+  re:"The platform (lessons and revision), with the grammar book for a quick review."},
+ {id:"B2",name:"B2",max:24,
+  ar:"فوق المتوسط: بتفهم نصوص معقدة وتتكلم بطلاقة نسبيًا، واللي فاضل هو الدقة والأسلوب.",
+  en:"Upper-intermediate: you understand complex texts and speak fairly fluently; what is left is accuracy and style.",
+  ra:"المنصة كاملة، وحصة على واتساب لو عايز تشتغل على المحادثة.",
+  re:"The full platform, plus a session on WhatsApp if you want to work on speaking."},
+ {id:"C1",name:"C1",max:99,
+  ar:"متقدم: بتستخدم اللغة بمرونة في الدراسة والشغل، واللي فاضل هو صقل التعبير والكتابة.",
+  en:"Advanced: you use English flexibly for study and work; what is left is polishing expression and writing.",
+  ra:"المنصة للقراءة والكتابة المتقدمة، وحصة كبار لتثبيت الأسلوب.",
+  re:"The platform for advanced reading and writing, plus an adult session to sharpen style."}
+];
+var SECT={ar:{gram:"قواعد",vocab:"مفردات",read:"قراءة"},en:{gram:"Grammar",vocab:"Vocabulary",read:"Reading"}};
+var T={
+ ar:{kicker:"مجاني · بدون تسجيل",h1:"اختبار تحديد المستوى",
+  lead:"٢٨ سؤال في القواعد والمفردات والقراءة، بيقولك مستواك التقريبي في الإنجليزي من Pre-A1 لـC1.",
+  f1:"٢٨ سؤال",f2:"١٠–١٢ دقيقة",f3:"النتيجة على واتساب",start:"ابدأ الاختبار",
+  fine1:"الأسئلة بالإنجليزي وبتصعب واحدة واحدة. اختار إجابة واحدة لكل سؤال، وتقدر ترجع تعدّل.",
+  fine2:"الاختبار ده تقدير مستوى من ENGLISH SAVANT، مش امتحان معتمد ومفيش شهادة معتمدة.",
+  plab:"اقرأ النص",back:"رجوع",hint:"اختار إجابة وكمّل",
+  qcount:function(i,n){return "السؤال "+num(i)+" من "+num(n);},
+  lvlname:"مستواك التقديري",score:function(s,n){return num(s)+" من "+num(n)+" صح";},
+  rlab:"التوصية",wabtn:"ابعت نتيجتك على واتساب",
+  wahint:"هيفتح واتساب على رقم مستر باسم والنتيجة مكتوبة جاهزة. ابعتها وهنرد عليك.",
+  again:"أعد الاختبار",fine3:"الاختبار ده تقدير مستوى من ENGLISH SAVANT، مش امتحان معتمد ولا شهادة.",
+  langBtn:"English",msg:function(s,n,lv){return "مرحباً مستر باسم، عملت اختبار تحديد المستوى على الموقع.\nالنتيجة: "+num(s)+" من "+num(n)+"\nالمستوى: "+lv;}},
+ en:{kicker:"Free · no sign-up",h1:"Level Test",
+  lead:"28 questions on grammar, vocabulary and reading that show your approximate English level, from Pre-A1 to C1.",
+  f1:"28 questions",f2:"10–12 minutes",f3:"Result on WhatsApp",start:"Start the test",
+  fine1:"Questions are in English and get harder as you go. Pick one answer per question, and you can go back and change it.",
+  fine2:"This is a level estimate from ENGLISH SAVANT. It is not an accredited exam, and there is no accredited certificate.",
+  plab:"Read the text",back:"Back",hint:"Pick an answer to continue",
+  qcount:function(i,n){return "Question "+num(i)+" of "+num(n);},
+  lvlname:"Your estimated level",score:function(s,n){return num(s)+" out of "+num(n)+" correct";},
+  rlab:"Recommendation",wabtn:"Send your result on WhatsApp",
+  wahint:"It opens WhatsApp to Mr. Basem with your result ready to send. Send it and we will reply.",
+  again:"Take the test again",fine3:"This is a level estimate from ENGLISH SAVANT, not an accredited exam or certificate.",
+  langBtn:"العربية",msg:function(s,n,lv){return "Hi Mr. Basem, I took the level test on the site.\nScore: "+num(s)+" out of "+num(n)+"\nLevel: "+lv;}}
+};
+var ARD=["٠","١","٢","٣","٤","٥","٦","٧","٨","٩"];
+var lang="ar";
+try{
+  var _ql=null; try{ _ql=new URLSearchParams(location.search).get('lang'); }catch(e2){}
+  if(_ql==='en'||_ql==='ar'){ lang=_ql; localStorage.setItem('savant_lang',_ql); }
+  else if(localStorage.getItem('savant_lang')==='en') lang='en';
+}catch(e){}
+var idx=0, ans=[], done=false, lock=false;
+function num(n){ n=String(n); return lang==='ar'?n.replace(/[0-9]/g,function(d){return ARD[+d];}):n; }
+function $(id){ return document.getElementById(id); }
+function t(k){ var v=T[lang][k]; return typeof v==='function'?v.apply(null,[].slice.call(arguments,1)):v; }
+
+function applyLang(){
+  document.documentElement.lang=lang;
+  document.documentElement.dir=(lang==='ar'?'rtl':'ltr');
+  var nodes=document.querySelectorAll('[data-t]');
+  for(var i=0;i<nodes.length;i++){ nodes[i].textContent=t(nodes[i].getAttribute('data-t')); }
+  $('langBtn').textContent=t('langBtn');
+  if(done) showResult(true); else if(!$('s-quiz').hidden) renderQ(true);
+}
+function show(id){
+  ['s-intro','s-quiz','s-result'].forEach(function(s){ $(s).hidden=(s!==id); });
+  window.scrollTo(0,0);
+}
+function renderQ(keep){
+  var q=Q[idx];
+  $('qcount').textContent=t('qcount',idx+1,Q.length);
+  $('barfill').style.width=(((idx+1)/Q.length)*100)+'%';
+  $('qsect').textContent=SECT[lang][q.s];
+  if(q.p!=null){ $('passage').hidden=false; $('ptext').textContent=P[q.p]; }
+  else { $('passage').hidden=true; }
+  $('qtext').textContent=q.q;
+  var host=$('opts'); host.innerHTML='';
+  var L=['A','B','C','D'];
+  q.o.forEach(function(txt,i){
+    var b=document.createElement('button');
+    b.type='button'; b.className='opt'+(ans[idx]===i?' sel':'');
+    var lab=document.createElement('b'); lab.textContent=L[i];
+    var sp=document.createElement('span'); sp.textContent=txt;
+    b.appendChild(lab); b.appendChild(sp);
+    b.addEventListener('click',function(){ pick(i,b); });
+    host.appendChild(b);
+  });
+  $('backBtn').disabled=(idx===0);
+  if(!keep){ var s=$('s-quiz'); s.classList.remove('fade'); void s.offsetWidth; s.classList.add('fade'); }
+}
+function pick(i,btn){
+  if(lock) return;
+  lock=true;
+  ans[idx]=i;
+  var all=$('opts').querySelectorAll('.opt');
+  for(var k=0;k<all.length;k++) all[k].classList.remove('sel');
+  btn.classList.add('sel');
+  setTimeout(function(){
+    if(idx<Q.length-1){ idx++; renderQ(); }
+    else { finish(); }
+    lock=false;
+  },170);
+}
+function finish(){
+  var s=0; for(var i=0;i<Q.length;i++) if(ans[i]===Q[i].a) s++;
+  done=true; score=s; show('s-result'); showResult();
+}
+var score=0;
+function levelOf(s){ for(var i=0;i<LV.length;i++) if(s<=LV[i].max) return LV[i]; return LV[LV.length-1]; }
+function showResult(keep){
+  var lv=levelOf(score);
+  $('lvl').textContent=lv.name;
+  $('lvlname').textContent=t('lvlname');
+  $('score').textContent=t('score',score,Q.length);
+  $('ldesc').textContent=lv[lang];
+  $('reco').textContent=(lang==='ar'?lv.ra:lv.re);
+  var msg=t('msg',score,Q.length,lv.name);
+  $('wa').href='https://wa.me/201156176205?text='+encodeURIComponent(msg);
+}
+$('startBtn').addEventListener('click',function(){
+  idx=0; ans=[]; done=false; for(var i=0;i<Q.length;i++) ans.push(-1);
+  show('s-quiz'); renderQ();
+});
+$('backBtn').addEventListener('click',function(){ if(idx>0){ idx--; renderQ(); } });
+$('againBtn').addEventListener('click',function(){ done=false; show('s-intro'); });
+$('langBtn').addEventListener('click',function(){
+  lang=(lang==='ar'?'en':'ar');
+  try{ localStorage.setItem('savant_lang',lang); }catch(e){}
+  applyLang();
+});
+applyLang();
+})();
+</script>
+</body>
+</html>
