@@ -178,7 +178,8 @@ def _page(key):
     <p><a class="btn btn-ghost" href="/explanation.html">شرح الإنجليزي من الأول</a>
        <a class="btn btn-ghost" href="/lesson-explanation.html">شرح الدرس خطوة خطوة</a>
        <a class="btn btn-ghost" href="/platform.html">منصة انجليزي اونلاين</a>
-       <a class="btn btn-ghost" href="/lessons-english-{key}.html">شرح دروس {g['name']}</a></p>
+       <a class="btn btn-ghost" href="/lessons-english-{key}.html">شرح دروس {g['name']}</a>
+       <a class="btn btn-ghost" href="/books-prices.html">اسعار كتب التأسيس</a></p>
   </div>
 </section>
 """}}

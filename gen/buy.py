@@ -26,6 +26,21 @@ def _order(level, title, price):
     return wa(f"عايز أطلب المستوى {level} — {title}، {price} جنيه. " + SHIP)
 
 
+def _cover_strip():
+    """The five covers under the price table: the reader sees what the price buys."""
+    out = []
+    for label, title, sub, bullets, meta, cover, link, price in BOOKS_AR:
+        out.append(f"""      <article class="book">
+        <div class="book-media"><img src="/assets/{cover}" alt="غلاف {title} — كتاب إنجليزي للتأسيس" width="186" height="262" loading="lazy" decoding="async"></div>
+        <div class="book-body">
+          <span class="book-label" lang="en" dir="ltr">{label}</span>
+          <h3>{title}</h3>
+          <p class="meta">{price} ج.م · {meta}</p>
+        </div>
+      </article>""")
+    return "\n".join(out)
+
+
 def _price_rows(with_who=True):
     out = []
     for label, title, sub, bullets, meta, cover, link, price in BOOKS_AR:
@@ -92,9 +107,9 @@ def _common_tail(others, faq_html):
 
 PRICES_PAGE = {"ar": {
     "answer": "اسعار كتب التأسيس عند مستر باسم حريز: المستوى الأول ١٠٠ جنيه، والثاني ١٢٠، والثالث ١٢٠، والرابع ١٠٠، والخامس ١٠٠ جنيه، وكل كتاب مطبوع مقاس A4. الشحن مجاني عند طلب أكتر من ٣ كتب أو المجموعة الكاملة، والطلب على واتساب.",
-    "title": "اسعار كتب التأسيس — أسعار الخمس كتب والطلب | مستر باسم حريز",
-    "desc": "اسعار كتب التأسيس من مستر باسم حريز: خمس كتب مطبوعة مقاس A4، سعر كل مستوى مكتوب، "
-            "والشحن مجاني عند طلب أكتر من ٣ كتب أو المجموعة الكاملة.",
+    "title": "اسعار كتب التأسيس ٢٠٢٦ — سعر كل مستوى وطلب الكتاب | مستر باسم حريز",
+    "desc": "اسعار كتب التأسيس ٢٠٢٦ من مستر باسم حريز: سعر كتاب التأسيس لكل مستوى (١٠٠ و١٢٠ جنيه)، "
+            "خمس كتب مطبوعة مقاس A4، والشحن مجاني عند طلب أكتر من ٣ كتب أو المجموعة الكاملة.",
     "h1": "اسعار كتب التأسيس",
     "faq": FAQ_PRICES,
     "body": f"""<main id="main">
@@ -120,6 +135,9 @@ PRICES_PAGE = {"ar": {
     </table>
     </div>
     <p class="sub">الأسعار بالجنيه المصري. {SHIP}.</p>
+    <div class="books" style="margin-top:18px">
+{_cover_strip()}
+    </div>
   </div>
 </section>
 
