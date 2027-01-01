@@ -1236,7 +1236,7 @@
       '<div class="shhead"><b>' + (en ? 'Your subscription' : 'اشتراكك') + '</b><button class="sh-x" type="button" aria-label="' + (en?'Close':'إغلاق') + '">&times;</button></div>' +
       '<div class="shbody"><p class="shtx">' + (code
         ? (en ? 'Your code is active. The videos and explanations are open for you.' : 'كودك شغال، والفيديوهات والشرح مفتوحين لك.')
-        : (en ? 'Free account: the first 4 questions of each unit and the first unit video are open. If you have a code, enter it here to open everything.' : 'حساب مجاني: أول ٤ أسئلة في كل وحدة وفيديو الوحدة الأولى مفتوحين. لو معاك كود ادخله هنا وكل حاجة تتفتح.')) + '</p></div>' +
+        : (en ? 'Free account: the whole platform is open for 3 days from signup, then the first 4 questions of each unit. If you have a code, enter it here to open everything.' : 'حساب مجاني: المنصة كلها مفتوحة ٣ أيام من أول ما تسجّل، وبعدها أول ٤ أسئلة في كل وحدة. لو معاك كود ادخله هنا وكل حاجة تتفتح.')) + '</p></div>' +
       '<div class="shfoot">' + (code ? '' : '<button class="cta" id="sub-code" type="button" style="margin-bottom:8px">' + (en ? 'Enter my code' : 'ادخل الكود') + '</button>') +
       '<button class="cta" id="sub-ok" type="button">' + (en ? 'OK' : 'تمام') + '</button></div>'
     );
